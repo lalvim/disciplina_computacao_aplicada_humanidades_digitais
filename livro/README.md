@@ -14,7 +14,7 @@ Os capítulos 1 e 2 têm redação integral, com exercícios comentados e percur
 
 ## Manuscritos dos capítulos no repositório
 
-Os arquivos `.qmd` são os manuscritos Quarto. A edição HTML gerada abaixo apresenta as legendas e as referências numeradas e clicáveis. A sintaxe de autoria, como `@fig-u01-abertura`, aparece na visualização direta do manuscrito.
+Os links desta seção abrem os manuscritos Quarto para edição. Para ler o livro com legendas e referências numeradas, abra `livro/_book/index.html` em um navegador. A prévia dos manuscritos no repositório ou no editor pode mostrar a sintaxe de autoria, como `@fig-u01-abertura`.
 
 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)
 2. [Fontes, seleção e governança dos dados](capitulos/02-fontes/capitulo.qmd)
@@ -39,4 +39,4 @@ Com o [Quarto](https://quarto.org/docs/get-started/) instalado, execute a partir
 quarto render livro --to html
 ```
 
-Abra `livro/_book/index.html`. Para revisar com atualização automática, use `quarto preview livro`.
+Abra `livro/_book/index.html` em um navegador. Ao distribuir a edição, envie a pasta `_book` inteira para incluir imagens, estilos e arquivos de navegação. Para revisar com atualização automática, execute `quarto preview livro` e abra o endereço local informado pelo Quarto no navegador.

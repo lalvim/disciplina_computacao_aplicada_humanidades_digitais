@@ -25,6 +25,14 @@ Antes do primeiro filtro, cálculo ou interpretação, apresente no próprio cap
 
 Na revisão, leia o primeiro exemplo com o notebook fechado. Confira se é possível identificar o conjunto usado, entender o que entra na análise e explicar o resultado a partir da apresentação no livro.
 
+### Acesso a arquivos e registros citados
+
+Vincule cada arquivo mencionado ao arquivo ou à sua página de consulta. Se o caminho aparecer em um bloco de código, mantenha o código copiável e coloque o link no texto que introduz ou explica o exemplo. Para dados distribuídos com a edição, confira se o arquivo corresponde à versão analisada e acompanha o HTML.
+
+Quando o texto citar um item pelo identificador, dê ao leitor um caminho direto até o registro. Use a linha da tabela do capítulo se ela já mostrar o dado necessário. Inclua a linha quando ela for essencial para acompanhar o exemplo. Se a tabela principal for uma amostra curta, vincule o identificador à linha de uma tabela de conferência ou ao local exato no arquivo de origem. Identificadores reutilizados devem levar ao conjunto correto.
+
+Quando a fonte for restrita, vincule a ficha pública ou a página do acervo, se disponível, e indique o que pode ser consultado. Um registro fictício deve levar à ficha simulada ou ao conjunto do exercício.
+
 ## Arquitetura de um capítulo
 
 1. **Problema orientador.** Abra com uma questão das Humanidades e mostre o que está em jogo. Retome, em um parágrafo, o que o capítulo anterior tornou possível.

@@ -126,16 +126,16 @@ No nosso exemplo, a pergunta se dirige aos editoriais e às cartas dos periódic
 
 A equipe da disciplina preparou 12 fichas simuladas para praticar o recorte de uma coleção e a leitura dos metadados. Elas cobrem datas descontínuas entre 1890 e 1905 e distribuem os registros por três títulos fictícios, *Jornal Aurora*, *Gazeta Popular* e *Correio do Vale*. A unidade é o documento jornalístico. Cada linha identifica um editorial, uma carta ou uma notícia. Os campos registram o identificador, o ano, o periódico, o gênero, a localidade ampla (*Capital* ou *Interior*), um tema dominante atribuído manualmente e a extensão simulada em palavras.
 
-Na @tbl-fichas-periodicos, compare D001 com D002. O campo de tema dominante classifica o editorial D001 como *progresso* e a carta D002 como *trabalho*. O rótulo resume uma atribuição por documento. A ficha de D001 nos permite encontrá-lo na contagem de editoriais cujo tema dominante é progresso. Para verificar se ele também trata de educação, precisaríamos ler o texto.
+Na @tbl-fichas-periodicos, compare [D001](#ficha-periodicos-d001) com [D002](#ficha-periodicos-d002). O campo de tema dominante classifica o editorial [D001](#ficha-periodicos-d001) como *progresso* e a carta [D002](#ficha-periodicos-d002) como *trabalho*. O rótulo resume uma atribuição por documento. A ficha de [D001](#ficha-periodicos-d001) nos permite encontrá-lo na contagem de editoriais cujo tema dominante é progresso. Para verificar se ele também trata de educação, precisaríamos ler o texto.
 
 | ID | Ano | Periódico | Gênero | Local | Tema dominante | Palavras |
 |---|---:|---|---|---|---|---:|
-| D001 | 1890 | Jornal Aurora | Editorial | Capital | Progresso | 860 |
-| D002 | 1891 | Jornal Aurora | Carta | Interior | Trabalho | 420 |
+| [D001](#ficha-periodicos-d001) | 1890 | Jornal Aurora | Editorial | Capital | Progresso | 860 |
+| [D002](#ficha-periodicos-d002) | 1891 | Jornal Aurora | Carta | Interior | Trabalho | 420 |
 
 : Duas fichas da coleção didática fictícia de periódicos. {#tbl-fichas-periodicos}
 
-O arquivo `documentos_exemplo.csv` reúne as 12 fichas. O `metadados_exemplo.json` documenta o significado dos campos, os limites temporais e as lacunas da coleção. O `texto_exemplo.txt` tem um fragmento fictício criado separadamente, que começa com “Nesta edição fictícia, o periódico debate a abertura de uma escola noturna”. Ele serve para praticar a leitura de texto corrido e fica separado das fichas D001 a D012. A coleção permite comparar os campos descritos no catálogo. Uma conclusão sobre os argumentos ou a circulação de jornais históricos exigiria outras fontes.
+O arquivo [`documentos_exemplo.csv`](dados/documentos_exemplo.csv) reúne as 12 fichas. O [`metadados_exemplo.json`](dados/metadados_exemplo.json) documenta o significado dos campos, os limites temporais e as lacunas da coleção. O [`texto_exemplo.txt`](dados/texto_exemplo.txt) tem um fragmento fictício criado separadamente, que começa com “Nesta edição fictícia, o periódico debate a abertura de uma escola noturna”. Ele serve para praticar a leitura de texto corrido e fica separado das fichas [D001](#ficha-periodicos-d001) a [D012](#ficha-periodicos-d012). A coleção permite comparar os campos descritos no catálogo. Uma conclusão sobre os argumentos ou a circulação de jornais históricos exigiria outras fontes.
 
 ### Fixar o período antes de comparar gêneros
 
@@ -149,7 +149,7 @@ Vamos aplicar esse recorte ao catálogo do laboratório. Ele tem doze registros 
 
 : Contagem por gênero e tema dominante entre 1890 e 1895 no catálogo fictício. {#tbl-generos-perguntas}
 
-Para reproduzir a @tbl-generos-perguntas, o código carrega o [catálogo fictício da Unidade 1](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/dados/documentos_exemplo.csv), filtra o ano e cruza gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero. Se quiser executar o exemplo, use a pasta da Unidade 1 como diretório de trabalho.
+Para reproduzir a @tbl-generos-perguntas, o código carrega o [catálogo fictício da Unidade 1](dados/documentos_exemplo.csv), filtra o ano e cruza gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero. Se quiser executar o exemplo, use a pasta da Unidade 1 como diretório de trabalho.
 
 ~~~python
 import pandas as pd
@@ -167,13 +167,13 @@ Fixar a janela permite descrever a diferença entre os gêneros no recorte escol
 
 ## Documentos, metadados e formas de representação {#representacoes-dos-dados}
 
-Para conferir se a comparação por gênero está concentrada em um periódico, podemos cruzar os campos de gênero e título do catálogo. Esses campos são **metadados**. Eles descrevem os documentos ou as condições em que foram produzidos, encontrados e transformados. Para ler o documento que uma linha descreve, usamos um identificador como D001, que liga o registro à fonte ou à ficha correspondente. Cada campo tem valores e uma regra de preenchimento. Ano de publicação, ano atribuído pelo catálogo e ano da digitalização precisam ficar distinguíveis quando a pergunta depende dessas datas.
+Para conferir se a comparação por gênero está concentrada em um periódico, podemos cruzar os campos de gênero e título do catálogo. Esses campos são **metadados**. Eles descrevem os documentos ou as condições em que foram produzidos, encontrados e transformados. Para ler o documento que uma linha descreve, usamos um identificador como [D001](#ficha-periodicos-d001), que liga o registro à fonte ou à ficha correspondente. Cada campo tem valores e uma regra de preenchimento. Ano de publicação, ano atribuído pelo catálogo e ano da digitalização precisam ficar distinguíveis quando a pergunta depende dessas datas.
 
-Uma **variável** registra uma característica da unidade. Na linha D001 do catálogo, gênero é a variável e *editorial* é sua categoria observada. Ano é outra variável, com o valor 1890 nessa linha. A extensão em palavras pode ser uma variável quantitativa. A finalidade de um identificador é distinguir unidades e ligar registros. Somar ou ordenar códigos como se expressassem uma medida pode produzir uma interpretação sem sentido.
+Uma **variável** registra uma característica da unidade. Na linha [D001](#ficha-periodicos-d001) do catálogo, gênero é a variável e *editorial* é sua categoria observada. Ano é outra variável, com o valor 1890 nessa linha. A extensão em palavras pode ser uma variável quantitativa. A finalidade de um identificador é distinguir unidades e ligar registros. Somar ou ordenar códigos como se expressassem uma medida pode produzir uma interpretação sem sentido.
 
 ### Dados estruturados, semiestruturados e não estruturados {#formas-dos-dados}
 
-Os campos da ficha de D001 correspondem às colunas do catálogo CSV. Como cada linha segue o mesmo esquema, os dados são **estruturados**. O JSON de metadados é **semiestruturado**. Tem chaves e objetos explícitos e pode conter listas e subcampos sem seguir uma única tabela de linhas e colunas. Já o arquivo TXT do laboratório contém texto corrido sem campos previamente marcados para autor, tema ou lugar. Ele é tratado como **não estruturado** para essa operação. O texto continua tendo estrutura linguística, e a página conserva organização visual. A classificação depende de como a informação está representada para a análise. Um JSON que siga um esquema fixo, por exemplo, também pode representar dados estruturados.
+Os campos da ficha de [D001](#ficha-periodicos-d001) correspondem às colunas do [catálogo CSV](dados/documentos_exemplo.csv). Como cada linha segue o mesmo esquema, os dados são **estruturados**. O [JSON de metadados](dados/metadados_exemplo.json) é **semiestruturado**. Tem chaves e objetos explícitos e pode conter listas e subcampos sem seguir uma única tabela de linhas e colunas. Já o [arquivo TXT do laboratório](dados/texto_exemplo.txt) contém texto corrido sem campos previamente marcados para autor, tema ou lugar. Ele é tratado como **não estruturado** para essa operação. O texto continua tendo estrutura linguística, e a página conserva organização visual. A classificação depende de como a informação está representada para a análise. Um JSON que siga um esquema fixo, por exemplo, também pode representar dados estruturados.
 
 Cada forma facilita operações diferentes. No CSV, podemos filtrar o ano. No JSON, podemos consultar os limites temporais registrados para a coleção. No TXT, podemos ler um trecho ou procurar uma expressão. Preserve a ligação com a fonte e sua versão quando converter dados de uma forma a outra.
 
@@ -191,21 +191,21 @@ Se transcrevermos apenas a coluna da esquerda, ainda poderemos ler o que ela diz
 
 ### Tema dominante e múltiplos temas {#temas-e-unidade-de-contagem}
 
-A transcrição de uma coluna preserva parte da página de *A Estação*. Ao registrar um único tema na ficha de um documento, fazemos uma escolha semelhante. Para ver o que muda na contagem, vamos usar um conjunto didático independente, com três documentos fictícios criados para comparar duas formas de anotação. Cada linha da @tbl-temas-perguntas representa um documento e reúne o tema dominante atribuído e a lista completa de temas atribuídos. Os códigos D001 a D003 foram reutilizados apenas neste exercício e identificam outros registros. Podemos acompanhar como as regras mudam a contagem de temas. Para saber por que cada rótulo foi atribuído a um texto, precisaríamos dos trechos e da regra de anotação.
+A transcrição de uma coluna preserva parte da página de *A Estação*. Ao registrar um único tema na ficha de um documento, fazemos uma escolha semelhante. Para ver o que muda na contagem, vamos usar um conjunto didático independente, com três documentos fictícios criados para comparar duas formas de anotação. Cada linha da @tbl-temas-perguntas representa um documento e reúne o tema dominante atribuído e a lista completa de temas atribuídos. Os códigos [D001](#experimento-temas-d001) a [D003](#experimento-temas-d003) foram reutilizados apenas neste exercício e identificam outros registros. Podemos acompanhar como as regras mudam a contagem de temas. Para saber por que cada rótulo foi atribuído a um texto, precisaríamos dos trechos e da regra de anotação.
 
 | Documento | Tema dominante | Temas atribuídos |
 |---|---|---|
-| D001 | Educação | Educação e progresso |
-| D002 | Trabalho | Trabalho |
-| D003 | Educação | Educação e trabalho |
+| [D001]{#experimento-temas-d001 .registro-dado} | Educação | Educação e progresso |
+| [D002]{#experimento-temas-d002 .registro-dado} | Trabalho | Trabalho |
+| [D003]{#experimento-temas-d003 .registro-dado} | Educação | Educação e trabalho |
 
 : Temas atribuídos no experimento fictício de representação. {#tbl-temas-perguntas}
 
-A @tbl-temas-perguntas registra os temas de cada documento. Na @fig-u01-temas, cada seta representa uma atribuição. Compare D003 nos dois painéis. À esquerda sai uma seta para educação. À direita sai também uma seta para trabalho. Siga as setas de D001 e veja onde aparece progresso. Quantas novas atribuições surgem quando passamos do primeiro painel ao segundo?
+A @tbl-temas-perguntas registra os temas de cada documento. Na @fig-u01-temas, cada seta representa uma atribuição. Compare [D003](#experimento-temas-d003) nos dois painéis. À esquerda sai uma seta para educação. À direita sai também uma seta para trabalho. Siga as setas de [D001](#experimento-temas-d001) e veja onde aparece progresso. Quantas novas atribuições surgem quando passamos do primeiro painel ao segundo?
 
 ![Três documentos representados com um tema dominante ou com múltiplos temas.](imagens/02_representacoes_temas.svg){#fig-u01-temas fig-alt="À esquerda, D001 e D003 têm uma seta para educação e D002 tem uma para trabalho, num total de três atribuições. À direita, os mesmos documentos mantêm essas setas. D001 ganha uma seta para progresso e D003 ganha outra para trabalho, somando cinco pares documento–tema."}
 
-Duas novas setas levam o total de três a cinco atribuições. À esquerda, trabalho é o tema dominante de um documento. À direita, aparece em D002 e D003. Se a pergunta é “em quantos documentos foi atribuído o tema trabalho?”, contamos **dois de três documentos**. Se a pergunta é “que parte das atribuições é de trabalho?”, contamos **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
+Duas novas setas levam o total de três a cinco atribuições. À esquerda, trabalho é o tema dominante de um documento. À direita, aparece em [D002](#experimento-temas-d002) e [D003](#experimento-temas-d003). Se a pergunta é “em quantos documentos foi atribuído o tema trabalho?”, contamos **dois de três documentos**. Se a pergunta é “que parte das atribuições é de trabalho?”, contamos **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
 
 Podemos transformar cada seta do painel direito da @fig-u01-temas em uma linha. O código usa as listas da @tbl-temas-perguntas e conserva uma linha para cada par documento–tema preenchido e distinto. Assim podemos refazer a contagem das cinco atribuições.
 
@@ -256,13 +256,13 @@ No caso de Mariana, guardar a expressão da fonte ao lado da categoria analític
 
 Para praticar antes de montar sua proposta, vamos passar pelos blocos 02 e 03 com os dados fictícios. No primeiro, mude uma atribuição de tema e veja em qual contagem ela aparece. É o tipo de teste que ajuda a justificar uma escolha no mapa de operacionalização. No segundo, mude o recorte temporal e anote na ficha do corpus que documentos ficaram disponíveis para a comparação.
 
-No notebook de representação, procure **Comparação de representações**. Preveja o que acontecerá se D002 receber *progresso* como tema secundário e conservar *trabalho* como dominante. Execute a alteração e anote quais colunas mudaram. Em seguida, insira *progresso* uma segunda vez na mesma lista e compare a contagem original do notebook com a contagem por pares distintos deste capítulo. Consulte a resposta do [exercício 4](#respostas-comentadas) depois de executar as duas versões.
+No [notebook de representação](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/02_representacao_e_operacionalizacao.ipynb), procure **Comparação de representações**. Preveja o que acontecerá se [D002](#experimento-temas-d002) receber *progresso* como tema secundário e conservar *trabalho* como dominante. Execute a alteração e anote quais colunas mudaram. Em seguida, insira *progresso* uma segunda vez na mesma lista e compare a contagem original do notebook com a contagem por pares distintos deste capítulo. Consulte a resposta do [exercício 4](#respostas-comentadas) depois de executar as duas versões.
 
-No notebook de dados, procure **Critérios de inclusão e exclusão**. O laboratório tem um filtro de ano e outro de gênero que abrange o período inteiro. Para reproduzir a @tbl-generos-perguntas, aplique primeiro o intervalo de 1890 a 1895 e compare os gêneros dentro dele. Anote que interpretação se torna possível ao manter a janela comum.
+No [notebook de dados](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/03_dados_corpus_e_evidencias.ipynb), procure **Critérios de inclusão e exclusão**. O laboratório tem um filtro de ano e outro de gênero que abrange o período inteiro. Para reproduzir a @tbl-generos-perguntas, aplique primeiro o intervalo de 1890 a 1895 e compare os gêneros dentro dele. Anote que interpretação se torna possível ao manter a janela comum.
 
 ### Inspeção dos arquivos e ficha do corpus {#ficha-do-corpus}
 
-Depois de fixar a janela de comparação, registre na ficha quais informações dizem respeito ao catálogo inteiro e quais foram calculadas para o recorte. O código usa os três arquivos da [coleção didática](#colecao-didatica-de-periodicos) e calcula o resumo do intervalo de 1890 a 1895. Para experimentar outro recorte, execute o código na pasta da Unidade 1, onde estão os arquivos em `dados/`.
+Depois de fixar a janela de comparação, registre na ficha quais informações dizem respeito ao catálogo inteiro e quais foram calculadas para o recorte. O código lê o [catálogo CSV](dados/documentos_exemplo.csv), os [metadados JSON](dados/metadados_exemplo.json) e o [trecho em TXT](dados/texto_exemplo.txt) e calcula o resumo do intervalo de 1890 a 1895. Para experimentar outro recorte, execute o código na pasta da Unidade 1, onde estão os arquivos em `dados/`.
 
 ~~~python
 import json
@@ -287,7 +287,7 @@ resumo = {
 contagem_por_local = documentos["local"].value_counts()
 ~~~
 
-A ficha do recorte tem seis documentos, três periódicos, três gêneros e limites de 1890 a 1895. A contagem do catálogo inteiro dá seis registros para Capital e seis para Interior. Essa igualdade descreve as categorias de local no catálogo, sem informar a circulação dos jornais ou a proporção de leitores em cada região. O JSON documenta uma coleção fictícia com cobertura descontínua. O TXT permite examinar conteúdo textual, com uma unidade diferente da linha da tabela. Registre essas diferenças na sua ficha do corpus e descreva como uma saída chegará a uma interpretação.
+A ficha do recorte tem seis documentos, três periódicos, três gêneros e limites de 1890 a 1895. A contagem do catálogo inteiro dá seis registros para Capital e seis para Interior. Essa igualdade descreve as categorias de local no catálogo, sem informar a circulação dos jornais ou a proporção de leitores em cada região. O [JSON de metadados](dados/metadados_exemplo.json) documenta uma coleção fictícia com cobertura descontínua. O [arquivo TXT](dados/texto_exemplo.txt) permite examinar conteúdo textual, com uma unidade diferente da linha da tabela. Registre essas diferenças na sua ficha do corpus e descreva como uma saída chegará a uma interpretação.
 
 - [Guia da Unidade 1 e diagnóstico inicial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/00_guia_da_unidade.ipynb)
 - [Perguntas e problemas computacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/01_perguntas_e_problemas_computacionais.ipynb)
@@ -336,12 +336,37 @@ O último exercício retomou a distinção entre identificar um padrão e explic
 1. A proporção descreve a evolução no corpus e pode indicar quando a mudança merece investigação. Para começar a explicá-la, a estudante poderia reconstruir a sequência de acontecimentos e examinar fontes sobre decisões editoriais ou mobilizações em torno das escolas. Também precisa verificar se os gêneros ou títulos disponíveis mudam entre décadas. São defensáveis outras fontes que ajudem a distinguir um mecanismo histórico de uma alteração de cobertura.
 2. Uma de duas cartas tem pelo menos uma menção, portanto a proporção é 50%. O número três responde a quantos trechos anotados há na edição, se cada trecho for contado uma vez. A regra de segmentação precisa permitir que dois leitores contem os mesmos casos.
 3. Uma versão sustentada é “entre os dois editoriais de 1890 a 1895 do catálogo didático, nenhum foi classificado com educação como tema dominante”. Para saber se os textos tratavam de educação, seria preciso ler os artigos, permitir temas secundários e declarar uma regra de anotação. Para estender a conclusão a outros editoriais, seria necessário definir a população e investigar o material que ficou fora do catálogo.
-4. Com a primeira inclusão, os dois procedimentos registram duas atribuições de *progresso*. As contagens dominantes permanecem iguais. Com a repetição na lista de D002, a contagem original soma três linhas de *progresso*. A contagem por pares distintos continua em dois, porque apenas D001 e D002 receberam o tema.
+4. Com a primeira inclusão, os dois procedimentos registram duas atribuições de *progresso*. As contagens dominantes permanecem iguais. Com a repetição na lista de [D002](#experimento-temas-d002), a contagem original soma três linhas de *progresso*. A contagem por pares distintos continua em dois, porque apenas [D001](#experimento-temas-d001) e [D002](#experimento-temas-d002) receberam o tema.
 5. A primeira etapa compara os períodos. A finalidade geral é explicativa, pois a segunda etapa investiga processos históricos. Uma reformulação preditiva seria “a qual dos dois períodos pertence um texto cuja data foi ocultada?”. Avalie as previsões em textos de data conhecida que ficaram separados durante a elaboração da regra de previsão.
 
 ## Síntese e continuidade
 
 Volte aos dois exemplares do começo. Se sua pergunta é sobre a defesa da escola noturna, você já sabe que precisa guardar o trecho que sustenta essa leitura e usar uma regra que outra pessoa possa aplicar. Testar duas representações mostra quanto a conclusão depende da regra. Registrar identificadores e justificativas permite revisá-la. Mas de quais jornais e edições viriam os textos para a comparação? No [capítulo sobre fontes e seleção](../02-fontes/capitulo.qmd), vamos constituir um corpus para essa pergunta e documentar as ausências que limitam a resposta.
+
+## Dados para conferência {#dados-para-conferencia .unnumbered}
+
+A @tbl-fichas-periodicos-completas reúne as 12 fichas do catálogo de periódicos. Os identificadores desta tabela pertencem à coleção de periódicos. Para o exercício com os três documentos que reutilizam [D001](#experimento-temas-d001), [D002](#experimento-temas-d002) e [D003](#experimento-temas-d003), consulte a @tbl-temas-perguntas. [Abrir o catálogo CSV](dados/documentos_exemplo.csv)
+
+::: {.table-responsive}
+
+| ID | Ano | Periódico | Gênero | Local | Tema dominante | Palavras |
+| --- | --- | --- | --- | --- | --- | --- |
+| [D001]{#ficha-periodicos-d001 .registro-dado} | 1890 | Jornal Aurora | editorial | Capital | progresso | 860 |
+| [D002]{#ficha-periodicos-d002 .registro-dado} | 1891 | Jornal Aurora | carta | Interior | trabalho | 420 |
+| [D003]{#ficha-periodicos-d003 .registro-dado} | 1892 | Gazeta Popular | notícia | Capital | educação | 610 |
+| [D004]{#ficha-periodicos-d004 .registro-dado} | 1893 | Gazeta Popular | editorial | Capital | progresso | 940 |
+| [D005]{#ficha-periodicos-d005 .registro-dado} | 1894 | Correio do Vale | carta | Interior | educação | 380 |
+| [D006]{#ficha-periodicos-d006 .registro-dado} | 1895 | Correio do Vale | notícia | Interior | trabalho | 550 |
+| [D007]{#ficha-periodicos-d007 .registro-dado} | 1900 | Jornal Aurora | notícia | Capital | educação | 720 |
+| [D008]{#ficha-periodicos-d008 .registro-dado} | 1901 | Jornal Aurora | editorial | Capital | trabalho | 1010 |
+| [D009]{#ficha-periodicos-d009 .registro-dado} | 1902 | Gazeta Popular | carta | Interior | progresso | 460 |
+| [D010]{#ficha-periodicos-d010 .registro-dado} | 1903 | Gazeta Popular | notícia | Capital | trabalho | 670 |
+| [D011]{#ficha-periodicos-d011 .registro-dado} | 1904 | Correio do Vale | editorial | Interior | educação | 890 |
+| [D012]{#ficha-periodicos-d012 .registro-dado} | 1905 | Correio do Vale | carta | Interior | progresso | 440 |
+
+: Catálogo completo de periódicos fictícios. {#tbl-fichas-periodicos-completas}
+
+:::
 
 ## Leituras para aprofundamento {#leituras-perguntas}
 

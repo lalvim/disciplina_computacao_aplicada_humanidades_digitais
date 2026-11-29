@@ -10,6 +10,8 @@ Verifique se cada figura do inventário editorial abre na edição renderizada. 
 
 Para cada figura e tabela, localize a legenda numerada imediatamente abaixo do elemento e confira a menção pelo mesmo número no corpo do capítulo. Teste os destinos das referências cruzadas no HTML e procure chamadas de autoria como `@fig-...` ou `@tbl-...` que ainda apareçam na prosa.
 
+Clique nos links de arquivos e identificadores na edição de leitura. Confira se o arquivo abre, se a âncora alcança a linha certa e se o acesso funciona nas condições previstas para o leitor. Registre links restritos, ausentes ou cuja versão não corresponda à apresentada no capítulo.
+
 ## Entrega
 
 Entregue o formato e o ambiente usados, os obstáculos observados e o que precisa de teste manual. Use o [modelo de parecer](modelo-de-parecer.md) e vincule cada achado à seção examinada.

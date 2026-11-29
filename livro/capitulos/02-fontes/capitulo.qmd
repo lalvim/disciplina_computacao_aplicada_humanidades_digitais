@@ -30,24 +30,24 @@ Vamos usar o catálogo para acompanhar o que muda quando aplicamos critérios de
 
 O catálogo combina identificador, custodiante, tipo documental, ano e localidade com três campos decisivos para a consulta. `localizado` informa se o item foi encontrado no levantamento. `digitalizado` informa se há uma representação digital. `condicao_acesso` registra a condição atribuída à consulta. A equipe também forneceu uma categoria didática para o grupo mais diretamente registrado e uma avaliação aproximada da completude dos metadados.
 
-Na @tbl-fichas-fontes, compare B002 com os outros casos. A carta está sob a guarda do Museu Comunitário, foi localizada e está digitalizada. A indicação “mediante autorização” diz o que precisamos fazer para consultá-la. Se queremos estudar como as condições de acesso foram registradas, essa mesma expressão passa a ser evidência na própria ficha.
+Na @tbl-fichas-fontes, compare [B002](#ficha-fontes-b002) com os outros casos. A carta está sob a guarda do Museu Comunitário, foi localizada e está digitalizada. A indicação “mediante autorização” diz o que precisamos fazer para consultá-la. Se queremos estudar como as condições de acesso foram registradas, essa mesma expressão passa a ser evidência na própria ficha.
 
 | ID | Item e ano | Localizado | Digitalizado | Condição de acesso |
 |---|---|---|---|---|
-| A001 | Ata, 1890 | Sim | Sim | Público |
-| B002 | Carta, 1893 | Sim | Sim | Mediante autorização |
-| C005 | Jornal, 1904 | Sim | Não | Público |
-| D001 | Diário, 1891 | Não | Não | Sem autorização |
+| [A001](#ficha-fontes-a001) | Ata, 1890 | Sim | Sim | Público |
+| [B002](#ficha-fontes-b002) | Carta, 1893 | Sim | Sim | Mediante autorização |
+| [C005](#ficha-fontes-c005) | Jornal, 1904 | Sim | Não | Público |
+| [D001](#ficha-fontes-d001) | Diário, 1891 | Não | Não | Sem autorização |
 
 : Quatro fichas do catálogo fictício de fontes. Cada linha corresponde a um item. {#tbl-fichas-fontes}
 
-O [arquivo `catalogo_fontes.csv`](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/dados/catalogo_fontes.csv) reúne as fichas. O `dicionario_dados.csv` explica os campos, e o `proveniencia_catalogo.json` registra a origem simulada e as transformações, entre elas a normalização didática dos nomes das instituições. O catálogo permite observar a diferença entre um item conhecido, um candidato e um item previsto para consulta. As lacunas e condições de acesso foram simuladas para esse fim. Uma conclusão histórica exigiria consultar as fontes correspondentes.
+O [arquivo `catalogo_fontes.csv`](dados/catalogo_fontes.csv) reúne as fichas. O [`dicionario_dados.csv`](dados/dicionario_dados.csv) explica os campos, e o [`proveniencia_catalogo.json`](dados/proveniencia_catalogo.json) registra a origem simulada e as transformações, entre elas a normalização didática dos nomes das instituições. O catálogo permite observar a diferença entre um item conhecido, um candidato e um item previsto para consulta. As lacunas e condições de acesso foram simuladas para esse fim. Uma conclusão histórica exigiria consultar as fontes correspondentes.
 
 Para passar das fichas ao corpus, precisamos distinguir os documentos que a pergunta abrange daqueles que conseguimos consultar. Na @fig-u02-populacao, comece pelo contorno maior. A **população de interesse** reúne os casos sobre os quais queremos argumentar. Dentro dele está a **população acessível**, com os casos que conseguimos localizar e consultar nas condições do projeto. O **corpus** reúne os documentos efetivamente selecionados para a análise. Veja a lista à direita. Produção, preservação, catalogação, localização, digitalização e acesso condicionam o que podemos encontrar e examinar. A seleção aplica os critérios da pesquisa ao material consultável.
 
 ![Relação entre população de interesse, população acessível e corpus.](imagens/01_populacao_acessivel_corpus.svg){#fig-u02-populacao fig-alt="Três contornos aninhados. O maior reúne os casos aos quais a pergunta se dirige. O intermediário guarda os casos localizáveis e consultáveis. O menor representa o corpus delimitado por critérios explícitos. À direita aparecem produção, preservação, catalogação, localização, digitalização, acesso e seleção."}
 
-Onde fica B002 nesse desenho? A carta está localizada e digitalizada, mas sua consulta ainda depende de autorização. Podemos incluí-la na lista de candidatas sem tratá-la como parte do material consultável nessa primeira etapa. O mesmo cuidado vale para os itens públicos. A lista indica quais podemos buscar primeiro. O corpus será delimitado depois que obtivermos e conferirmos os documentos.
+Onde fica [B002](#ficha-fontes-b002) nesse desenho? A carta está localizada e digitalizada, mas sua consulta ainda depende de autorização. Podemos incluí-la na lista de candidatas sem tratá-la como parte do material consultável nessa primeira etapa. O mesmo cuidado vale para os itens públicos. A lista indica quais podemos buscar primeiro. O corpus será delimitado depois que obtivermos e conferirmos os documentos.
 
 ## Seleção e registro das exclusões {#cobertura-selecao}
 
@@ -64,7 +64,7 @@ Vamos traduzir essa distinção em filtros. O primeiro delimita o período, de *
 
 : Efeito dos critérios de seleção sobre o catálogo fictício. Cada linha aplica os critérios acumulados da anterior. {#tbl-etapas-fontes}
 
-B001 e B002 são cartas localizadas e digitalizadas. Elas integram a lista de candidatos, mas, sem decisão registrada, continuam pendentes. B003, uma fotografia, precisa também de uma cópia digital para entrar nessa etapa. A003 tem ao menos duas barreiras, pois ainda não foi digitalizado e seu acesso está marcado como restrito. Atribua um campo a cada critério. Se uma barreira for resolvida, as demais continuam visíveis.
+[B001](#ficha-fontes-b001) e [B002](#ficha-fontes-b002) são cartas localizadas e digitalizadas. Elas integram a lista de candidatos, mas, sem decisão registrada, continuam pendentes. [B003](#ficha-fontes-b003), uma fotografia, precisa também de uma cópia digital para entrar nessa etapa. [A003](#ficha-fontes-a003) tem ao menos duas barreiras, pois ainda não foi digitalizado e seu acesso está marcado como restrito. Atribua um campo a cada critério. Se uma barreira for resolvida, as demais continuam visíveis.
 
 O código abaixo aplica os critérios da @tbl-etapas-fontes ao [catálogo didático](#catalogo-didatico-de-fontes) e separa os itens públicos e os condicionados. Para testar outro recorte ou outra condição de acesso, execute o exemplo na pasta da Unidade 2, que contém `dados/`.
 
@@ -84,7 +84,7 @@ pendentes = candidatos.loc[candidatos["condicao_acesso"].eq("mediante autorizaç
 
 ### Como registrar mais de um motivo {#motivos-de-exclusao}
 
-Olhe de novo para A003. Se o arquivo digitalizar o requerimento amanhã, o item já poderá ir para a lista pública? A restrição de acesso continua, mas desaparece do protocolo se anotarmos apenas que faltava a cópia digital. Podemos conservar os dois motivos numa tabela de auditoria, com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
+Olhe de novo para [A003](#ficha-fontes-a003). Se o arquivo digitalizar o requerimento amanhã, o item já poderá ir para a lista pública? A restrição de acesso continua, mas desaparece do protocolo se anotarmos apenas que faltava a cópia digital. Podemos conservar os dois motivos numa tabela de auditoria, com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
 
 ~~~python
 motivos = pd.DataFrame({
@@ -99,9 +99,9 @@ motivos = pd.DataFrame({
 })
 ~~~
 
-Na linha A003, as colunas de digitalização e acesso são verdadeiras. Nas linhas B001 e B002, somente a última coluna é verdadeira. Essa distinção permite contar candidatos e itens prontos para consulta separadamente.
+Na linha [A003](#ficha-fontes-a003), as colunas de digitalização e acesso são verdadeiras. Nas linhas [B001](#ficha-fontes-b001) e [B002](#ficha-fontes-b002), somente a última coluna é verdadeira. Essa distinção permite contar candidatos e itens prontos para consulta separadamente.
 
-Some as quatro colunas de exclusão individualmente para descobrir quantos itens cada barreira afeta. Para obter o total de itens excluídos, conte as linhas com pelo menos uma barreira. A003 aparece em duas contagens por motivo e uma vez no total de excluídos.
+Some as quatro colunas de exclusão individualmente para descobrir quantos itens cada barreira afeta. Para obter o total de itens excluídos, conte as linhas com pelo menos uma barreira. [A003](#ficha-fontes-a003) aparece em duas contagens por motivo e uma vez no total de excluídos.
 
 As condições foram estabelecidas antes da contagem. Se a pergunta exigir uma cobertura maior, podemos prever uma segunda fase de consulta presencial ou solicitar acesso. Se ela exigir documentação comparável que ficou indisponível, talvez seja necessário reformulá-la. Registre a decisão e a versão do protocolo para que uma revisão posterior não apague as condições da primeira análise.
 
@@ -137,13 +137,13 @@ cobertura = pd.concat(
 
 Veja que interessante. O público leitor aparece em quatro registros nas três etapas. Mesmo assim, sua participação sobe de **4 de 12** no catálogo da janela para **4 de 9** entre os candidatos e chega a **4 de 7** entre os itens públicos. O numerador ficou igual. O que mudou? Outros registros saíram da lista.
 
-Podemos voltar à @tbl-cobertura-fontes e acompanhar quem ficou de fora. Na linha *Mulheres associadas*, há um registro conhecido, que ainda aparece entre os candidatos, e nenhum item público. É a carta B002, pendente de autorização. O zero descreve a lista de consulta pública. Para escrever sobre a atividade histórica das mulheres, precisaríamos consultar as fontes pertinentes.
+Podemos voltar à @tbl-cobertura-fontes e acompanhar quem ficou de fora. Na linha *Mulheres associadas*, há um registro conhecido, que ainda aparece entre os candidatos, e nenhum item público. É a carta [B002](#ficha-fontes-b002), pendente de autorização. O zero descreve a lista de consulta pública. Para escrever sobre a atividade histórica das mulheres, precisaríamos consultar as fontes pertinentes.
 
 ### Como a seleção favorece certos registros {#mecanismos-de-selecao}
 
 Os registros do público leitor permaneceram, enquanto outros grupos perderam itens. Para investigar a diferença, pergunte se uma regra de entrada favorece certos registros. Se o estudo depende de arquivos digitais e certas instituições digitalizam menos cartas, por exemplo, a regra pode favorecer outros gêneros ou custodiantes. Há **viés de seleção** quando a chance de um item entrar na análise depende sistematicamente de uma característica relevante para a pergunta. Defina quais diferenças importam para sua pergunta. Compare a cobertura por período, localidade, instituição, gênero documental, tema ou grupo, usando os mesmos recortes nas etapas que pretende comparar.
 
-Para examinar a digitalização, aqui usamos os **16 registros do catálogo completo**, como no notebook. Na @tbl-digitalizacao-instituicao, compare os itens digitalizados com o total catalogado por instituição.
+Para examinar a digitalização, aqui usamos os **16 registros do catálogo completo**, como no [notebook de cobertura](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/02_cobertura_vieses_e_silencios.ipynb). Na @tbl-digitalizacao-instituicao, compare os itens digitalizados com o total catalogado por instituição.
 
 ~~~python
 por_instituicao = pd.crosstab(catalogo["instituicao"], catalogo["digitalizado"])
@@ -164,7 +164,7 @@ A @tbl-digitalizacao-instituicao isolou a barreira da digitalização. Para ver 
 
 ![Registros por grupo no catálogo completo e na lista de candidatos. Dados fictícios.](imagens/02_cobertura_catalogo_corpus.svg){#fig-u02-cobertura fig-alt="Cada par de barras mostra a contagem no catálogo completo e na lista de candidatos, nessa ordem. Elite administrativa passa de 3 a 2. Trabalhadores, associação comunitária e mulheres associadas passam de 2 a 1 em cada grupo. Público leitor passa de 5 a 4. Família proprietária passa de 2 a 0."}
 
-O quinto registro de público leitor é C005, de 1904. Ele sai quando fixamos o intervalo de 1890 a 1900. Por isso, na @tbl-cobertura-fontes, que começa pelos 12 itens dessa janela, os quatro registros do grupo permanecem entre os nove candidatos e os sete públicos. Na linha *Família proprietária*, um dos dois registros do catálogo completo fica fora do período, e o outro nem chegou a ser localizado. A @fig-u02-cobertura mostra a perda acumulada. Para identificar onde ela ocorreu, volte às etapas de seleção e ao registro de motivos. No protocolo, anote para cada dimensão a cobertura desejada, a acessível, a lacuna, seu efeito sobre a pergunta e uma possível medida de mitigação.
+O quinto registro de público leitor é [C005](#ficha-fontes-c005), de 1904. Ele sai quando fixamos o intervalo de 1890 a 1900. Por isso, na @tbl-cobertura-fontes, que começa pelos 12 itens dessa janela, os quatro registros do grupo permanecem entre os nove candidatos e os sete públicos. Na linha *Família proprietária*, [D002](#ficha-fontes-d002) fica fora do período, e [D001](#ficha-fontes-d001) nem chegou a ser localizado. A @fig-u02-cobertura mostra a perda acumulada. Para identificar onde ela ocorreu, volte às etapas de seleção e ao registro de motivos. No protocolo, anote para cada dimensão a cobertura desejada, a acessível, a lacuna, seu efeito sobre a pergunta e uma possível medida de mitigação.
 
 ### Em que etapa surgiu a ausência?
 
@@ -174,11 +174,11 @@ A comparação por instituição localizou uma barreira na digitalização. Para
 - **O item ficou fora do corpus.** Há uma referência no catálogo, mas uma regra de período, acesso ou formato excluiu o documento. O protocolo permite recuperar o motivo.
 - **O registro não foi localizado ou pode nunca ter sido produzido.** A questão envolve produção, preservação, catalogação e descoberta das fontes. Procure evidências sobre o funcionamento do acervo e contraste com fontes de outra natureza.
 
-Na @fig-u02-ausencias, siga as setas da experiência até o campo preenchido. As linhas tracejadas indicam o que pode faltar em cada passagem. Antes de chegar à base, pode faltar o próprio registro ou a localização de um registro que sabemos ter existido. Mais adiante, podemos conhecer a fonte e deixá-la fora da seleção, ou incluí-la com algum campo vazio. Em qual passagem você situaria a carta B002?
+Na @fig-u02-ausencias, siga as setas da experiência até o campo preenchido. As linhas tracejadas indicam o que pode faltar em cada passagem. Antes de chegar à base, pode faltar o próprio registro ou a localização de um registro que sabemos ter existido. Mais adiante, podemos conhecer a fonte e deixá-la fora da seleção, ou incluí-la com algum campo vazio. Em qual passagem você situaria a carta [B002](#ficha-fontes-b002)?
 
 ![Etapas em que uma ausência pode surgir, da experiência ao preenchimento do campo.](imagens/02_cadeia_ausencias.svg){#fig-u02-ausencias fig-alt="Setas ligam experiência, registro, preservação, base e campo. As linhas tracejadas indicam o que pode faltar em cada passagem. Algo pode nunca ter sido registrado. Um registro pode ter se perdido ou ainda não ter sido localizado. Um item pode ficar fora da seleção ou entrar na base com um campo sem valor."}
 
-B002 está localizada e digitalizada. Sua ausência na primeira lista de consulta ocorre na etapa de seleção, pois a autorização está pendente. Já D001, o diário da Coleção Particular, tem uma ficha no catálogo e consta como não localizado. Para B002, podemos registrar um pedido de autorização. Para D001, vale perguntar ao custodiante onde procurar o diário e se há notícia de sua preservação.
+[B002](#ficha-fontes-b002) está localizada e digitalizada. Sua ausência na primeira lista de consulta ocorre na etapa de seleção, pois a autorização está pendente. Já [D001](#ficha-fontes-d001), o diário da Coleção Particular, tem uma ficha no catálogo e consta como não localizado. Para [B002](#ficha-fontes-b002), podemos registrar um pedido de autorização. Para [D001](#ficha-fontes-d001), vale perguntar ao custodiante onde procurar o diário e se há notícia de sua preservação.
 
 Distinga essas situações antes de tratar um valor como zero. Se faltasse a autoria na ficha de uma carta já incluída, teríamos um campo vazio. Se uma experiência nunca foi registrada, buscar outras fontes pode ajudar a investigá-la. Chamar a lacuna de *silêncio documental* implica investigar em que ponto e sob quais relações de poder ela foi produzida. A matriz de cobertura aponta lacunas entre os registros que o catálogo permite enumerar.
 
@@ -201,7 +201,7 @@ Verifique que os identificadores estejam preenchidos e sejam únicos no nível d
 
 ### Para que servem os metadados {#tipos-de-metadados}
 
-Uma vez localizada B002 pelo identificador, podemos usar seus metadados para responder a perguntas diferentes. Para saber que documento é e de quando data, consultamos metadados **descritivos**, como gênero e data. Para saber quem guarda a carta e em que condições podemos consultá-la, buscamos metadados **administrativos**. Metadados **estruturais** indicariam, por exemplo, a ordem das duas imagens de uma carta digitalizada frente e verso. Metadados de **proveniência** registram quem obteve a cópia ou atribuiu uma categoria, quando e por qual procedimento. O mesmo campo pode apoiar mais de uma função.
+Uma vez localizada [B002](#ficha-fontes-b002) pelo identificador, podemos usar seus metadados para responder a perguntas diferentes. Para saber que documento é e de quando data, consultamos metadados **descritivos**, como gênero e data. Para saber quem guarda a carta e em que condições podemos consultá-la, buscamos metadados **administrativos**. Metadados **estruturais** indicariam, por exemplo, a ordem das duas imagens de uma carta digitalizada frente e verso. Metadados de **proveniência** registram quem obteve a cópia ou atribuiu uma categoria, quando e por qual procedimento. O mesmo campo pode apoiar mais de uma função.
 
 ### Auditar campos, identificadores e domínios {#auditoria-dos-metadados}
 
@@ -237,23 +237,23 @@ No catálogo, os dez campos coincidem com os dez documentados, os 16 identificad
 
 ### Rastrear a cadeia de produção {#cadeia-de-proveniencia}
 
-Se a auditoria encontrasse um valor inesperado, o primeiro passo seria localizar a fonte do registro e verificar quem introduziu aquele valor. Esse vínculo entre a fonte, as versões e as transformações é a **proveniência**. Numa coleta real, a trilha de uma carta como B002 incluiria a referência do acervo, a versão consultada, a data, o responsável pela obtenção, a transformação realizada e o vínculo para a cópia preservada, se o acesso permitir. Registre também quem atribuiu `grupo_representado` e com base em quê. A cópia, a atribuição da categoria e a pessoa ou instituição responsável são exemplos de entidade, atividade e agente. [W3C PROV-O](https://www.w3.org/TR/prov-o/)
+Se a auditoria encontrasse um valor inesperado, o primeiro passo seria localizar a fonte do registro e verificar quem introduziu aquele valor. Esse vínculo entre a fonte, as versões e as transformações é a **proveniência**. Numa coleta real, a trilha de uma carta como [B002](#ficha-fontes-b002) incluiria a referência do acervo, a versão consultada, a data, o responsável pela obtenção, a transformação realizada e o vínculo para a cópia preservada, se o acesso permitir. Registre também quem atribuiu `grupo_representado` e com base em quê. A cópia, a atribuição da categoria e a pessoa ou instituição responsável são exemplos de entidade, atividade e agente. [W3C PROV-O](https://www.w3.org/TR/prov-o/)
 
 Na @fig-u02-proveniencia, siga a faixa central. O identificador liga o registro à fonte, e o dado derivado conserva esse vínculo depois de uma transformação. Agora compare os dois quadros ao redor da faixa. No de cima, o dicionário de dados responde a uma pergunta sobre o campo. O que significa `instituicao`? No quadro de baixo, a proveniência responde a uma pergunta sobre o valor. Quem padronizou os nomes das instituições e o que sabemos sobre essa mudança?
 
 ![Dicionário de dados e proveniência acompanham a passagem da fonte ao dado derivado.](imagens/03_documentacao_proveniencia.svg){#fig-u02-proveniencia fig-alt="Na faixa central, setas ligam fonte, registro com identificador, transformação e dado derivado. Acima, o dicionário define os campos, seus tipos, domínios, origens e limites. Abaixo, a proveniência registra entidades, atividades, agentes, versões, datas e responsabilidades."}
 
-Podemos responder às duas perguntas com os arquivos da unidade. Em `dados/dicionario_dados.csv`, `instituicao` identifica o custodiante fictício da fonte. Em `dados/proveniencia_catalogo.json`, a equipe docente consta como responsável pelo catálogo, e a normalização dos nomes de instituições aparece entre as três transformações registradas. O JSON também informa a origem simulada, a data de criação e as restrições pedagógicas do conjunto.
+Podemos responder às duas perguntas com os arquivos da unidade. Em [`dados/dicionario_dados.csv`](dados/dicionario_dados.csv), `instituicao` identifica o custodiante fictício da fonte. Em [`dados/proveniencia_catalogo.json`](dados/proveniencia_catalogo.json), a equipe docente consta como responsável pelo catálogo, e a normalização dos nomes de instituições aparece entre as três transformações registradas. O JSON também informa a origem simulada, a data de criação e as restrições pedagógicas do conjunto.
 
 E se você precisasse recuperar a grafia original do nome do custodiante em uma ficha específica? A nota geral de normalização só informa que a transformação ocorreu. Em uma base de pesquisa, conserve a referência à ficha de origem e as informações que permitam refazer essa mudança para o item em questão.
 
 ## Governança, reuso e responsabilidade {#governanca-e-reuso}
 
-A trilha de produção identifica de onde veio a cópia e quem a transformou. Se outra pessoa quiser consultar ou reutilizar esse material, precisará saber quem define as condições de cada uso. A carta B002 ajuda a entender por que essa informação deve acompanhar a proveniência no protocolo.
+A trilha de produção identifica de onde veio a cópia e quem a transformou. Se outra pessoa quiser consultar ou reutilizar esse material, precisará saber quem define as condições de cada uso. A carta [B002](#ficha-fontes-b002) ajuda a entender por que essa informação deve acompanhar a proveniência no protocolo.
 
 ### Acesso, direitos e proteção de pessoas {#direitos-e-protecao}
 
-A ficha de B002 permite localizar a carta, cuja consulta ainda depende de uma decisão do museu. Chamamos de **acesso** a possibilidade de encontrar e consultar um item. Uma **autorização** registra a permissão para usos e pessoas sob condições definidas. Para documentar um uso posterior, verifique também a **licença**, que explicita permissões nos limites dos direitos de quem a concede, e os **termos de uso**, que podem estabelecer condições de consulta ou distribuição de uma plataforma ou acervo. Documente a origem de cada condição. Um jornal consultável publicamente pode conter imagens de terceiros. Para publicar a reprodução de uma imagem no projeto, verifique os direitos e as condições aplicáveis a ela. Para as cartas pendentes, uma autorização de leitura para anotação temática pode deixar de abranger a distribuição das imagens. [Lei 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
+A ficha de [B002](#ficha-fontes-b002) permite localizar a carta, cuja consulta ainda depende de uma decisão do museu. Chamamos de **acesso** a possibilidade de encontrar e consultar um item. Uma **autorização** registra a permissão para usos e pessoas sob condições definidas. Para documentar um uso posterior, verifique também a **licença**, que explicita permissões nos limites dos direitos de quem a concede, e os **termos de uso**, que podem estabelecer condições de consulta ou distribuição de uma plataforma ou acervo. Documente a origem de cada condição. Um jornal consultável publicamente pode conter imagens de terceiros. Para publicar a reprodução de uma imagem no projeto, verifique os direitos e as condições aplicáveis a ela. Para as cartas pendentes, uma autorização de leitura para anotação temática pode deixar de abranger a distribuição das imagens. [Lei 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
 
 Ao avaliar o que pode ser divulgado, examine também o que as imagens, os trechos e as tabelas revelam sobre as pessoas. Em uma pesquisa com dados pessoais, identifique as pessoas e comunidades afetadas e verifique se há dados sensíveis, como informações sobre saúde ou origem racial ou étnica vinculadas a uma pessoa. Documente a finalidade, os campos necessários, as condições de armazenamento, os papéis de acesso e a avaliação ética pertinente. Mesmo com os nomes retirados, uma combinação rara de idade, ocupação e localidade pode permitir reidentificar uma pessoa. No Brasil, identifique o regime aplicável ao projeto com a orientação da ANPD e os procedimentos da instituição. [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [Guia orientativo da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-tratamento-de-dados-pessoais-para-fins-academicos-e-para-a-realizacao-de-estudos-e-pesquisas)
 
@@ -265,18 +265,18 @@ Os princípios **FAIR** orientam a organização de dados e metadados para que p
 
 Um procedimento claro de solicitação deixa visível o caminho de acesso. Quando a coleção envolve dados indígenas, também importa saber quem tem autoridade para estabelecer esse caminho. Os princípios **CARE** tratam da soberania e da governança de dados indígenas e propõem examinar benefício coletivo, autoridade para controlar, responsabilidade e ética. Pense em um acervo sobre um povo indígena que mantém a descrição de uma coleção pesquisável e restringe determinadas imagens. A documentação técnica ajuda a localizar a coleção e entender o procedimento de acesso. A decisão sobre quem pode autorizar usos, em quais finalidades e com que retorno exige governança com o povo envolvido. Esse exemplo é separado do catálogo fictício do capítulo. [Carroll et al., 2020](https://datascience.codata.org/articles/10.5334/dsj-2020-043)
 
-Para ver o que uma verificação técnica consegue responder, voltemos ao catálogo didático. O notebook traduz os princípios FAIR em verificações locais. A @tbl-auditoria-fair indica a evidência disponível para cada princípio e a pergunta que ainda precisa ser investigada antes de decidir sobre o reuso.
+Para ver o que uma verificação técnica consegue responder, voltemos ao catálogo didático. O [notebook de governança](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/04_governanca_reuso_e_documentacao_de_bases.ipynb) traduz os princípios FAIR em verificações locais. A @tbl-auditoria-fair indica a evidência disponível para cada princípio e a pergunta que ainda precisa ser investigada antes de decidir sobre o reuso.
 
 | Princípio | Evidência no catálogo didático | Questão que permanece |
 |---|---|---|
 | Encontrável | IDs únicos e descrição dos campos. | O público previsto consegue localizar o catálogo? |
-| Acessível | Condição de acesso preenchida em cada linha. | O JSON carece de um protocolo de solicitação. Como o usuário obteria B002? |
+| Acessível | Condição de acesso preenchida em cada linha. | O [JSON de proveniência](dados/proveniencia_catalogo.json) carece de um protocolo de solicitação. Como o usuário obteria [B002](#ficha-fontes-b002)? |
 | Interoperável | CSV e dicionário. | Os vocabulários correspondem aos de outras bases que se quer combinar? |
-| Reutilizável | Origem e transformações registradas. | O JSON traz restrições didáticas e carece de licença explícita. Quais usos podem ser autorizados e por quem? |
+| Reutilizável | Origem e transformações registradas. | O [JSON de proveniência](dados/proveniencia_catalogo.json) traz restrições didáticas e carece de licença explícita. Quais usos podem ser autorizados e por quem? |
 
 : Evidências parciais para uma auditoria FAIR do catálogo. {#tbl-auditoria-fair}
 
-Antes de executar a auditoria, preveja quais evidências serão encontradas. Para reproduzir duas verificações do notebook, abra o registro de proveniência e procure evidências de protocolo e licença no pacote.
+Antes de executar a auditoria, preveja quais evidências serão encontradas. Para reproduzir duas verificações do [notebook de governança](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/04_governanca_reuso_e_documentacao_de_bases.ipynb), abra o [registro de proveniência](dados/proveniencia_catalogo.json) e procure evidências de protocolo e licença no pacote.
 
 ~~~python
 import json
@@ -290,7 +290,7 @@ evidencias_de_reuso = {
 }
 ~~~
 
-Os dois valores são falsos. O código procurou o protocolo e a licença no arquivo de proveniência. Onde mais poderíamos procurar antes de decidir se o material é reutilizável? A documentação do repositório, a procedência dos itens e a orientação do custodiante podem esclarecer as condições.
+Os dois valores são falsos. O código procurou o protocolo e a licença no [arquivo de proveniência](dados/proveniencia_catalogo.json). Onde mais poderíamos procurar antes de decidir se o material é reutilizável? A documentação do repositório, a procedência dos itens e a orientação do custodiante podem esclarecer as condições.
 
 A presença de um procedimento de acesso também deixaria em aberto quem pode definir as condições de uso. Para examinar essa questão, volte ao caso dos dados indígenas e compare dois cenários. No primeiro, imagens, metadados e uma API aberta facilitam o acesso técnico. Descobrir que o povo relacionado ficou fora da decisão deixa em aberto questões de autoridade, benefícios e danos. No segundo, o próprio povo define quais imagens ficam restritas e publica metadados e um procedimento para solicitar consulta. Uma restrição documentada pode atender tanto à acessibilidade técnica quanto à decisão de governança. Para discutir os casos, identifique uma evidência FAIR, duas questões CARE e uma condição que mudaria sua decisão sobre abrir, restringir ou negociar o acesso.
 
@@ -317,9 +317,9 @@ A ficha de governança só ajuda outra pessoa a revisar uma decisão se ela cons
 
 ![O que cada notebook da Unidade 2 acrescenta ao protocolo da base.](imagens/00_percurso_unidade.svg){#fig-u02-percurso fig-alt="Seis blocos numerados de 00 a 05 ligam diagnóstico, seleção, cobertura, documentação, governança e oficina. Abaixo de cada bloco aparecem a pergunta situada, o protocolo de seleção, a matriz de cobertura, o dicionário e a cadeia de proveniência, a ficha de governança e o desenho revisado, respectivamente. Uma seta tracejada volta da oficina ao diagnóstico para indicar que decisões anteriores podem ser revistas."}
 
-Experimente percorrer os blocos com a carta B002. No notebook 01, procure **Critérios antes da filtragem** e confira por que a carta entra como candidata, enquanto a autorização permanece pendente. No notebook 02, compare as contagens por grupo. A comparação original parte do catálogo completo. Para reproduzir a @tbl-cobertura-fontes, comece pelos registros de 1890 a 1900 e acrescente a coluna de itens públicos. Em quais das três listas a carta aparece?
+Experimente percorrer os blocos com a carta [B002](#ficha-fontes-b002). No [notebook 01](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/01_fontes_populacao_e_selecao.ipynb), procure **Critérios antes da filtragem** e confira por que a carta entra como candidata, enquanto a autorização permanece pendente. No [notebook 02](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/02_cobertura_vieses_e_silencios.ipynb), compare as contagens por grupo. A comparação original parte do catálogo completo. Para reproduzir a @tbl-cobertura-fontes, comece pelos registros de 1890 a 1900 e acrescente a coluna de itens públicos. Em quais das três listas a carta aparece?
 
-Agora, imagine que chegue uma decisão de acesso. Consulte o dicionário e a proveniência no notebook 03 para distinguir o que já consta no catálogo do que você precisa documentar sobre essa mudança. No notebook 04, use a ficha de governança para anotar onde ficariam registrados quem tomou a decisão e quais usos ela abrange. Leve essas anotações à oficina do notebook 05 para testar se outra pessoa consegue refazer a seleção e atualizar a cobertura.
+Agora, imagine que chegue uma decisão de acesso. Consulte o dicionário e a proveniência no [notebook 03](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/03_metadados_identificadores_e_proveniencia.ipynb) para distinguir o que já consta no catálogo do que você precisa documentar sobre essa mudança. No [notebook 04](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/04_governanca_reuso_e_documentacao_de_bases.ipynb), use a ficha de governança para anotar onde ficariam registrados quem tomou a decisão e quais usos ela abrange. Leve essas anotações à oficina do [notebook 05](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/05_oficina_protocolo_da_base.ipynb) para testar se outra pessoa consegue refazer a seleção e atualizar a cobertura.
 
 - [Guia da Unidade 2 e diagnóstico inicial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/00_guia_da_unidade.ipynb)
 - [Fontes, população e seleção](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/01_fontes_populacao_e_selecao.ipynb)
@@ -338,7 +338,7 @@ O parecer ajuda a separar a comparação que o projeto pretende fazer da que con
 
 ### Viabilidade e contingência {#viabilidade-e-contingencia}
 
-Com a primeira etapa delimitada, teste se ela cabe no tempo e nas condições do projeto. No catálogo fictício, podemos ensaiar o piloto com a ata A001 e o jornal C001, dois itens públicos de gêneros diferentes. No seu acervo, cronometre a obtenção, a conferência e a documentação de dois itens para estimar o trabalho com os demais. A dificuldade pode variar por gênero ou instituição. Registre as dependências de acesso, equipe e infraestrutura. Use o piloto para definir um prazo de revisão do plano. Se as cartas ainda estiverem pendentes nessa data, indique quais materiais ficarão de fora e que comparação terá de esperar.
+Com a primeira etapa delimitada, teste se ela cabe no tempo e nas condições do projeto. No catálogo fictício, podemos ensaiar o piloto com a ata [A001](#ficha-fontes-a001) e o jornal [C001](#ficha-fontes-c001), dois itens públicos de gêneros diferentes. No seu acervo, cronometre a obtenção, a conferência e a documentação de dois itens para estimar o trabalho com os demais. A dificuldade pode variar por gênero ou instituição. Registre as dependências de acesso, equipe e infraestrutura. Use o piloto para definir um prazo de revisão do plano. Se as cartas ainda estiverem pendentes nessa data, indique quais materiais ficarão de fora e que comparação terá de esperar.
 
 Na autoavaliação, marque cada parte do protocolo como ausente, parcial ou defensável e indique a evidência que sustenta seu julgamento. Decida se a base pode ser mantida, se precisa de reformulação ou se a fonte principal inviabiliza a proposta como formulada.
 
@@ -352,11 +352,11 @@ No plano inicial de consulta, o público leitor passa de 4 de 12 registros do ca
 
 ### Exercício 2 · Uma autorização com finalidade delimitada {.unnumbered}
 
-Use a cobertura dos itens públicos como ponto de partida para avaliar uma mudança no plano. O museu autoriza consultar B002 para anotar temas, sem incluir a publicação de imagens. B001 continua pendente. Atualize as listas, diga o que acontece com a cobertura de mulheres associadas e descreva o que pode constar na entrega pública.
+Use a cobertura dos itens públicos como ponto de partida para avaliar uma mudança no plano. O museu autoriza consultar [B002](#ficha-fontes-b002) para anotar temas, sem incluir a publicação de imagens. [B001](#ficha-fontes-b001) continua pendente. Atualize as listas, diga o que acontece com a cobertura de mulheres associadas e descreva o que pode constar na entrega pública.
 
 ### Exercício 3 · Reconstruir uma exclusão {.unnumbered}
 
-No caso de B002, a mudança foi na autorização. Desta vez, o arquivo municipal produz uma cópia digital de A003 e mantém o acesso restrito. Qual campo muda? A cópia permite incluir o requerimento na primeira etapa pública? Que outros dados você guardaria para reavaliar a decisão?
+No caso de [B002](#ficha-fontes-b002), a mudança foi na autorização. Desta vez, o arquivo municipal produz uma cópia digital de [A003](#ficha-fontes-a003) e mantém o acesso restrito. Qual campo muda? A cópia permite incluir o requerimento na primeira etapa pública? Que outros dados você guardaria para reavaliar a decisão?
 
 ### Exercício 4 · Auditar o que o catálogo documenta {.unnumbered}
 
@@ -367,13 +367,42 @@ Nos dois casos anteriores, o protocolo registrou separadamente a existência de 
 O formulário do último exercício ajuda a localizar a via de consulta. Para conferir o que cada situação permite, separe na sua resposta o que mudou na documentação, na lista de consulta e no uso autorizado. Comece pelo plano inicial e observe quais mudanças alteram de fato a cobertura.
 
 1. Outros registros saíram do denominador enquanto os quatro registros de público leitor permaneceram. A diferença caracteriza as listas produzidas pelas regras de seleção. Para falar da presença desse público no conjunto de jornais do período, seria necessário avaliar a cobertura dos títulos e dos exemplares que o catálogo inclui.
-2. A lista inicial de itens públicos continua com sete. A lista de itens consultáveis para essa finalidade passa a oito, com B002, e B001 segue pendente. Mulheres associadas passam a ter um item consultável nessa etapa. Registre a decisão e apresente somente resultados e informações que possam ser divulgados nas condições acordadas. A imagem continua fora da entrega pública.
+2. A lista inicial de itens públicos continua com sete. A lista de itens consultáveis para essa finalidade passa a oito, com [B002](#ficha-fontes-b002), e [B001](#ficha-fontes-b001) segue pendente. Mulheres associadas passam a ter um item consultável nessa etapa. Registre a decisão e apresente somente resultados e informações que possam ser divulgados nas condições acordadas. A imagem continua fora da entrega pública.
 3. O campo de digitalização muda para *sim*. A condição restrita ainda mantém o item fora da etapa pública. Registre a data e a origem da mudança, a versão da cópia, o custodiante e o procedimento para solicitar acesso. A nova versão do protocolo pode reavaliar a inclusão sem apagar as razões registradas antes.
 4. Registre os identificadores, a descrição pesquisável e o formulário como evidências parciais de encontrabilidade e acesso. Verifique se a solicitação funciona e é acessível aos usuários previstos. Consulte quem tem autoridade para decidir sobre essas imagens, para quais finalidades a divulgação poderia ser autorizada e quais benefícios e danos as pessoas envolvidas identificam.
 
 ## Síntese e continuidade
 
 Volte à pesquisadora do início. Agora ela pode mostrar por que começou pelas atas e pelos jornais, quais cartas ainda espera consultar e que parte da pergunta fica em aberto enquanto isso. O protocolo permite que outra pessoa acompanhe as decisões e refaça a seleção quando houver uma mudança de acesso. Com as fontes em mãos, surge outra tarefa. Como transformar esses documentos em dados e ainda conseguir voltar ao registro que deu origem a cada valor? Essa é a pergunta do [Capítulo 3 · Da fonte à base processável](../03-transformacao/capitulo.qmd).
+
+## Dados para conferência {#dados-para-conferencia .unnumbered}
+
+A @tbl-fichas-fontes-completas reúne as 16 fichas do catálogo simulado, com os campos usados na seleção e na análise de cobertura. [Abrir o catálogo CSV](dados/catalogo_fontes.csv)
+
+::: {.table-responsive}
+
+| ID | Custodiante | Tipo documental | Ano | Local | Grupo registrado | Localizado | Digitalizado | Acesso | Qualidade dos metadados |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [A001]{#ficha-fontes-a001 .registro-dado} | Arquivo Municipal | ata | 1890 | Capital | elite administrativa | sim | sim | público | completo |
+| [A002]{#ficha-fontes-a002 .registro-dado} | Arquivo Municipal | ata | 1891 | Capital | elite administrativa | sim | sim | público | completo |
+| [A003]{#ficha-fontes-a003 .registro-dado} | Arquivo Municipal | requerimento | 1892 | Capital | trabalhadores | sim | não | restrito | parcial |
+| [A004]{#ficha-fontes-a004 .registro-dado} | Arquivo Municipal | requerimento | 1894 | Interior | trabalhadores | sim | sim | público | completo |
+| [A005]{#ficha-fontes-a005 .registro-dado} | Arquivo Municipal | ata | 1901 | Capital | elite administrativa | sim | sim | público | completo |
+| [B001]{#ficha-fontes-b001 .registro-dado} | Museu Comunitário | carta | 1890 | Interior | associação comunitária | sim | sim | mediante autorização | parcial |
+| [B002]{#ficha-fontes-b002 .registro-dado} | Museu Comunitário | carta | 1893 | Interior | mulheres associadas | sim | sim | mediante autorização | completo |
+| [B003]{#ficha-fontes-b003 .registro-dado} | Museu Comunitário | fotografia | 1895 | Interior | associação comunitária | sim | não | mediante autorização | mínimo |
+| [B004]{#ficha-fontes-b004 .registro-dado} | Museu Comunitário | carta | 1902 | Interior | mulheres associadas | sim | sim | mediante autorização | parcial |
+| [C001]{#ficha-fontes-c001 .registro-dado} | Biblioteca Regional | jornal | 1890 | Capital | público leitor | sim | sim | público | completo |
+| [C002]{#ficha-fontes-c002 .registro-dado} | Biblioteca Regional | jornal | 1892 | Capital | público leitor | sim | sim | público | completo |
+| [C003]{#ficha-fontes-c003 .registro-dado} | Biblioteca Regional | jornal | 1895 | Interior | público leitor | sim | sim | público | parcial |
+| [C004]{#ficha-fontes-c004 .registro-dado} | Biblioteca Regional | jornal | 1900 | Capital | público leitor | sim | sim | público | completo |
+| [C005]{#ficha-fontes-c005 .registro-dado} | Biblioteca Regional | jornal | 1904 | Interior | público leitor | sim | não | público | mínimo |
+| [D001]{#ficha-fontes-d001 .registro-dado} | Coleção Particular | diário | 1891 | Capital | família proprietária | não | não | sem autorização | mínimo |
+| [D002]{#ficha-fontes-d002 .registro-dado} | Coleção Particular | diário | 1903 | Interior | família proprietária | sim | não | restrito | parcial |
+
+: Catálogo completo de fontes simuladas. {#tbl-fichas-fontes-completas}
+
+:::
 
 ## Leituras para aprofundamento
 

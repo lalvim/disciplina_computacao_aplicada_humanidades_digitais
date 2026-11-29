@@ -26,3 +26,12 @@
   line-height: 1.12;
   text-wrap: balance;
 }
+
+.registro-dado {
+  scroll-margin-block-start: 7rem;
+}
+
+.registro-dado:target {
+  background-color: var(--bs-warning-bg-subtle, #fff2cf);
+  font-weight: 700;
+}

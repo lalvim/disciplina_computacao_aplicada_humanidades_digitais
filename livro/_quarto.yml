@@ -5,6 +5,9 @@ tbl-cap-location: bottom
 project:
   type: book
   output-dir: _book
+  resources:
+    - capitulos/01-perguntas/dados/*
+    - capitulos/02-fontes/dados/*
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

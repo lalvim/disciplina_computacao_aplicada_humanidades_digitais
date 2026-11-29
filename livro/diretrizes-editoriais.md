@@ -59,6 +59,12 @@ Use um caso condutor quando ele ajudar a transferir decisões entre capítulos. 
 
 As atividades devem passar de interpretação guiada a decisão autônoma. Em questões objetivas, use alternativas plausíveis ligadas a erros típicos e explique a resposta. Em questões abertas, ofereça uma resposta comentada e critérios para outras respostas defensáveis. Preserve a contribuição de cada capítulo ao relatório-notebook cumulativo.
 
+### Ilustrações dos notebooks
+
+Antes de redigir ou revisar o capítulo, percorra todos os notebooks da unidade, do guia à oficina. Inventarie as ilustrações, diagramas, fac-símiles e gráficos apresentados nas células e nas saídas. Localize cada figura no livro ou incorpore uma versão equivalente que preserve o que ela ensina. Se a mesma figura aparecer em mais de um notebook, uma ocorrência no capítulo com as remissões pertinentes é suficiente. Registre no parecer qualquer adaptação ou decisão de omissão, com sua justificativa.
+
+Introduza a figura na passagem em que ela ajuda a responder uma pergunta ou a observar um detalhe. Diga o que olhar e retome na prosa o que a imagem mostra. Em um gráfico, confira os dados, a unidade, o recorte e o denominador, sobretudo se o exemplo do livro usa outra seleção. Escreva legenda e texto alternativo e preserve a origem, o crédito e as condições de reuso. Siga as [diretrizes de formatação e acessibilidade](diretrizes-formatacao.md).
+
 ## Referências e revisão
 
 Use fontes primárias para dados, definições normativas e resultados de pesquisa. Relacione a literatura à decisão que ela fundamenta. Confira autoria, título, ano, veículo e identificador. Em citações diretas, indique a página ou localização. Use um estilo bibliográfico único na edição e documente a escolha antes de diagramar. O [levantamento por unidade](referencias.qmd) serve de ponto de partida.

@@ -20,3 +20,5 @@ Na releitura, verifique se a pergunta feita ao leitor nasce do caso que acabou d
 Entregue um mapa da sequência e indique pelo menos uma decisão sobre encadeamento, distribuição de tópicos ou ligação com o projeto cumulativo. Use o [modelo de parecer](modelo-de-parecer.md) e vincule cada achado à seção examinada. Consulte a matriz do [revisor de cobertura curricular e dos notebooks](08-cobertura-curricular-e-notebooks.md) para examinar a distribuição dos itens entre capítulos.
 
 Nos achados de fluidez, indique os dois trechos envolvidos, o elo que faltava e como a redação revisada o estabelece.
+
+Confira, com a [revisão de cobertura](08-cobertura-curricular-e-notebooks.md), se cada ilustração dos notebooks tem lugar no capítulo. Leia a frase que introduz a figura e a que vem depois dela. Verifique se a figura ajuda a avançar no argumento, interpretar o resultado ou executar a atividade.

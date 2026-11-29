@@ -2,7 +2,11 @@
 
 Imagine dois exemplares de jornal sobre a mesa. Em um deles, um editorial defende a abertura de uma escola noturna porque o horário permitiria aos trabalhadores frequentá-la. No outro, a página traz um anúncio de aulas noturnas e uma nota sobre salários. Se você estivesse marcando as páginas para estudar **como a imprensa associava educação e trabalho**, faria a mesma marca nas duas? No editorial, o horário de trabalho é parte do argumento. Na outra página, os assuntos apenas dividem o espaço. Ao usar a mesma marca, passaríamos a contar a proximidade dos assuntos. A regra de anotação teria mudado a pergunta.
 
-Esse é um problema das Humanidades Digitais. Transformar um documento em dados envolve escolher que propriedades conservar, como registrá-las e em que escala lê-las. O ganho está em tornar essas escolhas verificáveis, de modo que seja possível comparar casos, localizar exceções e voltar às fontes. Ao final deste capítulo, você deverá conseguir formular uma pergunta delimitada, propor uma representação inicial e explicar que evidência ela pode produzir.
+Nos dois jornais, uma mesma marca esconderia uma diferença importante. Na @fig-u01-abertura, veja como as marcas feitas nos papéis passam para uma tabela, que por sua vez dá origem aos gráficos. Agora siga a seta de baixo. Ela volta ao documento, onde podemos conferir se a marca fez justiça ao que lemos.
+
+![Da fonte à análise e de volta à fonte. Ilustração conceitual gerada com IA para o guia da Unidade 1.](imagens/00_abertura_conceitual.png){#fig-u01-abertura fig-alt="Papéis e anotações passam por uma grade de dados e se tornam gráficos e conexões. Uma seta curva volta aos documentos."}
+
+É nessa volta que podemos descobrir o problema da marca única. Se uma contagem reunir o editorial e o anúncio na mesma categoria, a releitura revela onde a regra apagou a diferença. Esse é um problema das Humanidades Digitais. Transformar um documento em dados envolve escolher que propriedades conservar, como registrá-las e em que escala lê-las. Quando registramos essas escolhas, outra pessoa pode refazer a comparação e localizar exceções. Ao final deste capítulo, você deverá conseguir formular uma pergunta delimitada, propor uma representação inicial e explicar que evidência ela pode produzir.
 
 O trabalho com dados é uma frente das Humanidades Digitais. A pesquisa também envolve a elaboração de instrumentos de leitura, a organização de acervos e a colaboração entre áreas. Em experiências da Unifesp relatadas por Ferla, Lima e Feitler, sistemas de informação geográfica serviram para estudar a extensão de enchentes históricas em São Paulo, em parceria com um arquivo público. Nesse caso, a pergunta histórica orienta o trabalho com as fontes e a escolha da ferramenta. Neste capítulo, acompanharemos essa relação por meio da análise de textos jornalísticos. [Ferla, Lima e Feitler, 2020](https://doi.org/10.1590/S2178-14942020000100007)
 
@@ -30,7 +34,11 @@ A primeira pergunta da tabela tem finalidade descritiva e organiza os textos par
 
 Na tabela, a pergunta descritiva compara gêneros. Uma descrição também pode começar **sem relação explícita**. “Quais temas estão presentes no catálogo?” pede uma distribuição para o conjunto. Uma estrutura **comparativa** introduz um contraste, como a proporção de temas em editoriais e cartas. Uma estrutura **associativa** pergunta como duas características se distribuem conjuntamente. Com duas variáveis categóricas, um cruzamento pode ajudar a responder aos dois tipos de pergunta. A diferença está no que queremos interpretar.
 
-Separe mentalmente vinte textos fictícios em duas pilhas, dez com menção a educação e dez sem essa menção. Em seis textos da primeira pilha há também menção a trabalho. Na segunda, há dois. Podemos comparar **6 de 10** com **2 de 10** porque contamos textos e usamos como denominador o tamanho de cada pilha. É uma associação entre as duas marcações nesse conjunto. Queremos agora saber se os textos fazem o mesmo tipo de associação que vimos no editorial? Vale voltar aos trechos para ler o sentido da relação e, se houver casos suficientes, comparar textos do mesmo gênero para ver se a composição das pilhas contribuiu para a diferença.
+Na @fig-u01-matriz, leia as finalidades nas linhas e as estruturas nas colunas. Percorra a primeira linha. Podemos contar os temas presentes, comparar sua distribuição entre lugares ou examinar se gênero e tema variam juntos. Nos três casos, queremos descrever o material. Agora desça pela coluna comparativa. Uma diferença entre lugares pode ser o resultado de uma descrição ou o ponto de partida para investigar por que ela surgiu. A matriz reúne exemplos de combinações possíveis. As células marcadas com “Depende do desenho” pedem que se explicite como a pesquisa seria conduzida.
+
+![Combinações entre finalidade da pergunta e estrutura analítica.](imagens/01_matriz_perguntas.svg){#fig-u01-matriz fig-alt="As linhas trazem as finalidades descritiva, explicativa e preditiva. As colunas trazem as estruturas sem relação inicial, comparativa e associativa. A linha descritiva vai de contar temas a comparar locais e cruzar gênero e tema. Na coluna comparativa, um contraste pode servir à descrição ou motivar a busca de uma explicação."}
+
+A última célula da linha descritiva propõe cruzar gênero e tema. Podemos fazer uma operação semelhante se cruzarmos as marcações de menção a educação e de menção a trabalho. Separe mentalmente vinte textos fictícios em duas pilhas, dez com menção a educação e dez sem essa menção. Em seis textos da primeira pilha há também menção a trabalho. Na segunda, há dois. A comparação entre **6 de 10** e **2 de 10** descreve uma associação entre as marcações nesse conjunto. Cada proporção usa como denominador o total de textos de sua pilha. Para saber se os jornais articulavam educação e trabalho num argumento, como no editorial, precisamos reler os trechos. Se houver casos suficientes, podemos também repetir a comparação dentro de um mesmo gênero para ver se a diferença persiste.
 
 ### Da questão humanística à tarefa computacional {#da-questao-a-tarefa}
 
@@ -45,7 +53,13 @@ O cruzamento localizou um padrão de menções e deixou em aberto o sentido da r
 
 : Passagem da questão ampla à interpretação de resultados. {#tbl-questao-tarefa}
 
-Para levar a pergunta do quadro à comparação entre gêneros, podemos formulá-la assim. *Em editoriais e cartas dos periódicos selecionados, entre 1890 e 1895, como varia a proporção de textos que apresentam a escola noturna como compatível com a jornada de trabalho?* A frase delimita os grupos, o intervalo, o tipo de unidade e a relação procurada. Resta dizer como reconhecer essa relação ao ler um texto.
+O quadro mostrou como uma questão sobre educação e trabalho chega a uma tarefa de seleção e contagem. A @fig-u01-tarefa apresenta o mesmo percurso a partir de outra questão, sobre o papel das ideias de progresso na vida social. Repare na passagem do terceiro para o quarto bloco. A contagem produz um resultado. Para interpretá-lo, voltamos aos documentos e ao contexto. A seta tracejada indica que, depois da releitura, podemos reconsiderar a pergunta ou as operações que escolhemos para respondê-la.
+
+![Da questão ampla à interpretação, com retorno para releitura e reformulação.](imagens/01_questao_tarefa_interpretacao.svg){#fig-u01-tarefa fig-alt="A partir de uma questão sobre ideias de progresso, o diagrama passa pela delimitação do fenômeno, do contexto, das fontes e do recorte. A tarefa seleciona, conta e compara registros. A interpretação relê os documentos e delimita a conclusão. Uma seta tracejada volta da interpretação à questão ampla."}
+
+Vejamos o que a seta de volta significa para os nossos jornais. Suponha que, ao reler uma carta, você perceba que ela só menciona a compatibilidade entre aulas e jornada para contestá-la. Podemos rever a regra de anotação para distinguir defesa e rejeição. Se o desacordo entre os textos for o que queremos entender, podemos também reformular a pergunta para estudar a controvérsia.
+
+Para acompanhar aqui a comparação entre gêneros, vamos manter o foco na defesa. *Em editoriais e cartas dos periódicos selecionados, entre 1890 e 1895, como varia a proporção de textos que apresentam a escola noturna como compatível com a jornada de trabalho?* A frase delimita os grupos, o intervalo, o tipo de unidade e a relação procurada. Resta dizer como reconhecer essa relação ao ler um texto.
 
 A pergunta é **computacionalmente tratável** se as fontes permitirem observar essa relação e se houver operações viáveis para localizar, marcar e comparar as passagens. Para testar a viabilidade, percorra alguns exemplares, confira a legibilidade e tente aplicar a regra a casos claros e ambíguos. Se só houver fichas com tema dominante, uma comparação desses temas pode ser feita, mas uma alegação sobre a argumentação dos jornais exigirá outras fontes. Decida o que vale investigar a partir da relevância da pergunta e da evidência que pode obter.
 
@@ -53,7 +67,19 @@ A pergunta é **computacionalmente tratável** se as fontes permitirem observar 
 
 A leitura de alguns exemplares ajuda a saber se temos acesso às passagens de que precisamos. Para decidir se cada passagem apresenta a escola noturna como compatível com a jornada, precisamos de uma regra que dois leitores consigam aplicar. Traduzir uma ideia de pesquisa em um procedimento de observação é **operacionalizar**. Comece pelo conceito de interesse, identifique uma dimensão observável e proponha um indicador. Em seguida, defina o que justifica atribuir cada valor. Adcock e Collier tratam a validade de mensuração como uma questão sobre a correspondência entre o conceito adotado e as observações produzidas pelo indicador. [Adcock e Collier, 2001](https://doi.org/10.1017/S0003055401003100)
 
-No exemplo da imprensa, o conceito amplo é a relação discursiva entre educação e trabalho. Uma dimensão que podemos observar é a **justificativa da escola noturna em função da jornada**. Um indicador é a presença, em um texto, de pelo menos uma passagem que atribua essa justificativa à escola noturna. A instrução de codificação precisa dizer se conta a voz editorial, uma fala citada ou ambas com identificação separada. Também deve especificar como tratar negações e trechos ilegíveis.
+A seta da figura anterior nos trouxe de volta à pergunta. A @fig-u01-ciclo mostra o que podemos rever na própria regra de observação. Siga os números a partir do conceito e da dimensão escolhida. O indicador define o que observar. A unidade define o que vamos tratar como um caso, por exemplo uma página ou um texto. Depois de testar as categorias e comparar representações, podemos registrar essas escolhas e seus limites num mapa de operacionalização.
+
+![Ciclo das decisões de operacionalização.](imagens/02_ciclo_operacionalizacao.svg){#fig-u01-ciclo fig-alt="O ciclo começa no conceito e na dimensão, passa por indicador, unidade de análise, registro e categorias, e segue pela comparação de representações, avaliação da validade e mapa de operacionalização. Uma seta tracejada volta do mapa ao início para indicar que as decisões podem ser revistas."}
+
+Volte à página em que o anúncio de aulas aparece ao lado da nota sobre salários. Se usarmos a página como unidade e marcarmos a presença dos dois assuntos, esse caso entra na contagem. O que acontece quando queremos observar um argumento, como o do editorial? Precisamos rever tanto a unidade quanto o indicador.
+
+No exemplo da imprensa, o conceito amplo é a relação discursiva entre educação e trabalho. A dimensão escolhida é a **justificativa da escola noturna em função da jornada**. Tomamos cada texto jornalístico como unidade. O indicador é a presença de pelo menos uma passagem que defenda a compatibilidade entre aulas e jornada. A instrução de codificação precisa dizer se conta a voz editorial, uma fala citada ou ambas com identificação separada. Também deve especificar como tratar negações e trechos ilegíveis.
+
+Acabamos de escolher um indicador para a defesa da escola noturna. Para ver como essa escolha depende do que queremos observar, experimente outra pergunta sobre os mesmos jornais. Que lugar o tema da educação ocupa nos textos? Na @fig-u01-dimensoes, leia da esquerda para a direita. A centralidade da educação é o conceito. A dimensão indica qual aspecto da centralidade queremos examinar. O indicador diz como registrá-lo. Siga, por exemplo, o caminho da posição até os quatro lugares sugeridos no texto.
+
+![Dimensões e indicadores possíveis para observar a centralidade da educação.](imagens/02_conceito_dimensoes.svg){#fig-u01-dimensoes fig-alt="A centralidade da educação se desdobra em cinco dimensões. A presença indica se o tema aparece, a extensão indica quanto do texto ele ocupa e a posição indica onde aparece. O enquadramento registra em que termos o tema é apresentado. O protagonismo registra quem fala, assina ou age na narrativa."}
+
+Imagine dois textos que mencionam educação. Em um, o tema aparece no título. No outro, só na conclusão. Se registrarmos a presença, os dois recebem a mesma marca. Se registrarmos a posição, passamos a distingui-los. Voltando à escola noturna, queremos observar se o texto defende a compatibilidade entre aulas e jornada de trabalho. O próximo quadro permite verificar em que casos registrar a presença dos dois assuntos produz uma marca diferente da que obtemos ao ler o argumento.
 
 ### Duas regras para o mesmo material
 
@@ -90,9 +116,15 @@ A conferência da regra leva o leitor de volta ao trecho que justificou a marca�
 
 Definida a unidade, resta decidir a quais textos a pergunta se dirige. Esses textos formam a **população de interesse**. A **população acessível** é a parte que se pode identificar e consultar sob as condições do estudo. Uma **amostra** é um subconjunto selecionado para análise por uma regra declarada. Um **corpus** é o conjunto documental efetivamente constituído para a investigação. Ele pode corresponder à coleção acessível inteira ou a uma seleção dela. Registre quais títulos, períodos e gêneros estavam disponíveis e como cada documento entrou.
 
+Na @fig-u01-conjuntos, compare os dois primeiros painéis. Os pontos aparecem nas mesmas posições, mas apenas alguns são destacados no painel da amostra. Esse destaque representa uma seleção. O terceiro painel mostra documentos reunidos para uma análise. Um mesmo conjunto de textos pode ser o corpus e também uma amostra, se os textos tiverem sido selecionados de uma população definida. Para saber o que podemos afirmar sobre essa população, precisamos conhecer o procedimento de seleção.
+
+![População, amostra e corpus no desenho de pesquisa.](imagens/03_populacao_amostra_corpus.svg){#fig-u01-conjuntos fig-alt="O painel da população mostra todas as unidades como pontos num círculo. O da amostra destaca alguns dos mesmos pontos, selecionados por um procedimento. O do corpus mostra documentos reunidos para uma análise. O alcance das conclusões depende de como os documentos foram selecionados."}
+
+No nosso exemplo, a pergunta se dirige aos editoriais e às cartas dos periódicos selecionados entre 1890 e 1895. O catálogo fictício ajuda a ensaiar o recorte, mas cada linha é uma ficha. Se a pesquisa fosse feita com jornais históricos, o corpus para examinar os argumentos seria formado pelos textos reunidos e lidos. O primeiro passo para planejar essa coleta é aplicar o mesmo intervalo de anos aos dois gêneros.
+
 ### Fixar o período antes de comparar gêneros
 
-Para comparar editoriais e cartas dentro do mesmo período, precisamos explicitar que parte do catálogo vai entrar no recorte. O catálogo fictício do laboratório tem doze textos de 1890 a 1905, com um tema dominante por documento. Dos seis registros na janela escolhida, de 1890 a 1895, dois são editoriais e dois são cartas. Os dois restantes são notícias, que permanecem documentadas e ficam fora dessa comparação.
+Vamos aplicar esse recorte ao catálogo do laboratório. Ele tem doze registros de 1890 a 1905, com um tema dominante por documento. Dos seis registros na janela escolhida, de 1890 a 1895, dois são editoriais e dois são cartas. Os dois restantes são notícias, que permanecem documentadas e ficam fora dessa comparação.
 
 | Gênero entre 1890 e 1895 | Documentos | Educação | Trabalho | Progresso |
 |---|---:|---:|---:|---:|
@@ -131,15 +163,17 @@ Uma categoria pode vir do vocabulário histórico da fonte ou ser criada para o 
 
 ### O que uma página de jornal preserva {#materialidade-documental}
 
-Guardar a expressão original preserva o vocabulário da fonte. Se a pergunta também depende da posição das palavras e das imagens, precisamos voltar à página. Na primeira página de *A Estação*, comece pelo cabeçalho. Ali estão o título, a data e as informações de assinatura. Depois, percorra as colunas e repare onde aparecem as ilustrações. Podemos registrar a data numa tabela e extrair o texto de uma coluna, mas onde ficaria registrada a relação entre a coluna e a imagem ao lado? Para estudar essa relação, precisamos conservar a página e indicar onde cada elemento aparece. Essa edição histórica é independente do catálogo fictício dos exercícios.
+Guardar a expressão original preserva o vocabulário da fonte. Mas o que precisamos conservar se a pergunta é sobre como a página apresenta um tema? Na @fig-estacao-1890, comece pelo cabeçalho ilustrado, onde aparecem o título, a data e os preços de assinatura. Depois, procure “Correio da Moda” na coluna da esquerda e veja o que divide espaço com o texto. A gravura central mostra vestidos, com pequenas legendas ao pé da imagem.
 
-![Primeira página de A Estação, com cabeçalho, preços de assinatura, colunas de texto e ilustrações de moda.](imagens/a-estacao-1890.jpg){#fig-estacao-1890 fig-alt="No alto aparecem o título, a data e informações de assinatura. Abaixo, a página se divide em colunas de texto e contém ilustrações de moda." width=65%}
+![Primeira página de *A Estação*, de 15 de julho de 1890.](imagens/a-estacao-1890.jpg){#fig-estacao-1890 fig-alt="O cabeçalho ilustrado traz o título A Estação, a data e os preços de assinatura. A coluna Correio da Moda começa à esquerda de uma gravura central com duas mulheres e uma menina em vestidos. Pequenas legendas identificam os modelos abaixo da gravura." width=65%}
 
 *A Estação: Jornal Illustrado para a Familia*, n. 13, 15 de julho de 1890. Acervo da Fundação Biblioteca Nacional — Brasil. Primeira página convertida do PDF para JPEG, em domínio público conforme a ficha do [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_Esta%C3%A7%C3%A3o%2C_Jornal_Illustrado_para_a_Familia_%28N13%29_15-07-1890.pdf).
 
+Se transcrevermos apenas a coluna da esquerda, ainda poderemos ler o que ela diz sobre moda. Para estudar o espaço que a moda ocupa na página, precisamos também da gravura, de suas legendas e da posição de cada elemento. A data pode virar um campo na ficha. Já a relação entre texto e imagem pede que guardemos a página e identifiquemos as regiões de interesse. A edição histórica é independente do catálogo fictício dos exercícios. [Abrir o fac-símile em tamanho original](imagens/a-estacao-1890.jpg)
+
 ### Tema dominante e múltiplos temas {#temas-e-unidade-de-contagem}
 
-Escolher uma coluna da página de *A Estação* para transcrever deixa outros elementos de fora. Escolher um tema dominante tem um efeito semelhante na ficha. Para ver o que muda na contagem, o laboratório usa três documentos fictícios de um conjunto independente do catálogo anterior. Para cada documento, o quadro registra tanto o tema dominante quanto a lista de temas atribuídos. Os identificadores servem apenas a esse exercício.
+A transcrição de uma coluna preserva parte da página de *A Estação*. Ao registrar um único tema na ficha de um documento, fazemos uma escolha semelhante. Para ver o que muda na contagem, o laboratório usa três documentos fictícios de um conjunto independente do catálogo anterior. Para cada documento, o quadro registra tanto o tema dominante quanto a lista de temas atribuídos. Os identificadores servem apenas a esse exercício.
 
 | Documento | Tema dominante | Temas atribuídos |
 |---|---|---|
@@ -149,9 +183,13 @@ Escolher uma coluna da página de *A Estação* para transcrever deixa outros el
 
 : Temas atribuídos no experimento fictício de representação. {#tbl-temas-perguntas}
 
-Repare em D003. Seu tema dominante é educação, e trabalho aparece na lista ao lado. Se lermos apenas a coluna de tema dominante, teremos dois documentos de educação e um de trabalho. Ao incluir a lista, contamos cinco relações documento–tema, duas de educação, duas de trabalho e uma de progresso. Podemos ler o trabalho de duas maneiras. Ele aparece em **dois de três documentos** e em **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
+O quadro registra os temas de cada documento. Na @fig-u01-temas, cada seta representa uma atribuição. Compare D003 nos dois painéis. À esquerda sai uma seta para educação. À direita sai também uma seta para trabalho. Siga as setas de D001 e veja onde aparece progresso. Quantas novas atribuições surgem quando passamos do primeiro painel ao segundo?
 
-No laboratório, expandir a lista cria uma linha por atribuição de tema. A versão abaixo parte da tabela preparada no notebook e conserva um registro para cada par documento–tema preenchido.
+![Três documentos representados com um tema dominante ou com múltiplos temas.](imagens/02_representacoes_temas.svg){#fig-u01-temas fig-alt="À esquerda, D001 e D003 têm uma seta para educação e D002 tem uma para trabalho, num total de três atribuições. À direita, os mesmos documentos mantêm essas setas. D001 ganha uma seta para progresso e D003 ganha outra para trabalho, somando cinco pares documento–tema."}
+
+Duas novas setas levam o total de três a cinco atribuições. À esquerda, trabalho é o tema dominante de um documento. À direita, aparece em D002 e D003. Se a pergunta é “em quantos documentos foi atribuído o tema trabalho?”, contamos **dois de três documentos**. Se a pergunta é “que parte das atribuições é de trabalho?”, contamos **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
+
+No laboratório, podemos transformar cada seta do painel da direita em uma linha. O código parte da tabela preparada no notebook, expande a lista de temas e conserva uma linha para cada par documento–tema preenchido e distinto. Assim podemos refazer a contagem das cinco atribuições.
 
 ~~~python
 relacoes = documentos_temas.explode("temas_atribuidos")
@@ -166,7 +204,11 @@ O primeiro comando mantém o identificador e separa os itens da lista em linhas.
 
 Acabamos de ver que o mesmo número pode responder a perguntas diferentes. Voltemos ao primeiro catálogo, em que cada registro tem um tema dominante. Se você lesse em um relatório que “os jornais não discutiam educação”, conseguiria localizar na tabela a evidência para essa afirmação? Podemos sustentar uma formulação mais precisa: “nenhum dos dois editoriais da janela recebeu educação como tema dominante”. A frase diz o que foi observado e deixa verificáveis o recorte, a unidade e a regra. Pode haver editoriais de outros jornais fora do recorte, e educação pode aparecer como tema secundário nos textos selecionados.
 
-Reconstrua a cadeia da evidência. Partimos de documentos catalogados, usamos ano e gênero para selecionar registros, tomamos o tema dominante como categoria atribuída, cruzamos os campos e interpretamos a contagem à luz desse indicador. Se a releitura revelar uma discussão sobre educação sob a categoria *progresso*, volte à regra de anotação e ajuste a tarefa ou a pergunta. Uma mudança nesse ponto pode alterar a contagem e a conclusão.
+Use a @fig-u01-evidencia para reconstruir de onde veio essa afirmação. Comece no bloco da seleção, onde entram o período e o gênero. Na descrição, localize a decisão de registrar um tema dominante por documento. Depois, siga as setas pela fileira de baixo. A operação cruza gênero e tema, o resultado informa quantos editoriais receberam cada rótulo e a interpretação delimita o que podemos afirmar a partir dessa contagem.
+
+![Etapas que ligam a fonte histórica à interpretação do resultado.](imagens/03_cadeia_evidencia.svg){#fig-u01-evidencia fig-alt="Na fileira de cima, as setas ligam fonte, seleção, digitalização e descrição da esquerda para a direita. Na fileira de baixo, o percurso segue da direita para a esquerda, passando por transformação, operação, resultado e interpretação. Uma seta tracejada volta da interpretação à fonte para indicar a revisão."}
+
+Siga agora a seta tracejada. Suponha que, ao reler um dos editoriais classificados como *progresso*, você encontre também um trecho sobre educação. A contagem de temas dominantes pode continuar correta. Se a pergunta é sobre qualquer discussão de educação, o ponto a rever está na descrição. Precisamos registrar os temas secundários antes de refazer a contagem. Voltar à fonte ajuda a descobrir qual decisão precisa mudar.
 
 A quantificação torna contrastes visíveis, inclusive os que desafiam a leitura inicial. Também pode dar escala a erros, como separar duas grafias da mesma categoria ou confundir ilegibilidade com ausência de assunto. A automação ajuda a localizar, ordenar ou contar. A comparação de representações e a inspeção de casos ajudam a avaliar o que se perdeu nesse processo. Quando um resultado importar para a conclusão, volte a exemplos que o sustentam e a casos que possam contrariá-lo.
 
@@ -178,7 +220,11 @@ Rodrigues discute, por exemplo, o registro da origem sob a categoria documental 
 
 ## Laboratório e aplicação ao projeto {#laboratorio-e-projeto}
 
-No caso de Mariana, guardar o termo da fonte ao lado da interpretação permite revisar a categoria atribuída na base. No laboratório, vamos usar os dados fictícios para acompanhar o efeito de uma revisão semelhante na contagem. Primeiro, vamos mudar uma atribuição de tema e observar em qual contagem ela aparece. Depois, vamos alterar o recorte temporal.
+No caso de Mariana, guardar a expressão da fonte ao lado da categoria analítica permite voltar à decisão de quem montou a ficha. No seu projeto, você também vai precisar registrar de onde vieram escolhas como essa. Na @fig-u01-percurso, acompanhe o que passa de um notebook para o seguinte. A pergunta reformulada orienta o mapa de operacionalização, onde você anota o que observar e como registrar. A ficha do corpus delimita os materiais em que poderá fazer essa observação. Os dois registros acompanham a pergunta até a oficina.
+
+![O que você produz em cada notebook da Unidade 1.](imagens/00_percurso_unidade.svg){#fig-u01-percurso fig-alt="Cinco blocos numerados de 00 a 04, ligados por setas. A orientação produz o diagnóstico inicial. Em seguida vêm a pergunta reformulada, o mapa de operacionalização, a ficha do corpus e a proposta inicial de pesquisa. Cada produto ajuda a preparar o seguinte e pode ser revisto."}
+
+Para praticar antes de montar sua proposta, vamos passar pelos blocos 02 e 03 com os dados fictícios. No primeiro, mude uma atribuição de tema e veja em qual contagem ela aparece. É o tipo de teste que ajuda a justificar uma escolha no mapa de operacionalização. No segundo, mude o recorte temporal e anote na ficha do corpus que documentos ficaram disponíveis para a comparação.
 
 No notebook de representação, procure **Comparação de representações**. Preveja o que acontecerá se D002 receber *progresso* como tema secundário e conservar *trabalho* como dominante. Execute a alteração e anote quais colunas mudaram. Em seguida, insira *progresso* uma segunda vez na mesma lista e compare a contagem original do notebook com a contagem por pares distintos deste capítulo. Consulte a resposta do [exercício 4](#respostas-comentadas) depois de executar as duas versões.
 
@@ -213,16 +259,21 @@ contagem_por_local = documentos["local"].value_counts()
 
 A ficha do recorte tem seis documentos, três periódicos, três gêneros e limites de 1890 a 1895. A contagem do catálogo inteiro dá seis registros para Capital e seis para Interior. Essa igualdade descreve as categorias de local no catálogo, sem informar a circulação dos jornais ou a proporção de leitores em cada região. O JSON documenta uma coleção fictícia com cobertura descontínua. O TXT permite examinar conteúdo textual, com uma unidade diferente da linha da tabela. Registre essas diferenças na sua ficha do corpus e descreva como uma saída chegará a uma interpretação.
 
+- [Guia da Unidade 1 e diagnóstico inicial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/00_guia_da_unidade.ipynb)
 - [Perguntas e problemas computacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/01_perguntas_e_problemas_computacionais.ipynb)
 - [Representação e operacionalização](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/02_representacao_e_operacionalizacao.ipynb)
 - [Dados, corpus e evidências](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/03_dados_corpus_e_evidencias.ipynb)
 - [Oficina de formulação inicial do projeto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/04_oficina_projeto_de_pesquisa.ipynb)
 
-Na oficina, retome a questão ampla e justifique sua relevância. Entregue uma pergunta delimitada, sua finalidade e estrutura analítica, a unidade de análise, o corpus pretendido e a tarefa inicial. Para o conceito escolhido, compare duas regras de observação e justifique sua escolha. Liste os campos de que precisará e como cada valor seria obtido. Inclua um documento que entraria no estudo e um caso que exigiria decisão. Termine com a afirmação que poderia sustentar se o padrão esperado fosse observado e a evidência adicional necessária para ampliar a conclusão.
+A ficha do corpus que você acabou de preparar é uma das três entradas da oficina. Na @fig-u01-proposta, siga as setas da esquerda até o centro. A pergunta reformulada diz o que você pretende investigar. O mapa de operacionalização mostra como vai observar o fenômeno. A ficha diz quais documentos estarão disponíveis para aplicar a regra. Quando os três chegam à proposta, podemos conferir se os documentos oferecem a evidência que a pergunta pede.
 
-Na revisão em dupla, tente aplicar a regra ao caso que exige decisão. Se duas leituras produzirem rótulos diferentes, registre em que trecho ou palavra a interpretação divergiu. Use essa evidência para revisar a regra, o indicador ou a própria pergunta.
+![Montagem da proposta de pesquisa e revisão entre pares.](imagens/04_construcao_projeto.svg){#fig-u01-proposta fig-alt="À esquerda, pergunta reformulada, mapa de operacionalização e ficha do corpus convergem para a proposta inicial. Ela reúne pergunta, fontes, representação, evidência, limites e ética. À direita, a dupla indica uma prioridade no parecer, e a proposta revisada registra as mudanças e suas justificativas."}
 
-Antes de entregar, verifique se sua ficha permite localizar as fontes, reproduzir uma seleção e reconhecer um caso em que a regra falha. Declare o limite principal da evidência e uma questão ética pertinente, como restrições de consulta ou formas de identificação dos sujeitos. Registre a mudança feita a partir do parecer da dupla e explique que problema ela resolveu.
+Comece a montagem pelo bloco central. Retome a questão ampla e justifique sua relevância. Apresente a pergunta delimitada, sua finalidade e estrutura analítica, a unidade de análise, o corpus pretendido e a tarefa inicial. Para o conceito escolhido, compare duas regras de observação e justifique sua escolha. Liste os campos de que precisará e como cada valor seria obtido. Inclua um documento que entraria no estudo e um caso que exigiria decisão. Termine com a afirmação que poderia sustentar se o padrão esperado fosse observado e a evidência adicional necessária para ampliar a conclusão.
+
+Passe então ao bloco de revisão entre pares. Peça que sua dupla aplique a regra ao caso que exige decisão. Imagine que um leitor marque uma carta como favorável à escola noturna porque ela cita uma defesa das aulas. O outro nota que a carta cita esse argumento para rejeitá-lo. A dupla pode indicar esse trecho como a prioridade do parecer e sugerir que a regra especifique de quem é a posição anotada. No seu projeto, use a divergência para decidir se precisa rever a regra, o indicador ou a própria pergunta.
+
+Na proposta revisada, registre a mudança feita a partir do parecer e explique qual problema ela resolveu. Confira se a ficha permite localizar as fontes e reproduzir a seleção. No mapa, indique um caso em que a regra pode falhar. Declare o limite principal da evidência e uma questão ética pertinente, como restrições de consulta ou formas de identificação dos sujeitos.
 
 ## Exercícios com respostas comentadas {#exercicios-perguntas}
 

@@ -2,6 +2,10 @@
 
 Uma pesquisadora já tem as atas do arquivo municipal e os jornais da biblioteca ao alcance. Das cartas do museu, por enquanto, só viu as fichas. Precisa pedir autorização para ler os documentos. Se você recebesse o primeiro relatório dessa pesquisa, conseguiria distinguir uma diferença histórica de uma diferença de acesso? As atas e os jornais podem ganhar mais espaço no relatório porque ela pôde lê-los. As cartas podem guardar um ponto de vista que ainda falta à análise.
 
+Na @fig-u02-abertura, repare nos registros que ficam ao lado do caminho principal. Uma fonte excluída da primeira consulta pode continuar no protocolo, com o motivo da exclusão à vista.
+
+![Da seleção à base documentada. Ilustração conceitual gerada com IA para o guia da Unidade 2.](imagens/00_abertura_conceitual.png){#fig-u02-abertura fig-alt="Documentos passam por filtros de seleção. Alguns chegam à tabela, e os demais continuam visíveis junto à trilha de documentação."}
+
 O [capítulo anterior](../01-perguntas/capitulo.qmd) mostrou como passar de uma pergunta sobre fontes a uma regra de observação. Aqui, vamos decidir **quais documentos podem sustentar a pergunta**. O produto é um protocolo de base que outra pessoa possa examinar, refazer e criticar. Ele registra o que entrou, por que alguns itens ficaram de fora, quais grupos perderam cobertura e em que condições a base poderá ser usada.
 
 Antes de ler o protocolo, imagine que somente os jornais estejam digitalizados. Que parte da pergunta original ainda pode ser investigada? Que informações você precisaria obter para incorporar as cartas ou para reutilizar uma cópia num trabalho público?
@@ -12,9 +16,17 @@ Se começarmos pelos jornais digitalizados, podemos examinar como a imprensa ass
 
 O papel de um registro também muda com a pergunta. A ata é uma **fonte primária** para estudar como a instituição registrou uma decisão. Um estudo posterior que transcreve e interpreta essa ata é uma **fonte secundária** para a mesma decisão e pode servir como fonte primária numa história da historiografia. Se a pesquisa extrair uma série de contagens das atas, produzirá um **dado derivado**. Sua utilidade depende do acesso às fontes e da documentação da regra de extração.
 
+Podemos fazer essa troca de perspectiva com o próprio catálogo. Na @fig-u02-papel, ele ajuda a localizar as cartas em uma pesquisa e vira objeto de análise em outra, quando a pergunta passa a ser como a instituição descreveu o acervo.
+
+![Dois papéis do mesmo catálogo institucional, conforme a pergunta de pesquisa.](imagens/01_papel_das_fontes.svg){#fig-u02-papel fig-alt="O catálogo serve para localizar as cartas ou como dado derivado quando a pergunta é sobre as cartas, e como fonte primária quando a pergunta é sobre a classificação do acervo."}
+
 Dados governamentais, institucionais e documentais também pedem perguntas próprias. Um cadastro governamental pode reunir apenas instituições que atenderam a uma regra de registro. Uma planilha administrativa pode contar atendimentos, e a pesquisa precisar contar pessoas. Um acervo documental pode conservar materiais de um órgão melhor do que os de outro. Antes de combinar essas fontes, confira quem produziu cada registro, para qual finalidade, em qual período e com qual unidade.
 
 Neste capítulo, o [catálogo fictício da Unidade 2](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/dados/catalogo_fontes.csv) inclui atas, requerimentos, cartas, fotografias, jornais e diários. Cada linha identifica um item documental. Uma linha pode ser usada para planejar a coleta mesmo quando o documento ainda não foi examinado. Defina separadamente a população de interesse, a parte que a pesquisa consegue identificar e consultar e o corpus efetivamente analisado. Esse último depende do objetivo e da etapa do trabalho.
+
+A @fig-u02-populacao situa o corpus dentro da população acessível. A diferença entre esse conjunto e a população de interesse depende de etapas como produção, preservação, localização e acesso. A seleção que faremos a seguir delimita o corpus dentro dessas condições.
+
+![Relação entre população de interesse, população acessível e corpus.](imagens/01_populacao_acessivel_corpus.svg){#fig-u02-populacao fig-alt="Três conjuntos aninhados mostram o corpus dentro da população acessível e esta dentro da população de interesse. Ao lado aparecem sete mediações, da produção à seleção."}
 
 ## Seleção e registro das exclusões {#cobertura-selecao}
 
@@ -129,6 +141,10 @@ Na linha da Coleção Particular, o zero faz diferença. Os dois itens são conh
 
 O notebook de cobertura também compara grupos no catálogo completo e na lista de candidatos. Com esse denominador, família proprietária passa de dois itens a zero e público leitor, de cinco a quatro. Essa leitura reúne o efeito do recorte temporal e o das condições de consulta. A comparação com a janela já fixada separa a perda que ocorre depois do recorte temporal. No protocolo, anote para cada dimensão a cobertura desejada, a acessível, a lacuna, seu efeito sobre a pergunta e uma possível medida de mitigação.
 
+Você pode ver esse contraste na @fig-u02-cobertura. A primeira série usa os 16 itens do catálogo completo, e a segunda usa os nove candidatos. No gráfico do notebook, a segunda série tem o rótulo *corpus* e inclui itens ainda sujeitos a autorização. Já o quadro deste capítulo começa pelos 12 itens da janela de 1890 a 1900 e distingue os sete públicos.
+
+![Contagem por grupo no catálogo completo e na lista de candidatos, chamada de corpus no gráfico do notebook. Dados fictícios.](imagens/02_cobertura_catalogo_corpus.svg){#fig-u02-cobertura fig-alt="Barras com totais antes e depois da seleção. Família proprietária passa de 2 para 0, trabalhadores de 2 para 1 e público leitor de 5 para 4."}
+
 ### Em que etapa surgiu a ausência?
 
 A comparação por instituição localizou uma barreira na digitalização. Para investigar as outras lacunas da matriz de cobertura, identifique se a ausência está em um campo, na seleção do corpus ou no próprio conjunto de fontes conhecidas.
@@ -136,6 +152,10 @@ A comparação por instituição localizou uma barreira na digitalização. Para
 - **O campo está vazio.** O registro existe, mas um valor específico, como a autoria, não foi preenchido. Verifique se ele era desconhecido, inaplicável ou omitido.
 - **O item ficou fora do corpus.** Há uma referência no catálogo, mas uma regra de período, acesso ou formato excluiu o documento. O protocolo permite recuperar o motivo.
 - **O registro não foi localizado ou pode nunca ter sido produzido.** A questão envolve produção, preservação, catalogação e descoberta das fontes. Procure evidências sobre o funcionamento do acervo e contraste com fontes de outra natureza.
+
+Na @fig-u02-ausencias, siga o caminho da experiência até o campo preenchido. Se algo nunca foi registrado, ampliar o catálogo pode ajudar a encontrar outras fontes, mas não recuperar aquele registro. Se o item foi localizado e excluído, podemos voltar à regra de seleção.
+
+![Etapas em que uma ausência pode surgir, da experiência ao preenchimento do campo.](imagens/02_cadeia_ausencias.svg){#fig-u02-ausencias fig-alt="Setas ligam experiência, registro, preservação, base e campo. Entre os blocos aparecem ausência no registro histórico, perda ou não localização, exclusão da base e valor ausente."}
 
 Distinga essas situações antes de tratar um valor como zero. Uma instituição registra o que sua atividade exige, e parte do que se produziu pode ter sido perdido ou permanecer fora dos instrumentos de busca. Chamar a lacuna de *silêncio documental* implica investigar em que ponto e sob quais relações de poder ela foi produzida. A matriz de cobertura orienta esse trabalho, mas observa somente os registros que o catálogo permite enumerar.
 
@@ -196,6 +216,10 @@ No catálogo, os dez campos coincidem com os dez documentados, os 16 identificad
 
 Se a auditoria encontrasse um valor inesperado, o primeiro passo seria localizar a fonte do registro e verificar quem introduziu aquele valor. Esse vínculo entre a fonte, as versões e as transformações é a **proveniência**. Numa coleta real, a trilha de uma carta como B002 incluiria a referência do acervo, a versão consultada, a data, o responsável pela obtenção, a transformação realizada e o vínculo para a cópia preservada, se o acesso permitir. Registre também quem atribuiu `grupo_representado` e com base em quê. A cópia, a atribuição da categoria e a pessoa ou instituição responsável são exemplos de entidade, atividade e agente. [W3C PROV-O](https://www.w3.org/TR/prov-o/)
 
+A @fig-u02-proveniencia ajuda a separar duas perguntas. O dicionário explica o significado dos campos. A trilha de proveniência permite descobrir quem realizou a transformação e em qual versão ela apareceu.
+
+![Dicionário de dados e proveniência acompanham a passagem da fonte ao dado derivado.](imagens/03_documentacao_proveniencia.svg){#fig-u02-proveniencia fig-alt="Uma cadeia liga fonte, registro com identificador, transformação e dado derivado. O dicionário descreve campos e a proveniência registra agentes, atividades, versões e datas."}
+
 Abra `dados/proveniencia_catalogo.json` para comparar a trilha do arquivo didático com a de um item real. O JSON identifica a origem simulada, a equipe responsável, a data de criação e três transformações. Uma delas é a normalização dos nomes de instituições. O arquivo documenta a produção do catálogo e suas restrições pedagógicas. Uma base de pesquisa precisa ainda conservar referências que permitam retornar a cada fonte.
 
 ## Governança, reuso e responsabilidade {#governanca-e-reuso}
@@ -254,9 +278,17 @@ Os dois cenários mostram por que vale preservar as razões para abrir ou restri
 - **Usos e distribuição.** O material serve a exercícios metodológicos. As condições de consulta no catálogo são simuladas. Documente a licença ou os termos aplicáveis na entrega e registre separadamente decisões sobre cada fonte real de um projeto.
 - **Manutenção.** Defina o responsável por correções e o canal de contato. Quando chegar uma autorização, registre a finalidade, atualize o estado e recalcule a cobertura, preservando a versão anterior.
 
+Na @fig-u02-governanca, acompanhe o que cada parte acrescenta à decisão de reuso. A evidência técnica ajuda a encontrar a base e a solicitar acesso. A autoridade para decidir e a história da base entram por outras vias.
+
+![Evidências FAIR, princípios CARE e documentação do ciclo de vida em uma decisão de governança.](imagens/04_fair_care_datasheets.svg){#fig-u02-governanca fig-alt="Três quadros mostram FAIR, CARE e Datasheets. Seus aportes técnicos, de autoridade e de documentação convergem em uma decisão registrada."}
+
 Em uma ficha de projeto, acrescente as evidências FAIR verificadas, as decisões que exigem consulta às pessoas ou instituições com autoridade e as condições que podem mudar o reuso. Peça que a dupla localize uma evidência ausente ou insuficiente e registre como o parecer mudou a ficha.
 
 ## Laboratório e protocolo do projeto {#protocolo-da-base}
+
+A @fig-u02-percurso mostra como os notebooks vão da seleção à oficina. Use o diagrama para localizar qual registro consultar quando uma decisão precisar ser refeita.
+
+![Percurso dos seis notebooks da Unidade 2.](imagens/00_percurso_unidade.svg){#fig-u02-percurso fig-alt="Diagnóstico, seleção, cobertura, documentação, governança e oficina levam ao protocolo. Uma seta indica retorno para revisar escolhas anteriores."}
 
 Para testar se outra pessoa consegue reconstruir uma decisão da ficha, acompanhe B002 desde a seleção até a contagem de cobertura. Na seção **Critérios antes da filtragem** do notebook de seleção, confira por que a carta passa pelo filtro inicial. No notebook de cobertura, compare as contagens por grupo. A comparação original usa o catálogo completo como referência. Para reproduzir a tabela deste capítulo, restrinja o denominador à janela e acrescente a coluna de itens públicos. Use o dicionário e a proveniência da unidade para verificar quais campos descrevem o catálogo e quais decisões você precisa documentar separadamente.
 
@@ -267,6 +299,10 @@ Para testar se outra pessoa consegue reconstruir uma decisão da ficha, acompanh
 - [Oficina — Protocolo da base](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/05_oficina_protocolo_da_base.ipynb)
 
 No seu projeto, entregue a pergunta, a finalidade e estrutura analítica, a unidade de análise, a população, as fontes e seus custodiantes, os critérios de seleção e a lista inicial de exclusões. Para cada regra, indique o campo ou documento em que se apoia, a justificativa e um caso limítrofe. Inclua uma matriz de cobertura que compare etapas, um dicionário inicial, um exemplo de proveniência e uma decisão de uso ou compartilhamento. Escolha um item aceito e outro pendente. Peça a um colega que reconstrua as duas decisões com o protocolo em mãos e localize uma exclusão relevante, um campo ambíguo ou uma afirmação que ultrapasse a cobertura. Registre a mudança feita após a leitura.
+
+Na @fig-u02-protocolo, veja como a revisão da dupla pode fazer o protocolo voltar a uma decisão anterior. Se uma fonte essencial ficar inacessível, talvez seja preciso rever o recorte antes de planejar o piloto.
+
+![Partes do protocolo da base e retorno para revisão por pares.](imagens/05_protocolo_integrado.svg){#fig-u02-protocolo fig-alt="Pergunta, fontes, seleção, cobertura, documentação, ética e viabilidade convergem para um protocolo. Uma seta de revisão por pares volta aos componentes."}
 
 ### Viabilidade e contingência {#viabilidade-e-contingencia}
 

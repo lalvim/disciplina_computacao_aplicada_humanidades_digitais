@@ -11,7 +11,7 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 | [Reprodutibilidade computacional](05-reproducibilidade-computacional.md) | Os dados e o código produzem os resultados interpretados? |
 | [Edição acadêmica e referências](06-edicao-academica-e-referencias.md) | As fontes sustentam as afirmações e podem ser localizadas? |
 | [Edição digital e acessibilidade](07-edicao-digital-e-acessibilidade.md) | A edição pode ser navegada e compreendida em seus formatos de leitura? |
-| [Cobertura curricular e dos notebooks](08-cobertura-curricular-e-notebooks.md) | Onde o livro ensina cada item do programa e dos notebooks? |
+| [Cobertura curricular e dos notebooks](08-cobertura-curricular-e-notebooks.md) | Onde o livro ensina cada item do programa e dos notebooks e incorpora suas ilustrações? |
 
 ## Condução da rodada
 
@@ -19,7 +19,7 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 2. Aplique os perfis antes de consolidar. Em uma banca com várias pessoas, recolha a leitura de cada pessoa antes de circular os demais pareceres.
 3. Registre para cada achado o local, a evidência, a consequência, a correção e a verificação. A consolidação identifica divergências que precisam de decisão editorial.
 4. Revise o capítulo e verifique os resultados e remissões que a mudança afeta. Registre pendências de teste manual junto às condições de publicação.
-5. Anexe ao parecer a [matriz de cobertura](modelo-de-matriz-de-cobertura.md). Em cada revisão, confira tanto os itens de `notes/contexto_disciplina.md` quanto os conteúdos de todos os notebooks da unidade.
+5. Anexe ao parecer a [matriz de cobertura](modelo-de-matriz-de-cobertura.md) e o inventário visual. Em cada revisão, confira os itens de `notes/contexto_disciplina.md` e os conteúdos e ilustrações de todos os notebooks da unidade.
 
 ## Gravidade e decisão
 
@@ -36,3 +36,4 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Capítulo 1 · Parecer e matriz de cobertura](pareceres/capitulo-01-matriz-de-cobertura.md)
 - [Capítulo 2 · Parecer e matriz de cobertura](pareceres/capitulo-02-matriz-de-cobertura.md)
 - [Capítulos 1 e 2 · Parecer de voz autoral](pareceres/capitulos-01-e-02-voz-autoral.md)
+- [Capítulos 1 e 2 · Conferência das ilustrações](pareceres/capitulos-01-e-02-ilustracoes.md)

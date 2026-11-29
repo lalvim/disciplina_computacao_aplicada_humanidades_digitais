@@ -20,6 +20,8 @@ A edição principal é lida em navegador. A hierarquia das seções, as legenda
 
 - Dê às figuras legenda, texto alternativo e fonte, quando pertinente. Descreva no corpo o padrão que sustenta a interpretação. Em gráficos, inclua unidade, escala, tamanho da amostra quando relevante e marcadores além da cor.
 - Faça as tabelas em texto, com cabeçalhos de coluna inequívocos. Use uma tabela de apoio quando valores exatos forem essenciais para interpretar um gráfico. Evite fotografias de tabelas ou de código.
+- Coloque a legenda fora da imagem ou da grade de dados, imediatamente abaixo da figura ou da tabela. Use os rótulos numerados por capítulo, como **Figura 1.1:** ou **Tabela 2.1:**. O título incorporado à imagem pode complementar a legenda editorial.
+- Mencione cada figura e tabela pelo número no corpo do texto, de preferência antes do elemento. Use referências cruzadas do Quarto, com identificadores `fig-` e `tbl-` e chamadas como `@fig-exemplo` e `@tbl-exemplo`. Ao retomar um elemento, use o número sempre que o leitor precisar localizá-lo. Confira na edição renderizada se as chamadas aparecem como texto numerado e se os links levam ao elemento correto.
 - Use contraste suficiente, conteúdo legível com ampliação e navegação por teclado. Adote a hierarquia dos títulos no arquivo de origem. Confira links, ordem de leitura, zoom, casos de rolagem horizontal e ao menos um percurso com leitor de tela em cada edição.
 - Na prova em PDF, revise quebras de página, tamanho de figuras e remissões. Preserve a legibilidade em tons de cinza e verifique se cada tabela continua próxima à explicação.
 

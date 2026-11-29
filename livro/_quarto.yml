@@ -1,4 +1,6 @@
 lang: pt-BR
+fig-cap-location: bottom
+tbl-cap-location: bottom
 
 project:
   type: book

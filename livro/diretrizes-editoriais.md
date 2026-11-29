@@ -65,6 +65,8 @@ Antes de redigir ou revisar o capítulo, percorra todos os notebooks da unidade,
 
 Introduza a figura na passagem em que ela ajuda a responder uma pergunta ou a observar um detalhe. Diga o que olhar e retome na prosa o que a imagem mostra. Em um gráfico, confira os dados, a unidade, o recorte e o denominador, sobretudo se o exemplo do livro usa outra seleção. Escreva legenda e texto alternativo e preserve a origem, o crédito e as condições de reuso. Siga as [diretrizes de formatação e acessibilidade](diretrizes-formatacao.md).
 
+Ao apresentar uma figura ou tabela, indique seu número na frase que orienta a leitura. Escreva, por exemplo, “Na Figura 1.2, compare a primeira linha com a coluna da direita”. A legenda numerada fica abaixo do elemento e fora dele. Confira a referência e a posição da legenda na edição renderizada.
+
 ## Referências e revisão
 
 Use fontes primárias para dados, definições normativas e resultados de pesquisa. Relacione a literatura à decisão que ela fundamenta. Confira autoria, título, ano, veículo e identificador. Em citações diretas, indique a página ou localização. Use um estilo bibliográfico único na edição e documente a escolha antes de diagramar. O [levantamento por unidade](referencias.qmd) serve de ponto de partida.

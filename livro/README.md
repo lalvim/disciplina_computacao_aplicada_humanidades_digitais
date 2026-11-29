@@ -12,7 +12,9 @@ Os capítulos 1 e 2 têm redação integral, com exercícios comentados e percur
 - [Banca de revisão e pareceres](revisores/README.md)
 - [Avaliação dos formatos e instruções de geração](formatos.md)
 
-## Capítulos no repositório
+## Manuscritos dos capítulos no repositório
+
+Os arquivos `.qmd` são os manuscritos Quarto. A edição HTML gerada abaixo apresenta as legendas e as referências numeradas e clicáveis. A sintaxe de autoria, como `@fig-u01-abertura`, aparece na visualização direta do manuscrito.
 
 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)
 2. [Fontes, seleção e governança dos dados](capitulos/02-fontes/capitulo.qmd)

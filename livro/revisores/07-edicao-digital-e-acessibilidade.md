@@ -8,6 +8,8 @@ Gere a edição e percorra sumário, índice, próximas páginas e seções de l
 
 Verifique se cada figura do inventário editorial abre na edição renderizada. Confira a referência cruzada, a legenda, o texto alternativo e os créditos pertinentes. Em diagramas e gráficos, verifique se os rótulos permanecem legíveis no formato avaliado.
 
+Para cada figura e tabela, localize a legenda numerada imediatamente abaixo do elemento e confira a menção pelo mesmo número no corpo do capítulo. Teste os destinos das referências cruzadas no HTML e procure chamadas de autoria como `@fig-...` ou `@tbl-...` que ainda apareçam na prosa.
+
 ## Entrega
 
 Entregue o formato e o ambiente usados, os obstáculos observados e o que precisa de teste manual. Use o [modelo de parecer](modelo-de-parecer.md) e vincule cada achado à seção examinada.

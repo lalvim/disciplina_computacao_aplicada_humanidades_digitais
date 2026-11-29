@@ -36,7 +36,7 @@ Onde fica B002 nesse desenho? A carta está localizada e digitalizada, mas sua c
 
 ## Seleção e registro das exclusões {#cobertura-selecao}
 
-Vamos traduzir essa distinção em filtros. O primeiro delimita o período, de **1890 a 1900**, inclusive. Dentro dessa janela, selecionamos os itens localizados e digitalizados. Entre eles, distinguimos os de acesso público dos que exigem autorização. Como ainda não há autorizações registradas, os itens públicos formam a lista para a primeira consulta.
+Vamos traduzir essa distinção em filtros. O primeiro delimita o período, de **1890 a 1900**, inclusive. Dentro dessa janela, selecionamos os itens localizados e digitalizados. Entre eles, distinguimos os de acesso público dos que exigem autorização. Como ainda não há autorizações registradas, os itens públicos formam a lista para a primeira consulta. A @tbl-etapas-fontes mostra quantos itens permanecem após cada filtro.
 
 | Etapa | Itens | Como interpretar |
 |---|---:|---|
@@ -92,7 +92,7 @@ As condições foram estabelecidas antes da contagem. Se a pergunta exigir uma c
 
 ## Cobertura, representatividade e silêncios {#vieses-e-silencios}
 
-O registro por item permite refazer a seleção. Para entender o efeito dos filtros no conjunto, compare quais grupos e tipos de registro aparecem em cada etapa. Essa presença é a **cobertura**. Para saber o que ela permite afirmar sobre a população de interesse, precisamos examinar a **representatividade**, isto é, em que medida o desenho da coleta sustenta essa afirmação. Uma coleção pode cobrir diferentes décadas e continuar concentrada em uma instituição, em um grupo ou em um gênero. No quadro, a janela de tempo permanece fixa para que se possa acompanhar a perda de itens por grupo nas etapas posteriores.
+O registro por item permite refazer a seleção. Para entender o efeito dos filtros no conjunto, compare quais grupos e tipos de registro aparecem em cada etapa. Essa presença é a **cobertura**. Para saber o que ela permite afirmar sobre a população de interesse, precisamos examinar a **representatividade**, isto é, em que medida o desenho da coleta sustenta essa afirmação. Uma coleção pode cobrir diferentes décadas e continuar concentrada em uma instituição, em um grupo ou em um gênero. Na @tbl-cobertura-fontes, a janela de tempo permanece fixa para que se possa acompanhar a perda de itens por grupo nas etapas posteriores.
 
 | Grupo mais diretamente registrado | Catálogo na janela | Candidatos | Públicos |
 |---|---:|---:|---:|
@@ -106,7 +106,7 @@ O registro por item permite refazer a seleção. Para entender o efeito dos filt
 
 : Cobertura após a seleção, com o período de 1890 a 1900 fixado nas três colunas. Os grupos são categorias didáticas atribuídas aos registros. {#tbl-cobertura-fontes}
 
-Para reproduzir o quadro, conte os itens por grupo em cada lista e alinhe as contagens pelo nome do grupo. O zero indica que a lista não contém itens classificados naquele grupo. Mantenha valores ausentes do campo como uma categoria de auditoria à parte, se eles existirem em sua base.
+Para reproduzir a @tbl-cobertura-fontes, conte os itens por grupo em cada lista e alinhe as contagens pelo nome do grupo. O zero indica que a lista não contém itens classificados naquele grupo. Mantenha valores ausentes do campo como uma categoria de auditoria à parte, se eles existirem em sua base.
 
 ~~~python
 campo = "grupo_representado"
@@ -122,13 +122,13 @@ cobertura = pd.concat(
 
 Veja que interessante. O público leitor aparece em quatro registros nas três etapas. Mesmo assim, sua participação sobe de **4 de 12** no catálogo da janela para **4 de 9** entre os candidatos e chega a **4 de 7** entre os itens públicos. O numerador ficou igual. O que mudou? Outros registros saíram da lista.
 
-Podemos voltar ao quadro e acompanhar quem ficou de fora. Na linha *Mulheres associadas*, há um registro conhecido, que ainda aparece entre os candidatos, e nenhum item público. É a carta B002, pendente de autorização. O zero descreve a lista de consulta pública. Para escrever sobre a atividade histórica das mulheres, precisaríamos consultar as fontes pertinentes.
+Podemos voltar à @tbl-cobertura-fontes e acompanhar quem ficou de fora. Na linha *Mulheres associadas*, há um registro conhecido, que ainda aparece entre os candidatos, e nenhum item público. É a carta B002, pendente de autorização. O zero descreve a lista de consulta pública. Para escrever sobre a atividade histórica das mulheres, precisaríamos consultar as fontes pertinentes.
 
 ### Como a seleção favorece certos registros {#mecanismos-de-selecao}
 
 Os registros do público leitor permaneceram, enquanto outros grupos perderam itens. Para investigar a diferença, pergunte se uma regra de entrada favorece certos registros. Se o estudo depende de arquivos digitais e certas instituições digitalizam menos cartas, por exemplo, a regra pode favorecer outros gêneros ou custodiantes. Há **viés de seleção** quando a chance de um item entrar na análise depende sistematicamente de uma característica relevante para a pergunta. Defina quais diferenças importam para sua pergunta. Compare a cobertura por período, localidade, instituição, gênero documental, tema ou grupo, usando os mesmos recortes nas etapas que pretende comparar.
 
-Para examinar a digitalização, aqui usamos os **16 registros do catálogo completo**, como no notebook. A pergunta é quantos itens de cada instituição estão digitalizados entre os itens catalogados por ela.
+Para examinar a digitalização, aqui usamos os **16 registros do catálogo completo**, como no notebook. Na @tbl-digitalizacao-instituicao, compare os itens digitalizados com o total catalogado por instituição.
 
 ~~~python
 por_instituicao = pd.crosstab(catalogo["instituicao"], catalogo["digitalizado"])
@@ -145,11 +145,11 @@ por_instituicao = pd.crosstab(catalogo["instituicao"], catalogo["digitalizado"])
 
 Na linha da Coleção Particular, o zero faz diferença. Os dois itens são conhecidos, mas a exigência de uma versão digital deixa ambos fora. Antes de procurar mais arquivos, veja quais gêneros e grupos deixariam de aparecer com a saída dessa coleção. Se forem centrais para a pergunta, você pode planejar uma consulta presencial ou procurar fontes comparáveis em outro acervo. Se trabalhar com as instituições já observadas, explicite esse limite nas conclusões.
 
-O quadro por instituição isolou a barreira da digitalização. Para ver o efeito acumulado dos filtros sobre os grupos, compare as duas barras de cada linha na @fig-u02-cobertura. A barra de cima conta os registros do grupo entre os 16 itens do catálogo completo. A de baixo conta os que permaneceram entre os nove candidatos, incluindo os que aguardam autorização. Procure a linha do público leitor. Por que aparecem cinco registros no catálogo completo se o quadro da janela começa com quatro?
+A @tbl-digitalizacao-instituicao isolou a barreira da digitalização. Para ver o efeito acumulado dos filtros sobre os grupos, compare as duas barras de cada linha na @fig-u02-cobertura. A barra de cima conta os registros do grupo entre os 16 itens do catálogo completo. A de baixo conta os que permaneceram entre os nove candidatos, incluindo os que aguardam autorização. Procure a linha do público leitor. Por que aparecem cinco registros no catálogo completo se a @tbl-cobertura-fontes começa com quatro?
 
 ![Registros por grupo no catálogo completo e na lista de candidatos. Dados fictícios.](imagens/02_cobertura_catalogo_corpus.svg){#fig-u02-cobertura fig-alt="Cada par de barras mostra a contagem no catálogo completo e na lista de candidatos, nessa ordem. Elite administrativa passa de 3 a 2. Trabalhadores, associação comunitária e mulheres associadas passam de 2 a 1 em cada grupo. Público leitor passa de 5 a 4. Família proprietária passa de 2 a 0."}
 
-O quinto registro de público leitor é C005, de 1904. Ele sai quando fixamos o intervalo de 1890 a 1900. Por isso, no quadro que começa pelos 12 itens dessa janela, os quatro registros do grupo permanecem entre os nove candidatos e os sete públicos. Na linha *Família proprietária*, um dos dois registros do catálogo completo fica fora do período, e o outro nem chegou a ser localizado. O gráfico mostra a perda acumulada. Para identificar onde ela ocorreu, volte às etapas de seleção e ao registro de motivos. No protocolo, anote para cada dimensão a cobertura desejada, a acessível, a lacuna, seu efeito sobre a pergunta e uma possível medida de mitigação.
+O quinto registro de público leitor é C005, de 1904. Ele sai quando fixamos o intervalo de 1890 a 1900. Por isso, na @tbl-cobertura-fontes, que começa pelos 12 itens dessa janela, os quatro registros do grupo permanecem entre os nove candidatos e os sete públicos. Na linha *Família proprietária*, um dos dois registros do catálogo completo fica fora do período, e o outro nem chegou a ser localizado. A @fig-u02-cobertura mostra a perda acumulada. Para identificar onde ela ocorreu, volte às etapas de seleção e ao registro de motivos. No protocolo, anote para cada dimensão a cobertura desejada, a acessível, a lacuna, seu efeito sobre a pergunta e uma possível medida de mitigação.
 
 ### Em que etapa surgiu a ausência?
 
@@ -171,7 +171,7 @@ Schwartz e Cook chamam atenção para decisões de seleção, descrição e pres
 
 ## Metadados, identificadores e proveniência {#metadados-e-proveniencia}
 
-Se uma carta aparece no catálogo, precisamos recuperar o que foi registrado sobre ela para entender por que ficou fora da consulta. Os **metadados** descrevem o documento e sua condição de uso. O **dicionário de dados** explica o significado e o domínio de cada campo, quem o atribuiu e o que um valor ausente quer dizer. Com um **identificador**, podemos reencontrar o item mesmo quando o título, a grafia ou a posição da linha muda. O quadro mostra como essas informações entram no protocolo.
+Se uma carta aparece no catálogo, precisamos recuperar o que foi registrado sobre ela para entender por que ficou fora da consulta. Os **metadados** descrevem o documento e sua condição de uso. O **dicionário de dados** explica o significado e o domínio de cada campo, quem o atribuiu e o que um valor ausente quer dizer. Com um **identificador**, podemos reencontrar o item mesmo quando o título, a grafia ou a posição da linha muda. A @tbl-dicionario-fontes mostra como essas informações entram no protocolo.
 
 | Campo | Significado no catálogo | Decisão para o projeto |
 |---|---|---|
@@ -250,7 +250,7 @@ Os princípios **FAIR** orientam a organização de dados e metadados para que p
 
 Um procedimento claro de solicitação deixa visível o caminho de acesso. Quando a coleção envolve dados indígenas, também importa saber quem tem autoridade para estabelecer esse caminho. Os princípios **CARE** tratam da soberania e da governança de dados indígenas e propõem examinar benefício coletivo, autoridade para controlar, responsabilidade e ética. Pense em um acervo sobre um povo indígena que mantém a descrição de uma coleção pesquisável e restringe determinadas imagens. A documentação técnica ajuda a localizar a coleção e entender o procedimento de acesso. A decisão sobre quem pode autorizar usos, em quais finalidades e com que retorno exige governança com o povo envolvido. Esse exemplo é separado do catálogo fictício do capítulo. [Carroll et al., 2020](https://datascience.codata.org/articles/10.5334/dsj-2020-043)
 
-Para ver o que uma verificação técnica consegue responder, voltemos ao catálogo didático. O notebook traduz os princípios FAIR em verificações locais. O quadro indica a evidência disponível para cada princípio e a pergunta que ainda precisa ser investigada antes de decidir sobre o reuso.
+Para ver o que uma verificação técnica consegue responder, voltemos ao catálogo didático. O notebook traduz os princípios FAIR em verificações locais. A @tbl-auditoria-fair indica a evidência disponível para cada princípio e a pergunta que ainda precisa ser investigada antes de decidir sobre o reuso.
 
 | Princípio | Evidência no catálogo didático | Questão que permanece |
 |---|---|---|
@@ -302,7 +302,7 @@ A ficha de governança só ajuda outra pessoa a revisar uma decisão se ela cons
 
 ![O que cada notebook da Unidade 2 acrescenta ao protocolo da base.](imagens/00_percurso_unidade.svg){#fig-u02-percurso fig-alt="Seis blocos numerados de 00 a 05 ligam diagnóstico, seleção, cobertura, documentação, governança e oficina. Abaixo de cada bloco aparecem a pergunta situada, o protocolo de seleção, a matriz de cobertura, o dicionário e a cadeia de proveniência, a ficha de governança e o desenho revisado, respectivamente. Uma seta tracejada volta da oficina ao diagnóstico para indicar que decisões anteriores podem ser revistas."}
 
-Experimente percorrer os blocos com a carta B002. No notebook 01, procure **Critérios antes da filtragem** e confira por que a carta entra como candidata, enquanto a autorização permanece pendente. No notebook 02, compare as contagens por grupo. A comparação original parte do catálogo completo. Para reproduzir o quadro deste capítulo, comece pelos registros de 1890 a 1900 e acrescente a coluna de itens públicos. Em quais das três listas a carta aparece?
+Experimente percorrer os blocos com a carta B002. No notebook 01, procure **Critérios antes da filtragem** e confira por que a carta entra como candidata, enquanto a autorização permanece pendente. No notebook 02, compare as contagens por grupo. A comparação original parte do catálogo completo. Para reproduzir a @tbl-cobertura-fontes, comece pelos registros de 1890 a 1900 e acrescente a coluna de itens públicos. Em quais das três listas a carta aparece?
 
 Agora, imagine que chegue uma decisão de acesso. Consulte o dicionário e a proveniência no notebook 03 para distinguir o que já consta no catálogo do que você precisa documentar sobre essa mudança. No notebook 04, use a ficha de governança para anotar onde ficariam registrados quem tomou a decisão e quais usos ela abrange. Leve essas anotações à oficina do notebook 05 para testar se outra pessoa consegue refazer a seleção e atualizar a cobertura.
 

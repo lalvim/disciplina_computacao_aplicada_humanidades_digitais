@@ -1,34 +1,177 @@
 # Da pergunta humanística ao problema computacional
 
-Como transformar uma questão das Humanidades em um problema computacional?
+Imagine um editorial que defende a abertura de uma escola noturna porque o horário permitiria aos trabalhadores frequentá-la. Em outra edição, uma página traz um anúncio de aulas noturnas e uma nota sobre salários. Nos dois casos, educação e trabalho aparecem próximos. Só o editorial formula uma relação entre os dois. Se uma pesquisa quiser saber **como a imprensa associava educação e trabalho**, tratar esses casos da mesma maneira produzirá uma resposta sobre proximidade de assuntos, que é outra pergunta.
 
-Uma pesquisadora quer saber como a imprensa associa educação e trabalho. Contar menções ajuda a descrever o vocabulário. Comparar gêneros exige uma regra de recorte e uma unidade comum. Investigar por que a associação ganhou espaço exige hipóteses rivais, fontes sobre o contexto e uma estratégia de evidência.
+Esse é um problema das Humanidades Digitais. Transformar um documento em dados envolve escolher que propriedades conservar, como registrá-las e em que escala lê-las. O ganho está em tornar essas escolhas verificáveis, de modo que seja possível comparar casos, localizar exceções e voltar às fontes. Ao final deste capítulo, você deverá conseguir formular uma pergunta delimitada, propor uma representação inicial e explicar que evidência ela pode produzir.
 
-## Exemplo de partida {#pergunta-operacionalizacao}
+O trabalho com dados é uma frente das Humanidades Digitais. A pesquisa também envolve a elaboração de instrumentos de leitura, a organização de acervos e a colaboração entre áreas. Em experiências da Unifesp relatadas por Ferla, Lima e Feitler, sistemas de informação geográfica serviram para estudar a extensão de enchentes históricas em São Paulo, em parceria com um arquivo público. Nesse caso, a pergunta histórica orienta o trabalho com as fontes e a escolha da ferramenta. Neste capítulo, acompanharemos essa relação por meio da análise de textos jornalísticos. [Ferla, Lima e Feitler, 2020](https://doi.org/10.1590/S2178-14942020000100007)
 
-Considere dois indicadores possíveis: educação e trabalho no mesmo artigo, ou uma frase que liga explicitamente as duas ideias. O primeiro é mais simples de obter e admite encontros casuais. O segundo é mais próximo da pergunta sobre argumentação, mas depende de interpretação. Antes de decidir, procure um texto em que a primeira regra marque associação e a segunda não.
+## A finalidade da pergunta e a estrutura da análise {#finalidades-da-pergunta}
 
-## Desenvolvimento previsto
+Uma pergunta **descritiva** procura caracterizar o material estudado. Perguntar como se distribuem os temas de editoriais e cartas é descritivo, ainda que a resposta compare grupos. Uma pergunta **explicativa** busca compreender por que um padrão surgiu ou mudou. Uma pergunta **preditiva** procura antecipar resultados para casos cujo valor ainda se desconhece. A distinção importa porque o que conta como evidência muda com a finalidade. Shmueli desenvolve essa diferença para a modelagem estatística e examina suas consequências para a análise. [Shmueli, 2010](https://doi.org/10.1214/10-STS330)
 
-- Finalidades e estruturas da pergunta
-- Conceitos e indicadores
-- Unidade de análise, população e corpus
-- Categorias, metadados e formatos
-- Evidência, interpretação e limites da automação
+| Finalidade | Pergunta de pesquisa | Evidência inicial |
+|---|---|---|
+| Descritiva | Como varia a presença de argumentos sobre educação e trabalho entre editoriais e cartas do corpus? | Regras comuns de anotação, proporções por gênero e leitura de casos. |
+| Explicativa | Por que um periódico passou a apresentar a escola noturna como solução para a jornada de trabalho? | Sequência temporal, fontes sobre decisões editoriais e contraste com explicações concorrentes. |
+| Preditiva | Quais textos ainda não lidos devem ser priorizados por provavelmente conterem esse argumento? | Exemplos anotados, regra de triagem e avaliação em documentos separados do desenvolvimento do método. |
 
-## Aplicação ao projeto
+: Relação entre finalidade, pergunta e evidência inicial. {#tbl-finalidades-perguntas}
 
-Formule uma pergunta de pesquisa com corpus, unidade de análise e indicador justificável.
+A **estrutura analítica** é outra escolha. Podemos comparar gêneros, examinar a associação entre variáveis, ordenar casos no tempo ou representar relações entre entidades. Na primeira pergunta da tabela, a finalidade é descritiva e a estrutura, comparativa. Se a análise encontrar uma diferença entre editoriais e cartas, ela pode motivar uma explicação. Para propô-la, é preciso investigar alternativas, como mudanças na composição dos jornais disponíveis ou nos temas que cada gênero costuma publicar.
 
-## Laboratórios da unidade
+Comecemos por esta formulação: *Em editoriais e cartas dos periódicos selecionados, entre 1890 e 1895, como varia a proporção de textos que apresentam a escola noturna como compatível com a jornada de trabalho?* A frase delimita os grupos, o intervalo, o tipo de unidade e a relação procurada. Resta dizer como reconhecer essa relação ao ler um texto.
+
+## Do conceito à regra de observação {#pergunta-operacionalizacao}
+
+**Operacionalizar** é traduzir uma ideia de pesquisa em procedimentos de observação que possam ser aplicados e discutidos. Comece pelo conceito de interesse, identifique uma dimensão observável e proponha um indicador. Em seguida, defina o que justifica atribuir cada valor. Adcock e Collier tratam a validade de mensuração como uma questão sobre a correspondência entre o conceito adotado e as observações produzidas pelo indicador. [Adcock e Collier, 2001](https://doi.org/10.1017/S0003055401003100)
+
+No exemplo da imprensa, o conceito amplo é a relação discursiva entre educação e trabalho. Uma dimensão que podemos observar é a **justificativa da escola noturna em função da jornada**. Um indicador é a presença, em um texto, de pelo menos uma passagem que atribua essa justificativa à escola noturna. A instrução de codificação precisa dizer se conta a voz editorial, uma fala citada ou ambas com identificação separada. Também deve especificar como tratar negações e trechos ilegíveis.
+
+### Duas regras para o mesmo material
+
+Tome cada texto jornalístico como unidade. A regra A marca a coocorrência de referências a aulas noturnas e ao trabalho no mesmo texto. A regra B procura uma posição favorável à ideia de que as aulas são compatíveis com a jornada, expressa na voz responsável pelo texto. O quadro mostra como as regras tratam quatro casos fictícios.
+
+| Texto e conteúdo | A · Coocorrência | B · Defesa da compatibilidade |
+|---|:---:|:---:|
+| Editorial que afirma que as aulas noturnas permitem estudar após o expediente. | Sim | Sim |
+| Notícia que anuncia aulas noturnas e menciona salários das oficinas em outro parágrafo, sem ligar os dois assuntos. | Sim | Não |
+| Carta que cita a tese da compatibilidade e depois a rejeita. | Sim | Não |
+| Artigo cujo único trecho sobre a escola e o horário está ilegível. | Indeterminado | Indeterminado |
+
+: Resultado de duas regras de codificação nos mesmos quatro textos fictícios. {#tbl-regras-perguntas}
+
+O segundo caso mostra que a proximidade dentro de um texto pode resultar da justaposição de assuntos. Trocar a unidade por uma página ampliaria essa possibilidade, pois um anúncio e uma notícia independentes poderiam passar no mesmo teste. No terceiro caso, a direção do argumento importa. Para estudar a circulação de uma ideia, a menção a uma tese rejeitada é relevante. Para estudar adesão à tese, a rejeição precisa ficar identificada.
+
+Um valor **indeterminado** registra uma condição de observação. Mantenha separado o texto legível no qual a relação está ausente do texto em que foi impossível decidir. Um teste inicial útil é anotar casos em dupla, comparar divergências e revisar as regras que as produziram. Guarde o trecho e a justificativa para que outra pessoa consiga refazer o julgamento ou propor outro.
+
+### O denominador quando falta informação {#ausencia-e-denominador}
+
+Pela regra B, há uma defesa da compatibilidade entre os três textos com classificação conclusiva. A proporção nesse subconjunto é de **1 em 3**. No conjunto de quatro textos, há uma defesa confirmada e um texto indeterminado. Se o trecho fosse recuperado e classificado como ausência, a proporção seria **1 em 4**. Se fosse classificado como presença, seria **2 em 4**. Esses valores delimitam o que o conjunto permite afirmar sob as duas classificações possíveis. Reporte o caso indeterminado e o denominador usado. Uma comparação entre gêneros pode ficar distorcida quando um deles tem mais material ilegível.
+
+## Unidade de análise, população e corpus {#unidade-e-corpus}
+
+A **unidade de análise** é aquilo sobre o qual se pretende afirmar algo. Aqui, é o texto jornalístico. Um trecho pode ser a unidade de observação usada para marcar a evidência, e uma edição pode ser o arquivo que abriga vários textos. A distinção muda a contagem. Um artigo com quatro passagens relevantes continua sendo um artigo ao calcular a proporção de textos que atendem ao critério.
+
+A **população de interesse** é o conjunto ao qual a pergunta se dirige. A **população acessível** é a parte que se pode identificar e consultar sob as condições do estudo. Uma **amostra** é um subconjunto selecionado para análise por uma regra declarada. Um **corpus** é o conjunto documental efetivamente constituído para a investigação. Ele pode corresponder à coleção acessível inteira ou a uma seleção dela. Registre quais títulos, períodos e gêneros estavam disponíveis e como cada documento entrou.
+
+### Fixar o período antes de comparar gêneros
+
+O catálogo fictício do laboratório tem doze textos de 1890 a 1905, com um tema dominante por documento. Entre 1890 e 1895 há seis registros, dois de cada gênero. Se queremos comparar editoriais e cartas no mesmo contexto temporal, aplicamos a mesma janela aos dois grupos. As notícias permanecem documentadas e ficam fora dessa comparação.
+
+| Gênero entre 1890 e 1895 | Documentos | Educação | Trabalho | Progresso |
+|---|---:|---:|---:|---:|
+| Editorial | 2 | 0 | 0 | 2 |
+| Carta | 2 | 1 | 1 | 0 |
+| Notícia | 2 | 1 | 1 | 0 |
+
+: Contagem por gênero e tema dominante entre 1890 e 1895 no catálogo fictício. {#tbl-generos-perguntas}
+
+Carregue o [catálogo fictício da Unidade 1](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/dados/documentos_exemplo.csv) em `documentos`. Filtre o ano e cruze gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero.
+
+~~~python
+janela = documentos.loc[documentos["ano"].between(1890, 1895)]
+contagem_por_genero = pd.crosstab(janela["genero"], janela["tema"])
+~~~
+
+Os dois editoriais da janela foram classificados como progresso. Isso descreve o campo de tema dominante desses dois documentos. Para estimar quantos editoriais discutem educação em algum ponto, precisamos de uma anotação que admita temas secundários. Para responder à pergunta sobre a justificativa da escola noturna, precisamos ainda dos textos e dos trechos que sustentem a anotação. A tabela de metadados ajuda a definir o recorte e localizar a evidência que falta.
+
+Selecionar os quatro editoriais de todo o período disponível produz outra descrição. Nesse conjunto, um editorial foi classificado como educação e outro como trabalho. Comparar esses quatro editoriais com as cartas de 1890 a 1895 mudaria simultaneamente o gênero e a janela temporal. Mantenha uma dessas dimensões fixa quando quiser interpretar a outra, ou declare as duas como parte do contraste.
+
+Fixar a janela permite descrever a diferença entre os gêneros no recorte escolhido. A composição por periódico ainda pode variar. Para investigar de onde vem o contraste, examine quais títulos contribuem para cada gênero e, se houver casos suficientes, compare textos dentro de um mesmo periódico.
+
+## Documentos, metadados e formas de representação {#representacoes-dos-dados}
+
+Um documento é a fonte que examinamos. **Metadados** descrevem o documento ou as condições em que foi produzido, encontrado e transformado. No catálogo, gênero, ano e periódico são campos usados para selecionar registros. Um identificador como D001 liga uma linha à fonte ou à ficha correspondente. Cada campo tem valores e uma regra de preenchimento. Ano de publicação, ano atribuído pelo catálogo e ano da digitalização precisam ficar distinguíveis quando a pergunta depende dessas datas.
+
+Uma tabela em CSV organiza registros em linhas e campos em colunas. Um arquivo JSON pode conservar listas e subcampos, como um documento ligado a vários temas e lugares. O texto de um artigo ou a imagem de uma página conserva elementos que essas tabelas podem omitir. Essas estruturas podem coexistir, ligadas pelo identificador. Preserve a versão da fonte e a regra de transformação para descobrir de onde veio um valor ao corrigir uma anotação.
+
+Uma categoria pode vir do vocabulário histórico da fonte ou ser criada para o estudo. Um registro jornalístico pode chamar uma instituição de *escola operária*, enquanto a pesquisa reúne essa e outras expressões na categoria analítica *educação de trabalhadores*. Guarde a expressão original quando a normalização puder apagar distinções relevantes. Documente quem atribuiu a categoria analítica e quais casos ficaram ambíguos.
+
+### Tema dominante e múltiplos temas {#temas-e-unidade-de-contagem}
+
+Em um segundo conjunto fictício, independente do catálogo anterior, o laboratório de representação apresenta três documentos. Cada um tem um tema dominante e uma lista de temas atribuídos. Os identificadores servem apenas a esse exercício.
+
+| Documento | Tema dominante | Temas atribuídos |
+|---|---|---|
+| D001 | Educação | Educação e progresso |
+| D002 | Trabalho | Trabalho |
+| D003 | Educação | Educação e trabalho |
+
+: Temas atribuídos no experimento fictício de representação. {#tbl-temas-perguntas}
+
+A classificação exclusiva registra dois documentos de educação e um de trabalho. A representação múltipla conserva cinco relações documento–tema, duas de educação, duas de trabalho e uma de progresso. O mesmo quadro permite dizer que **dois de três documentos** têm a categoria trabalho ou que **duas de cinco atribuições** são de trabalho. O denominador depende da unidade contada. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
+
+No laboratório, expandir a lista cria uma linha por atribuição de tema. A versão abaixo parte da tabela preparada no notebook e conserva um registro para cada par documento–tema preenchido.
+
+~~~python
+relacoes = documentos_temas.explode("temas_atribuidos")
+pares = relacoes.dropna(subset=["id", "temas_atribuidos"])
+pares = pares.drop_duplicates(subset=["id", "temas_atribuidos"])
+contagem = pares["temas_atribuidos"].value_counts()
+~~~
+
+O primeiro comando mantém o identificador e separa os itens da lista em linhas. A contagem usa os pares distintos, de modo que uma repetição acidental na lista não infle o número de documentos associados a um tema. A filtragem vale para a tabela de atribuições. Para calcular proporções por documento, volte à tabela original e registre quais textos foram efetivamente avaliados. Uma lista ausente pode indicar que a anotação ainda não foi feita.
+
+## Da saída a uma afirmação sustentada {#evidencia-computacional}
+
+Uma saída pode se tornar evidência quando conseguimos dizer o que foi observado, com qual regra e para qual afirmação. No primeiro catálogo, uma conclusão defensável é “nenhum dos dois editoriais da janela recebeu educação como tema dominante”. A frase deixa verificáveis o recorte, a unidade e o indicador. “Os jornais não discutiam educação” ultrapassa os três. Pode haver editoriais de outros jornais fora do recorte, e educação pode aparecer como tema secundário nos textos selecionados.
+
+A quantificação torna contrastes visíveis, inclusive os que desafiam a leitura inicial. Também pode dar escala a erros, como separar duas grafias da mesma categoria ou confundir ilegibilidade com ausência de assunto. A automação ajuda a localizar, ordenar ou contar. A comparação de representações e a inspeção de casos ajudam a avaliar o que se perdeu nesse processo. Quando um resultado importar para a conclusão, volte a exemplos que o sustentam e a casos que possam contrariá-lo.
+
+### Um contraste com fontes históricas reais
+
+No estudo sobre uma base da população escravizada de Mariana no século XVIII, Aldair Rodrigues discute documentos produzidos sob relações de escravidão e a possibilidade de reunir registros de tipos distintos para investigar trajetórias. Um nome, uma categoria de origem ou uma descrição corporal precisa ser lido junto às circunstâncias de produção do registro. Vincular ocorrências requer evidências de que elas remetem à mesma pessoa, especialmente quando alguns atributos foram impostos por quem produziu o documento. [Rodrigues, 2020](https://www.scielo.br/j/eh/a/W7h6VdLzrNJZHhpbsTgBdNv/?format=html&lang=pt)
+
+Rodrigues discute, por exemplo, o registro da origem sob a categoria documental *nação*. Uma ficha pode conservar essa expressão e indicar quem a registrou, em qual documento e com que finalidade. Se a pesquisa propuser uma interpretação de origem, registre-a em outro campo com sua justificativa. Essa distinção permite usar a categoria para localizar registros sem tomar uma atribuição documental como identidade escolhida pela pessoa descrita. Ao publicar uma base, avalie quais descrições precisam ser exibidas e como contextualizá-las. [Rodrigues, 2020](https://doi.org/10.1590/S2178-14942020000100005)
+
+## Laboratório e aplicação ao projeto {#laboratorio-e-projeto}
+
+No notebook de representação, procure **Comparação de representações**. Preveja o que acontecerá se D002 receber *progresso* como tema secundário e conservar *trabalho* como dominante. Execute a alteração e anote quais colunas mudaram. Em seguida, insira *progresso* uma segunda vez na mesma lista e compare a contagem original do notebook com a contagem por pares distintos deste capítulo. Consulte a resposta do [exercício 4](#respostas-comentadas) depois de executar as duas versões.
+
+No notebook de dados, procure **Critérios de inclusão e exclusão**. O laboratório tem um filtro de ano e outro de gênero que abrange o período inteiro. Para reproduzir a tabela deste capítulo, aplique primeiro o intervalo de 1890 a 1895 e compare os gêneros dentro dele. Anote que interpretação se torna possível ao manter a janela comum.
 
 - [Perguntas e problemas computacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/01_perguntas_e_problemas_computacionais.ipynb)
 - [Representação e operacionalização](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/02_representacao_e_operacionalizacao.ipynb)
 - [Dados, corpus e evidências](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/03_dados_corpus_e_evidencias.ipynb)
-- [Oficina — formulação inicial do projeto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/04_oficina_projeto_de_pesquisa.ipynb)
+- [Oficina de formulação inicial do projeto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/04_oficina_projeto_de_pesquisa.ipynb)
 
-## Continuidade
+Na oficina, entregue uma pergunta delimitada e identifique sua finalidade, a unidade de análise, o corpus pretendido e uma regra inicial para o indicador. Inclua um documento que entraria no estudo e um caso que exigiria decisão. Termine com a afirmação que poderia sustentar se o padrão esperado fosse observado e a evidência adicional necessária para ampliar a conclusão.
 
-Uma vez formulada a pergunta, o capítulo seguinte investiga quais registros entram na base e quais ausências afetam a comparação.
+Na revisão em dupla, tente aplicar a regra ao caso que exige decisão. Se duas leituras produzirem rótulos diferentes, registre em que trecho ou palavra a interpretação divergiu. Use essa evidência para revisar a regra, o indicador ou a própria pergunta.
 
-[Continuar em Fontes, seleção e governança dos dados](../02-fontes/capitulo.qmd)
+## Exercícios com respostas comentadas {#exercicios-perguntas}
+
+### Exercício 1 · A finalidade mudou? {.unnumbered}
+
+Uma estudante escreve “Por que a imprensa passou a defender escolas noturnas?” e apresenta a proporção de textos favoráveis por década. O que o trabalho responde até aqui? Que evidências ajudariam a avançar?
+
+### Exercício 2 · Unidade e denominador {.unnumbered}
+
+Uma edição contém duas cartas. A primeira menciona educação em três trechos e a segunda não a menciona. Calcule a proporção de cartas com menção. Para que pergunta o número três serviria?
+
+### Exercício 3 · Escopo da afirmação {.unnumbered}
+
+A partir da classificação por tema dominante do catálogo fictício, um relatório conclui que “editoriais não tratavam de educação”. Reescreva a afirmação e especifique como testaria a conclusão mais ampla.
+
+### Exercício 4 · Contagem de temas {.unnumbered}
+
+Faça as duas alterações descritas no laboratório. Em qual etapa a contagem original passa a diferir da contagem por pares distintos? O que cada número representa?
+
+### Respostas comentadas {#respostas-comentadas}
+
+1. A proporção descreve a evolução no corpus e pode indicar quando a mudança merece investigação. Para começar a explicá-la, a estudante poderia reconstruir a sequência de acontecimentos e examinar fontes sobre decisões editoriais ou mobilizações em torno das escolas. Também precisa verificar se os gêneros ou títulos disponíveis mudam entre décadas. São defensáveis outras fontes que ajudem a distinguir um mecanismo histórico de uma alteração de cobertura.
+2. Uma de duas cartas tem pelo menos uma menção, portanto a proporção é 50%. O número três responde a quantos trechos anotados há na edição, se cada trecho for contado uma vez. A regra de segmentação precisa permitir que dois leitores contem os mesmos casos.
+3. Uma versão sustentada é “entre os dois editoriais de 1890 a 1895 do catálogo didático, nenhum foi classificado com educação como tema dominante”. Para saber se os textos tratavam de educação, seria preciso ler os artigos, permitir temas secundários e declarar uma regra de anotação. Para estender a conclusão a outros editoriais, seria necessário definir a população e investigar o material que ficou fora do catálogo.
+4. Com a primeira inclusão, os dois procedimentos registram duas atribuições de *progresso*. As contagens dominantes permanecem iguais. Com a repetição na lista de D002, a contagem original soma três linhas de *progresso*. A contagem por pares distintos continua em dois, porque apenas D001 e D002 receberam o tema.
+
+## Síntese e continuidade
+
+Uma pergunta se torna tratável quando podemos mostrar o caminho do conceito aos documentos, à regra e ao resultado. Testar duas representações do mesmo material revela quanto da conclusão depende da escolha. Registrar identificadores e justificativas deixa esse caminho aberto à revisão. O [capítulo sobre fontes e seleção](../02-fontes/capitulo.qmd) acompanha a próxima decisão: constituir um corpus capaz de sustentar a comparação e documentar suas ausências.
+
+## Leituras para aprofundamento {#leituras-perguntas}
+
+- ADCOCK, Robert; COLLIER, David. Measurement Validity: A Shared Standard for Qualitative and Quantitative Research. *American Political Science Review*, v. 95, n. 3, p. 529–546, 2001. [Artigo](https://doi.org/10.1017/S0003055401003100)
+- FERLA, Luis Antonio Coelho; LIMA, Luís Filipe Silvério; FEITLER, Bruno. Novidades no front: experiências com humanidades digitais em um curso de história na periferia da Grande São Paulo. *Estudos Históricos*, v. 33, n. 69, p. 111–132, 2020. [Artigo](https://doi.org/10.1590/S2178-14942020000100007)
+- RODRIGUES, Aldair. Humanidades digitais e diáspora africana: questões éticas e metodológicas na elaboração de uma base de dados sobre a população escravizada de Mariana (século XVIII). *Estudos Históricos*, v. 33, n. 69, p. 64–87, 2020. [Artigo](https://doi.org/10.1590/S2178-14942020000100005)
+- SHMUELI, Galit. To Explain or to Predict? *Statistical Science*, v. 25, n. 3, p. 289–310, 2010. [Artigo](https://doi.org/10.1214/10-STS330)

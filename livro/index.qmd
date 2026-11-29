@@ -4,7 +4,7 @@ Como passar de uma pergunta sobre documentos, práticas ou instituições a uma 
 
 Leia o capítulo para entender o problema, acompanhar um exemplo e ponderar alternativas. Abra os notebooks indicados para reproduzir a análise ou testar uma escolha diferente. O projeto cumulativo liga as duas formas de trabalho. A cada capítulo, registre uma decisão que afete sua própria pesquisa e a evidência que a sustenta.
 
-Esta é uma edição em elaboração. Os capítulos apresentam os casos iniciais e a estrutura conceitual que será desenvolvida no manuscrito.
+Esta é uma edição em elaboração. A leitura pode começar pelo [Capítulo 1](capitulos/01-perguntas/capitulo.qmd), que já reúne a exposição, exemplos trabalhados e exercícios comentados. Os outros capítulos apresentam os casos iniciais e a estrutura que será desenvolvida no manuscrito.
 
 - [Sumário dos 14 capítulos](sumario.qmd)
 - [Índice remissivo para consultar conceitos](indice-remissivo.qmd)

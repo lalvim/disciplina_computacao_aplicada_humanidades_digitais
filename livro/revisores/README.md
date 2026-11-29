@@ -1,0 +1,33 @@
+# Banca de revisão do livro
+
+Os perfis orientam a revisão de um livro didático de pós-graduação. Cada perfil formula um parecer a partir de evidências no capítulo, nos notebooks e nas fontes. Quem redige e revisa o próprio capítulo registra a rodada como revisão editorial interna. A leitura externa, quando realizada, recebe registro separado.
+
+| Perfil | Decisão central |
+|---|---|
+| [Arquitetura editorial](01-arquitetura-editorial.md) | O capítulo cumpre a ementa e prepara o próximo? |
+| [Rigor metodológico](02-rigor-metodologico.md) | A operação e a evidência sustentam a afirmação? |
+| [Humanidades Digitais e ética](03-humanidades-fontes-etica.md) | Quem produziu os registros e o que a representação conserva ou apaga? |
+| [Didática e leitura autônoma](04-didatica-leitura-autonoma.md) | O estudante consegue reconstruir, testar e transferir o raciocínio? |
+| [Reprodutibilidade computacional](05-reproducibilidade-computacional.md) | Os dados e o código produzem os resultados interpretados? |
+| [Edição acadêmica e referências](06-edicao-academica-e-referencias.md) | As fontes sustentam as afirmações e podem ser localizadas? |
+| [Edição digital e acessibilidade](07-edicao-digital-e-acessibilidade.md) | A edição pode ser navegada e compreendida em seus formatos de leitura? |
+
+## Condução da rodada
+
+1. Registre a versão em revisão e reúna capítulo, ementa, notebooks, fontes e edição renderizada. Use as [diretrizes editoriais](../diretrizes-editoriais.md) e as [diretrizes de formatação](../diretrizes-formatacao.md).
+2. Aplique os perfis antes de consolidar. Em uma banca com várias pessoas, recolha a leitura de cada pessoa antes de circular os demais pareceres.
+3. Registre para cada achado o local, a evidência, a consequência, a correção e a verificação. A consolidação identifica divergências que precisam de decisão editorial.
+4. Revise o capítulo e verifique os resultados e remissões que a mudança afeta. Registre pendências de teste manual junto às condições de publicação.
+
+## Gravidade e decisão
+
+- **Bloqueante.** Erro que invalida o argumento central, risco ético grave ou ausência da evidência essencial. A publicação depende da correção.
+- **Alta.** Falha que compromete uma aprendizagem central, um resultado ou uma decisão metodológica. Exige correção e nova verificação.
+- **Média.** Problema localizado de clareza, sustentação ou transferência. Corrija antes de fechar a versão ou justifique a pendência.
+- **Baixa.** Refinamento editorial sem efeito substantivo. Registre conforme a prioridade.
+
+A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto com pendências** ou **aprovado para fechamento**. Um capítulo aprovado para leitura-piloto já pode ser lido para colher devolutivas. O fechamento exige resolver os achados altos e bloqueantes e concluir os testes manuais previstos para a edição.
+
+## Rodadas registradas
+
+- [Capítulo 1 · Primeira rodada](pareceres/capitulo-01-rodada-01.md)

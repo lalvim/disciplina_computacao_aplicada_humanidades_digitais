@@ -1,0 +1,12 @@
+# Modelo de parecer de capítulo
+
+Registre capítulo, versão examinada, tipo de revisão, perfil aplicado e materiais consultados. Descreva o que o capítulo ensina e qual passagem sustenta o melhor argumento didático.
+
+| ID | Perfil e seção | Evidência observada | Consequência e gravidade | Correção proposta | Verificação e estado |
+|---|---|---|---|---|---|
+
+Em cada achado, dê uma localização que outra pessoa consiga reencontrar. Em dados ou código, registre a entrada e o resultado. Em referência bibliográfica, identifique a passagem consultada. Em acessibilidade, indique o formato e o modo de navegação usado.
+
+## Decisão
+
+Registre a decisão editorial, as divergências entre perfis, os achados ainda abertos e as verificações necessárias para fechar a versão. Diferencie alteração aplicada de alteração conferida na edição renderizada.

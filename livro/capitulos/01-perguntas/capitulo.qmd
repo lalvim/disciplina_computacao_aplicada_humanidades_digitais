@@ -120,7 +120,22 @@ Na @fig-u01-conjuntos, compare os dois primeiros painéis. Os pontos aparecem na
 
 ![População, amostra e corpus no desenho de pesquisa.](imagens/03_populacao_amostra_corpus.svg){#fig-u01-conjuntos fig-alt="O painel da população mostra todas as unidades como pontos num círculo. O da amostra destaca alguns dos mesmos pontos, selecionados por um procedimento. O do corpus mostra documentos reunidos para uma análise. O alcance das conclusões depende de como os documentos foram selecionados."}
 
-No nosso exemplo, a pergunta se dirige aos editoriais e às cartas dos periódicos selecionados entre 1890 e 1895. O catálogo fictício ajuda a ensaiar o recorte, mas cada linha é uma ficha. Se a pesquisa fosse feita com jornais históricos, o corpus para examinar os argumentos seria formado pelos textos reunidos e lidos. O primeiro passo para planejar essa coleta é aplicar o mesmo intervalo de anos aos dois gêneros.
+No nosso exemplo, a pergunta se dirige aos editoriais e às cartas dos periódicos selecionados entre 1890 e 1895. Para planejar a coleta, vamos começar pelas fichas de uma coleção fictícia. Se a pesquisa fosse feita com jornais históricos, examinar os argumentos exigiria reunir e ler os textos.
+
+### A coleção didática de periódicos {#colecao-didatica-de-periodicos}
+
+A equipe da disciplina preparou 12 fichas simuladas para praticar o recorte de uma coleção e a leitura dos metadados. Elas cobrem datas descontínuas entre 1890 e 1905 e distribuem os registros por três títulos fictícios, *Jornal Aurora*, *Gazeta Popular* e *Correio do Vale*. A unidade é o documento jornalístico. Cada linha identifica um editorial, uma carta ou uma notícia. Os campos registram o identificador, o ano, o periódico, o gênero, a localidade ampla (*Capital* ou *Interior*), um tema dominante atribuído manualmente e a extensão simulada em palavras.
+
+Na @tbl-fichas-periodicos, compare D001 com D002. O campo de tema dominante classifica o editorial D001 como *progresso* e a carta D002 como *trabalho*. O rótulo resume uma atribuição por documento. A ficha de D001 nos permite encontrá-lo na contagem de editoriais cujo tema dominante é progresso. Para verificar se ele também trata de educação, precisaríamos ler o texto.
+
+| ID | Ano | Periódico | Gênero | Local | Tema dominante | Palavras |
+|---|---:|---|---|---|---|---:|
+| D001 | 1890 | Jornal Aurora | Editorial | Capital | Progresso | 860 |
+| D002 | 1891 | Jornal Aurora | Carta | Interior | Trabalho | 420 |
+
+: Duas fichas da coleção didática fictícia de periódicos. {#tbl-fichas-periodicos}
+
+O arquivo `documentos_exemplo.csv` reúne as 12 fichas. O `metadados_exemplo.json` documenta o significado dos campos, os limites temporais e as lacunas da coleção. O `texto_exemplo.txt` tem um fragmento fictício criado separadamente, que começa com “Nesta edição fictícia, o periódico debate a abertura de uma escola noturna”. Ele serve para praticar a leitura de texto corrido e fica separado das fichas D001 a D012. A coleção permite comparar os campos descritos no catálogo. Uma conclusão sobre os argumentos ou a circulação de jornais históricos exigiria outras fontes.
 
 ### Fixar o período antes de comparar gêneros
 
@@ -134,9 +149,12 @@ Vamos aplicar esse recorte ao catálogo do laboratório. Ele tem doze registros 
 
 : Contagem por gênero e tema dominante entre 1890 e 1895 no catálogo fictício. {#tbl-generos-perguntas}
 
-Carregue o [catálogo fictício da Unidade 1](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/dados/documentos_exemplo.csv) em `documentos`. Filtre o ano e cruze gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero.
+Para reproduzir a @tbl-generos-perguntas, o código carrega o [catálogo fictício da Unidade 1](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/dados/documentos_exemplo.csv), filtra o ano e cruza gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero. Se quiser executar o exemplo, use a pasta da Unidade 1 como diretório de trabalho.
 
 ~~~python
+import pandas as pd
+
+documentos = pd.read_csv("dados/documentos_exemplo.csv")
 janela = documentos.loc[documentos["ano"].between(1890, 1895)]
 contagem_por_genero = pd.crosstab(janela["genero"], janela["tema"])
 ~~~
@@ -173,7 +191,7 @@ Se transcrevermos apenas a coluna da esquerda, ainda poderemos ler o que ela diz
 
 ### Tema dominante e múltiplos temas {#temas-e-unidade-de-contagem}
 
-A transcrição de uma coluna preserva parte da página de *A Estação*. Ao registrar um único tema na ficha de um documento, fazemos uma escolha semelhante. Para ver o que muda na contagem, o laboratório usa três documentos fictícios de um conjunto independente do catálogo anterior. Para cada documento, a @tbl-temas-perguntas registra tanto o tema dominante quanto a lista de temas atribuídos. Os identificadores servem apenas a esse exercício.
+A transcrição de uma coluna preserva parte da página de *A Estação*. Ao registrar um único tema na ficha de um documento, fazemos uma escolha semelhante. Para ver o que muda na contagem, vamos usar um conjunto didático independente, com três documentos fictícios criados para comparar duas formas de anotação. Cada linha da @tbl-temas-perguntas representa um documento e reúne o tema dominante atribuído e a lista completa de temas atribuídos. Os códigos D001 a D003 foram reutilizados apenas neste exercício e identificam outros registros. Podemos acompanhar como as regras mudam a contagem de temas. Para saber por que cada rótulo foi atribuído a um texto, precisaríamos dos trechos e da regra de anotação.
 
 | Documento | Tema dominante | Temas atribuídos |
 |---|---|---|
@@ -189,16 +207,28 @@ A @tbl-temas-perguntas registra os temas de cada documento. Na @fig-u01-temas, c
 
 Duas novas setas levam o total de três a cinco atribuições. À esquerda, trabalho é o tema dominante de um documento. À direita, aparece em D002 e D003. Se a pergunta é “em quantos documentos foi atribuído o tema trabalho?”, contamos **dois de três documentos**. Se a pergunta é “que parte das atribuições é de trabalho?”, contamos **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
 
-No laboratório, podemos transformar cada seta do painel direito da @fig-u01-temas em uma linha. O código parte da tabela preparada no notebook, expande a lista de temas e conserva uma linha para cada par documento–tema preenchido e distinto. Assim podemos refazer a contagem das cinco atribuições.
+Podemos transformar cada seta do painel direito da @fig-u01-temas em uma linha. O código usa as listas da @tbl-temas-perguntas e conserva uma linha para cada par documento–tema preenchido e distinto. Assim podemos refazer a contagem das cinco atribuições.
 
 ~~~python
+import pandas as pd
+
+documentos_temas = pd.DataFrame(
+    {
+        "id": ["D001", "D002", "D003"],
+        "temas_atribuidos": [
+            ["educação", "progresso"],
+            ["trabalho"],
+            ["educação", "trabalho"],
+        ],
+    }
+)
 relacoes = documentos_temas.explode("temas_atribuidos")
 pares = relacoes.dropna(subset=["id", "temas_atribuidos"])
 pares = pares.drop_duplicates(subset=["id", "temas_atribuidos"])
 contagem = pares["temas_atribuidos"].value_counts()
 ~~~
 
-O primeiro comando mantém o identificador e separa os itens da lista em linhas. A contagem usa os pares distintos, de modo que uma repetição acidental na lista não infle o número de documentos associados a um tema. A filtragem vale para a tabela de atribuições. Para calcular proporções por documento, volte à tabela original e registre quais textos foram efetivamente avaliados. Uma lista ausente pode indicar que a anotação ainda não foi feita.
+O comando `explode` mantém o identificador e separa os itens da lista em linhas. A contagem usa os pares distintos, de modo que uma repetição acidental na lista não infle o número de documentos associados a um tema. A filtragem vale para a tabela de atribuições. Para calcular proporções por documento, volte à tabela original e registre quais textos foram efetivamente avaliados. Uma lista ausente pode indicar que a anotação ainda não foi feita.
 
 ## Da saída a uma afirmação sustentada {#evidencia-computacional}
 
@@ -232,7 +262,7 @@ No notebook de dados, procure **Critérios de inclusão e exclusão**. O laborat
 
 ### Inspeção dos arquivos e ficha do corpus {#ficha-do-corpus}
 
-Depois de fixar a janela de comparação, registre na ficha quais informações dizem respeito ao catálogo inteiro e quais foram calculadas para o recorte. O código lê os metadados da coleção, abre um trecho independente e calcula o resumo do intervalo de 1890 a 1895. Execute-o com o notebook aberto na pasta da Unidade 1, onde estão os arquivos em `dados/`.
+Depois de fixar a janela de comparação, registre na ficha quais informações dizem respeito ao catálogo inteiro e quais foram calculadas para o recorte. O código usa os três arquivos da [coleção didática](#colecao-didatica-de-periodicos) e calcula o resumo do intervalo de 1890 a 1895. Para experimentar outro recorte, execute o código na pasta da Unidade 1, onde estão os arquivos em `dados/`.
 
 ~~~python
 import json

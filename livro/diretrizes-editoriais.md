@@ -6,11 +6,24 @@ O livro deve permitir que um estudante de pós-graduação em Humanidades recons
 
 Cada capítulo corresponde a uma unidade do [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas). O livro deve cobrir integralmente **todos os itens do conteúdo programático de `notes/contexto_disciplina.md` e todos os conteúdos didáticos dos notebooks das unidades**. Isso inclui assuntos que aparecem apenas nos notebooks, como conceitos, distinções, procedimentos, exemplos, interpretações de saídas, limitações e aprendizagens trabalhadas nas atividades.
 
+**O livro deve ser autônomo em conteúdo.** Quem lê apenas o capítulo deve poder entender os conceitos, conhecer as fontes e os dados usados, acompanhar as decisões metodológicas e interpretar os resultados apresentados. Os notebooks complementam a leitura com a parte experimental: executar o código, reproduzir resultados, alterar condições e explorar novos casos. Apresente no livro a informação necessária para entender o experimento e o que ele demonstra.
+
 Um assunto está coberto quando o livro o ensina com a profundidade necessária para que o leitor o compreenda e saiba aplicá-lo ou interpretá-lo. Menções, listas de tópicos e links para notebooks contam como remissões. O capítulo pode integrar exemplos, reorganizar a exposição e remeter a uma seção de outro capítulo que desenvolva o assunto. A matriz deve indicar onde esse ensino ocorre.
 
 O plano da unidade determina a pergunta, os conceitos e o produto cumulativo. Ao transpor um experimento, reconstrua o argumento em prosa e confira a versão da fonte, a unidade de análise, os parâmetros e os números da saída. Use o notebook como complemento executável. Para atividades de laboratório e de oficina, apresente no livro o raciocínio que o leitor deverá aplicar e a interpretação esperada.
 
 Um capítulo desenvolvido deve expandir o que o notebook concentra. Explique a construção da medida, mostre de onde vem a evidência, compare métodos plausíveis e desenvolva pelo menos um caso em que a decisão inicial produziria uma leitura inadequada. A extensão acompanha a complexidade do argumento. Use exemplos trabalhados e transições que explicitem dependências em vez de preencher um número de páginas.
+
+### Apresentação de cada corpus ou conjunto de dados
+
+Antes do primeiro filtro, cálculo ou interpretação, apresente no próprio capítulo **todo corpus, catálogo ou conjunto de dados novo**, inclusive os fictícios e os recortes que mudam a unidade ou o alcance da análise. Coloque a apresentação junto ao primeiro exemplo que usa os dados. Se o capítulo retomar um conjunto já apresentado, indique onde ele foi descrito e explique o que mudou neste uso.
+
+- Diga para que os dados foram reunidos, de onde vieram, quem os produziu ou mantém e se são reais, fictícios, anonimizados ou simulados. Quando houver fontes externas, identifique o acervo ou repositório, a versão consultada e os créditos e condições de acesso e reuso pertinentes.
+- Informe a unidade de análise e o que cada linha, documento ou observação representa. Descreva tamanho, composição, recorte e critérios de inclusão quando aplicáveis. Distinga a fonte, o catálogo, os arquivos consultáveis e o corpus efetivamente analisado.
+- Apresente os campos, categorias ou anotações necessários para acompanhar a análise. Mostre um registro, trecho ou pequena tabela e explique como o leitor deve interpretá-lo. Deixe claro quais valores vieram da fonte, quais foram atribuídos pela pesquisa e o que uma ausência significa.
+- Explicite o que o conjunto permite observar e o principal limite da evidência. Identifique os arquivos e as instruções de uso quando fizer sentido encaminhar o leitor ao experimento.
+
+Na revisão, leia o primeiro exemplo com o notebook fechado. Confira se é possível identificar o conjunto usado, entender o que entra na análise e explicar o resultado a partir da apresentação no livro.
 
 ## Arquitetura de um capítulo
 

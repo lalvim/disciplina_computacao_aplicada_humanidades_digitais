@@ -22,13 +22,28 @@ Podemos fazer essa troca de perspectiva com as fichas do museu. Na @fig-u02-pape
 
 ![Dois papéis do mesmo catálogo institucional, conforme a pergunta de pesquisa.](imagens/01_papel_das_fontes.svg){#fig-u02-papel fig-alt="O mesmo catálogo, no centro, leva a duas perguntas. À esquerda, para saber o que dizem as cartas, o catálogo ajuda a localizá-las e fornece dados derivados. À direita, para saber como a instituição classificou o acervo, o catálogo é fonte primária sobre a prática institucional."}
 
-Veja o que isso muda na leitura de uma ficha. No catálogo fictício, B002 aparece como uma carta sob a guarda do Museu Comunitário, consultável mediante autorização. Se queremos ler a carta, a ficha nos diz onde começar a procurar e que condição precisamos cumprir. Se queremos estudar como as condições de acesso foram registradas, a expressão “mediante autorização” passa a ser parte da evidência que lemos na própria ficha.
-
 Esse cuidado com a finalidade do registro vale também para outras fontes. Um cadastro governamental pode reunir apenas instituições que atenderam a uma regra de registro. Uma planilha administrativa pode contar atendimentos, e a pesquisa precisar contar pessoas. Um acervo documental pode conservar materiais de um órgão melhor do que os de outro. Antes de combinar essas fontes, confira quem produziu cada registro, para qual finalidade, em qual período e com qual unidade.
 
-Neste capítulo, o [catálogo fictício da Unidade 2](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/dados/catalogo_fontes.csv) inclui atas, requerimentos, cartas, fotografias, jornais e diários. Cada linha identifica um item documental. Podemos usar a ficha para planejar a coleta antes de consultar o documento, como fizemos com B002. Para passar das fichas ao corpus, precisamos distinguir os documentos que a pergunta abrange daqueles que conseguimos consultar.
+### O catálogo didático de fontes {#catalogo-didatico-de-fontes}
 
-Na @fig-u02-populacao, comece pelo contorno maior. A **população de interesse** reúne os casos sobre os quais queremos argumentar. Dentro dele está a **população acessível**, com os casos que conseguimos localizar e consultar nas condições do projeto. O **corpus** reúne os documentos efetivamente selecionados para a análise. Veja a lista à direita. Produção, preservação, catalogação, localização, digitalização e acesso condicionam o que podemos encontrar e examinar. A seleção aplica os critérios da pesquisa ao material consultável.
+Vamos usar o catálogo para acompanhar o que muda quando aplicamos critérios de seleção a um levantamento de fontes. A equipe docente simulou **16 fichas**, datadas de 1890 a 1904, sob a guarda de quatro instituições fictícias. Cada linha representa um item documental, como uma ata, um requerimento, uma carta, uma fotografia, um jornal ou um diário. As fichas descrevem o item e as condições de acesso. O exercício parte desses registros para planejar a consulta aos documentos.
+
+O catálogo combina identificador, custodiante, tipo documental, ano e localidade com três campos decisivos para a consulta. `localizado` informa se o item foi encontrado no levantamento. `digitalizado` informa se há uma representação digital. `condicao_acesso` registra a condição atribuída à consulta. A equipe também forneceu uma categoria didática para o grupo mais diretamente registrado e uma avaliação aproximada da completude dos metadados.
+
+Na @tbl-fichas-fontes, compare B002 com os outros casos. A carta está sob a guarda do Museu Comunitário, foi localizada e está digitalizada. A indicação “mediante autorização” diz o que precisamos fazer para consultá-la. Se queremos estudar como as condições de acesso foram registradas, essa mesma expressão passa a ser evidência na própria ficha.
+
+| ID | Item e ano | Localizado | Digitalizado | Condição de acesso |
+|---|---|---|---|---|
+| A001 | Ata, 1890 | Sim | Sim | Público |
+| B002 | Carta, 1893 | Sim | Sim | Mediante autorização |
+| C005 | Jornal, 1904 | Sim | Não | Público |
+| D001 | Diário, 1891 | Não | Não | Sem autorização |
+
+: Quatro fichas do catálogo fictício de fontes. Cada linha corresponde a um item. {#tbl-fichas-fontes}
+
+O [arquivo `catalogo_fontes.csv`](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/dados/catalogo_fontes.csv) reúne as fichas. O `dicionario_dados.csv` explica os campos, e o `proveniencia_catalogo.json` registra a origem simulada e as transformações, entre elas a normalização didática dos nomes das instituições. O catálogo permite observar a diferença entre um item conhecido, um candidato e um item previsto para consulta. As lacunas e condições de acesso foram simuladas para esse fim. Uma conclusão histórica exigiria consultar as fontes correspondentes.
+
+Para passar das fichas ao corpus, precisamos distinguir os documentos que a pergunta abrange daqueles que conseguimos consultar. Na @fig-u02-populacao, comece pelo contorno maior. A **população de interesse** reúne os casos sobre os quais queremos argumentar. Dentro dele está a **população acessível**, com os casos que conseguimos localizar e consultar nas condições do projeto. O **corpus** reúne os documentos efetivamente selecionados para a análise. Veja a lista à direita. Produção, preservação, catalogação, localização, digitalização e acesso condicionam o que podemos encontrar e examinar. A seleção aplica os critérios da pesquisa ao material consultável.
 
 ![Relação entre população de interesse, população acessível e corpus.](imagens/01_populacao_acessivel_corpus.svg){#fig-u02-populacao fig-alt="Três contornos aninhados. O maior reúne os casos aos quais a pergunta se dirige. O intermediário guarda os casos localizáveis e consultáveis. O menor representa o corpus delimitado por critérios explícitos. À direita aparecem produção, preservação, catalogação, localização, digitalização, acesso e seleção."}
 
@@ -51,7 +66,7 @@ Vamos traduzir essa distinção em filtros. O primeiro delimita o período, de *
 
 B001 e B002 são cartas localizadas e digitalizadas. Elas integram a lista de candidatos, mas, sem decisão registrada, continuam pendentes. B003, uma fotografia, precisa também de uma cópia digital para entrar nessa etapa. A003 tem ao menos duas barreiras, pois ainda não foi digitalizado e seu acesso está marcado como restrito. Atribua um campo a cada critério. Se uma barreira for resolvida, as demais continuam visíveis.
 
-O código abaixo reproduz a seleção do laboratório e separa os itens públicos e os condicionados. Execute os exemplos deste capítulo na pasta da Unidade 2, que contém `dados/`.
+O código abaixo aplica os critérios da @tbl-etapas-fontes ao [catálogo didático](#catalogo-didatico-de-fontes) e separa os itens públicos e os condicionados. Para testar outro recorte ou outra condição de acesso, execute o exemplo na pasta da Unidade 2, que contém `dados/`.
 
 ~~~python
 import pandas as pd

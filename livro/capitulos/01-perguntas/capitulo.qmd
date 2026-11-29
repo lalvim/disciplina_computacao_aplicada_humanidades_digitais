@@ -1,0 +1,34 @@
+# Da pergunta humanística ao problema computacional
+
+Como transformar uma questão das Humanidades em um problema computacional?
+
+Uma pesquisadora quer saber como a imprensa associa educação e trabalho. Contar menções ajuda a descrever o vocabulário. Comparar gêneros exige uma regra de recorte e uma unidade comum. Investigar por que a associação ganhou espaço exige hipóteses rivais, fontes sobre o contexto e uma estratégia de evidência.
+
+## Exemplo de partida {#pergunta-operacionalizacao}
+
+Considere dois indicadores possíveis: educação e trabalho no mesmo artigo, ou uma frase que liga explicitamente as duas ideias. O primeiro é mais simples de obter e admite encontros casuais. O segundo é mais próximo da pergunta sobre argumentação, mas depende de interpretação. Antes de decidir, procure um texto em que a primeira regra marque associação e a segunda não.
+
+## Desenvolvimento previsto
+
+- Finalidades e estruturas da pergunta
+- Conceitos e indicadores
+- Unidade de análise, população e corpus
+- Categorias, metadados e formatos
+- Evidência, interpretação e limites da automação
+
+## Aplicação ao projeto
+
+Formule uma pergunta de pesquisa com corpus, unidade de análise e indicador justificável.
+
+## Laboratórios da unidade
+
+- [Perguntas e problemas computacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/01_perguntas_e_problemas_computacionais.ipynb)
+- [Representação e operacionalização](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/02_representacao_e_operacionalizacao.ipynb)
+- [Dados, corpus e evidências](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/03_dados_corpus_e_evidencias.ipynb)
+- [Oficina — formulação inicial do projeto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/04_oficina_projeto_de_pesquisa.ipynb)
+
+## Continuidade
+
+Uma vez formulada a pergunta, o capítulo seguinte investiga quais registros entram na base e quais ausências afetam a comparação.
+
+[Continuar em Fontes, seleção e governança dos dados](../02-fontes/capitulo.qmd)

@@ -1,0 +1,35 @@
+# Agrupamentos e modelagem de tópicos
+
+Como descobrir grupos e temas sem categorias prévias?
+
+Uma tipologia de instituições pode mudar quando o orçamento entra na distância em sua escala original ou em uma escala padronizada. O agrupamento responde à proximidade construída pelas variáveis escolhidas.
+
+## Exemplo de partida {#agrupamentos-topicos}
+
+Perfis claramente separados podem reaparecer em quase todas as subamostras. Com grupos sobrepostos, a partição pode oscilar e os casos fronteiriços exigem leitura. Em textos, um tópico probabilístico admite misturas, enquanto um agrupamento comum atribui um rótulo ao documento.
+
+## Desenvolvimento previsto
+
+- Escala, distância e K-means
+- Hierarquia, perfis e estabilidade
+- Agrupamento de documentos
+- Modelagem de tópicos e composição temporal
+- Leitura de casos típicos e limítrofes
+
+## Aplicação ao projeto
+
+Produza perfis ou temas e teste se resistem a uma escolha alternativa.
+
+## Laboratórios da unidade
+
+- [Padronização, distância e K-means](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/01_padronizacao_distancia_e_kmeans.ipynb)
+- [Agrupamento hierárquico, caracterização e estabilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/02_hierarquia_caracterizacao_e_estabilidade.ipynb)
+- [Agrupamento de documentos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/03_agrupamento_de_documentos.ipynb)
+- [Modelagem de tópicos com LDA](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/04_modelagem_de_topicos_e_tempo.ipynb)
+- [Oficina — perfis, agrupamentos ou temas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/05_oficina_agrupamentos_e_temas.ipynb)
+
+## Continuidade
+
+O próximo capítulo troca o perfil global de um documento pela localização de menções, papéis e acontecimentos em trechos específicos.
+
+[Continuar em Entidades, relações e eventos](../10-extracao/capitulo.qmd)

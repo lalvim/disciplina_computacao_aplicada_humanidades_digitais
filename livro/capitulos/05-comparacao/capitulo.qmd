@@ -1,0 +1,35 @@
+# Comparações, incerteza e similaridade
+
+Como comparar grupos, períodos e documentos?
+
+Comparar a extensão de documentos da Capital e do Interior exige declarar a ordem do contraste e a unidade da medida. Um texto extremo pode deslocar a diferença em palavras de modo substancial. Saber que o contraste diminui quando ele é removido torna a conclusão mais específica.
+
+## Exemplo de partida {#incerteza-similaridade}
+
+Comparar documentos exige definir proximidade. Jaccard usa a presença de termos. O cosseno compara a direção de vetores e pode ponderar as palavras. Uma inversão de ordem entre as medidas pede leitura dos documentos para descobrir qual critério atende melhor à pergunta.
+
+## Desenvolvimento previsto
+
+- Estimativas e tamanho de efeito
+- Bootstrap, hipóteses e permutação
+- Contagens, TF-IDF e representação
+- Similaridade de documentos e distância de edição
+- Interpretação e sensibilidade
+
+## Aplicação ao projeto
+
+Justifique uma comparação quantitativa ou textual, com análise de sensibilidade.
+
+## Laboratórios da unidade
+
+- [Estimativas e tamanhos de efeito](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/01_estimativas_e_tamanhos_de_efeito.ipynb)
+- [Variabilidade, intervalos e testes de hipótese](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/02_incerteza_e_testes_de_hipotese.ipynb)
+- [Representação vetorial de textos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/03_representacao_vetorial_de_textos.ipynb)
+- [Similaridade entre documentos e versões](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/04_similaridade_documentos_e_versoes.ipynb)
+- [Oficina — análise comparativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/05_oficina_analise_comparativa.ipynb)
+
+## Continuidade
+
+A etapa seguinte passa de contrastes entre grupos à investigação de relações entre variáveis e entidades.
+
+[Continuar em Associação, coocorrência e redes](../06-associacao/capitulo.qmd)

@@ -1,0 +1,35 @@
+# Fontes, seleção e governança dos dados
+
+Como construir uma base adequada à pergunta?
+
+Uma ata digitalizada pode entrar imediatamente num levantamento, enquanto cartas de outra instituição exigem autorização. A coleção que aparece numa planilha reflete tanto a história do acervo quanto a política atual de acesso.
+
+## Exemplo de partida {#cobertura-selecao}
+
+Se a maioria das cartas do catálogo não puder ser consultada, uma concentração de atas no corpus pode decorrer da seleção. Compare o catálogo, os itens elegíveis e os itens efetivamente acessíveis. Preserve os motivos de exclusão para que o leitor possa distinguir ausência no corpus, ausência no catálogo e silêncio da fonte.
+
+## Desenvolvimento previsto
+
+- População e critérios de inclusão
+- Fontes, cobertura e vieses
+- Metadados, identificadores e proveniência
+- Governança, FAIR, CARE e documentação
+- Protocolo de base
+
+## Aplicação ao projeto
+
+Documente fontes, seleção, cobertura, proveniência e condições de uso em um protocolo de base.
+
+## Laboratórios da unidade
+
+- [Fontes, população e seleção](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/01_fontes_populacao_e_selecao.ipynb)
+- [Cobertura, vieses e silêncios](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/02_cobertura_vieses_e_silencios.ipynb)
+- [Metadados, identificadores e proveniência](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/03_metadados_identificadores_e_proveniencia.ipynb)
+- [Governança, reuso e documentação de bases](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/04_governanca_reuso_e_documentacao_de_bases.ipynb)
+- [Oficina — Protocolo da base](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/05_oficina_protocolo_da_base.ipynb)
+
+## Continuidade
+
+A seleção deixa claro quais arquivos precisam ser abertos. O próximo capítulo examina como convertê-los em dados processáveis.
+
+[Continuar em Da fonte à base processável](../03-transformacao/capitulo.qmd)

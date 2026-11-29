@@ -1,0 +1,35 @@
+# Modelos de linguagem, recuperação e avaliação
+
+Como utilizar modelos de linguagem de maneira responsável?
+
+Um relatório contém o número de matrículas. Outro informa presenças regulares. Uma resposta a uma pergunta que cobre ambos os indicadores precisa rastrear cada valor ao documento correspondente. Quando o trecho necessário estiver ausente, há uma decisão sobre o que o sistema pode informar.
+
+## Exemplo de partida {#modelos-recuperacao}
+
+Avalie separadamente a busca, a resposta e a citação. Um texto fluente pode inventar um número, e um identificador correto pode acompanhar uma afirmação que a fonte não sustenta. Uma abstenção adequada merece crédito na decisão geral, com um denominador próprio para avaliar as respostas efetivamente dadas.
+
+## Desenvolvimento previsto
+
+- Representações e transformers
+- Tarefas, instruções e desenho experimental
+- Recuperação aumentada e rastreabilidade
+- Rubricas, linha de base e privacidade
+- Decisão de uso e revisão humana
+
+## Aplicação ao projeto
+
+Compare uma tarefa de linguagem com uma referência simples e documente risco e decisão de uso.
+
+## Laboratórios da unidade
+
+- [Representações vetoriais e transformers](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/01_representacoes_e_transformers.ipynb)
+- [Tarefas, prompting e sensibilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/02_tarefas_prompting_e_sensibilidade.ipynb)
+- [Recuperação aumentada por documentos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/03_recuperacao_aumentada_por_documentos.ipynb)
+- [Avaliação, alucinação, privacidade e comparação](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/04_avaliacao_alucinacao_e_privacidade.ipynb)
+- [Oficina — experimento controlado com modelo de linguagem](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/05_oficina_experimento_controlado.ipynb)
+
+## Continuidade
+
+O capítulo seguinte generaliza essas perguntas para a validade, a robustez e a mudança de contexto em diferentes métodos.
+
+[Continuar em Validade, robustez, incerteza e vieses](../13-validade/capitulo.qmd)

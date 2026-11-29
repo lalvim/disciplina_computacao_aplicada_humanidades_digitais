@@ -1,0 +1,35 @@
+# Validade, robustez, incerteza e vieses
+
+Como saber se os resultados são válidos?
+
+Um classificador de cobertura sanitária pode acertar em média e falhar no período mais relevante para a pesquisa. Para interpretar a diferença, pergunte se o rótulo representa o conceito, se a avaliação sustenta a comparação e em que contexto a conclusão pode ser usada.
+
+## Exemplo de partida {#validade-robustez}
+
+Uma estimativa com intervalo trata da variação sob um procedimento. Uma análise de sensibilidade investiga escolhas, como representação ou recorte. Abrir os erros por período ajuda a formular hipóteses sobre vocabulário e cobertura, mas identificar o mecanismo requer evidência adicional.
+
+## Desenvolvimento previsto
+
+- Validades de construto, interna e externa
+- Métricas e leitura qualitativa
+- Sensibilidade, robustez e incerteza
+- Vieses e transporte
+- Conclusões inconclusivas e limites
+
+## Aplicação ao projeto
+
+Revise uma conclusão e documente ameaças, evidências e ações de verificação.
+
+## Laboratórios da unidade
+
+- [Validade de construto, interna e externa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/01_validade_de_construto_interna_e_externa.ipynb)
+- [Avaliação quantitativa e qualitativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/02_avaliacao_quantitativa_e_qualitativa.ipynb)
+- [Robustez, incerteza e resultados inconclusivos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/03_robustez_incerteza_e_sensibilidade.ipynb)
+- [Viés de amostra, corpus, algoritmo e contexto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/04_vieses_e_mudanca_de_contexto.ipynb)
+- [Oficina — validade, limitações e ameaças](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/05_oficina_validade_e_limitacoes.ipynb)
+
+## Continuidade
+
+O livro fecha com o desafio de comunicar uma conclusão calibrada e oferecer os elementos que permitem verificá-la.
+
+[Continuar em Reprodutibilidade, comunicação e compartilhamento](../14-comunicacao/capitulo.qmd)

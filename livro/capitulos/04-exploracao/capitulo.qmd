@@ -1,0 +1,34 @@
+# Exploração quantitativa, textual e visual
+
+Como conhecer uma base antes de aplicar modelos?
+
+Uma coleção de 24 documentos contém um texto muito mais longo que os outros. Uma média, uma mediana e um gráfico de distribuição ajudam a perceber aspectos diferentes desse corpus. Ler o documento extremo pode revelar uma diferença de gênero ou um erro de registro.
+
+## Exemplo de partida {#distribuicao-exploracao}
+
+Quando as faixas de um histograma têm larguras diferentes, a área corresponde à contagem e a altura à densidade. Para o vocabulário, também é necessário declarar a base da comparação: dividir pelo total de tokens e dividir pelos tokens de conteúdo respondem a perguntas distintas.
+
+## Desenvolvimento previsto
+
+- Variáveis, frequências e denominadores
+- Centro, dispersão e distribuição
+- Tokenização, concordâncias e diversidade
+- Visualização e inspeção de casos
+- Relatório e hipóteses exploratórias
+
+## Aplicação ao projeto
+
+Produza um relatório exploratório que relacione resumos, figuras e casos.
+
+## Laboratórios da unidade
+
+- [Exploração quantitativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/01_exploracao_quantitativa.ipynb)
+- [Exploração textual](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/02_exploracao_textual.ipynb)
+- [Visualização exploratória](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/03_visualizacao_exploratoria.ipynb)
+- [Oficina — Relatório exploratório](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/04_oficina_relatorio_exploratorio.ipynb)
+
+## Continuidade
+
+A exploração sugere contrastes. O capítulo seguinte pergunta como estimar sua magnitude e como ler a incerteza.
+
+[Continuar em Comparações, incerteza e similaridade](../05-comparacao/capitulo.qmd)

@@ -1,0 +1,53 @@
+lang: pt-BR
+
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Computação aplicada a problemas em Humanidades Digitais"
+  subtitle: "Da pergunta de pesquisa à comunicação da evidência"
+  search: true
+  chapters:
+    - index.qmd
+    - sumario.qmd
+    - part: "Da pergunta à base"
+      chapters:
+        - capitulos/01-perguntas/capitulo.qmd
+        - capitulos/02-fontes/capitulo.qmd
+        - capitulos/03-transformacao/capitulo.qmd
+    - part: "Exploração e comparação"
+      chapters:
+        - capitulos/04-exploracao/capitulo.qmd
+        - capitulos/05-comparacao/capitulo.qmd
+        - capitulos/06-associacao/capitulo.qmd
+    - part: "Modelagem e descoberta de padrões"
+      chapters:
+        - capitulos/07-regressao/capitulo.qmd
+        - capitulos/08-classificacao/capitulo.qmd
+        - capitulos/09-agrupamentos/capitulo.qmd
+    - part: "Documentos, tempo, espaço e linguagem"
+      chapters:
+        - capitulos/10-extracao/capitulo.qmd
+        - capitulos/11-tempo-espaco/capitulo.qmd
+        - capitulos/12-modelos-linguagem/capitulo.qmd
+    - part: "Validade e comunicação"
+      chapters:
+        - capitulos/13-validade/capitulo.qmd
+        - capitulos/14-comunicacao/capitulo.qmd
+    - referencias.qmd
+    - indice-remissivo.qmd
+
+execute:
+  enabled: false
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+  pdf:
+    documentclass: scrbook
+    toc: true
+    number-sections: true

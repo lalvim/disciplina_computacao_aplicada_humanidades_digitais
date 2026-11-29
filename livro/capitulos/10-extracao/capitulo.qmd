@@ -1,0 +1,35 @@
+# Entidades, relações e eventos
+
+Como transformar textos em informações estruturadas?
+
+Em um periódico fictício, Santa Rita pode designar tanto uma localidade quanto uma embarcação. Um dicionário ajuda a localizar a forma, mas o entorno da ocorrência orienta a decisão sobre identidade.
+
+## Exemplo de partida {#extracao-vinculacao}
+
+Mesmo com o referente certo, extrair um evento exige atribuir papéis e situar a alegação. Uma negação pode conter as mesmas palavras que a regra busca. Guarde trecho, proveniência e estatuto da alegação antes de agregar eventos numa rede.
+
+## Desenvolvimento previsto
+
+- Reconhecimento de entidades
+- Normalização, vinculação e desambiguação
+- Relações, eventos e papéis
+- Validação e propagação de erros
+- Tabela de evidências rastreáveis
+
+## Aplicação ao projeto
+
+Entregue uma tabela derivada que permita voltar de cada registro ao documento.
+
+## Laboratórios da unidade
+
+- [Reconhecimento de entidades nomeadas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/01_reconhecimento_de_entidades.ipynb)
+- [Desambiguação e vinculação de entidades](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/02_desambiguacao_e_vinculacao.ipynb)
+- [Relações, eventos e tabelas derivadas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/03_relacoes_eventos_e_tabelas.ipynb)
+- [Avaliação, validação humana e rede derivada](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/04_avaliacao_validacao_e_rede.ipynb)
+- [Oficina — base estruturada derivada de textos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/05_oficina_base_derivada_de_textos.ipynb)
+
+## Continuidade
+
+Datas e lugares extraídos podem formar séries e mapas quando sua origem, granularidade e cobertura estão documentadas.
+
+[Continuar em Séries temporais e distribuição espacial](../11-tempo-espaco/capitulo.qmd)

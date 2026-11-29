@@ -1,0 +1,37 @@
+# Sumário {.unnumbered}
+
+O percurso segue as 14 unidades da disciplina. Cada capítulo inclui links para os laboratórios associados.
+
+## Da pergunta à base
+
+- Capítulo 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)
+- Capítulo 2. [Fontes, seleção e governança dos dados](capitulos/02-fontes/capitulo.qmd)
+- Capítulo 3. [Da fonte à base processável](capitulos/03-transformacao/capitulo.qmd)
+
+## Exploração e comparação
+
+- Capítulo 4. [Exploração quantitativa, textual e visual](capitulos/04-exploracao/capitulo.qmd)
+- Capítulo 5. [Comparações, incerteza e similaridade](capitulos/05-comparacao/capitulo.qmd)
+- Capítulo 6. [Associação, coocorrência e redes](capitulos/06-associacao/capitulo.qmd)
+
+## Modelagem e descoberta de padrões
+
+- Capítulo 7. [Regressão linear e logística](capitulos/07-regressao/capitulo.qmd)
+- Capítulo 8. [Classificação supervisionada e análise dos erros](capitulos/08-classificacao/capitulo.qmd)
+- Capítulo 9. [Agrupamentos e modelagem de tópicos](capitulos/09-agrupamentos/capitulo.qmd)
+
+## Documentos, tempo, espaço e linguagem
+
+- Capítulo 10. [Entidades, relações e eventos](capitulos/10-extracao/capitulo.qmd)
+- Capítulo 11. [Séries temporais e distribuição espacial](capitulos/11-tempo-espaco/capitulo.qmd)
+- Capítulo 12. [Modelos de linguagem, recuperação e avaliação](capitulos/12-modelos-linguagem/capitulo.qmd)
+
+## Validade e comunicação
+
+- Capítulo 13. [Validade, robustez, incerteza e vieses](capitulos/13-validade/capitulo.qmd)
+- Capítulo 14. [Reprodutibilidade, comunicação e compartilhamento](capitulos/14-comunicacao/capitulo.qmd)
+
+## Consulta
+
+- [Referências e fontes](referencias.qmd)
+- [Índice remissivo](indice-remissivo.qmd)

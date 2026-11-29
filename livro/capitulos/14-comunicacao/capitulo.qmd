@@ -1,0 +1,33 @@
+# Reprodutibilidade, comunicação e compartilhamento
+
+Como documentar e comunicar uma pesquisa computacional?
+
+Uma leitora recebe um relatório e tenta reconstruir uma figura. Precisa encontrar a entrada, a versão da análise, o ambiente e a relação entre a tabela original e o gráfico. Uma assinatura identifica os bytes esperados; testes de conteúdo verificam propriedades necessárias à análise.
+
+## Exemplo de partida {#reproducao-compartilhamento}
+
+A documentação também deve explicar o que se pode compartilhar. Retirar nomes pode deixar combinações raras de idade, lugar e tema. Quando houver restrições, preserve uma forma de inspecionar a estrutura e executar a parte permitida, e documente o caminho para acesso autorizado.
+
+## Desenvolvimento previsto
+
+- Manifesto, documentação e versionamento
+- Ambiente, verificações e identidade dos arquivos
+- Figuras, incerteza e linguagem
+- Direitos, privacidade e acesso
+- Entrega e apresentação do projeto
+
+## Aplicação ao projeto
+
+Entregue o projeto cumulativo com execução documentada, evidência verificável e limites de compartilhamento.
+
+## Laboratórios da unidade
+
+- [Notebooks, documentação e versionamento](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/01_documentacao_e_versionamento.ipynb)
+- [Ambiente, execução e verificações reprodutíveis](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/02_execucao_e_verificacoes.ipynb)
+- [Visualização responsável, incerteza e linguagem](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/03_visualizacao_incerteza_e_linguagem.ipynb)
+- [Proteção de dados, direitos e compartilhamento responsável](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/04_protecao_direitos_e_compartilhamento.ipynb)
+- [Oficina final — projeto reprodutível e apresentação](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/05_oficina_projeto_final.ipynb)
+
+## Continuidade
+
+Na apresentação final, deixe explícitas a contribuição que a evidência sustenta e a condição que delimita seu alcance.

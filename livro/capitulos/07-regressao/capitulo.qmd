@@ -1,0 +1,63 @@
+# Regressão linear e logística
+
+Como interpretar associações quando consideramos outras características?
+
+Qual é a diferença esperada na disponibilidade de equipamentos culturais entre municípios com rendas distintas? Quando a resposta é uma taxa, uma regressão linear pode resumir essa comparação. Quando a pergunta é sobre ter ou não biblioteca, a resposta observada passa a ser binária e o alvo do modelo é uma probabilidade.
+
+## Exemplo de partida {#regressao-logistica}
+
+Na regressão logística, um coeficiente atua sobre o logito, o logaritmo da razão entre a probabilidade do evento e a do não evento. Suponha que, em dois perfis hipotéticos, uma mudança de covariável dobre essa razão. O efeito em pontos percentuais depende da probabilidade de partida. Partindo de 20%, a razão é 0,20 ÷ 0,80 = 0,25. Dobrá-la dá 0,50, que corresponde a cerca de 33,3%. Partindo de 60%, a razão é 1,50. Dobrá-la dá 3,00, que corresponde a 75%. A mesma razão multiplicativa produz aumentos de aproximadamente 13,3 e 15 pontos percentuais.
+
+## Da resposta observada à probabilidade estimada {#probabilidade-estimada}
+
+A unidade de análise é o município, e a variável resposta é a presença de biblioteca. Para os dados de uma pesquisa, precisamos definir presença antes de atribuir 0 ou 1. Uma sala de leitura cadastrada conta? Uma biblioteca fechada para reforma continua disponível? Respostas diferentes mudam as observações que o modelo tenta descrever. Para um estudo sobre acesso, o cadastro da instalação e o funcionamento efetivo podem produzir dois indicadores complementares.
+
+Com $Y=1$ para presença e $Y=0$ para ausência, chamamos de $p$ a probabilidade de $Y=1$ para um perfil municipal. A regressão logística escreve a combinação das variáveis numa escala que pode assumir qualquer valor real e a transforma em probabilidade.
+
+$$
+\log\left(\frac{p}{1-p}\right)
+= \eta
+= \beta_0 + \beta_1 x_1 + \cdots + \beta_k x_k,
+\qquad
+p = \frac{1}{1+e^{-\eta}}.
+$$
+
+À esquerda está o logito. Na combinação linear, $x_j$ é o valor de uma característica e $\beta_j$ é o coeficiente associado a ela. Por exemplo, $x_1$ pode ser a proporção de população urbana, e $x_2$, a escolaridade média. A escala de $x_1$ precisa estar explícita. Se for expressa de 0 a 1, passar de 0,50 para 0,70 equivale a aumentar 20 pontos percentuais, e o contraste no logito será $0{,}20\beta_1$ em um modelo sem interação relevante.
+
+### Interpretar dois perfis
+
+Defina dois perfis iguais em escolaridade, renda, região e demais covariáveis e altere apenas a urbanização. Estime a probabilidade de presença de biblioteca em cada perfil. Se os valores hipotéticos forem 0,30 e 0,45, o contraste é de 15 pontos percentuais. Isso descreve uma diferença prevista sob o modelo. Para tornar a comparação substantiva, informe os valores fixados e confira se os dois perfis são plausíveis na base.
+
+Se os municípios mais urbanizados também pertencem sobretudo a uma região, alguns perfis construídos podem ficar longe do que foi observado. Nessa situação, compare cenários com apoio nos dados ou mostre que o contraste depende de extrapolação. A escolha de controles também depende da pergunta. Fixar escolaridade muda o significado do contraste e não basta para atribuir a diferença a um efeito causal da urbanização.
+
+### Diagnóstico e passagem à classificação {#da-probabilidade-a-classificacao}
+
+No laboratório, a primeira faixa de probabilidade reúne 30 municípios. A média prevista é 0,322 e a proporção observada de presença de biblioteca é 0,367. A diferença é de cerca de 4,5 pontos percentuais na faixa. Essa leitura se refere ao grupo e aos mesmos casos usados no ajuste. Para estudar desempenho em casos novos, reserve dados que ficaram fora do ajuste e das decisões de modelagem.
+
+Uma tarefa institucional pode acrescentar uma decisão, por exemplo encaminhar para verificação municípios com baixa probabilidade estimada de ter biblioteca. Essa decisão exige escolher um limiar e considerar o custo de visitas a casos desnecessários e de deixar localidades sem atendimento. O [capítulo de classificação](../08-classificacao/capitulo.qmd) formaliza essa passagem em um acervo de documentos.
+
+## Desenvolvimento previsto
+
+- Regressão simples e unidade do coeficiente
+- Ajuste múltiplo e categorias de referência
+- Interação, resíduos e sensibilidade
+- Probabilidade, chance e logito
+- Associação condicionada e limites causais
+
+## Aplicação ao projeto
+
+Ajuste um modelo de associação condicionada e interprete um diagnóstico e seus limites.
+
+## Laboratórios da unidade
+
+- [Regressão linear simples](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_regressao_linear_simples.ipynb)
+- [Regressão múltipla, categorias e controle estatístico](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_regressao_multipla_e_categorias.ipynb)
+- [Interações, resíduos e qualidade do ajuste](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/03_interacoes_residuos_e_qualidade.ipynb)
+- [Introdução à regressão logística](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/04_regressao_logistica.ipynb)
+- [Oficina — modelo associativo e interpretação substantiva](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/05_oficina_modelo_associativo.ipynb)
+
+## Continuidade
+
+Uma probabilidade também pode orientar uma decisão. O capítulo seguinte mostra como escolher uma regra de classificação e medir seus erros em casos reservados.
+
+[Continuar em Classificação supervisionada e análise dos erros](../08-classificacao/capitulo.qmd)

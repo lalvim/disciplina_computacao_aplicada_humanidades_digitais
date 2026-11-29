@@ -1,0 +1,34 @@
+# Da fonte à base processável
+
+Como transformar fontes em dados analisáveis?
+
+Uma planilha apresenta o código de um município com zeros à esquerda. A importação que trata o campo como número mantém o tamanho da tabela, mas pode alterar a chave usada para ligar fontes. A cópia bruta permite reconhecer a perda e reconstruir a transformação.
+
+## Exemplo de partida {#dados-e-transformacoes}
+
+Uma data anotada apenas como 1892 merece tratamento distinto de uma data completa ou desconhecida. Conserve o valor de origem, registre a precisão e escolha uma agregação compatível. A mesma lógica orienta OCR, resolução de duplicatas e junções, nas quais uma transformação pode criar mais linhas do que documentos.
+
+## Desenvolvimento previsto
+
+- Formatos, importação e OCR
+- Unidade da linha e estrutura larga e longa
+- Limpeza e ausências
+- Chaves, cardinalidade e junções
+- Entradas, intermediários e produtos reprodutíveis
+
+## Aplicação ao projeto
+
+Entregue uma primeira base processável com trilha de transformações e testes.
+
+## Laboratórios da unidade
+
+- [Formatos, importação e extração](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/01_formatos_importacao_e_extracao.ipynb)
+- [Estrutura tabular, limpeza e qualidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/02_estrutura_limpeza_e_qualidade.ipynb)
+- [Junções, integração e reprodutibilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/03_juncoes_integracao_e_reprodutibilidade.ipynb)
+- [Oficina — Primeira base processável](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/04_oficina_base_processavel.ipynb)
+
+## Continuidade
+
+A base processável permite explorar distribuições e documentos antes de escolher um modelo.
+
+[Continuar em Exploração quantitativa, textual e visual](../04-exploracao/capitulo.qmd)

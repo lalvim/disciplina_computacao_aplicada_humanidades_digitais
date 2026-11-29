@@ -1,0 +1,35 @@
+# Associação, coocorrência e redes
+
+Como investigar relações entre características?
+
+Uma tabela por período mostra quanto varia a frequência de um tema. Uma rede de coocorrência mostra quais entidades dividem documentos. Antes de calcular, defina o denominador da primeira comparação ou a regra que transforma dois nomes em uma aresta.
+
+## Exemplo de partida {#associacao-redes}
+
+Um vínculo que aparece uma única vez some sob um limiar de dois documentos. Manter os mesmos nós ajuda a isolar o efeito da escolha sobre o grau. Para interpretar uma aresta importante, volte às fontes e distinga a presença conjunta de um vínculo histórico de correspondência ou colaboração.
+
+## Desenvolvimento previsto
+
+- Contingência e magnitude de associação
+- Correlação e sensibilidade
+- Matrizes de incidência e coocorrência
+- Grafos, centralidades e comunidades
+- Validação documental das relações
+
+## Aplicação ao projeto
+
+Apresente uma análise associativa ou uma rede com regra de construção auditável.
+
+## Laboratórios da unidade
+
+- [Associação entre variáveis categóricas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/01_associacao_variaveis_categoricas.ipynb)
+- [Correlação, forma e causalidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/02_correlacao_variaveis_numericas.ipynb)
+- [Coocorrência e matrizes relacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/03_coocorrencia_e_matrizes_relacionais.ipynb)
+- [Grafos, centralidades e comunidades](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/04_grafos_centralidade_e_comunidades.ipynb)
+- [Oficina — associação ou grafo no relatório incremental](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/05_oficina_associacao_ou_rede.ipynb)
+
+## Continuidade
+
+No capítulo seguinte, a pergunta de associação inclui outras variáveis e exige tornar explícito o que se mantém fixo.
+
+[Continuar em Regressão linear e logística](../07-regressao/capitulo.qmd)

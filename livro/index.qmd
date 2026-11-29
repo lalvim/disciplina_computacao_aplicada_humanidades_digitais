@@ -1,0 +1,11 @@
+# Apresentação {.unnumbered}
+
+Como passar de uma pergunta sobre documentos, práticas ou instituições a uma evidência que outra pessoa possa examinar? Este livro acompanha as decisões dessa passagem. Começa pela construção da pergunta e do corpus, passa pelas escolhas de representação e análise e termina na avaliação e comunicação dos resultados.
+
+Leia o capítulo para entender o problema, acompanhar um exemplo e ponderar alternativas. Abra os notebooks indicados para reproduzir a análise ou testar uma escolha diferente. O projeto cumulativo liga as duas formas de trabalho. A cada capítulo, registre uma decisão que afete sua própria pesquisa e a evidência que a sustenta.
+
+Esta é uma edição em elaboração. Os capítulos apresentam os casos iniciais e a estrutura conceitual que será desenvolvida no manuscrito.
+
+- [Sumário dos 14 capítulos](sumario.qmd)
+- [Índice remissivo para consultar conceitos](indice-remissivo.qmd)
+- [Referências e fontes para aprofundamento](referencias.qmd)

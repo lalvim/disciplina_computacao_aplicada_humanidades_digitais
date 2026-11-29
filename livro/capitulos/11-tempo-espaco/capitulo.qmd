@@ -1,0 +1,35 @@
+# Séries temporais e distribuição espacial
+
+Como analisar mudanças no tempo e no espaço?
+
+Um aumento no número registrado de eventos pode decorrer do crescimento da população ou da adoção de uma definição mais abrangente. Uma taxa responde à primeira diferença. Para a segunda, é preciso conferir o registro antigo e o novo e identificar os períodos comparáveis.
+
+## Exemplo de partida {#tempo-espaco-taxas}
+
+Na comparação de territórios, calcule a taxa bruta pela soma de ocorrências e populações. Calcule a taxa padronizada a partir das mesmas ocorrências e populações, primeiro por faixa etária e depois com pesos comuns. A diferença entre os resultados mostra quanto a leitura depende da composição.
+
+## Desenvolvimento previsto
+
+- Contagem, taxa e crescimento
+- Tendência, médias móveis e rupturas
+- Mudança textual e composição do corpus
+- Mapas, padronização e instabilidade
+- Escala territorial e falácia ecológica
+
+## Aplicação ao projeto
+
+Produza uma série ou um mapa e teste a influência do recorte, do denominador ou da definição.
+
+## Laboratórios da unidade
+
+- [Datas, taxas de crescimento e séries](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/01_datas_taxas_e_series.ipynb)
+- [Tendência, médias móveis e rupturas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/02_tendencias_medias_moveis_e_rupturas.ipynb)
+- [Temas e palavras ao longo do tempo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/03_temas_e_palavras_no_tempo.ipynb)
+- [Distribuição espacial, taxas e unidades geográficas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/04_distribuicao_espacial_e_taxas.ipynb)
+- [Oficina — transformação temporal ou distribuição espacial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/05_oficina_tempo_ou_espaco.ipynb)
+
+## Continuidade
+
+O capítulo seguinte volta à linguagem e pergunta como conferir quais documentos sustentam uma resposta gerada.
+
+[Continuar em Modelos de linguagem, recuperação e avaliação](../12-modelos-linguagem/capitulo.qmd)

@@ -31,6 +31,28 @@ No Capítulo 1, a expressão “tipo de resposta” prepara a distinção entre 
 >
 > Uma pergunta **descritiva** procura caracterizar o material estudado.
 
+## Voz autoral e conversa com o leitor
+
+Escreva como quem examina uma fonte com o leitor à mesa. A personalidade do livro aparece na escolha do detalhe que merece atenção, na pergunta que esse detalhe provoca e na maneira de pensar a resposta em voz alta. Mantenha esse tom ao longo do capítulo, desde a abertura até a leitura do resultado e a devolutiva dos exercícios.
+
+- **Comece com algo que o leitor possa inspecionar.** Um trecho, um número, uma imagem ou uma decisão concreta pode tornar uma definição necessária. Apresente o termo técnico quando ele der nome à diferença que o leitor acabou de observar.
+- **Convide o leitor a perceber e a testar.** Use “repare”, “veja que interessante” ou uma pergunta curta quando houver um detalhe específico ao qual apontar. Use “podemos” quando autor e leitor tiverem um próximo passo em comum. Reserve “você” para uma decisão ou observação que o leitor possa fazer. Varie a construção conforme a passagem e releia em voz alta para perceber convites repetidos ou mecânicos.
+- **Dê espaço à curiosidade.** Quando valer a pena prever o que vai acontecer, formule a pergunta antes de mostrar o resultado. Na devolutiva, explique por que o resultado saiu daquele jeito e o que ele permite afirmar. Diga que evidência ainda falta quando a conclusão depender dela.
+- **Mantenha a precisão na conversa.** Nomeie a fonte, a categoria, o recorte ou o denominador que sustenta a observação. Descreva pessoas, documentos e situações sensíveis com o vocabulário e o contexto que o caso pede. Preserve a passagem entre as frases mesmo quando muda o ritmo da prosa.
+
+No Capítulo 2, a contagem do público leitor cria uma surpresa que o leitor pode verificar na tabela.
+
+> Veja que interessante. O público leitor aparece em quatro registros tanto no catálogo da janela quanto na lista de itens públicos. Mesmo assim, sua participação sobe de 4 em 12 para 4 em 7. O que mudou? Outros registros saíram da lista. Podemos voltar à tabela e acompanhar quem ficou de fora em cada etapa.
+
+### Referências de escrita didática
+
+Use estas passagens para estudar escolhas de escrita e adaptá-las aos casos e ao vocabulário do livro.
+
+- **Allen B. Downey, *Think Stats*.** No exercício sobre o tempo entre gols, apresenta dois estimadores plausíveis e convida o leitor a testar o que cada um entrega. Use esse tipo de convite quando já houver uma alternativa concreta a comparar. [Capítulo sobre estimação](https://allendowney.github.io/ThinkStats/chap08.html#exercises)
+- **Marc Bloch, *Apologia da história*.** Abre um livro de metodologia com a pergunta de um filho sobre para que serve a história. Procure uma pergunta concreta que possa sustentar a discussão metodológica. [Edição brasileira da Zahar](https://www.companhiadasletras.com.br/9788571106093-apologia-da-historia/p)
+- **Hadley Wickham, Mine Çetinkaya-Rundel e Garrett Grolemund, *R for Data Science*.** Mostram um gráfico que já tem eixos e ainda carece de pontos. O que falta na figura dá sentido à próxima operação. [Capítulo sobre visualização](https://r4ds.hadley.nz/data-visualize)
+- **William J. Turkel e Adam Crymble, *Programming Historian*, em tradução de Felipe Lamarca.** Explicam em linguagem corrente o que pretendem contar numa transcrição de julgamento e discutem a aproximação antes de seguir com a análise. [Lição sobre normalização de dados textuais](https://programminghistorian.org/pt/licoes/normalizacao-dados-textuais-python)
+
 ## Casos, exercícios e evidência
 
 Use um caso condutor quando ele ajudar a transferir decisões entre capítulos. Inclua casos de contraste que cubram outras áreas das Humanidades, gêneros documentais e contextos brasileiros ou latino-americanos quando houver fontes pertinentes. Identifique no texto e nas legendas se os dados são reais, fictícios, anonimizados ou simulados. Para dados reais, documente proveniência, acesso, licença e transformações. Para os fictícios, explicite o que eles permitem demonstrar.

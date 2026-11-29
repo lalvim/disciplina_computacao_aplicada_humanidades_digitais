@@ -1,6 +1,6 @@
 # Fontes, seleção e governança dos dados
 
-Uma pesquisadora encontra atas em um arquivo municipal, jornais em uma biblioteca e cartas no catálogo de um museu. As atas e os jornais podem ser consultados. Para ler as cartas, ela precisa pedir autorização. Se começar a análise imediatamente, verá mais do que as instituições registraram em atas e do que os jornais publicaram. A diferença entre essas fontes e as cartas poderá aparecer como uma diferença histórica, embora parte dela tenha sido produzida pelo acesso.
+Uma pesquisadora já tem as atas do arquivo municipal e os jornais da biblioteca ao alcance. Das cartas do museu, por enquanto, só viu as fichas. Precisa pedir autorização para ler os documentos. Se você recebesse o primeiro relatório dessa pesquisa, conseguiria distinguir uma diferença histórica de uma diferença de acesso? As atas e os jornais podem ganhar mais espaço no relatório porque ela pôde lê-los. As cartas podem guardar um ponto de vista que ainda falta à análise.
 
 O [capítulo anterior](../01-perguntas/capitulo.qmd) mostrou como passar de uma pergunta sobre fontes a uma regra de observação. Aqui, vamos decidir **quais documentos podem sustentar a pergunta**. O produto é um protocolo de base que outra pessoa possa examinar, refazer e criticar. Ele registra o que entrou, por que alguns itens ficaram de fora, quais grupos perderam cobertura e em que condições a base poderá ser usada.
 
@@ -51,7 +51,7 @@ pendentes = candidatos.loc[candidatos["condicao_acesso"].eq("mediante autorizaç
 
 ### Como registrar mais de um motivo {#motivos-de-exclusao}
 
-Os filtros mostram em que lista um item entrou. Para recuperar os motivos de exclusão, tome A003 como exemplo. Se registrarmos apenas que falta uma cópia digital, a restrição de acesso ficará invisível mesmo depois da digitalização. Construa uma tabela de auditoria com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
+Olhe de novo para A003. Se o arquivo digitalizar o requerimento amanhã, o item já poderá ir para a lista pública? A restrição de acesso continua, mas desaparece do protocolo se anotarmos apenas que faltava a cópia digital. Podemos conservar os dois motivos numa tabela de auditoria, com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
 
 ~~~python
 motivos = pd.DataFrame({
@@ -102,7 +102,9 @@ cobertura = pd.concat(
 ).fillna(0).astype(int)
 ~~~
 
-O público leitor aparece em **4 de 12** registros da janela, **4 de 9** candidatos e **4 de 7** itens públicos. O numerador é o mesmo. A proporção cresce porque outros registros saem do conjunto. Para mulheres associadas, a categoria passa de um registro conhecido a nenhum registro público. A carta B002 continua documentada como candidata. Se o relatório mencionar a falta de fontes públicas para esse grupo, deve indicar essa condição em vez de converter a lacuna em afirmação sobre a atividade histórica das mulheres.
+Veja que interessante. O público leitor aparece em quatro registros nas três etapas. Mesmo assim, sua participação sobe de **4 de 12** no catálogo da janela para **4 de 9** entre os candidatos e chega a **4 de 7** entre os itens públicos. O numerador ficou igual. O que mudou? Outros registros saíram da lista.
+
+Podemos voltar ao quadro e acompanhar quem ficou de fora. Na linha *Mulheres associadas*, há um registro conhecido, que ainda aparece entre os candidatos, e nenhum item público. É a carta B002, pendente de autorização. O zero descreve a lista de consulta pública. Para escrever sobre a atividade histórica das mulheres, precisaríamos consultar as fontes pertinentes.
 
 ### Como a seleção favorece certos registros {#mecanismos-de-selecao}
 
@@ -123,7 +125,7 @@ por_instituicao = pd.crosstab(catalogo["instituicao"], catalogo["digitalizado"])
 
 : Digitalização por instituição no catálogo fictício completo. {#tbl-digitalizacao-instituicao}
 
-A Coleção Particular perde os dois itens quando se exige versão digital. O cruzamento identifica essa barreira entre os registros conhecidos. Para avaliar efeitos na pergunta, veja quais gêneros e grupos desaparecem com ela. Você pode planejar consulta presencial, procurar outro acervo com fontes comparáveis ou restringir o alcance das conclusões às instituições efetivamente observadas.
+Na linha da Coleção Particular, o zero faz diferença. Os dois itens são conhecidos, mas a exigência de uma versão digital deixa ambos fora. Antes de procurar mais arquivos, veja quais gêneros e grupos deixariam de aparecer com a saída dessa coleção. Se forem centrais para a pergunta, você pode planejar uma consulta presencial ou procurar fontes comparáveis em outro acervo. Se trabalhar com as instituições já observadas, explicite esse limite nas conclusões.
 
 O notebook de cobertura também compara grupos no catálogo completo e na lista de candidatos. Com esse denominador, família proprietária passa de dois itens a zero e público leitor, de cinco a quatro. Essa leitura reúne o efeito do recorte temporal e o das condições de consulta. A comparação com a janela já fixada separa a perda que ocorre depois do recorte temporal. No protocolo, anote para cada dimensão a cobertura desejada, a acessível, a lacuna, seu efeito sobre a pergunta e uma possível medida de mitigação.
 
@@ -160,7 +162,7 @@ Uma vez localizada B002 pelo identificador, podemos usar seus metadados para res
 
 ### Auditar campos, identificadores e domínios {#auditoria-dos-metadados}
 
-Para consultar a data ou a condição de acesso de uma carta, precisamos que os campos existam e sigam regras conhecidas de preenchimento. Essas regras compõem o **esquema**. O dicionário torna o esquema legível e indica a origem das regras. Ele pode especificar, por exemplo, que o ano deve ser registrado como número inteiro e como distinguir um valor desconhecido de um inaplicável. A auditoria abaixo compara os campos observados com os documentados, testa os identificadores e confere os valores permitidos em três campos.
+Suponha que você abra o catálogo e encontre `talvez` no campo `digitalizado`. Como saber se o valor é previsto ou se precisa ser investigado? Comece pelo **esquema**, que define quais campos devem existir e como seus valores são representados. O dicionário torna o esquema legível e indica a origem das regras. Ele pode especificar, por exemplo, que o ano deve ser registrado como número inteiro e como distinguir um valor desconhecido de um inaplicável. Podemos usar essas regras para auditar o catálogo. O código compara os campos observados com os documentados, testa os identificadores e confere os valores permitidos em três campos.
 
 ~~~python
 dicionario = pd.read_csv("dados/dicionario_dados.csv")
@@ -239,7 +241,7 @@ evidencias_de_reuso = {
 }
 ~~~
 
-Os dois valores são falsos. A verificação está limitada a esse arquivo. Antes de decidir sobre reutilização, busque a documentação do repositório, a procedência dos itens e a orientação do custodiante.
+Os dois valores são falsos. O código procurou o protocolo e a licença no arquivo de proveniência. Onde mais poderíamos procurar antes de decidir se o material é reutilizável? A documentação do repositório, a procedência dos itens e a orientação do custodiante podem esclarecer as condições.
 
 A presença de um procedimento de acesso também deixaria em aberto quem pode definir as condições de uso. Para examinar essa questão, volte ao caso dos dados indígenas e compare dois cenários. No primeiro, imagens, metadados e uma API aberta facilitam o acesso técnico. Descobrir que o povo relacionado ficou fora da decisão deixa em aberto questões de autoridade, benefícios e danos. No segundo, o próprio povo define quais imagens ficam restritas e publica metadados e um procedimento para solicitar consulta. Uma restrição documentada pode atender tanto à acessibilidade técnica quanto à decisão de governança. Para discutir os casos, identifique uma evidência FAIR, duas questões CARE e uma condição que mudaria sua decisão sobre abrir, restringir ou negociar o acesso.
 
@@ -268,7 +270,7 @@ No seu projeto, entregue a pergunta, a finalidade e estrutura analítica, a unid
 
 ### Viabilidade e contingência {#viabilidade-e-contingencia}
 
-Depois da revisão em dupla, teste se o protocolo cabe no tempo e nas condições de acesso do projeto. Comece com um piloto de dois itens públicos de gêneros diferentes. Cronometre obtenção, conferência e documentação para estimar o trabalho com os demais, considerando que a dificuldade pode variar por gênero ou instituição. Registre as dependências de acesso, equipe e infraestrutura. Se a autorização das cartas continuar pendente na data prevista, explicite quais contrastes ficaram inviáveis. Se decidir começar pelos itens públicos, reformule a pergunta para esse conjunto e mantenha as cartas pendentes no protocolo. Informe quais materiais ficarão de fora e em que condição retomaria a questão original.
+Imagine que sua dupla tenha reconstruído a seleção sem dificuldade. Você ainda precisa saber se conseguirá consultar e conferir as fontes no tempo previsto. Comece com dois itens públicos de gêneros diferentes. Cronometre a obtenção, a conferência e a documentação de cada um para estimar o trabalho com os demais. A dificuldade pode variar por gênero ou instituição. Registre as dependências de acesso, equipe e infraestrutura. Volte então às cartas. Se a autorização continuar pendente na data prevista, que contraste você deixará de fazer? Se decidir começar pelos itens públicos, reformule a pergunta para esse conjunto e mantenha as cartas pendentes no protocolo. Informe quais materiais ficarão de fora e em que condição retomaria a questão original.
 
 Na autoavaliação, marque cada parte do protocolo como ausente, parcial ou defensável e indique a evidência que sustenta seu julgamento. Decida se a base pode ser mantida, se precisa de reformulação ou se a fonte principal inviabiliza a proposta como formulada.
 
@@ -303,7 +305,7 @@ O formulário do último exercício ajuda a localizar a via de consulta. Para co
 
 ## Síntese e continuidade
 
-Os exercícios mostraram como decisões separadas sobre digitalização, acesso e uso afetam o corpus. O protocolo permite reconstruir essas decisões desde a localização da fonte e identificar onde a seleção limita a pergunta. Depois de decidir o que consultar e como rastrear cada item, precisamos converter arquivos e registros em estruturas que possam ser analisadas. Esse é o problema do [Capítulo 3 · Da fonte à base processável](../03-transformacao/capitulo.qmd).
+Volte à pesquisadora do início. Agora ela pode mostrar por que começou pelas atas e pelos jornais, quais cartas ainda espera consultar e que parte da pergunta fica em aberto enquanto isso. O protocolo permite que outra pessoa acompanhe as decisões e refaça a seleção quando houver uma mudança de acesso. Com as fontes em mãos, surge outra tarefa. Como transformar esses documentos em dados e ainda conseguir voltar ao registro que deu origem a cada valor? Essa é a pergunta do [Capítulo 3 · Da fonte à base processável](../03-transformacao/capitulo.qmd).
 
 ## Leituras para aprofundamento
 

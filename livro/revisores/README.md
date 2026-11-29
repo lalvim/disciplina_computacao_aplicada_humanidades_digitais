@@ -7,7 +7,7 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 | [Arquitetura editorial](01-arquitetura-editorial.md) | Cada seção e subseção decorre da anterior, e o capítulo prepara o seguinte? |
 | [Rigor metodológico](02-rigor-metodologico.md) | A operação e a evidência sustentam a afirmação? |
 | [Humanidades Digitais e ética](03-humanidades-fontes-etica.md) | Quem produziu os registros e o que a representação conserva ou apaga? |
-| [Didática e leitura autônoma](04-didatica-leitura-autonoma.md) | O estudante consegue reconstruir, testar e transferir o raciocínio? |
+| [Didática e leitura autônoma](04-didatica-leitura-autonoma.md) | Os convites ao leitor ajudam a reconstruir, testar e transferir o raciocínio? |
 | [Reprodutibilidade computacional](05-reproducibilidade-computacional.md) | Os dados e o código produzem os resultados interpretados? |
 | [Edição acadêmica e referências](06-edicao-academica-e-referencias.md) | As fontes sustentam as afirmações e podem ser localizadas? |
 | [Edição digital e acessibilidade](07-edicao-digital-e-acessibilidade.md) | A edição pode ser navegada e compreendida em seus formatos de leitura? |
@@ -35,3 +35,4 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Capítulo 1 · Primeira rodada](pareceres/capitulo-01-rodada-01.md)
 - [Capítulo 1 · Parecer e matriz de cobertura](pareceres/capitulo-01-matriz-de-cobertura.md)
 - [Capítulo 2 · Parecer e matriz de cobertura](pareceres/capitulo-02-matriz-de-cobertura.md)
+- [Capítulos 1 e 2 · Parecer de voz autoral](pareceres/capitulos-01-e-02-voz-autoral.md)

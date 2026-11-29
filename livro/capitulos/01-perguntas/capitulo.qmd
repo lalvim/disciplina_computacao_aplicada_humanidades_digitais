@@ -1,6 +1,6 @@
 # Da pergunta humanística ao problema computacional
 
-Imagine um editorial que defende a abertura de uma escola noturna porque o horário permitiria aos trabalhadores frequentá-la. Em outra edição, uma página traz um anúncio de aulas noturnas e uma nota sobre salários. Nos dois casos, educação e trabalho aparecem próximos. Só o editorial formula uma relação entre os dois. Se uma pesquisa quiser saber **como a imprensa associava educação e trabalho**, tratar esses casos da mesma maneira produzirá uma resposta sobre proximidade de assuntos, que é outra pergunta.
+Imagine dois exemplares de jornal sobre a mesa. Em um deles, um editorial defende a abertura de uma escola noturna porque o horário permitiria aos trabalhadores frequentá-la. No outro, a página traz um anúncio de aulas noturnas e uma nota sobre salários. Se você estivesse marcando as páginas para estudar **como a imprensa associava educação e trabalho**, faria a mesma marca nas duas? No editorial, o horário de trabalho é parte do argumento. Na outra página, os assuntos apenas dividem o espaço. Ao usar a mesma marca, passaríamos a contar a proximidade dos assuntos. A regra de anotação teria mudado a pergunta.
 
 Esse é um problema das Humanidades Digitais. Transformar um documento em dados envolve escolher que propriedades conservar, como registrá-las e em que escala lê-las. O ganho está em tornar essas escolhas verificáveis, de modo que seja possível comparar casos, localizar exceções e voltar às fontes. Ao final deste capítulo, você deverá conseguir formular uma pergunta delimitada, propor uma representação inicial e explicar que evidência ela pode produzir.
 
@@ -30,7 +30,7 @@ A primeira pergunta da tabela tem finalidade descritiva e organiza os textos par
 
 Na tabela, a pergunta descritiva compara gêneros. Uma descrição também pode começar **sem relação explícita**. “Quais temas estão presentes no catálogo?” pede uma distribuição para o conjunto. Uma estrutura **comparativa** introduz um contraste, como a proporção de temas em editoriais e cartas. Uma estrutura **associativa** pergunta como duas características se distribuem conjuntamente. Com duas variáveis categóricas, um cruzamento pode ajudar a responder aos dois tipos de pergunta. A diferença está no que queremos interpretar.
 
-Imagine dez textos fictícios com menção a educação e dez sem essa menção. Em seis dos primeiros há também menção a trabalho, contra dois dos segundos. A comparação entre 6 de 10 e 2 de 10 é evidência de associação entre as duas marcações nesse conjunto ilustrativo. A unidade é o texto e o denominador é o tamanho de cada grupo. A tabela de menções deixa em aberto tanto o sentido da relação no interior de cada texto quanto o papel do gênero ou do periódico. Uma leitura dos trechos ajuda a investigar o sentido, e uma comparação dentro do mesmo gênero pode esclarecer se a composição dos grupos contribui para a diferença.
+Separe mentalmente vinte textos fictícios em duas pilhas, dez com menção a educação e dez sem essa menção. Em seis textos da primeira pilha há também menção a trabalho. Na segunda, há dois. Podemos comparar **6 de 10** com **2 de 10** porque contamos textos e usamos como denominador o tamanho de cada pilha. É uma associação entre as duas marcações nesse conjunto. Queremos agora saber se os textos fazem o mesmo tipo de associação que vimos no editorial? Vale voltar aos trechos para ler o sentido da relação e, se houver casos suficientes, comparar textos do mesmo gênero para ver se a composição das pilhas contribuiu para a diferença.
 
 ### Da questão humanística à tarefa computacional {#da-questao-a-tarefa}
 
@@ -74,7 +74,7 @@ Um valor **indeterminado** registra uma condição de observação. Mantenha sep
 
 ### O denominador quando falta informação {#ausencia-e-denominador}
 
-Ao contar quantos textos defendem a compatibilidade, podemos começar pelos casos que a regra B permitiu classificar. Há uma defesa entre os três textos com classificação conclusiva. A proporção nesse subconjunto é de **1 em 3**.
+Volte à última linha do quadro. O artigo ilegível está entre os quatro textos, mas ficou sem classificação conclusiva. Se contarmos apenas os casos que a regra B permitiu decidir, encontramos uma defesa da compatibilidade entre três textos. A proporção nesse subconjunto é de **1 em 3**. Que resultados seriam possíveis se conseguíssemos ler a passagem do quarto texto?
 
 Para estimar a proporção no conjunto de quatro textos, precisamos considerar o que pode acontecer com o artigo ilegível. Se o trecho fosse recuperado e classificado como ausência, a proporção seria **1 em 4**. Se fosse classificado como presença, seria **2 em 4**. Esses valores delimitam o que o conjunto permite afirmar sob as duas classificações possíveis. Reporte o caso indeterminado e o denominador usado. Uma comparação entre gêneros pode ficar distorcida quando um deles tem mais material ilegível.
 
@@ -131,7 +131,7 @@ Uma categoria pode vir do vocabulário histórico da fonte ou ser criada para o 
 
 ### O que uma página de jornal preserva {#materialidade-documental}
 
-Guardar a expressão original preserva o vocabulário da fonte. Se a pergunta também depende da posição das palavras e das imagens, precisamos voltar à página. Na primeira página de *A Estação*, o cabeçalho reúne título, data e informações de assinatura. A disposição em colunas e a presença de ilustrações indicam como a página organiza a leitura. Podemos registrar a data numa tabela e extrair o texto de uma coluna. Para estudar a relação entre imagens e textos, precisamos também manter a imagem da página e indicar onde cada elemento aparece. Essa edição histórica é independente do catálogo fictício dos exercícios.
+Guardar a expressão original preserva o vocabulário da fonte. Se a pergunta também depende da posição das palavras e das imagens, precisamos voltar à página. Na primeira página de *A Estação*, comece pelo cabeçalho. Ali estão o título, a data e as informações de assinatura. Depois, percorra as colunas e repare onde aparecem as ilustrações. Podemos registrar a data numa tabela e extrair o texto de uma coluna, mas onde ficaria registrada a relação entre a coluna e a imagem ao lado? Para estudar essa relação, precisamos conservar a página e indicar onde cada elemento aparece. Essa edição histórica é independente do catálogo fictício dos exercícios.
 
 ![Primeira página de A Estação, com cabeçalho, preços de assinatura, colunas de texto e ilustrações de moda.](imagens/a-estacao-1890.jpg){#fig-estacao-1890 fig-alt="No alto aparecem o título, a data e informações de assinatura. Abaixo, a página se divide em colunas de texto e contém ilustrações de moda." width=65%}
 
@@ -149,7 +149,7 @@ Escolher uma coluna da página de *A Estação* para transcrever deixa outros el
 
 : Temas atribuídos no experimento fictício de representação. {#tbl-temas-perguntas}
 
-A classificação exclusiva registra dois documentos de educação e um de trabalho. A representação múltipla conserva cinco relações documento–tema, duas de educação, duas de trabalho e uma de progresso. O mesmo quadro permite dizer que **dois de três documentos** têm a categoria trabalho ou que **duas de cinco atribuições** são de trabalho. O denominador depende da unidade contada. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
+Repare em D003. Seu tema dominante é educação, e trabalho aparece na lista ao lado. Se lermos apenas a coluna de tema dominante, teremos dois documentos de educação e um de trabalho. Ao incluir a lista, contamos cinco relações documento–tema, duas de educação, duas de trabalho e uma de progresso. Podemos ler o trabalho de duas maneiras. Ele aparece em **dois de três documentos** e em **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
 
 No laboratório, expandir a lista cria uma linha por atribuição de tema. A versão abaixo parte da tabela preparada no notebook e conserva um registro para cada par documento–tema preenchido.
 
@@ -164,7 +164,7 @@ O primeiro comando mantém o identificador e separa os itens da lista em linhas.
 
 ## Da saída a uma afirmação sustentada {#evidencia-computacional}
 
-Contar pares documento–tema e contar documentos são operações que sustentam afirmações diferentes. Para usar a saída como evidência, diga o que foi observado e com qual regra. Voltemos ao primeiro catálogo, em que cada registro tem um tema dominante. Uma conclusão defensável é “nenhum dos dois editoriais da janela recebeu educação como tema dominante”. A frase deixa verificáveis o recorte, a unidade e o indicador. “Os jornais não discutiam educação” ultrapassa os três. Pode haver editoriais de outros jornais fora do recorte, e educação pode aparecer como tema secundário nos textos selecionados.
+Acabamos de ver que o mesmo número pode responder a perguntas diferentes. Voltemos ao primeiro catálogo, em que cada registro tem um tema dominante. Se você lesse em um relatório que “os jornais não discutiam educação”, conseguiria localizar na tabela a evidência para essa afirmação? Podemos sustentar uma formulação mais precisa: “nenhum dos dois editoriais da janela recebeu educação como tema dominante”. A frase diz o que foi observado e deixa verificáveis o recorte, a unidade e a regra. Pode haver editoriais de outros jornais fora do recorte, e educação pode aparecer como tema secundário nos textos selecionados.
 
 Reconstrua a cadeia da evidência. Partimos de documentos catalogados, usamos ano e gênero para selecionar registros, tomamos o tema dominante como categoria atribuída, cruzamos os campos e interpretamos a contagem à luz desse indicador. Se a releitura revelar uma discussão sobre educação sob a categoria *progresso*, volte à regra de anotação e ajuste a tarefa ou a pergunta. Uma mudança nesse ponto pode alterar a contagem e a conclusão.
 
@@ -230,7 +230,7 @@ Na oficina, sua proposta precisou ligar a finalidade da pergunta à unidade, à 
 
 ### Exercício 1 · A finalidade mudou? {.unnumbered}
 
-O primeiro elo é a relação entre a pergunta e o resultado. Uma estudante escreve “Por que a imprensa passou a defender escolas noturnas?” e apresenta a proporção de textos favoráveis por década. O que o trabalho responde até aqui? Que evidências ajudariam a avançar?
+Na primeira proposta, uma estudante escreve “Por que a imprensa passou a defender escolas noturnas?” e apresenta a proporção de textos favoráveis por década. Se você estivesse lendo a proposta, o que diria que o trabalho responde até aqui? Que evidências ajudariam a avançar?
 
 ### Exercício 2 · Unidade e denominador {.unnumbered}
 
@@ -260,7 +260,7 @@ O último exercício retomou a distinção entre identificar um padrão e explic
 
 ## Síntese e continuidade
 
-As respostas mostram como a finalidade da pergunta orienta o que contar e como a regra de contagem limita a interpretação. Testar duas representações do mesmo material revela quanto da conclusão depende da escolha. Registrar identificadores e justificativas deixa esse caminho aberto à revisão. No [capítulo sobre fontes e seleção](../02-fontes/capitulo.qmd), a tarefa é constituir um corpus capaz de sustentar a comparação e documentar suas ausências.
+Volte aos dois exemplares do começo. Se sua pergunta é sobre a defesa da escola noturna, você já sabe que precisa guardar o trecho que sustenta essa leitura e usar uma regra que outra pessoa possa aplicar. Testar duas representações mostra quanto a conclusão depende da regra. Registrar identificadores e justificativas permite revisá-la. Mas de quais jornais e edições viriam os textos para a comparação? No [capítulo sobre fontes e seleção](../02-fontes/capitulo.qmd), vamos constituir um corpus para essa pergunta e documentar as ausências que limitam a resposta.
 
 ## Leituras para aprofundamento {#leituras-perguntas}
 

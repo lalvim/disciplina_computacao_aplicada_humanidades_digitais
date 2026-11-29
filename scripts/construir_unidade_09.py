@@ -50,10 +50,10 @@ LEITURAS = {
         "distantes do centro. Uma descrição de grupo precisa fazer sentido tanto como resumo "
         "quanto para seus integrantes.",
         "O índice de Rand ajustado é 1,0 entre hierárquico e K-means. Isso indica a mesma "
-        "partição, mesmo que os números dos grupos sejam trocados. As 20 comparações de "
-        "estabilidade mostradas também dão 1,0 sob a perturbação usada. Esse acordo é condicionado "
-        "aos dados fictícios e às escolhas testadas. Para documentos, a próxima escolha será a "
-        "representação do vocabulário.",
+        "partição mesmo se os números dos grupos forem trocados. Nas subamostras, a mediana é "
+        "1,0 para os perfis originais e cerca de 0,38 quando adicionamos ruído. Neste segundo "
+        "cenário, investigue casos que mudam de grupo antes de defender um perfil. Para "
+        "documentos, a próxima escolha será como representar o vocabulário.",
     ),
     3: (
         "Escolha um nome que possa voltar ao documento",
@@ -283,16 +283,27 @@ def hierarquia() -> list[dict]:
 
     Repetimos K-means em subamostras de 80% e comparamos os rótulos dos casos comuns
     pelo índice de Rand ajustado (ARI), que é invariável à troca dos números dos
-    clusters. A simulação não substitui validação externa, mas revela fragilidade.
+    clusters. Para ler um cenário frágil, repetimos o procedimento em uma cópia dos
+    perfis com ruído simulado que aumenta a sobreposição. Compare mínimo e mediana.
+    Quando um perfil muda de grupo com frequência, vale relê-lo e testar se a
+    conclusão substantiva depende da partição escolhida.
     '''), code('''
-    referencia=KMeans(n_clusters=3,random_state=42,n_init=20).fit_predict(Xz)
-    estabilidade=[]
-    rng=np.random.default_rng(42)
-    for repeticao in range(20):
-        idx=np.sort(rng.choice(len(Xz),size=int(.8*len(Xz)),replace=False))
-        parcial=KMeans(n_clusters=3,random_state=repeticao,n_init=20).fit_predict(Xz[idx])
-        estabilidade.append(adjusted_rand_score(referencia[idx],parcial))
-    tabela_estabilidade=pd.Series(estabilidade,name="ARI").describe()
+    def medir_estabilidade(matriz):
+        referencia = KMeans(n_clusters=3, random_state=42, n_init=20).fit_predict(matriz)
+        rng = np.random.default_rng(42)
+        resultados = []
+        for repeticao in range(20):
+            indices = np.sort(rng.choice(len(matriz), size=int(.8 * len(matriz)), replace=False))
+            parcial = KMeans(n_clusters=3, random_state=repeticao, n_init=20)
+            rotulos = parcial.fit_predict(matriz[indices])
+            resultados.append(adjusted_rand_score(referencia[indices], rotulos))
+        return resultados
+
+    ruido = np.random.default_rng(73).normal(0, 1.5, size=Xz.shape)
+    tabela_estabilidade = pd.DataFrame({
+        "perfis originais": medir_estabilidade(Xz),
+        "perfis com sobreposição simulada": medir_estabilidade(Xz + ruido),
+    }).describe()
     display(tabela_estabilidade.round(3))
     '''), md('''
     ### U09-A03 — Atividade — perfil, casos e estabilidade

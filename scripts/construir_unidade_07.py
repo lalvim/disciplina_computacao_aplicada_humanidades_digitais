@@ -554,6 +554,13 @@ def interacoes_diagnostico() -> list[dict]:
     Remover um caso só para melhorar o resultado seria inadequado. Como o arquivo de
     proveniência declara uma observação didaticamente alterada, fazemos uma análise de
     sensibilidade: comparamos resultados com e sem ela e mantemos as duas versões.
+
+    Na primeira tabela, os RMSE vêm de conjuntos diferentes. Na segunda, ambos os
+    ajustes produzem previsões para os mesmos municípios. A mudança média absoluta
+    mede quanto as previsões se deslocaram, na unidade da resposta. A comparação
+    descreve o ajuste na amostra compartilhada. O RMSE passa de 0,5487 para 0,5475,
+    bem menos que a diferença da primeira tabela. Em média, as previsões mudam
+    0,0315 equipamento por 100 mil habitantes.
     '''), code('''
     sem_m150 = dados[dados["id_municipio"] != "M150"]
     modelo_sem_m150 = ajustar_ols(sem_m150[nomes_interacao], sem_m150["equipamentos_culturais_100mil"], nomes_interacao)
@@ -564,6 +571,19 @@ def interacoes_diagnostico() -> list[dict]:
         "coef_interacao": [modelo_interacao["coeficientes"][3], modelo_sem_m150["coeficientes"][3]],
     })
     display(sensibilidade.round(3))
+
+    # Compare os dois ajustes nos mesmos 149 municípios.
+    X_comum = np.column_stack([np.ones(len(sem_m150)), sem_m150[nomes_interacao]])
+    observado = sem_m150["equipamentos_culturais_100mil"].to_numpy()
+    previsao_com = X_comum @ modelo_interacao["coeficientes"]
+    previsao_sem = X_comum @ modelo_sem_m150["coeficientes"]
+    rmse_comum = pd.Series({
+        "ajustado com M150": np.sqrt(np.mean((observado - previsao_com) ** 2)),
+        "ajustado sem M150": np.sqrt(np.mean((observado - previsao_sem) ** 2)),
+    }, name="RMSE nos mesmos municípios")
+    display(rmse_comum.round(4))
+    print("Mudança média absoluta nas previsões:",
+          round(np.mean(np.abs(previsao_sem - previsao_com)), 4))
     '''), md('''
     ### U07-A04 — Atividade — interação e diagnóstico
 

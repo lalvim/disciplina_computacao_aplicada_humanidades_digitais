@@ -493,6 +493,7 @@ def formatos() -> list[dict]:
         """),
         code("""
         import json
+        from io import StringIO
         from pathlib import Path
         from xml.etree import ElementTree as ET
         import pandas as pd
@@ -505,6 +506,16 @@ def formatos() -> list[dict]:
         txt = (pasta / "D001.txt").read_text(encoding="utf-8")
 
         print("CSV/XLSX iguais nas dimensões:", csv_df.shape == xlsx_df.shape)
+        print("CSV/XLSX iguais nos valores e tipos:", csv_df.equals(xlsx_df))
+        print(pd.DataFrame({"CSV": csv_df.dtypes, "XLSX": xlsx_df.dtypes}).to_string())
+
+        # Identificador fictício com zero à esquerda.
+        exemplo = "codigo,ocorrencias\\n00123,4\\n"
+        inferido = pd.read_csv(StringIO(exemplo))
+        preservado = pd.read_csv(StringIO(exemplo), dtype={"codigo": "string"})
+        print("Mesmas dimensões no exemplo:", inferido.shape == preservado.shape)
+        print("Código inferido:", inferido.loc[0, "codigo"])
+        print("Código preservado como texto:", preservado.loc[0, "codigo"])
         print("Registros JSON:", len(json_data), "| XML:", len(xml_raiz))
         print("TXT:", txt.strip())
         """),
@@ -512,6 +523,10 @@ def formatos() -> list[dict]:
         As saídas confirmam que os leitores devolveram objetos utilizáveis, mas esse
         sucesso técnico ainda não informa se a estrutura foi compreendida corretamente.
         A interpretação começa comparando o resultado com aquilo que esperávamos ler.
+        No exemplo de controle, as duas tabelas têm uma linha e duas colunas. A
+        inferência numérica transforma 00123 em 123; declarar a coluna como
+        texto mantém o identificador. Em uma junção com um catálogo que usa cinco
+        caracteres, essa diferença poderia deixar o registro sem correspondência.
 
         ### Interpretação
 

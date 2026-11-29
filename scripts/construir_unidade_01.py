@@ -286,7 +286,7 @@ def guia() -> list[dict]:
             from pathlib import Path
 
             print("Versão do Python:", sys.version.split()[0])
-            print("Diretório atual:", Path.cwd())
+            print("Exemplo de dados disponível:", (Path("dados") / "metadados_exemplo.json").is_file())
             """
         ),
         texto(

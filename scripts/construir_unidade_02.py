@@ -463,7 +463,14 @@ def fontes_selecao() -> list[dict]:
             - período de 1890 a 1900;
             - item localizado;
             - representação digital disponível;
-            - acesso público ou mediante autorização.
+            - acesso público ou possibilidade de solicitar autorização.
+
+            O filtro produz candidatos para planejar a pesquisa. B001 é uma carta
+            localizada e digitalizada e passa pelo filtro, mas seu acesso depende
+            de autorização. Para compor o corpus efetivo, registre a decisão do
+            custodiante e a finalidade autorizada. Se a autorização está pendente
+            ou foi negada, deixe o item fora da análise e preserve o motivo no
+            protocolo. A demonstração opera somente sobre metadados fictícios.
 
             Preveja quais grupos e instituições poderão perder presença.
             """

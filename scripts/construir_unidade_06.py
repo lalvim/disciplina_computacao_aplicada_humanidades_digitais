@@ -532,10 +532,29 @@ def grafos() -> list[dict]:
     comunidade_de = {no: i + 1 for i, grupo in enumerate(comunidades) for no in grupo}
     metricas["comunidade_algoritmica"] = pd.Series(comunidade_de)
     display(metricas.sort_values(["comunidade_algoritmica", "forca"]))
+
+    # Preserve os nós isolados para manter o mesmo denominador.
+    grafo_filtrado = grafo.copy()
+    grafo_filtrado.remove_edges_from(
+        [(u, v) for u, v, peso in grafo.edges(data="peso") if peso < 2]
+    )
+    entidade = "Jornal Horizonte"
+    display(pd.DataFrame([
+        {"recorte": rotulo, "arestas": rede.number_of_edges(),
+         "vizinhos_do_jornal": rede.degree(entidade),
+         "grau_normalizado_do_jornal": round(nx.degree_centrality(rede)[entidade], 3)}
+        for rotulo, rede in [("todas as arestas", grafo), ("peso mínimo 2", grafo_filtrado)]
+    ]))
     ''') , md('''
     Comunidades maximizam uma função estrutural sob escolhas algorítmicas; não são
     automaticamente grupos sociais reconhecidos. Estabilidade a recortes e retorno
     aos documentos são necessários antes de nomeá-las.
+
+    Ao exigir dois documentos por aresta, a rede passa de 42 para 23 arestas e o
+    Jornal Horizonte passa de 11 para 5 vizinhos. Os 14 nós são preservados.
+    Compare o grau do Jornal Horizonte: o denominador continua 13, e a diferença
+    vem das ligações descartadas. Um vínculo observado uma única vez ainda pode
+    importar para a pergunta histórica. O limiar muda a definição da rede.
     ''') , code('''
     posicao = nx.spring_layout(grafo, seed=2026, weight="peso")
     tamanhos = [250 + 55 * forca[no] for no in grafo.nodes]

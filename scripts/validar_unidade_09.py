@@ -34,7 +34,11 @@ def main():
     for p in nbs:
         m,c,a=executar(p); ambientes[p.name]=a; print(f"OK {p.name}: {m} Markdown, {c} código")
     km=ambientes["01_padronizacao_distancia_e_kmeans.ipynb"]; assert len(km["tabela_k"])==5 and km["dados"]["cluster_kmeans"].nunique()==3
-    hi=ambientes["02_hierarquia_caracterizacao_e_estabilidade.ipynb"]; assert hi["dados"]["cluster_hierarquico"].nunique()==3 and len(hi["estabilidade"])==20
+    hi = ambientes["02_hierarquia_caracterizacao_e_estabilidade.ipynb"]
+    assert hi["dados"]["cluster_hierarquico"].nunique() == 3
+    estabilidade = hi["tabela_estabilidade"]
+    assert (estabilidade.loc["count"] == 20).all()
+    assert estabilidade.loc["50%", "perfis com sobreposição simulada"] < estabilidade.loc["50%", "perfis originais"]
     tx=ambientes["03_agrupamento_de_documentos.ipynb"]; assert 0<=tx["silhueta_texto"]<=1 and len(tx["amostra_casos"])==6
     tp=ambientes["04_modelagem_de_topicos_e_tempo.ipynb"]; assert tp["mistura"].shape==(180,3) and len(tp["evolucao"])==3
     assert len(list((UNIDADE/"gabaritos").glob("gabarito_*.md")))==7

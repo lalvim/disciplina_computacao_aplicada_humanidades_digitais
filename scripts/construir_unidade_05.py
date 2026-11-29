@@ -531,6 +531,14 @@ def inferencia() -> list[dict]:
 
         ## 4. Hipótese nula e teste de permutação
 
+        Imagine que textos de um mesmo periódico foram escritos sob a mesma linha
+        editorial e que cada jornal só aparece em uma localidade. Embaralhar o
+        rótulo de localidade texto a texto separaria observações dependentes e
+        criaria combinações que o desenho não permite. A unidade de permutação
+        poderia ser o periódico inteiro, se houver periódicos comparáveis em cada
+        grupo e o desenho justificar a troca. Se localidade e periódico forem
+        inseparáveis nos dados, descreva o contraste e explicite esse limite.
+
         A hipótese nula didática afirma que, sob permutação, os rótulos `Capital` e
         `Interior` são intercambiáveis. Mantemos valores e tamanhos dos grupos,
         embaralhamos os rótulos e recalculamos a diferença.

@@ -53,10 +53,9 @@ LEITURAS = {
         "de uma medida contínua. Uma dispersão de páginas e palavras permite ainda ver os próprios "
         "documentos em vez de reduzi-los a uma média.",
         "Na tabela do histograma, oito documentos estão na faixa (400, 600] e três na faixa (1000, "
-        "2200]. A última faixa é muito mais larga. Uma barra de contagem informa quantos caíram "
-        "nela; altura por si só não informa a densidade por palavra. No relatório, explique o "
-        "significado das faixas e indique quais documentos ou abas da tabela permitem conferir a "
-        "figura.",
+        "2200]. A primeira tem largura 200 e altura 8 ÷ 2 = 4 documentos por 100 palavras. "
+        "A segunda tem largura 1200 e altura 3 ÷ 12 = 0,25. No histograma, a área da barra "
+        "é proporcional à contagem. A tabela conserva as contagens exatas.",
         "faixas =",
     ),
     4: (

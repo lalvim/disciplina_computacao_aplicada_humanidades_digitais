@@ -5,6 +5,7 @@ from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
+from questoes_unidades_finais import publicar_questoes
 R=Path(__file__).resolve().parents[1];U=R/"unidade_14";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
@@ -88,7 +89,13 @@ def dados():
  pessoas=[("R001","40–49","Capital","tema A",3),("R002","30–39","Interior","tema B",1),("R003","40–49","Capital","tema A",2),("R004","60–69","Interior","tema raro",1),("R005","30–39","Capital","tema B",4),("R006","50–59","Interior","tema A",2),("R007","60–69","Capital","tema C",1),("R008","40–49","Interior","tema B",3)]
  with (D/"registros_compartilhamento.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["id_pesquisa","faixa_etaria","local","tema","documentos"]);w.writerows(pessoas)
  resultados=[("modelo principal",.71,.64,.77,"associação condicionada"),("sensibilidade",.68,.59,.75,"resultado parcialmente sensível"),("baseline",.50,.42,.58,"referência simples")]
- with (D/"resultados_comunicacao.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["analise","estimativa","limite_inferior","limite_superior","alcance"]);w.writerows(resultados)
+ resultado = D / "resultados_comunicacao.csv"
+ with resultado.open("w", encoding="utf-8", newline="") as f:
+  w = csv.writer(f, lineterminator="\n")
+  w.writerow(["analise","estimativa","limite_inferior","limite_superior","alcance"])
+  w.writerows(resultados)
+ assinatura = hashlib.sha256(resultado.read_bytes()).hexdigest()
+ resultado.with_suffix(".sha256").write_text(assinatura + "\n", encoding="ascii")
  (D/"proveniencia.json").write_text(json.dumps({"natureza":"dados inteiramente fictícios","finalidade":"auditoria de documentação, compartilhamento e comunicação","risco_didatico":"tema raro e combinação de atributos simulam risco de reidentificação","limite":"não contém pessoas ou projetos reais"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
@@ -164,13 +171,43 @@ Registre versões, ordem, sementes, caminhos relativos e entradas. Uma execuçã
 deve produzir saídas esperadas; checks detectam mudanças silenciosas em esquema,
 quantidade, ausências e arquivos.
 
-![Entradas e ambiente passam por código até resultados verificáveis.](imagens/02_reproducao.svg)'''),code('''import hashlib,json,platform,pandas as pd,numpy as np
+![Entradas e ambiente passam por código até resultados verificáveis.](imagens/02_reproducao.svg)'''),code('''import hashlib
+import platform
 from pathlib import Path
-arquivo=Path("dados/resultados_comunicacao.csv");d=pd.read_csv(arquivo)
-hash_sha256=hashlib.sha256(arquivo.read_bytes()).hexdigest()
-ambiente={"python":platform.python_version(),"pandas":pd.__version__,"numpy":np.__version__}
-checks={"linhas":len(d)==3,"colunas":list(d.columns)==["analise","estimativa","limite_inferior","limite_superior","alcance"],"intervalos_validos":((d.limite_inferior<=d.estimativa)&(d.estimativa<=d.limite_superior)).all()}
-print("SHA-256:",hash_sha256);print("Ambiente:",ambiente);print("Checks:",checks);assert all(checks.values())'''),md('''Hash detecta mudança de bytes, não garante qualidade ou autenticidade. Versões exatas
+
+import numpy as np
+import pandas as pd
+
+arquivo = Path("dados/resultados_comunicacao.csv")
+esperado = arquivo.with_suffix(".sha256").read_text(encoding="ascii").strip()
+conteudo = arquivo.read_bytes()
+calculado = hashlib.sha256(conteudo).hexdigest()
+print("SHA-256 esperado:", esperado)
+print("SHA-256 calculado:", calculado)
+if calculado != esperado:
+    raise ValueError("Arquivo divergente: confira a versão e a origem antes de prosseguir.")
+
+# Simule uma mudança em memória sem tocar no arquivo de referência.
+alterado = conteudo + b" "
+print("A cópia com bytes alterados confere?", hashlib.sha256(alterado).hexdigest() == esperado)
+d = pd.read_csv(arquivo)
+ambiente = {"python": platform.python_version(), "pandas": pd.__version__, "numpy": np.__version__}
+colunas = ["analise", "estimativa", "limite_inferior", "limite_superior", "alcance"]
+checks = {
+    "assinatura_confere": calculado == esperado,
+    "linhas": len(d) == 3,
+    "colunas": list(d.columns) == colunas,
+}
+if checks["colunas"]:
+    checks["intervalos_validos"] = bool(
+        ((d.limite_inferior <= d.estimativa) & (d.estimativa <= d.limite_superior)).all()
+    )
+print("Ambiente:", ambiente)
+print("Checks:", checks)
+assert all(checks.values()), "Confira o esquema e os valores esperados."'''),md('''A assinatura esperada vem do arquivo de referência versionado. Um espaço extra
+muda os bytes e faz a verificação falhar. Se isso ocorrer, confira a versão e
+a origem e registre a causa. Só atualize a assinatura ao publicar de propósito
+uma nova versão validada. Os testes de qualidade mantêm sua função. Versões exatas
 favorecem repetição; faixas controladas favorecem manutenção. Registre sistema e data,
 mas não publique caminhos pessoais, tokens ou segredos.
 
@@ -300,13 +337,10 @@ def extras():
 - CLEVELAND, William S.; MCGILL, Robert. Graphical Perception. *JASA*, 1984.
 - BRUNTON, Finn; NISSENBAUM, Helen. *Obfuscation*. MIT Press, 2015.
 """,encoding="utf-8")
- qs=["notebook substitui README","dicionário define campos","proveniência registra origem","versionamento autoriza publicar dados","semente ajuda reprodução","hash garante qualidade","check detecta mudança","caminho relativo favorece portabilidade","figura deve declarar unidade","eixo truncado pode induzir ênfase","intervalo deve ser comunicado","associação equivale a causalidade","remover nome anonimiza sempre","combinação rara eleva risco","k-anonimato resolve todo risco","licença deve ser verificada","dados restritos impedem qualquer reprodução","substituto sintético pode ajudar","apresentação deve incluir limite","entrega final é novo projeto"]
- linhas=["# U14-A08 — Exercícios de múltipla escolha",""]
- for i,q in enumerate(qs,1):linhas += [f"## Questão {i}",q.capitalize()+"?  ","A) Sempre.  B) Não necessariamente; requer documentação e contexto.  C) Apenas no Colab.  D) Apenas com dados abertos.",""]
- (U/"exercicios_unidade_14_texto.md").write_text("\n".join(linhas),encoding="utf-8")
  p=U/"gabaritos";p.mkdir(parents=True,exist_ok=True);ids=[("U14-A01","00_guia"),("U14-A02","01_documentacao"),("U14-A03","02_reproducao"),("U14-A04","03_comunicacao"),("U14-A05","04_compartilhamento"),("U14-A06","05_oficina"),("U14-A07","05_oficina"),("U14-A08","exercicios")]
  (p/"README.md").write_text("# Gabaritos da Unidade 14\n\n"+"\n".join(f"- {i}: `gabarito_{a}.md`" for i,a in ids)+"\n",encoding="utf-8")
- tx={"00_guia":"Reprodução reexecuta; replicação testa novos dados; reutilização adapta componentes. Dados podem ser restritos se código, esquema, acesso e substitutos forem documentados.","01_documentacao":"Manifesto lista papel, acesso e justificativa. Decisões registram motivo, alternativa, impacto e versão; commits não contêm dados ou segredos.","02_reproducao":"Execução limpa registra versões, hash e checks de esquema, linhas e intervalos. Hash detecta bytes diferentes, não valida conteúdo.","03_comunicacao":"Título descritivo, eixo 0–1, intervalo e baseline. A legenda informa dados fictícios e a conclusão usa associação ou previsão, não causalidade.","04_compartilhamento":"Tema raro combinado a idade/local cria unicidade. Generalize, restrinja acesso ou forneça sintético; registre direitos e perda analítica.","05_oficina":"Exemplo final: notebook executável, README, dados permitidos/sintéticos, dicionário, proveniência, requisitos, licença, seção de validade e apresentação com caso e limite.","exercicios":"Exemplo da questão 17: dados restritos podem ter protocolo de acesso, código, metadados, esquema e dados sintéticos; reprodução é graduada, não tudo ou nada."}
+ publicar_questoes(U, 14, "gabarito_exercicios.md")
+ tx={"00_guia":"Reprodução reexecuta; replicação testa novos dados; reutilização adapta componentes. Dados podem ser restritos se código, esquema, acesso e substitutos forem documentados.","01_documentacao":"Manifesto lista papel, acesso e justificativa. Decisões registram motivo, alternativa, impacto e versão; commits não contêm dados ou segredos.","02_reproducao":"Execução limpa registra versões, hash e checks de esquema, linhas e intervalos. Hash detecta bytes diferentes, não valida conteúdo.","03_comunicacao":"Título descritivo, eixo 0–1, intervalo e baseline. A legenda informa dados fictícios e a conclusão usa associação ou previsão, não causalidade.","04_compartilhamento":"Tema raro combinado a idade/local cria unicidade. Generalize, restrinja acesso ou forneça sintético; registre direitos e perda analítica.","05_oficina":"Exemplo final: notebook executável, README, dados permitidos/sintéticos, dicionário, proveniência, requisitos, licença, seção de validade e apresentação com caso e limite."}
  for a,t in tx.items():
   ais=[i for i,b in ids if b==a];(p/f"gabarito_{a}.md").write_text(f"# Gabarito — {a}\n\n**Atividades associadas:**\n"+"\n".join(f"- {i}" for i in ais)+f"\n\n## Exemplo de resolução\n\n{t}\n",encoding="utf-8")
  rv=U/"revisores";rv.mkdir(parents=True,exist_ok=True);(rv/"README.md").write_text("# Revisores da Unidade 14\n\nExecute seis pareceres e uma auditoria final.\n",encoding="utf-8")

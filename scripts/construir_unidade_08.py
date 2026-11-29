@@ -359,6 +359,7 @@ def modelos_erros() -> list[dict]:
     def medir(y, previsto):
         return {"acurácia": accuracy_score(y, previsto), "precisão": precision_score(y, previsto, pos_label="relevante", zero_division=0), "revocação": recall_score(y, previsto, pos_label="relevante", zero_division=0), "F1": f1_score(y, previsto, pos_label="relevante", zero_division=0)}
 
+    modelo_auditado = "árvore"  # fixado antes de consultar o teste
     previsoes = {}; resultados = []
     for nome, modelo in modelos.items():
         modelo.fit(treino[colunas], treino["classe_alvo"])
@@ -376,14 +377,16 @@ def modelos_erros() -> list[dict]:
 
     Escolher uma métrica é decidir qual erro importa. Em triagem documental, falso
     negativo pode ocultar uma fonte; em publicação automática, falso positivo pode ser
-    mais danoso. A matriz de confusão conserva os quatro tipos de resultado.
+    mais danoso. A matriz de confusão conserva os quatro tipos de resultado. Fixamos
+    a árvore para ilustrar a auditoria antes de ver o F1 do teste. Uma decisão de
+    modelo baseada nesses números é exploratória e precisa de avaliação posterior
+    em casos que ficaram fora da seleção.
     '''), code('''
-    melhor_nome = tabela_metricas["F1"].idxmax()
-    melhor_previsto = previsoes[melhor_nome]
-    ConfusionMatrixDisplay.from_predictions(teste["classe_alvo"], melhor_previsto, labels=["não relevante", "relevante"], cmap="Blues")
-    plt.title(f"Matriz de confusão — {melhor_nome} — teste reservado")
+    previsto_auditado = previsoes[modelo_auditado]
+    ConfusionMatrixDisplay.from_predictions(teste["classe_alvo"], previsto_auditado, labels=["não relevante", "relevante"], cmap="Blues")
+    plt.title(f"Matriz de confusão — {modelo_auditado} — teste reservado")
     plt.tight_layout(); plt.show()
-    erros = teste.assign(previsto=melhor_previsto)
+    erros = teste.assign(previsto=previsto_auditado)
     erros = erros[erros["classe_alvo"] != erros["previsto"]]
     display(erros[["id_documento", "periodo", "origem", "texto", "classe_alvo", "previsto"]].head(10))
     '''), md('''
@@ -394,7 +397,7 @@ def modelos_erros() -> list[dict]:
     descritiva, não certificado de equidade.
     '''), code('''
     auditoria = []
-    avaliacao = teste.assign(previsto=melhor_previsto)
+    avaliacao = teste.assign(previsto=previsto_auditado)
     for periodo, grupo in avaliacao.groupby("periodo"):
         auditoria.append({"periodo": periodo, "n": len(grupo), **medir(grupo["classe_alvo"], grupo["previsto"])})
     metricas_grupo = pd.DataFrame(auditoria).set_index("periodo")
@@ -404,7 +407,8 @@ def modelos_erros() -> list[dict]:
 
     Escolha logística ou árvore após comparar linha de base, quatro métricas, matriz,
     cinco erros e grupos. Declare qual erro é mais custoso para uma pergunta de
-    Humanidades e se a diferença entre grupos muda sua decisão.
+    Humanidades e se a diferença entre grupos muda sua decisão. Trate a escolha como
+    provisória e descreva em que novos documentos faria a avaliação final.
 
     **Dinâmica (35 minutos):** grupos de três assumem papéis de pesquisador, responsável
     pelo acervo e pessoa afetada pela decisão. Produzam uma escolha e uma objeção.
@@ -680,7 +684,9 @@ Com apenas período e origem, os modelos não leem conteúdo e tendem a ficar pr
 linha de base. Para triagem inclusiva, priorizo revocação, mas rejeito um modelo que
 marca tudo como relevante: a precisão e a carga de leitura importam. A matriz e os
 excertos mostram que o erro não é mero número. Relato métricas por período com `n` e
-não afirmo equidade, pois há só 20 casos de teste por classe e dados sintéticos.
+não afirmo equidade, pois há só 20 casos de teste por classe e dados sintéticos. Se os números
+orientarem uma escolha para adoção, ela é provisória. Eu reservaria um conjunto de
+outros documentos para avaliar o modelo depois dessa decisão.
 ''',
         "gabarito_04_textos.md": '''# Gabarito — classificação textual
 

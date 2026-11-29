@@ -5,6 +5,7 @@ from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
+from questoes_unidades_finais import publicar_questoes
 RAIZ=Path(__file__).resolve().parents[1]; U=RAIZ/"unidade_10"; D=U/"dados"
 def md(s): return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s): return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
@@ -319,20 +320,17 @@ def materiais():
 - JURAFSKY, Daniel; MARTIN, James H. *Speech and Language Processing*. 3. ed., rascunho. Capítulos de NER e extração de relações.
 - EHRMANN, Maud et al. Named Entity Recognition and Classification in Historical Documents: A Survey. *ACM Computing Surveys*, 2023.
 - VAN HOOLAND, Seth; VERBORGH, Ruben. *Linked Data for Libraries, Archives and Museums*. Facet, 2014.
-- BRUNNER, Annelen; ENGEL, Juliane. Linking historical entities: entity linking in cultural heritage. Referência para desambiguação e autoridade.
+- EHRMANN, Maud et al. *Introducing the CLEF 2020 HIPE Shared Task: Named Entity Recognition and Linking on Historical Newspapers*. ECIR, 2020. [Texto integral](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148064/).
 - HOGAN, Aidan et al. Knowledge Graphs. *ACM Computing Surveys*, 2021. DOI: 10.1145/3447772.
 
 As referências sustentam conceitos; os exemplos são sintéticos e baseados em regras transparentes.
 """,encoding="utf-8")
-    qs=["menção e entidade são iguais","dicionário reconhece novidades automaticamente","regex compreende significado","posição no texto favorece rastreabilidade","normalização prova identidade","identificador canônico reúne variantes","homônimo exige contexto","não resolvido é decisão válida","relação é sempre coocorrência","evento deve preservar tempo","negação exige tratamento","tabela deve guardar evidência","precisão usa extrações previstas","revocação usa menções de referência","F1 combina precisão e revocação","ouro é infalível","erro de NER pode afetar rede","centralidade corrige extração","validação humana permanece necessária","não adoção pode ser correta"]
-    linhas=["# U10-A08 — Exercícios de múltipla escolha",""]
-    for i,q in enumerate(qs,1): linhas += [f"## Questão {i}",q.capitalize()+"?  ","A) Sim, sempre.  B) Não necessariamente; depende da definição e do contexto.  C) Apenas com gráfico.  D) Apenas sem fontes.",""]
-    (U/"exercicios_unidade_10_texto.md").write_text("\n".join(linhas),encoding="utf-8")
 def gabs():
     p=U/"gabaritos";p.mkdir(parents=True,exist_ok=True)
     ids=[("U10-A01","00_guia"),("U10-A02","01_ner"),("U10-A03","02_vinculacao"),("U10-A04","03_relacoes"),("U10-A05","04_avaliacao"),("U10-A06","05_oficina"),("U10-A07","05_oficina"),("U10-A08","exercicios_multipla_escolha")]
     (p/"README.md").write_text("# Gabaritos da Unidade 10\n\n"+"\n".join(f"- {i}: `gabarito_{a}.md`" for i,a in ids)+"\n",encoding="utf-8")
-    textos={"00_guia":"Menção é a cadeia ‘Ana F.’; P001 é a entidade proposta; ‘fundou’ é uma alegação que exige trecho e documento. Não se deve colapsar as três camadas.","01_ner":"A regra perde ‘médica Ana’ se a autoridade não contiver variante; ampliar para qualquer maiúscula gera falsos positivos. Registre posição, tipo, método e caso adversarial.","02_vinculacao":"Ana F. liga a P001 pela autoridade e contexto. Santa Rita em D008 não liga a L002 porque ‘vapor’ indica embarcação. A decisão correta pode ser não resolvido.","03_relacoes":"D003 é comunicação entre Bento e Ana; D009 contém saída e ingresso; D010 contém cooperação. Cada linha guarda papéis, ano, evidência e incerteza.","04_avaliacao":"D008 produz o erro instrutivo: igualdade de nome confundiria embarcação e lugar. O erro criaria nó ou aresta espúria; corrige-se com contexto e reavaliação da mesma amostra.","05_oficina":"Exemplo: extrair pessoas e instituições de cartas, anotar 30 trechos, comparar regra ao ouro, ler falsos negativos e publicar tabela com documento, trecho, método e confiança. O par revisa três linhas até a fonte.","exercicios_multipla_escolha":"Nas questões, desconfie de ‘sempre’, de automatismos e da ideia de ouro infalível. Resposta-modelo para a 17: sim, uma entidade perdida remove suas relações e altera medidas da rede; por isso o erro deve ser propagado e documentado."}
+    publicar_questoes(U, 10, "gabarito_exercicios_multipla_escolha.md")
+    textos={"00_guia":"Menção é a cadeia ‘Ana F.’; P001 é a entidade proposta; ‘fundou’ é uma alegação que exige trecho e documento. Não se deve colapsar as três camadas.","01_ner":"A regra perde ‘médica Ana’ se a autoridade não contiver variante; ampliar para qualquer maiúscula gera falsos positivos. Registre posição, tipo, método e caso adversarial.","02_vinculacao":"Ana F. liga a P001 pela autoridade e contexto. Santa Rita em D008 não liga a L002 porque ‘vapor’ indica embarcação. A decisão correta pode ser não resolvido.","03_relacoes":"D003 é comunicação entre Bento e Ana; D009 contém saída e ingresso; D010 contém cooperação. Cada linha guarda papéis, ano, evidência e incerteza.","04_avaliacao":"D008 produz o erro instrutivo: igualdade de nome confundiria embarcação e lugar. O erro criaria nó ou aresta espúria; corrige-se com contexto e reavaliação da mesma amostra.","05_oficina":"Exemplo: extrair pessoas e instituições de cartas, anotar 30 trechos, comparar regra ao ouro, ler falsos negativos e publicar tabela com documento, trecho, método e confiança. O par revisa três linhas até a fonte."}
     for arq,txt in textos.items():
         associados=[i for i,a in ids if a==arq]; cab="\n".join(f"- {i}" for i in associados)
         (p/f"gabarito_{arq}.md").write_text(f"# Gabarito — {arq}\n\n**Atividades associadas:**\n{cab}\n\n## Exemplo de resolução\n\n{txt}\n",encoding="utf-8")

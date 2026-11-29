@@ -23,6 +23,15 @@ def main():
     else:c+=1;exec(compile(s,f"{p.name}:{i}","exec"),a)
    ambs[p.name]=a;print("OK",p.name,m,c)
  finally:os.chdir(cwd)
- assert "taxa_bruta" in ambs["04_distribuicao_espacial_e_taxas.ipynb"]["d"]
+ espacial = ambs["04_distribuicao_espacial_e_taxas.ipynb"]
+ colunas = ["populacao", "ocorrencias"]
+ esperado = espacial["territorios"].set_index("codigo")[colunas].sort_index()
+ calculado = espacial["d"].set_index("codigo")[colunas].sort_index()
+ pd.testing.assert_frame_equal(calculado, esperado)
+ assert len(espacial["faixas"]) == 2 * len(calculado)
+ assert (espacial["faixas"]["populacao"] > 0).all()
+ taxas = espacial["d"].set_index("codigo")
+ assert taxas.loc["T01", "taxa_bruta"] < taxas.loc["T10", "taxa_bruta"]
+ assert taxas.loc["T01", "taxa_padronizada"] > taxas.loc["T10", "taxa_padronizada"]
  print("OK Unidade 11")
 if __name__=="__main__":main()

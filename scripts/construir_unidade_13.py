@@ -5,6 +5,7 @@ from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
+from questoes_unidades_finais import publicar_questoes
 R=Path(__file__).resolve().parents[1];U=R/"unidade_13";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
@@ -50,9 +51,10 @@ LEITURAS = {
         "incerteza para a avaliação atual estiver bem caracterizada.",
         "A saída dá intervalo bootstrap descritivo de aproximadamente 0,633 a 0,750 para a "
         "acurácia. Na tabela de especificações, o F1 de 0,742 no modelo principal cai a 0,648 no "
-        "teste temporal. O intervalo e a diferença se referem a métricas e operações distintas. O "
-        "próximo capítulo examina onde a mudança se concentra e quais mecanismos poderiam "
-        "explicá-la.",
+        "teste temporal. Esses valores do CSV são hipotéticos e ensinam a ler cenários de "
+        "sensibilidade. Nenhum classificador é reajustado aqui. O intervalo é calculado à parte "
+        "a partir das previsões fictícias. Em uma pesquisa, guarde as execuções que produziram "
+        "cada linha. O próximo capítulo examina diferenças por grupo e período.",
     ),
     4: (
         "Uma lacuna é uma pista para investigação",
@@ -185,8 +187,9 @@ justificadas. Robustez não significa resultado idêntico: pergunta se a conclus
 em direção, magnitude ou decisão.
 
 ![Especificações alternativas produzem uma faixa de resultados.](imagens/03_robustez.svg)'''),code('''import numpy as np,pandas as pd,matplotlib.pyplot as plt
+# Valores hipotéticos para praticar a leitura da tabela; não há reajuste nesta célula.
 s=pd.read_csv("dados/analises_sensibilidade.csv")
-display(s.sort_values("f1"));s.plot.barh(x="analise",y="f1",legend=False,xlim=(0,1));plt.xlabel("F1");plt.title("Sensibilidade das especificações — dados fictícios");plt.tight_layout();plt.show()
+display(s.sort_values("f1"));s.plot.barh(x="analise",y="f1",legend=False,xlim=(0,1));plt.xlabel("F1 hipotético");plt.title("Como ler uma tabela de sensibilidade");plt.tight_layout();plt.show()
 d=pd.read_csv("dados/predicoes_auditoria.csv");rng=np.random.default_rng(42);boots=[]
 for _ in range(1000):
  a=d.sample(len(d),replace=True,random_state=int(rng.integers(1_000_000)));boots.append((a.classe_ouro==a.classe_prevista).mean())
@@ -273,13 +276,10 @@ def extras():
 - SURESH, Harini; GUTTAG, John. A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle. EAAMO, 2021.
 - SIMMONS, Joseph P.; NELSON, Leif D.; SIMONSOHN, Uri. False-positive psychology. *Psychological Science*, 2011.
 """,encoding="utf-8")
- qs=["validade é selo único","construto liga conceito e medida","validade interna examina alternativas","externa trata alcance","métrica alta garante construto","baseline dá escala","casos explicam mecanismos","amostra manual deve incluir erros","robustez exige resultado idêntico","sensibilidade varia escolhas plausíveis","bootstrap corrige seleção","inconclusivo deve ser relatado","diferença por grupo prova causa","n deve acompanhar métricas","mudança temporal afeta generalização","viés pode entrar na seleção","algoritmo é única fonte de viés","limite deve alterar conclusão","resultado negativo é falha","ameaça deve ter ação"]
- linhas=["# U13-A08 — Exercícios de múltipla escolha",""]
- for i,q in enumerate(qs,1):linhas += [f"## Questão {i}",q.capitalize()+"?  ","A) Sempre.  B) Não necessariamente; depende da alegação e evidência.  C) Apenas com IA.  D) Apenas sem amostra.",""]
- (U/"exercicios_unidade_13_texto.md").write_text("\n".join(linhas),encoding="utf-8")
  p=U/"gabaritos";p.mkdir(parents=True,exist_ok=True);ids=[("U13-A01","00_guia"),("U13-A02","01_validade"),("U13-A03","02_avaliacao"),("U13-A04","03_robustez"),("U13-A05","04_vieses"),("U13-A06","05_oficina"),("U13-A07","05_oficina"),("U13-A08","exercicios")]
  (p/"README.md").write_text("# Gabaritos da Unidade 13\n\n"+"\n".join(f"- {i}: `gabarito_{a}.md`" for i,a in ids)+"\n",encoding="utf-8")
- tx={"00_guia":"‘Discurso’ pode não ser capturado por palavra; cobertura pode mudar; o corpus pode não representar outros jornais. Testes: concordâncias, metadados e replicação.","01_validade":"Alegação: tema aumentou. Indicador: proporção classificada. Ameaças: deriva do conceito, mudança de OCR e alcance restrito. Cada ameaça recebe evidência e revisão da frase.","02_avaliacao":"Compare baseline e modelo, mas leia falsos positivos/negativos por período, origem, ambiguidade e confiança. A correção deve responder a mecanismo, não só elevar média.","03_robustez":"O teste temporal é a maior queda e limita generalização. Bootstrap quantifica variação amostral observada, não seleção. Conclusão forte demais ignora a faixa das especificações.","04_vieses":"A lacuna por origem pode vir de cobertura, linguagem ou anotação. Teste composição e erros; mitigação pode exigir novas fontes, rótulos e avaliação, não apenas ajuste do algoritmo.","05_oficina":"Exemplo: três alegações, matriz de validade, baseline, 20 erros lidos, análise temporal e duas especificações. A conclusão é reduzida ao corpus e duas verificações futuras são priorizadas.","exercicios":"Exemplo da questão 11: bootstrap reamostra os casos presentes; se o corpus excluiu um grupo, nenhuma reamostragem o recupera."}
+ publicar_questoes(U, 13, "gabarito_exercicios.md")
+ tx={"00_guia":"‘Discurso’ pode não ser capturado por palavra; cobertura pode mudar; o corpus pode não representar outros jornais. Testes: concordâncias, metadados e replicação.","01_validade":"Alegação: tema aumentou. Indicador: proporção classificada. Ameaças: deriva do conceito, mudança de OCR e alcance restrito. Cada ameaça recebe evidência e revisão da frase.","02_avaliacao":"Compare baseline e modelo, mas leia falsos positivos/negativos por período, origem, ambiguidade e confiança. A correção deve responder a mecanismo, não só elevar média.","03_robustez":"O teste temporal é a maior queda e limita generalização. Bootstrap quantifica variação amostral observada, não seleção. Conclusão forte demais ignora a faixa das especificações.","04_vieses":"A lacuna por origem pode vir de cobertura, linguagem ou anotação. Teste composição e erros; mitigação pode exigir novas fontes, rótulos e avaliação, não apenas ajuste do algoritmo.","05_oficina":"Exemplo: três alegações, matriz de validade, baseline, 20 erros lidos, análise temporal e duas especificações. A conclusão é reduzida ao corpus e duas verificações futuras são priorizadas."}
  for a,t in tx.items():
   ais=[i for i,b in ids if b==a];(p/f"gabarito_{a}.md").write_text(f"# Gabarito — {a}\n\n**Atividades associadas:**\n"+"\n".join(f"- {i}" for i in ais)+f"\n\n## Exemplo de resolução\n\n{t}\n",encoding="utf-8")
  rv=U/"revisores";rv.mkdir(parents=True,exist_ok=True);(rv/"README.md").write_text("# Revisores da Unidade 13\n\nExecute seis pareceres.\n",encoding="utf-8")

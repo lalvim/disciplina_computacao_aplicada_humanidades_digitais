@@ -5,6 +5,7 @@ from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
+from questoes_unidades_finais import publicar_questoes
 R=Path(__file__).resolve().parents[1];U=R/"unidade_11";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
@@ -58,10 +59,12 @@ LEITURAS = {
         "taxas de grupos com uma composição comum, para responder como ficaria a comparação sob os "
         "mesmos pesos. Use a mesma escala visual para perceber diferenças produzidas pela mudança "
         "da medida.",
-        "T01 passa de 265,6 para 279,0 por 100 mil, enquanto T02 passa de 225,1 a 307,0. A ordem "
-        "relativa se inverte porque a padronização altera os pesos da composição de cada "
-        "território. Isso descreve agregados, deixando em aberto as trajetórias individuais. Na "
-        "oficina, justifique qual taxa ou escala responde à pergunta do seu projeto.",
+        "Reconstrua a taxa de T01 pelas duas linhas da primeira tabela. A taxa bruta divide a soma "
+        "de ocorrências pela soma das populações. Para padronizar, multiplique as taxas das faixas "
+        "por 0,70 e 0,30 e some. As duas taxas usam as mesmas ocorrências e populações; variam "
+        "os pesos. T01 vai de 265,6 para 418,5 por 100 mil e T10, de 290,1 para 413,2. "
+        "A ordem muda sob a composição comum. As duas figuras de taxas usam a mesma legenda. "
+        "Na oficina, justifique qual taxa responde à pergunta.",
     ),
     5: (
         "Mostre o que poderia mudar a leitura",
@@ -91,12 +94,24 @@ def criar_dados():
   termos.append([ano,total,patrimonio,digital])
  with (D/"termos_por_ano.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["ano","documentos","mencoes_patrimonio","mencoes_digital"]);w.writerows(termos)
  esp=[]
+ faixas=[]
  for i in range(16):
   x=i%4;y=i//4;pop=9000+3500*x+2200*y+rng.randint(-1000,1000);idosos=.08+.035*y; jovens=.22-.02*y
   casos=round(pop*(.0018+.008*idosos)+rng.gauss(0,2));equip=max(1,round(pop/8000+1.2*x+rng.gauss(0,1)))
-  esp.append([f"T{i+1:02d}",f"Território Fictício {i+1:02d}",x,y,pop,round(jovens,3),round(idosos,3),casos,equip])
+  codigo = f"T{i+1:02d}"
+  esp.append([codigo,f"Território Fictício {i+1:02d}",x,y,pop,round(jovens,3),round(idosos,3),casos,equip])
+  pop_idosos = round(pop * idosos)
+  casos_idosos = round(casos * (4 * idosos) / (1 + 3 * idosos))
+  faixas.extend([
+   [codigo, "menos de 60", pop - pop_idosos, casos - casos_idosos],
+   [codigo, "60 ou mais", pop_idosos, casos_idosos],
+  ])
+ with (D/"territorios_faixas.csv").open("w", encoding="utf-8", newline="") as f:
+  writer = csv.writer(f, lineterminator="\n")
+  writer.writerow(["codigo", "faixa", "populacao", "ocorrencias"])
+  writer.writerows(faixas)
  with (D/"territorios.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["codigo","territorio","x","y","populacao","prop_jovens","prop_idosos","ocorrencias","equipamentos"]);w.writerows(esp)
- prov={"natureza":"dados inteiramente fictícios","semente":20261025,"ruptura":"em 1990 a definição de evento foi ampliada deliberadamente","geografia":"grade abstrata 4 x 4, sem correspondência territorial real","limite":"não sustenta afirmações históricas, demográficas ou espaciais reais"}
+ prov={"natureza":"dados inteiramente fictícios","semente":20261025,"ruptura":"em 1990 a definição de evento foi ampliada deliberadamente","geografia":"grade abstrata 4 x 4, sem correspondência territorial real","faixas_etarias":"População e ocorrências fictícias repartidas em duas faixas exaustivas. A alocação simula uma taxa aproximadamente quatro vezes maior na faixa de 60 anos ou mais e preserva os totais territoriais.","limite":"não sustenta afirmações históricas, demográficas ou espaciais reais"}
  (D/"proveniencia.json").write_text(json.dumps(prov,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
@@ -210,18 +225,46 @@ Um mapa coroplético colore áreas por valores comparáveis. Contagens brutas co
 tamanho populacional; taxas instáveis em populações pequenas exigem cautela. A grade é
 abstrata e não representa lugar real.
 
-![Do código territorial ao mapa e à crítica das unidades.](imagens/04_mapa_critico.svg)'''),code('''import pandas as pd,numpy as np,matplotlib.pyplot as plt
+![Do código territorial ao mapa e à crítica das unidades.](imagens/04_mapa_critico.svg)'''),code('''import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
-d=pd.read_csv("dados/territorios.csv");d["taxa_bruta"]=100000*d.ocorrencias/d.populacao
-# Padronização direta didática com duas faixas e população-padrão 70%/30%.
-d["taxa_jovens_est"]=120+40*d.x;d["taxa_idosos_est"]=650+55*d.y
-d["taxa_padronizada"]=.7*d.taxa_jovens_est+.3*d.taxa_idosos_est
-fig,eixos=plt.subplots(1,2,figsize=(10,4))
-for ax,col,titulo in zip(eixos,["ocorrencias","taxa_bruta"],["Contagem","Taxa por 100 mil"]):
- norm=plt.Normalize(d[col].min(),d[col].max())
- for _,r in d.iterrows():ax.add_patch(Rectangle((r.x,r.y),1,1,facecolor=plt.cm.viridis(norm(r[col])),edgecolor="white"));ax.text(r.x+.5,r.y+.5,r.codigo,ha="center",va="center",fontsize=8)
- ax.set(xlim=(0,4),ylim=(0,4),aspect="equal",title=titulo);ax.axis("off")
-plt.tight_layout();plt.show();display(d[["codigo","populacao","ocorrencias","taxa_bruta","taxa_padronizada"]].round(1))'''),md('''## Falácia ecológica e problema das unidades geográficas
+
+territorios = pd.read_csv("dados/territorios.csv")
+faixas = pd.read_csv("dados/territorios_faixas.csv")
+pesos = {"menos de 60": 0.70, "60 ou mais": 0.30}
+faixas["taxa_faixa"] = 100_000 * faixas["ocorrencias"] / faixas["populacao"]
+faixas["taxa_ponderada"] = faixas["taxa_faixa"] * faixas["faixa"].map(pesos)
+d = faixas.groupby("codigo", as_index=False).agg(
+    populacao=("populacao", "sum"),
+    ocorrencias=("ocorrencias", "sum"),
+    taxa_padronizada=("taxa_ponderada", "sum"),
+)
+d["taxa_bruta"] = 100_000 * d["ocorrencias"] / d["populacao"]
+d = territorios[["codigo", "x", "y"]].merge(d, on="codigo", validate="one_to_one")
+
+escala_taxas = Normalize(0, d[["taxa_bruta", "taxa_padronizada"]].max().max())
+mapas = [
+    ("ocorrencias", "Contagem", "Ocorrências", Normalize(0, d["ocorrencias"].max())),
+    ("taxa_bruta", "Taxa bruta", "Por 100 mil", escala_taxas),
+    ("taxa_padronizada", "Taxa padronizada", "Por 100 mil", escala_taxas),
+]
+fig, eixos = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
+for ax, (coluna, titulo, unidade, escala) in zip(eixos, mapas):
+    cores = ScalarMappable(norm=escala, cmap="viridis")
+    for linha in d.itertuples():
+        cor = cores.to_rgba(getattr(linha, coluna))
+        ax.add_patch(Rectangle((linha.x, linha.y), 1, 1, facecolor=cor, edgecolor="white"))
+        texto = "black" if sum(cor[:3]) > 1.7 else "white"
+        ax.text(linha.x+.5, linha.y+.5, linha.codigo, ha="center", va="center", color=texto)
+    ax.set(xlim=(0, 4), ylim=(0, 4), aspect="equal", title=titulo)
+    ax.axis("off")
+    fig.colorbar(cores, ax=ax, label=unidade, shrink=.72)
+plt.show()
+display(faixas.loc[faixas["codigo"].isin(["T01", "T10"]),
+                   ["codigo", "faixa", "populacao", "ocorrencias", "taxa_faixa"]].round(1))
+display(d[["codigo", "populacao", "ocorrencias", "taxa_bruta", "taxa_padronizada"]].round(1))'''),md('''## Falácia ecológica e problema das unidades geográficas
 
 Associação entre territórios não implica associação entre indivíduos: essa passagem é
 a **falácia ecológica**. Agregar as 16 células em linhas ou quadrantes pode mudar o
@@ -280,13 +323,10 @@ def extras():
 - MONMONIER, Mark. *How to Lie with Maps*. 3. ed. University of Chicago Press, 2018.
 - GREGORY, Ian; GEDDES, Alistair. *Toward Spatial Humanities*. Indiana University Press, 2014.
 """,encoding="utf-8")
- qs=["contagem e taxa respondem à mesma pergunta","taxa exige denominador","crescimento pode oscilar com base pequena","média móvel explica causa","janela altera suavização","ruptura de definição deve ser marcada","períodos são neutros","contagem lexical depende do corpus","normalização resolve mudança semântica","bordas da média móvel têm ausências","mapa coroplético deve mapear taxas comparáveis","contagem espacial reflete população","taxa pequena pode ser instável","padronização usa população de referência","falácia ecológica infere indivíduos de áreas","MAUP trata efeito das fronteiras","código territorial ajuda integração","mapa substitui casos","sensibilidade compara escolhas","não adoção é permitida"]
- linhas=["# U11-A08 — Exercícios de múltipla escolha",""]
- for i,q in enumerate(qs,1):linhas += [f"## Questão {i}",q.capitalize()+"?  ","A) Sempre.  B) Nunca.  C) Depende da medida, cobertura e unidade.  D) Apenas em mapas.",""]
- (U/"exercicios_unidade_11_texto.md").write_text("\n".join(linhas),encoding="utf-8")
  p=U/"gabaritos";p.mkdir(parents=True,exist_ok=True);ids=[("U11-A01","00_guia"),("U11-A02","01_series"),("U11-A03","02_tendencia"),("U11-A04","03_textos"),("U11-A05","04_espaco"),("U11-A06","05_oficina"),("U11-A07","05_oficina"),("U11-A08","exercicios")]
  (p/"README.md").write_text("# Gabaritos da Unidade 11\n\n"+"\n".join(f"- {i}: `gabarito_{a}.md`" for i,a in ids)+"\n",encoding="utf-8")
- tx={"00_guia":"A frase após 1990 mistura tendência, população e registro ampliado. Uma formulação defensável limita-se à série, explicita taxa e compara definições.","01_series":"Contagem cresce com população; taxa compara exposição; crescimento usa o ano anterior. O salto de 1990 não pode ser lido sem a mudança administrativa.","02_tendencia":"Janela 3 preserva oscilações; 9 suaviza e perde eventos locais. Apresente séries separadas por definição ou restrinja a um critério comum.","03_textos":"Menções por 100 documentos controlam volume, não gênero, OCR ou mudança semântica. Leia anos extremos e preserve explicações rivais.","04_espaco":"Um território pode liderar em contagem e cair em taxa por ter população maior. Não conclua sobre indivíduos e compare agregações alternativas.","05_oficina":"Exemplo: série de jornais por década, taxa por edições disponíveis, janela 5, ruptura de catalogação, inspeção de anos extremos e conclusão limitada ao acervo.","exercicios":"Exemplo da questão 15: uma correlação entre renda média territorial e equipamento não permite afirmar que indivíduos de maior renda frequentam mais; essa inferência é ecológica."}
+ publicar_questoes(U, 11, "gabarito_exercicios.md")
+ tx={"00_guia":"A frase após 1990 mistura tendência, população e registro ampliado. Uma formulação defensável limita-se à série, explicita taxa e compara definições.","01_series":"Contagem cresce com população; taxa compara exposição; crescimento usa o ano anterior. O salto de 1990 não pode ser lido sem a mudança administrativa.","02_tendencia":"Janela 3 preserva oscilações; 9 suaviza e perde eventos locais. Apresente séries separadas por definição ou restrinja a um critério comum.","03_textos":"Menções por 100 documentos controlam volume, não gênero, OCR ou mudança semântica. Leia anos extremos e preserve explicações rivais.","04_espaco":"Um território pode liderar em contagem e cair em taxa por ter população maior. Não conclua sobre indivíduos e compare agregações alternativas.","05_oficina":"Exemplo: série de jornais por década, taxa por edições disponíveis, janela 5, ruptura de catalogação, inspeção de anos extremos e conclusão limitada ao acervo."}
  for a,t in tx.items():
   ais=[i for i,b in ids if b==a];(p/f"gabarito_{a}.md").write_text(f"# Gabarito — {a}\n\n**Atividades associadas:**\n"+"\n".join(f"- {i}" for i in ais)+f"\n\n## Exemplo de resolução\n\n{t}\n",encoding="utf-8")
  rv=U/"revisores";rv.mkdir(parents=True,exist_ok=True);(rv/"README.md").write_text("# Revisores da Unidade 11\n\nExecute seis pareceres.\n",encoding="utf-8")

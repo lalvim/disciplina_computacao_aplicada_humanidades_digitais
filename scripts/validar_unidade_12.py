@@ -24,6 +24,8 @@ def main():
    amb[p.name]=a;print("OK",p.name,m,c)
  finally:os.chdir(cwd)
  assert len(amb["03_recuperacao_aumentada_por_documentos.ipynb"]["contexto"])==3
- assert amb["04_avaliacao_alucinacao_e_privacidade.ipynb"]["taxa_apoiada"]==.5
+ aval = amb["04_avaliacao_alucinacao_e_privacidade.ipynb"]
+ assert aval["s"]["decisao_aceitavel"].mean() == .5
+ assert aval["respostas"].rotulo_ouro.eq("adequada").mean() == .4
  print("OK Unidade 12")
 if __name__=="__main__":main()

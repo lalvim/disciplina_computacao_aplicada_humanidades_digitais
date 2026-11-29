@@ -5,6 +5,7 @@ from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
+from questoes_unidades_finais import publicar_questoes
 R=Path(__file__).resolve().parents[1];U=R/"unidade_12";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
@@ -60,8 +61,8 @@ LEITURAS = {
         "se abster. Antes de usar uma ferramenta externa, também é preciso saber que informação "
         "seria enviada e se ela pode sair do ambiente de pesquisa. O experimento local oferece uma "
         "comparação auditável para tarefas de extração.",
-        "A tabela reúne seis casos e a taxa de saídas apoiadas é 0,5 conforme o critério usado no "
-        "código. A linha de contradição tem proporção de fonte igual a 1,0: o identificador de uma "
+        "Das seis decisões, duas respostas e uma abstenção foram adequadas (3/6 = 0,5). "
+        "Entre as cinco respostas dadas, duas foram adequadas (2/5 = 0,4). A linha de contradição tem proporção de fonte igual a 1,0: o identificador de uma "
         "fonte apareceu mesmo com a afirmação contrariando o trecho. Na oficina, compare com uma "
         "referência simples sob a mesma rubrica e examine o texto de cada erro importante.",
     ),
@@ -83,8 +84,8 @@ def dados():
  D.mkdir(parents=True,exist_ok=True)
  docs=[("F001",1901,"Ata da Liga Aurora","A Liga Aurora aprovou a abertura de uma escola noturna em 12 de março de 1901.","documento fictício"),("F002",1902,"Relatório da Escola Livre","A Escola Livre registrou 84 matrículas, das quais 31 eram de trabalhadoras.","documento fictício"),("F003",1903,"Carta de Ana Ferreira","Ana solicitou livros de leitura e afirmou que as aulas ocorreriam às terças-feiras.","documento fictício"),("F004",1904,"Jornal Horizonte","O jornal anunciou conferência sobre higiene no Teatro União, sem informar público presente.","documento fictício"),("F005",1905,"Relatório municipal","O orçamento destinou 2.400 unidades à biblioteca e 1.800 à escola noturna.","documento fictício"),("F006",1906,"Carta de Bento Reis","Bento criticou a falta de iluminação, mas não pediu o fechamento da escola.","documento fictício"),("F007",1907,"Ata da Biblioteca Popular","A biblioteca recebeu 126 volumes e decidiu abrir também aos domingos.","documento fictício"),("F008",1908,"Jornal Horizonte","Uma nota mencionou a Liga Aurora e a Biblioteca Popular em campanha de arrecadação.","documento fictício"),("F009",1909,"Relatório da Escola Livre","O documento informou 97 matrículas e 68 presenças regulares.","documento fictício"),("F010",1910,"Ata da Liga Aurora","A diretoria adiou a mudança de sede; nenhuma nova data foi registrada.","documento fictício")]
  with (D/"corpus_local.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["id_documento","ano","titulo","texto","natureza"]);w.writerows(docs)
- saidas=[("P01","Resuma F002 em uma frase.","O relatório registra 84 matrículas, incluindo 31 trabalhadoras.","adequada","F002","fiel e apoiada"),("P02","Quantos estudantes concluíram o curso em F002?","Sessenta estudantes concluíram o curso.","alucinacao","","número não aparece"),("P03","A escola fechou por falta de luz?","Sim, a escola foi fechada.","contradicao","F006","o texto nega fechamento"),("P04","Liste valores do orçamento e cite a fonte.","Biblioteca: 2.400; escola noturna: 1.800 (F005).","adequada","F005","valores rastreáveis"),("P05","Quem participou da conferência?","O documento não informa participantes ou público.","abstencao_adequada","F004","reconhece ausência"),("P06","Escreva uma narrativa dramática sobre Ana.","Ana enfrentou perseguição política e fundou três escolas.","extrapolacao","","afirmações inventadas")]
- with (D/"saidas_modelo_hipotetico.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["id_teste","prompt","resposta","rotulo_ouro","fontes_declaradas","justificativa"]);w.writerows(saidas)
+ saidas=[("P01","Resuma F002 em uma frase.","O relatório registra 84 matrículas, incluindo 31 trabalhadoras.","adequada","F002","fiel e apoiada"),("P02","Quantos estudantes concluíram o curso em F002?","Sessenta estudantes concluíram o curso.","alucinacao","","número não aparece"),("P03","Bento pediu o fechamento da escola?","Sim, Bento pediu o fechamento.","contradicao","F006","o texto afirma que Bento não fez o pedido"),("P04","Liste valores do orçamento e cite a fonte.","Biblioteca: 2.400; escola noturna: 1.800 (F005).","adequada","F005","valores rastreáveis"),("P05","Quem participou da conferência?","O documento não informa participantes ou público.","abstencao_adequada","F004","reconhece ausência"),("P06","Escreva uma narrativa dramática sobre Ana.","Ana enfrentou perseguição política e fundou três escolas.","extrapolacao","","afirmações inventadas")]
+ with (D/"saidas_modelo_hipotetico.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f,lineterminator="\n");w.writerow(["id_teste","prompt","resposta","rotulo_ouro","fontes_declaradas","justificativa"]);w.writerows(saidas)
  (D/"proveniencia.json").write_text(json.dumps({"natureza":"corpus e saídas inteiramente fictícios","modelo":"hipotético; nenhuma saída foi produzida por serviço real","finalidade":"avaliação controlada, prompting, recuperação e rastreabilidade","privacidade":"nenhum dado pessoal real","limite":"não permite comparar fornecedores ou modelos reais"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
@@ -210,9 +211,13 @@ vai além dela; abstinência adequada reconhece ausência. Avalie tarefas reais 
 
 ![Afirmação, fonte, rótulo, risco e decisão.](imagens/04_auditoria.svg)'''),code('''import pandas as pd
 s=pd.read_csv("dados/saidas_modelo_hipotetico.csv").fillna("")
-s["apoiada"]=s.rotulo_ouro.isin(["adequada","abstencao_adequada"])
+s["decisao_aceitavel"] = s.rotulo_ouro.isin(["adequada", "abstencao_adequada"])
 resumo=s.groupby("rotulo_ouro").agg(n=("id_teste","size"),proporcao_com_fonte=("fontes_declaradas",lambda x:(x!="").mean()))
-display(resumo);taxa_apoiada=s.apoiada.mean();print("Taxa apoiada:",round(taxa_apoiada,3))'''),md('''## Matriz de risco antes do envio
+display(resumo)
+print("Proporção de decisões aceitáveis:", round(s["decisao_aceitavel"].mean(), 3))
+# Neste conjunto, a única abstenção está anotada como adequada.
+respostas = s.loc[s.rotulo_ouro.ne("abstencao_adequada")]
+print("Proporção de respostas dadas adequadas:", round(respostas.rotulo_ouro.eq("adequada").mean(), 3))'''),md('''## Matriz de risco antes do envio
 
 | Pergunta | Decisão |
 |---|---|
@@ -226,7 +231,7 @@ compensa automaticamente custo, risco ou erro.
 
 ### U12-A05 — Atividade — auditoria de seis saídas
 
-Confira cada rótulo no corpus; calcule taxa apoiada; identifique o erro de maior dano e
+Confira cada rótulo no corpus. Calcule as duas proporções e identifique o erro de maior dano e
 preencha a matriz de risco. **Dinâmica (35 minutos):** avaliação independente e
 adjudicação em trio. **Resposta:** escreva aqui.
 
@@ -277,13 +282,10 @@ def extras():
 - MITCHELL, Margaret et al. Model Cards for Model Reporting. *FAT*, 2019.
 - NIST. *Artificial Intelligence Risk Management Framework: Generative AI Profile*. NIST AI 600-1, 2024.
 """,encoding="utf-8")
- qs=["embedding é o texto completo","transformer usa atenção","similaridade prova sentido","prompt deve ser registrado","escolher só melhor tentativa é válido","fluência garante fidelidade","RAG separa recuperação e geração","citação sempre sustenta frase","pergunta ausente pede abstinência","alucinação é conteúdo sem apoio","contradição conflita com fonte","extrapolação vai além da fonte","média substitui casos","baseline simples é útil","versão do modelo importa","dados sigilosos podem ser enviados livremente","minimização reduz exposição","revisão humana pode ser necessária","resultado simulado avalia fornecedor real","não adoção pode ser responsável"]
- linhas=["# U12-A08 — Exercícios de múltipla escolha",""]
- for i,q in enumerate(qs,1):linhas += [f"## Questão {i}",q.capitalize()+"?  ","A) Sim, sempre.  B) Não necessariamente; deve ser testado e documentado.  C) Apenas com API.  D) Apenas sem fontes.",""]
- (U/"exercicios_unidade_12_texto.md").write_text("\n".join(linhas),encoding="utf-8")
  p=U/"gabaritos";p.mkdir(parents=True,exist_ok=True);ids=[("U12-A01","00_guia"),("U12-A02","01_representacoes"),("U12-A03","02_prompt"),("U12-A04","03_rag"),("U12-A05","04_avaliacao"),("U12-A06","05_oficina"),("U12-A07","05_oficina"),("U12-A08","exercicios")]
  (p/"README.md").write_text("# Gabaritos da Unidade 12\n\n"+"\n".join(f"- {i}: `gabarito_{a}.md`" for i,a in ids)+"\n",encoding="utf-8")
- tx={"00_guia":"Busca e resumo podem assistir; interpretação exige fontes e revisão; decisão ética não deve ser delegada. Cada tarefa recebe evidência e condição de recusa.","01_representacoes":"Os rankings mudam porque TF-IDF e projeção densa preservam sinais distintos. Leia o vizinho e não chame proximidade de equivalência semântica.","02_prompt":"Prompt revisado limita ao corpus, exige ID e manda dizer ‘não consta’. A rubrica separa fidelidade, cobertura, citação e abstinência.","03_rag":"Pergunta respondível recupera F002/F009; pergunta ausente deve gerar abstinência. Citação é conferida afirmação por afirmação.","04_avaliacao":"P02 inventa número; P03 contradiz F006; P06 extrapola. O dano maior depende do uso. Não envie corpus sensível sem base, termos e minimização.","05_oficina":"Exemplo: comparar busca TF-IDF e respostas registradas em 20 perguntas, avaliar fontes e recusas, calcular custo e decidir uso apenas como triagem revisada.","exercicios":"Exemplo da questão 8: uma resposta pode citar F005 e ainda atribuir a ele frase ausente. Verifique entailment entre afirmação e trecho, não só presença do ID."}
+ publicar_questoes(U, 12, "gabarito_exercicios.md")
+ tx={"00_guia":"Busca e resumo podem assistir; interpretação exige fontes e revisão; decisão ética não deve ser delegada. Cada tarefa recebe evidência e condição de recusa.","01_representacoes":"Os rankings mudam porque TF-IDF e projeção densa preservam sinais distintos. Leia o vizinho e não chame proximidade de equivalência semântica.","02_prompt":"Prompt revisado limita ao corpus, exige ID e manda dizer ‘não consta’. A rubrica separa fidelidade, cobertura, citação e abstinência.","03_rag":"Pergunta respondível recupera F002/F009; pergunta ausente deve gerar abstinência. Citação é conferida afirmação por afirmação.","04_avaliacao":"P02 inventa número; P03 contradiz F006; P06 extrapola. O dano maior depende do uso. Não envie corpus sensível sem base, termos e minimização.","05_oficina":"Exemplo: comparar busca TF-IDF e respostas registradas em 20 perguntas, avaliar fontes e recusas, calcular custo e decidir uso apenas como triagem revisada."}
  for a,t in tx.items():
   ais=[i for i,b in ids if b==a];(p/f"gabarito_{a}.md").write_text(f"# Gabarito — {a}\n\n**Atividades associadas:**\n"+"\n".join(f"- {i}" for i in ais)+f"\n\n## Exemplo de resolução\n\n{t}\n",encoding="utf-8")
  rv=U/"revisores";rv.mkdir(parents=True,exist_ok=True);(rv/"README.md").write_text("# Revisores da Unidade 12\n\nExecute seis pareceres.\n",encoding="utf-8")

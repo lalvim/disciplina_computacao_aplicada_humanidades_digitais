@@ -137,12 +137,21 @@ def histograma_boxplot(valores, limites, ids):
     validos = [v for v in valores if li <= v <= ls]
     whisker_min, whisker_max = min(validos), max(validos)
     corpo = '<text x="65" y="28" class="titulo">Distribuição e boxplot da extensão</text>'
-    corpo += '<path d="M90,55 V245 H710" class="linha"/>'
-    for i, contagem in enumerate(contagens):
-        x = 115 + i * 110
-        y = _escala(contagem, 0, max(contagens) * 1.15, 245, 70)
-        corpo += f'<rect x="{x}" y="{y}" width="90" height="{245-y}" fill="#d8ebe7" stroke="{AZUL}"/><text x="{x+45}" y="{y-7}" class="rotulo" text-anchor="middle">{contagem}</text>'
-        corpo += f'<text x="{x+45}" y="265" class="rotulo" text-anchor="middle">{limites[i]}–{limites[i+1]}</text>'
+    escala_faixa = lambda v: _escala(v, limites[0], limites[-1], 105, 700)
+    densidades = [100 * n / (b - a) for n, a, b in zip(contagens, limites, limites[1:])]
+    maximo_densidade = max(densidades)
+    escala_y = lambda v: _escala(v, 0, maximo_densidade * 1.15, 245, 70)
+    corpo += '<path d="M105,55 V245 H700" class="linha"/>'
+    corpo += '<text x="106" y="53" class="eixo">Documentos por 100 palavras de largura da faixa</text>'
+    for marca in (0, maximo_densidade / 2, maximo_densidade):
+        corpo += f'<text x="97" y="{escala_y(marca)+4}" class="rotulo" text-anchor="end">{marca:g}</text>'
+    for i, densidade in enumerate(densidades):
+        x = escala_faixa(limites[i])
+        largura = escala_faixa(limites[i+1]) - x
+        y = escala_y(densidade)
+        corpo += f'<rect x="{x}" y="{y}" width="{largura}" height="{245-y}" fill="#d8ebe7" stroke="{AZUL}"/>'
+    for limite in limites:
+        corpo += f'<text x="{escala_faixa(limite)}" y="265" class="rotulo" text-anchor="middle">{limite}</text>'
     corpo += '<text x="400" y="292" class="eixo" text-anchor="middle">Palavras por documento</text>'
     escala = lambda v: _escala(v, minimo, maximo, 105, 700)
     corpo += f'<line x1="{escala(whisker_min)}" y1="345" x2="{escala(whisker_max)}" y2="345" stroke="{AZUL}" stroke-width="3"/>'
@@ -154,7 +163,7 @@ def histograma_boxplot(valores, limites, ids):
             corpo += f'<polygon points="{x},335 {x+8},345 {x},355 {x-8},345" fill="{TERRACOTA}" stroke="{AZUL}"/><text x="{x-10}" y="325" class="rotulo" text-anchor="end" font-weight="700">{escape(identificador)}</text>'
     return _documento(
         "Histograma e boxplot da extensão",
-        f"O histograma usa cinco intervalos. O boxplot mostra Q1 {q1:g}, mediana {mediana:g}, Q3 {q3:g}, whiskers de {whisker_min:g} a {whisker_max:g} e D023 separado em {maximo:g} palavras.",
+        f"No histograma, a área da faixa é proporcional à contagem; a altura mostra documentos por cem palavras de largura. Contagens por faixa: {contagens}. O boxplot mostra Q1 {q1:g}, mediana {mediana:g}, Q3 {q3:g}, bigodes de {whisker_min:g} a {whisker_max:g} e D023 separado em {maximo:g} palavras.",
         corpo, altura=410,
     )
 

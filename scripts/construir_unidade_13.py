@@ -4,11 +4,80 @@ import csv,json,random
 from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
+from apoio_leitura import inserir_leitura
 R=Path(__file__).resolve().parents[1];U=R/"unidade_13";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
+LEITURAS = {
+    0: (
+        "Uma métrica sustenta qual afirmação?",
+        "Um classificador pode funcionar bem em média e mal em um período importante para a "
+        "pesquisa. Comece por escrever a conclusão que você gostaria de defender e identificar o "
+        "conjunto que a sustenta. A unidade vai testar o significado da medida, o desenho da "
+        "comparação e a transferência a novos contextos.",
+    ),
+    1: (
+        "Uma alegação pode falhar por razões diferentes",
+        "Considere “o sistema identifica cobertura sanitária em jornais de outras cidades”. A "
+        "validade de construto pergunta se a categoria anotada realmente capta cobertura "
+        "sanitária, por exemplo se anúncios comerciais contam. A validade interna examina se a "
+        "comparação tem um desenho que sustenta a interpretação, por exemplo se textos quase "
+        "duplicados vazaram entre conjuntos.",
+        "A validade externa pergunta se a afirmação pode ser estendida a jornais com gêneros e "
+        "vocabulários diferentes. Para cada ameaça, anote qual evidência permitiria avaliá-la: "
+        "releitura de anúncios ambíguos, checagem de duplicatas ou teste em novos jornais. No "
+        "capítulo seguinte, essas perguntas orientam a escolha da referência e a leitura de casos.",
+    ),
+    2: (
+        "A matriz mostra de que são feitos os acertos",
+        "Uma linha de base mostra quanto se consegue com uma regra simples. A matriz de confusão "
+        "permite ler em separado os acertos da classe positiva, os encaminhamentos falsos e os "
+        "casos perdidos. Use essa leitura para escolher o que abrir na análise qualitativa.\n\n"
+        "Use os casos para formular uma causa possível do erro, como uma marca de gênero ou uma "
+        "decisão ambígua de anotação. A lista de exemplos orienta o diagnóstico. Para estimar a "
+        "frequência daquela causa, desenhe uma amostra adequada à nova pergunta.",
+        "Das 120 observações positivas de referência, 83 foram recuperadas e 37 se perderam, dando "
+        "revocação de cerca de 0,692. As 36 previsões positivas para casos negativos diminuem a "
+        "precisão. A amostra qualitativa inclui casos ambíguos com e sem erro. Essa leitura pode "
+        "sugerir ajustes, mas é preciso verificar se a conclusão permanece sob escolhas "
+        "plausíveis.",
+    ),
+    3: (
+        "Incerteza amostral e sensibilidade fazem testes distintos",
+        "Um intervalo por bootstrap descreve a variação da estimativa sob reamostragem. Uma "
+        "análise de sensibilidade muda uma decisão de método, recorte ou configuração. Compare as "
+        "duas informações: a conclusão pode ser sensível à transferência entre períodos mesmo se a "
+        "incerteza para a avaliação atual estiver bem caracterizada.",
+        "A saída dá intervalo bootstrap descritivo de aproximadamente 0,633 a 0,750 para a "
+        "acurácia. Na tabela de especificações, o F1 de 0,742 no modelo principal cai a 0,648 no "
+        "teste temporal. O intervalo e a diferença se referem a métricas e operações distintas. O "
+        "próximo capítulo examina onde a mudança se concentra e quais mecanismos poderiam "
+        "explicá-la.",
+    ),
+    4: (
+        "Uma lacuna é uma pista para investigação",
+        "Ao separar erros por período ou origem, registre o tamanho de cada grupo e a medida "
+        "usada. Uma lacuna pode vir de mudanças no vocabulário, nas regras de anotação ou na "
+        "composição do material. A próxima ação é procurar casos e evidências que permitam "
+        "distinguir essas hipóteses.",
+        "O F1 é 0,650 no período antigo e 0,741 no recente. Na comparação por origem, Capital tem "
+        "160 casos e Interior, 80, com F1 de 0,713 e 0,659. Esses recortes não isolam um "
+        "mecanismo: origem e período podem coincidir. Na oficina, formule uma ameaça específica e "
+        "um teste capaz de mudar a conclusão.",
+    ),
+    5: (
+        "Reescreva a conclusão à luz de uma ameaça",
+        "Escolha uma afirmação do seu relatório e produza duas versões: a inicial e a que você "
+        "sustenta após conferir uma métrica, um caso e uma ameaça. Registre qual contexto foi "
+        "testado e qual ainda exigiria evidência. A Unidade 14 transforma essa versão em uma "
+        "comunicação que o leitor pode verificar.",
+    ),
+}
+
+
 def salvar(n,cs,d=True):
  o=[adicionar_link_na_abertura(cs[0],U.name,n)];o+=([code(preparacao_colab(U.name))] if d else []);o+=cs[1:]
+ inserir_leitura(o, *LEITURAS[int(n[:2])])
  (U/n).write_text(json.dumps({"cells":o,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"Python","version":"3"}},"nbformat":4,"nbformat_minor":5},ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
 def dados():
  D.mkdir(parents=True,exist_ok=True);rng=random.Random(20261026);linhas=[]

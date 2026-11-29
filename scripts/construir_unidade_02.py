@@ -8,6 +8,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 from construir_imagens_unidade_02 import main as criar_imagens
 
 
@@ -34,6 +35,74 @@ def codigo(conteudo: str) -> dict:
     }
 
 
+LEITURAS = {
+    0: (
+        "Da pergunta ao catálogo disponível",
+        "Uma pesquisa sobre associações comunitárias pode encontrar atas catalogadas com "
+        "facilidade e cartas acessíveis somente mediante autorização. O catálogo oferece uma visão "
+        "das fontes conhecidas e das barreiras de acesso. Leia cada etapa da unidade como uma "
+        "decisão sobre quem poderá aparecer na base. O protocolo final deverá permitir que outra "
+        "pessoa reconstrua essas decisões.",
+    ),
+    1: (
+        "A seleção precisa poder ser refeita",
+        "Imagine que o recorte foi definido para comparar documentos digitalizados de um período. "
+        "Uma ata localizada e uma carta localizada sem cópia digital podem ambas ser pertinentes à "
+        "pergunta; só uma está imediatamente disponível para a operação prevista. Vale registrar "
+        "pertinência e disponibilidade em campos diferentes para que a decisão seja revisável.",
+        "Na tabela de exclusões, A003 aparece como `sem_digitalizacao`, embora não esteja marcado "
+        "como fora do período ou não localizado. Se surgir uma cópia, esse motivo pode ser revisto "
+        "sem mudar a definição do período. Como exclusões podem se concentrar em certos acervos ou "
+        "grupos, o próximo passo é examinar a cobertura.",
+        "motivos =",
+    ),
+    2: (
+        "Escolher o denominador da cobertura",
+        "Para perguntar se um grupo perdeu espaço na seleção, precisamos conhecer sua presença no "
+        "catálogo acessível e sua presença no corpus. Comparar apenas o total incluído mistura "
+        "dois efeitos: quantos itens de cada grupo foram localizados de início e quantos puderam "
+        "entrar segundo o protocolo.",
+        "O público leitor aparece em cinco registros do catálogo e quatro do corpus. Trabalhadores "
+        "aparecem em dois e um. Os dois grupos perdem um registro, mas as frações retidas são 4/5 "
+        "e 1/2. A Coleção Particular tem dois registros e nenhum digitalizado. Essas diferenças "
+        "descrevem perdas conhecidas, sem estimar o que nunca foi catalogado. Para investigar a "
+        "perda depois, preserve identificadores e condições de acesso.",
+    ),
+    3: (
+        "Por que documentar além dos nomes das colunas",
+        "Se alguém recebe apenas a planilha, pode interpretar um campo vazio em `digitalizado` "
+        "como “não”. Isso confunde uma resposta negativa com ausência de informação. O dicionário "
+        "deve dizer quais valores são válidos, o que significa um valor ausente e de onde vem a "
+        "informação. O identificador permite corrigir uma linha específica e rastrear a correção.",
+        "A auditoria encontrou 16 identificadores únicos, nenhum vazio e nenhum duplicado. As "
+        "listas de campos ausentes e valores inesperados também saíram vazias. Isso confirma "
+        "verificações estruturais. Um valor válido, como “sim”, ainda pode ter sido atribuído ao "
+        "registro errado. O arquivo de proveniência permite procurar quem atribuiu os valores e "
+        "para quê. A governança trata da decisão seguinte: quem pode usar esses registros.",
+    ),
+    4: (
+        "Acesso documentado e acesso autorizado",
+        "Considere dois projetos que encontram a mesma ficha catalográfica. Um quer consultar o "
+        "item para checar uma data; o outro quer redistribuir imagens. A indicação de como pedir "
+        "acesso pode atender à primeira necessidade. A segunda exige conhecer permissões, "
+        "responsabilidades e as condições acordadas para aquele uso.",
+        "Um `True` na auditoria indica que o catálogo tem a evidência procurada, como "
+        "identificadores ou condições de acesso por registro. Ele não concede autorização para "
+        "publicar dados. Na ficha de governança, cite a evidência técnica e registre separadamente "
+        "quem decide sobre o reuso, para qual finalidade e com que restrição. Essa ficha passa a "
+        "integrar o protocolo na oficina.",
+    ),
+    5: (
+        "Teste o protocolo com uma mudança de acesso",
+        "Escolha um item incluído e outro que ficou fora. Imagine que o segundo passou a estar "
+        "digitalizado, mas tem uso condicionado à autorização. Mostre quais partes do protocolo "
+        "precisariam mudar: a decisão de seleção, a análise de cobertura ou o plano de acesso. "
+        "Entregue o registro com a justificativa para que alguém possa revisar a base sem ter de "
+        "supor o que aconteceu.",
+    ),
+}
+
+
 def salvar_notebook(
     nome: str,
     celulas: list[dict],
@@ -43,6 +112,7 @@ def salvar_notebook(
     if requer_repositorio:
         publicadas.append(codigo(preparacao_colab(UNIDADE.name)))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     documento = {
         "cells": publicadas,
         "metadata": {

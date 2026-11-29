@@ -15,6 +15,7 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 from construir_imagens_unidade_03 import main as construir_imagens
 
 
@@ -32,6 +33,61 @@ def md(conteudo: str) -> dict:
 
 def code(conteudo: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": dedent(conteudo).strip().splitlines(keepends=True)}
+
+
+LEITURAS = {
+    0: (
+        "Siga um documento até o produto derivado",
+        "Escolha D001 no catálogo bruto e acompanhe o que acontece quando sua data é interpretada, "
+        "seu município recebe um nome de referência e seu texto passa a uma tabela de análise. As "
+        "camadas permitem comparar o registro de partida, as decisões intermediárias e o produto. "
+        "Na oficina, você deverá oferecer esse mesmo caminho de volta para um dado do seu projeto.",
+    ),
+    1: (
+        "Escolher uma operação a partir do arquivo",
+        "Dois arquivos com as mesmas linhas e colunas podem usar representações diferentes para "
+        "datas e códigos. Já um PDF pode conter texto extraível ou apenas uma imagem. Antes de "
+        "definir a operação, inspecione o que o arquivo disponibiliza, que unidade pode ser "
+        "recuperada e quais detalhes da fonte precisam ser mantidos.",
+        "Na versão degradada, `ESC0LA`, `TRABALH0` e `189O` introduzem três erros. A taxa por "
+        "caracteres é cerca de 9,4%, enquanto a taxa por palavras é 50%: poucas trocas gráficas "
+        "afetam metade das palavras dessa referência curta. Uma busca literal por “escola” pode "
+        "perder justamente esse registro. A saída de OCR deve seguir para a limpeza com seu "
+        "vínculo ao original e sua incerteza.",
+    ),
+    2: (
+        "Limpar sem fabricar precisão",
+        "Uma data escrita apenas como `1892` permite ordenar o documento por ano. Atribuir a ela "
+        "um dia arbitrário criaria informação que a fonte não fornece. Guarde a forma original, "
+        "interprete só o que ela sustenta e registre a precisão alcançada. A mesma lógica vale "
+        "para grafias e categorias cuja padronização envolve julgamento.",
+        "O relatório aponta duas datas sem precisão de dia: uma informa o ano e outra é "
+        "desconhecida. A tabela também sinaliza D006 e D006-copia como possíveis duplicatas. O "
+        "sinal justifica conferir os registros, mas não autoriza excluir um por si só. Esses "
+        "campos chegam à integração para evitar que uma junção esconda incertezas que a limpeza "
+        "tornou visíveis.",
+    ),
+    3: (
+        "A pergunta decide a unidade da tabela",
+        "Para acrescentar o nome oficial de um município, queremos conservar uma linha por "
+        "documento. Para representar vários temas de um mesmo documento, precisamos de uma linha "
+        "por vínculo. A chave `id_documento` permite relacionar os produtos sem exigir que tenham "
+        "a mesma unidade nem o mesmo número de linhas.",
+        "O controle mostra oito documentos antes e depois da junção de textos, embora só haja dois "
+        "textos disponíveis. São exportados oito documentos, quatro relações documento–tema e 12 "
+        "relações documento–tema–período. Cada total responde a uma regra de montagem. Ao preparar "
+        "sua entrega, declare qual tabela é a base de cada contagem e teste se uma junção replicou "
+        "documentos sem intenção.",
+    ),
+    4: (
+        "Demonstre a transformação de ponta a ponta",
+        "Abra a oficina com uma linha do seu material bruto e reencontre seus valores no produto "
+        "exportado. Indique a transformação aplicada, a perda que ela poderia introduzir e o teste "
+        "que usou para detectá-la. Se o arquivo derivado precisar de uma fonte auxiliar, documente "
+        "a chave e o que acontece sem correspondência. Essa trilha permitirá explorar a base na "
+        "Unidade 4.",
+    ),
+}
 
 
 def salvar_notebook(
@@ -54,6 +110,7 @@ def salvar_notebook(
             )
         )
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     doc = {
         "cells": publicadas,
         "metadata": {

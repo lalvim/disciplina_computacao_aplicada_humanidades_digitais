@@ -9,6 +9,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 
 RAIZ = Path(__file__).resolve().parents[1]
 UNIDADE = RAIZ / "unidade_05"
@@ -26,11 +27,86 @@ def codigo(conteudo: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": dedent(conteudo).strip().splitlines(keepends=True)}
 
 
+LEITURAS = {
+    0: (
+        "Do achado à comparação",
+        "Escolha um resultado da exploração anterior, como a diferença de extensão entre "
+        "documentos da Capital e do Interior. A unidade começa pela magnitude, separa a "
+        "variabilidade da inferência e depois pergunta como fazer comparações quando a evidência é "
+        "o próprio texto. A entrega deve dizer o que foi comparado, com qual representação e em "
+        "que condições a leitura mudaria.",
+    ),
+    1: (
+        "Definir o contraste antes da conta",
+        "A diferença em palavras é legível para quem conhece o corpus. Uma diferença percentual "
+        "exige escolher a referência; uma medida padronizada relaciona a diferença à dispersão "
+        "interna. Escrever `Capital − Interior` antes de calcular permite interpretar o sinal "
+        "negativo e impede que o leitor tenha de adivinhar qual grupo é a referência.",
+        "A média da Capital é 600, e a do Interior, cerca de 803. A diferença vale −203 palavras "
+        "por documento, ou −25,3% tomando o Interior como referência. Sem D023, a diferença cai em "
+        "magnitude para cerca de −85 palavras. A exclusão é uma análise de sensibilidade. Para "
+        "entender quanto uma estimativa pode variar sob um procedimento explícito, passamos à "
+        "reamostragem.",
+    ),
+    2: (
+        "Duas simulações, duas perguntas",
+        "Para o bootstrap, reamostramos documentos dentro de cada grupo com reposição. A "
+        "distribuição das diferenças mostra como o estimador varia sob esse esquema. Na "
+        "permutação, trocamos os rótulos dos grupos sob uma referência de ausência de associação e "
+        "perguntamos quão extremo seria o contraste observado. A segunda operação exige que as "
+        "trocas façam sentido no desenho.\n\n"
+        "Uma verificação útil é separar a pergunta sobre sinal da pergunta sobre magnitude. Mesmo "
+        "que a diferença média fosse realmente negativa, o intervalo inclui valores próximos de "
+        "zero e contrastes grandes em palavras. Ao comunicar o resultado, mantenha a unidade e "
+        "indique a população que o desenho autoriza discutir.",
+        "O intervalo de cerca de −505 a 49 palavras inclui zero. No teste bilateral, "
+        "aproximadamente 19,8% das diferenças permutadas foram pelo menos tão extremas quanto a "
+        "observada em valor absoluto. Assim, a direção observada no corpus pode ser descrita, "
+        "enquanto a inferência permanece incerta. Se a comparação for textual, precisamos também "
+        "construir a medida sobre a qual estimaremos o contraste.",
+    ),
+    3: (
+        "Transformar documentos em perfis comparáveis",
+        "Para comparar vocabulário, represente cada documento por uma linha e cada termo por uma "
+        "coluna. A contagem responde quantas vezes um termo aparece na linha. A frequência "
+        "documental responde em quantas linhas ele aparece. A segunda informação permite dar menos "
+        "peso a palavras espalhadas pelo corpus.",
+        "A matriz tem 12 documentos e 53 termos. Na comparação por período, “trabalho” e "
+        "“oficinas” aparecem com contraste positivo para 1890–1895. O contraste resume o "
+        "vocabulário sob a representação adotada. Para atribuir sentido ao padrão, volte aos "
+        "documentos em que os termos pesam mais. No próximo capítulo, a mesma matriz permite "
+        "perguntar quais documentos ficam próximos.",
+    ),
+    4: (
+        "O que significa dizer que dois textos são próximos?",
+        "Jaccard considera a interseção do vocabulário em relação à união. O cosseno compara a "
+        "direção dos vetores e depende do peso atribuído aos termos. A distância de edição "
+        "responde a outra pergunta: quantas operações separam duas sequências? Escolha a medida "
+        "pela tarefa, como localizar documentos tematicamente próximos ou revisar uma segunda "
+        "transcrição.",
+        "Na comparação com D001, D004 supera D005 por Jaccard, mas D005 supera D004 pelo cosseno "
+        "de contagens. A inversão indica que compartilhar tipos de palavras e ter frequências "
+        "parecidas são critérios distintos. A última tabela mostra distância zero para as versões "
+        "de D001 na tokenização usada. Na oficina, justifique o critério escolhido e examine um "
+        "caso em que a ordenação mudaria.",
+    ),
+    5: (
+        "Uma conclusão comparativa deve poder ser refeita",
+        "Escreva a afirmação em uma frase e mostre como o leitor a reconstruiria a partir dos "
+        "grupos ou pares, da medida e de um caso-limite. Em uma comparação de extensão, mostre o "
+        "efeito de D023; em uma comparação textual, mostre como uma segunda métrica ordena os "
+        "mesmos pares. Essa entrega abre caminho para perguntar, na Unidade 6, como mais de duas "
+        "características podem se associar.",
+    ),
+}
+
+
 def notebook(nome: str, celulas: list[dict], requer_dados: bool = False) -> None:
     publicadas = [adicionar_link_na_abertura(celulas[0], UNIDADE.name, nome)]
     if requer_dados:
         publicadas.append(codigo(preparacao_colab(UNIDADE.name)))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     documento = {
         "cells": publicadas,
         "metadata": {

@@ -4,11 +4,46 @@ import csv,json,re
 from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
+from apoio_leitura import inserir_leitura
 RAIZ=Path(__file__).resolve().parents[1]; U=RAIZ/"unidade_10"; D=U/"dados"
 def md(s): return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s): return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
+LEITURAS = {
+    0: (
+        "Acompanhe uma alegação em quatro etapas",
+        "Em D001, o texto menciona Ana Ferreira e a Liga Aurora e atribui à primeira a fundação da "
+        "segunda. Encontrar as expressões, decidir quais entidades designam, registrar a ação e "
+        "verificar o resultado são quatro tarefas distintas. No fim da unidade, sua tabela deve "
+        "permitir ao leitor reconstruir cada decisão e voltar ao trecho que a motivou.",
+    ),
+    1: (
+        "Uma menção precisa de endereço no documento",
+        "Imagine que alguém queira conferir se “Liga Aurora” em D001 é uma organização ou parte de "
+        "outro nome. A posição inicial e final permite recuperar a expressão exata e ler seu "
+        "entorno. O dicionário oferece tipos para formas conhecidas. A expressão regular de datas "
+        "procura um padrão de escrita e pode encontrar algo mesmo sem uma entrada de catálogo.",
+        "Em D001, a extração devolve “Ana Ferreira” entre as posições 24 e 36, começando em zero e "
+        "excluindo o limite final. O recorte `texto[24:36]` reconstrói a forma. A mesma "
+        "demonstração encontra três datas, mas essa contagem mede as formas reconhecidas, não "
+        "todas as datas que o corpus pode conter. Uma menção localizada ainda pode apontar para o "
+        "referente errado. O capítulo seguinte usa “Santa Rita” para mostrar por quê.",
+    ),
+    5: (
+        "Audite uma linha antes de ampliar a extração",
+        "Escolha um trecho próprio e registre a forma encontrada, o candidato a identidade, os "
+        "papéis e o estatuto da alegação. Dê a outra pessoa somente a linha e o identificador do "
+        "documento e peça que reconstrua a evidência. Se ela chegar a outro vínculo ou evento, "
+        "documente a divergência. Uma data ou localização resultante dessa tabela só poderá "
+        "alimentar a Unidade 11 se sua origem estiver clara.",
+    ),
+}
+
+
 def salvar(nome,cs,dados=True):
     out=[adicionar_link_na_abertura(cs[0],U.name,nome)]; out+=([code(preparacao_colab(U.name))] if dados else []); out+=cs[1:]
+    leitura = LEITURAS.get(int(nome[:2]))
+    if leitura:
+        inserir_leitura(out, *leitura)
     (U/nome).write_text(json.dumps({"cells":out,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"python","version":"3"}},"nbformat":4,"nbformat_minor":5},ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
 def dados():
     D.mkdir(parents=True,exist_ok=True)
@@ -99,13 +134,21 @@ proponha regra ou entrada de dicionário e explique o novo erro que ela pode cri
 
 Localizar “Ana F.” ainda não informa se é Ana Ferreira. O notebook seguinte separa
 normalização gráfica de vinculação a um referente.''')]
-def vinculo():return [md('''# Desambiguação e vinculação de entidades
+def vinculo():
+    return [
+    md('''# Desambiguação e vinculação de entidades
 
-Normalizar reduz variação de escrita; vincular atribui um identificador; desambiguar
-decide entre referentes possíveis. Um catálogo de autoridade deve preservar variantes,
-fonte da decisão e opção **não resolvido**.
+Quando dois documentos usam nomes diferentes, em que condições podemos reuni-los como evidência sobre a mesma pessoa? Vamos comparar uma abreviatura que o catálogo ajuda a resolver com um nome que exige voltar ao trecho.
 
-![Menções variantes convergem para um identificador, enquanto homônimos exigem contexto.](imagens/02_vinculacao.svg)'''),code('''import pandas as pd,re,unicodedata
+![Menções variantes convergem para um identificador, enquanto homônimos exigem contexto.](imagens/02_vinculacao.svg)'''),
+    md('''## 1. Da forma escrita ao candidato de identidade
+
+No capítulo anterior, localizamos menções e guardamos a posição delas no texto. Isso permite encontrar de novo a expressão “Ana F.” em D007. Para estudar a participação de Ana Ferreira em instituições, precisamos decidir se essa expressão e o nome por extenso apontam para a mesma pessoa.
+
+Um catálogo de autoridade registra um identificador estável para cada entidade e reúne as formas pelas quais ela pode aparecer. Na demonstração, a função de normalização remove acentos e pontuação, converte as letras em minúsculas e limpa espaços das extremidades. Assim, “Ana F.” vira `ana f`. O índice associa essa chave a `P001` porque a variante está cadastrada. Se a variante faltasse no catálogo, normalizar a grafia por si só não associaria a abreviatura ao nome completo.
+
+Antes de ler a tabela, tente prever duas coisas: quais formas podem receber o mesmo identificador e se o programa consegue decidir o sentido de “Santa Rita” em uma frase. O índice abaixo guarda um identificador por chave. Em um catálogo com nomes ambíguos, precisaríamos guardar todos os candidatos compatíveis para poder compará-los depois.'''),
+    code('''import pandas as pd,re,unicodedata
 docs=pd.read_csv("dados/documentos.csv");aut=pd.read_csv("dados/autoridades.csv").fillna("")
 def normalizar(s):
     s=unicodedata.normalize("NFKD",s);return re.sub(r"[^a-z0-9 ]","",s.encode("ascii","ignore").decode().lower()).strip()
@@ -114,10 +157,25 @@ for _,r in aut.iterrows():
     for f in [r.nome_canonico,*[x for x in r.variantes.split(";") if x]]: indice[normalizar(f)]=r.id_entidade
 teste=pd.DataFrame({"mencao":["Ana F.","Dra. Ana Ferreira","Associação Aurora","Santa Rita" ]})
 teste["forma_normalizada"]=teste.mencao.map(normalizar);teste["id_proposto"]=teste.forma_normalizada.map(indice)
-display(teste)'''),md('''“Santa Rita” demonstra por que igualdade textual não basta: em D008 é embarcação; em
-outros documentos, lugar. O contexto e o tipo esperado devem poder bloquear a ligação.
+display(teste)'''),
+    md('''<!-- complemento-sequencia -->
+## 2. Do candidato à decisão
 
-### U10-A03 — Atividade — ficha de vinculação
+Na saída, “Ana F.” e “Dra. Ana Ferreira” recebem `P001` embora as chaves normalizadas sejam diferentes. O que as reúne são as variantes declaradas no catálogo. Em D007, a menção aparece numa reunião da Liga Aurora. O assunto é compatível com D001, que menciona Ana Ferreira como fundadora da Liga. Isso favorece o vínculo. Se o acervo contivesse outra pessoa com a mesma abreviatura, seria preciso procurar evidência adicional, como função, local ou data.
+
+A mesma busca sugere `L002` para “Santa Rita”. Em D005, a construção “no Teatro União em Santa Rita” usa o nome como lugar. Em D008, a expressão “O vapor Santa Rita chegou a Porto Claro” usa o mesmo nome para identificar uma embarcação. A tabela oferece a mesma proposta para a grafia, mas a leitura de cada ocorrência sustenta decisões diferentes.
+
+| Campo | Exemplo para `Santa Rita` em D008 |
+|---|---|
+| forma original | Santa Rita |
+| candidato automático | L002, lugar |
+| evidência no texto | “O vapor Santa Rita chegou a Porto Claro” |
+| interpretação | “vapor” indica que a menção designa uma embarcação |
+| decisão | rejeitar o vínculo a L002 e manter a identidade da embarcação em aberto |
+| confiança | alta para rejeitar L002 neste trecho |
+
+Separar a rejeição de um candidato da identificação do referente permite documentar o que sabemos. A ficha permite que outra pessoa volte ao documento e reveja a decisão quando houver novas fontes.'''),
+    md('''### U10-A03 — Atividade — ficha de vinculação
 
 Para quatro menções, registre forma, candidato, contexto, evidência, decisão e grau de
 confiança. Inclua D008 como `não vincular a L002`. **Dinâmica (25 minutos):** decisão
@@ -125,14 +183,23 @@ individual e adjudicação em trio. **Resposta:** escreva aqui.
 
 ## Passagem
 
-Entidades vinculadas permitem representar ações, mas proximidade na frase não prova
-relação. A próxima etapa explicita sujeito, predicado, objeto, tempo e evidência.''')]
-def relacoes():return [md('''# Relações, eventos e tabelas derivadas
+O vínculo permite reunir as menções de Ana Ferreira, mas ainda não diz o que cada documento lhe atribui. No próximo capítulo, voltaremos a D001 para distinguir quem funda, o que é fundado e onde a ação ocorre.'''),
+    ]
+def relacoes():
+    return [
+    md('''# Relações, eventos e tabelas derivadas
 
-Uma relação é um vínculo relativamente estável; um evento é uma ocorrência situada.
-Representaremos ambos como alegações rastreáveis, não fatos descontextualizados.
+Uma lista de nomes indica quem ou o que aparece num documento. Para estudar como pessoas e instituições agiram, precisamos identificar também a ação, os papéis e o alcance da alegação.
 
-![Uma frase origina participantes, ação, tempo e evidência.](imagens/03_evento.svg)'''),code('''import pandas as pd,re
+![Uma frase origina participantes, ação, tempo e evidência.](imagens/03_evento.svg)'''),
+    md('''## 1. Do trecho aos participantes e papéis
+
+No capítulo anterior, usamos o catálogo para propor que “Ana F.” e “Ana Ferreira” apontam para `P001`. Essa decisão ajuda a reunir ocorrências da mesma pessoa. Agora queremos fazer uma pergunta diferente: o que um documento atribui à pessoa identificada?
+
+Em D001, lemos “Em 12 de março de 1901, Ana Ferreira fundou a Liga Aurora em Porto Claro”. Para representar a alegação de fundação, registramos Ana Ferreira como fundadora e a Liga Aurora como organização fundada. Os papéis vêm do verbo e da construção da frase. Uma busca por nomes encontraria também Porto Claro, mas o lugar situa a fundação e tem um papel diferente do da organização.
+
+O código procura expressões que reconhecem quatro construções específicas. Na regra de fundação, `sujeito` e `objeto` são os nomes dos grupos que capturam os dois participantes ao redor de “fundou a”. Ao ler a tabela, procure D001 e confira quais detalhes da frase ficaram na linha. A demonstração conserva as formas textuais dos participantes. Uma tabela integrada ao catálogo também poderia guardar seus identificadores.'''),
+    code('''import pandas as pd,re
 docs=pd.read_csv("dados/documentos.csv")
 regras=[("fundou",r"(?P<sujeito>Ana Ferreira) fundou a (?P<objeto>Liga Aurora)","fundacao"),("inaugurou",r"(?P<sujeito>Liga Aurora) inaugurou a (?P<objeto>Escola Livre)","inauguracao"),("ingressou",r"(?P<sujeito>Dora Silva).* ingressou na (?P<objeto>Liga Aurora)","ingresso"),("contratou",r"(?P<sujeito>Escola Livre) contratou (?P<objeto>Eva Lima)","contratacao")]
 linhas=[]
@@ -141,13 +208,18 @@ for _,d in docs.iterrows():
         m=re.search(padrao,d.texto)
         if m: linhas.append([d.id_documento,tipo,m["sujeito"],m["objeto"],d.ano,m.group(),"regra"])
 eventos=pd.DataFrame(linhas,columns=["id_documento","tipo_evento","participante_1","participante_2","ano","evidencia_textual","metodo"])
-display(eventos)'''),md('''## Esquema mínimo
+display(eventos)'''),
+    md('''<!-- complemento-sequencia -->
+## 2. Ler a linha e reconhecer o que se perdeu
 
-Cada linha preserva documento, tipo, participantes, tempo, trecho e método. Relações
-negadas, hipotéticas ou citadas exigiriam atributos próprios; não devem entrar como
-afirmações positivas.
+Na linha de D001, `tipo_evento` recebe `fundacao`, `participante_1` recebe “Ana Ferreira” e `participante_2` recebe “Liga Aurora”. Nesse tipo de evento, a ordem identifica quem fundou e o que foi fundado. O ano vem da coluna `ano` do documento, e a regra recorta “Ana Ferreira fundou a Liga Aurora”. O trecho original fornece informações adicionais, como dia, mês e local. Se a pesquisa exigisse datas completas ou uma análise espacial, seria necessário extrair esses campos e conferi-los no documento.
 
-### U10-A04 — Atividade — do trecho ao registro
+Uma relação descreve um vínculo que pode persistir, como a participação de uma pessoa numa associação. Um evento registra uma ocorrência situada, como a entrada dessa pessoa na associação. Uma entrada pode ser evidência de participação a partir de certo momento. Para afirmar que o vínculo continuava anos depois, precisaríamos de evidência sobre esse período.
+
+### Como tratar uma alegação contestada
+
+Compare D001 com a frase hipotética “O jornal negou que Ana Ferreira fundou a Liga Aurora”. O padrão consegue encontrar as mesmas palavras de D001 dentro da frase hipotética e produzir uma linha positiva. Uma representação adequada guardaria quem enunciou a negação, o trecho e o estatuto da alegação. A tabela atual conserva o documento, o ano, o recorte e o método. Voltar ao texto completo é o que permite detectar esse tipo de erro.'''),
+    md('''### U10-A04 — Atividade — do trecho ao registro
 
 Modele D003, D009 e D010. Para cada um, escolha relação/evento, papéis, tempo,
 evidência e incerteza. Compare sua tabela à regra automática e explique uma perda.
@@ -156,15 +228,23 @@ evidência e incerteza. Compare sua tabela à regra automática e explique uma p
 
 ## Passagem
 
-Uma tabela legível pode ainda estar errada. Avaliaremos menções contra uma pequena
-anotação de referência e mostraremos como extrações validadas podem formar uma rede.''')]
-def avaliacao():return [md('''# Avaliação, validação humana e rede derivada
+A linha de D001 pode ser conferida voltando ao trecho. Um caso conferido, porém, não diz quantas propostas o método acerta nem o que deixa passar. No próximo capítulo, vamos definir um critério de acerto e aplicá-lo a uma amostra anotada, começando pelas menções de que os eventos dependem.'''),
+    ]
+def avaliacao():
+    return [
+    md('''# Avaliação, validação humana e rede derivada
 
-Precisão mede a parcela das extrações corretas; revocação, a parcela das menções de
-referência encontradas; F1 combina ambas. A correspondência deve usar documento,
-limites, tipo e, quando pertinente, identidade.
+Uma regra pode produzir uma tabela legível e ainda atribuir a ação ao referente errado. Vamos definir o que conta como acerto, localizar um erro concreto e ver como ele poderia chegar a uma rede.
 
-![Predições são comparadas ao ouro e os erros retornam ao texto.](imagens/04_avaliacao.svg)'''),code('''import pandas as pd,re
+![Predições são comparadas ao ouro e os erros retornam ao texto.](imagens/04_avaliacao.svg)'''),
+    md('''## 1. Definir o que conta como acerto
+
+No capítulo anterior, voltamos a D001 para conferir uma linha de fundação. Para saber com que frequência um procedimento acerta ou erra, precisamos repetir essa conferência de maneira sistemática. Começamos com as menções, porque um erro de identidade pode afetar qualquer relação que use a entidade vinculada.
+
+A anotação de referência registra decisões humanas para quatro documentos do corpus fictício. O código busca formas do catálogo nesses documentos. Cada proposta só conta como acerto se coincidir com a anotação em quatro campos: documento, forma da menção, identificador e tipo. Nesse exercício, não comparamos posições no texto. Se a mesma expressão aparecesse duas vezes no mesmo documento com o mesmo tipo e identificador, o uso de conjuntos reuniria as duas ocorrências em uma só. Uma avaliação por ocorrência precisaria guardar os limites de cada menção.
+
+Imagine a proposta que vimos em D008: “Santa Rita” como lugar `L002`. Antes de ler a saída, compare-a com a anotação “Santa Rita”, tipo `OUTRO`, sem identificador. Pergunte se a proposta entra entre os acertos e se a anotação foi recuperada. As métricas a seguir medem esse tipo de correspondência; a lista de arestas vem de um conjunto ilustrativo de eventos selecionados separadamente.'''),
+    code('''import pandas as pd,re
 docs=pd.read_csv("dados/documentos.csv");aut=pd.read_csv("dados/autoridades.csv").fillna("");ouro=pd.read_csv("dados/anotacao_ouro.csv").fillna("")
 formas=[]
 for _,r in aut.iterrows():
@@ -176,13 +256,22 @@ for _,d in docs[docs.id_documento.isin(ouro.id_documento.unique())].iterrows():
 P=set(pred);G=set(map(tuple,ouro[["id_documento","mencao","id_entidade","tipo"]].to_records(index=False)))
 vp=len(P&G);precisao=vp/len(P);revocacao=vp/len(G);f1=2*precisao*revocacao/(precisao+revocacao)
 print(f"Precisão={precisao:.3f} | Revocação={revocacao:.3f} | F1={f1:.3f}")
-print("Falsos positivos:",P-G);print("Falsos negativos:",G-P)'''),code('''# Rede somente com relações já validadas no exemplo
+print("Falsos positivos:",P-G);print("Falsos negativos:",G-P)'''),
+    code('''# Rede somente com relações já validadas no exemplo
 eventos=pd.DataFrame([["Ana Ferreira","Liga Aurora","fundacao"],["Liga Aurora","Escola Livre","inauguracao"],["Dora Silva","Liga Aurora","ingresso"],["Escola Livre","Eva Lima","contratacao"]],columns=["origem","destino","relacao"])
 arestas=eventos.groupby(["origem","destino"]).size().reset_index(name="peso")
-display(arestas)'''),md('''Uma rede herda todos os erros de reconhecimento, vinculação e relação. Centralidade não
-corrige extrações ruins; por isso, mantenha ligação aos documentos e uma amostra humana.
+display(arestas)'''),
+    md('''<!-- complemento-sequencia -->
+## 2. Das métricas ao documento e à rede
 
-### U10-A05 — Atividade — erro em cascata
+A saída mostra 12 propostas e 12 registros de referência quando somamos os acertos aos erros de cada conjunto. Onze coincidem. A **precisão** divide os 11 acertos pelas 12 propostas e responde à pergunta “quanto do que saiu corresponde à referência?”. A **revocação** divide os mesmos 11 acertos pelos 12 registros de referência e pergunta “quanto do que esperávamos foi recuperado?”. Ambas resultam em 0,917 porque os denominadores coincidem nesta amostra. O **F1** é a média harmônica das duas medidas e também vale 0,917 neste caso. Essa pontuação descreve os quatro documentos avaliados sob o critério adotado.
+
+Em D008, a proposta `L002/LUGAR` aparece como falso positivo, e a anotação sem identificador, de tipo `OUTRO`, aparece como falso negativo. São dois efeitos do mesmo engano: o sistema ofereceu uma classificação sem apoio no trecho e deixou de recuperar a classificação anotada. Uma regra sensível a “vapor” poderia impedir o vínculo a L002. Para recuperar também o registro de referência, ainda seria necessário preservar a menção e atribuir a ela o tipo esperado.
+
+### Como o erro chegaria a uma rede
+
+A tabela de arestas reúne quatro eventos ilustrativos. O par Ana Ferreira → Liga Aurora tem peso 1 porque há um evento de fundação para esse par na seleção. Se representássemos o evento de chegada de D008 e usássemos o vínculo errado, poderíamos desenhar uma aresta de uma cidade para Porto Claro e atribuir à cidade o papel da embarcação. Essa aresta é hipotética e a tabela exibida serve para mostrar a estrutura que receberia o erro. Na prática, conservar o documento e o trecho de cada evento permite revisar uma aresta antes de interpretá-la.'''),
+    md('''### U10-A05 — Atividade — erro em cascata
 
 Explique um falso positivo, um falso negativo e como cada um alteraria a rede. Proponha
 uma correção e reavalie a mesma amostra. **Dinâmica (30 minutos):** duplas produzem uma
@@ -190,7 +279,8 @@ linha de auditoria por erro. **Resposta:** escreva aqui.
 
 ## Passagem
 
-A oficina reúne esquema, extração, avaliação e retorno às fontes no projeto cumulativo.''')]
+A oficina aplica esse percurso ao corpus do projeto: definir o esquema, ligar cada registro ao trecho, revisar uma amostra e decidir se a extração é adequada à pergunta. Leve para a oficina o critério de correspondência e o tipo de erro que teria maior impacto na sua análise.'''),
+    ]
 def oficina():return [md('''# Oficina — base estruturada derivada de textos
 
 **Produto:** seção no mesmo relatório-notebook, não arquivo separado. Inclua esquema,

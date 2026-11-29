@@ -40,6 +40,15 @@ Para cada objetivo, verificar se existe:
 - cada notebook retoma e amplia o anterior;
 - o produto parcial alimenta a oficina final.
 
+### Leitura autônoma
+
+Leia um notebook conceitual com as saídas salvas, nas condições de um estudante
+que ainda está aprendendo o método. Em uma seção central, confira se o texto
+justifica a operação, desenvolve um caso e conduz da saída à interpretação com
+seus limites. Verifique se a abertura recupera o que o leitor precisa saber e se
+a passagem final explica por que o próximo passo é necessário. Registre a
+seção e o raciocínio que o estudante teria de reconstruir sozinho.
+
 ### Uso de Python
 
 - código aparece quando há algo a experimentar;

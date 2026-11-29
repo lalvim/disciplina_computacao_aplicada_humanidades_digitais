@@ -3,6 +3,7 @@ import csv,json
 from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 R=Path(__file__).resolve().parents[1]; U=R/"unidade_04"; D=U/"dados"
 def m(s):
  texto = dedent(s).strip()
@@ -11,10 +12,69 @@ def m(s):
  texto = "\n".join(linhas).replace(r"\(", "$").replace(r"\)", "$")
  return {"cell_type":"markdown","metadata":{},"source":texto.splitlines(keepends=True)}
 def c(s): return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
+LEITURAS = {
+    0: (
+        "Conhecer a base antes de resumir",
+        "Vinte e quatro documentos bastam para mostrar um problema importante: uma distribuição "
+        "aparentemente equilibrada por tema pode esconder diferenças de extensão ou de composição. "
+        "Use o guia para formular uma pergunta sobre distribuição, outra sobre termos e outra "
+        "sobre a figura que permitiria verificar a comparação. As três respostas alimentam o "
+        "relatório exploratório.",
+    ),
+    1: (
+        "Escolher um resumo pelo que ele mostra",
+        "Se a pergunta é sobre um documento típico, a mediana pode ser informativa quando um texto "
+        "muito longo puxa a média. Se a pergunta é sobre o volume total de leitura, a média ainda "
+        "tem utilidade porque incorpora esse texto. Observe o que cada medida responde antes de "
+        "escolher qual destacar.",
+        "Na base fictícia, a extensão média é cerca de 702 palavras e a mediana é 621,5. D023, com "
+        "2.100 palavras, ultrapassa o limite superior de 1.433,375 da regra do intervalo "
+        "interquartil. Essa indicação pede inspeção do documento, não exclusão automática. Em "
+        "texto, o tamanho também afeta as comparações: a próxima etapa explicita qual conjunto de "
+        "palavras entra no denominador.",
+        "iqr = q3 - q1",
+    ),
+    2: (
+        "De uma palavra a uma evidência de uso",
+        "Contar “trabalho” ajuda a localizar um vocabulário recorrente. Para saber se o termo "
+        "descreve ocupação, jornada ou um ideal moral, é preciso ler as concordâncias e retornar "
+        "aos documentos. A ordem da análise importa: tokenização define o que conta como "
+        "ocorrência, a frequência localiza padrões e o contexto ajuda a interpretá-los.",
+        "Na saída, “escola” aparece 24 vezes. Sua frequência é cerca de 2,56% de todos os tokens e "
+        "de 4% entre os tokens de conteúdo. O numerador é o mesmo. A tabela de diversidade mostra "
+        "outro efeito de medida: D001 e D002 têm razões brutas diferentes, mas chegam a "
+        "aproximadamente 0,842 no recorte de 19 tokens. Uma figura deve deixar claro qual "
+        "comparação está mostrando.",
+    ),
+    3: (
+        "A forma da figura depende da pergunta",
+        "Compare a pergunta “quantos documentos foram classificados em cada tema?” com “onde se "
+        "concentram os comprimentos?”. A primeira pede categorias separadas, a segunda as faixas "
+        "de uma medida contínua. Uma dispersão de páginas e palavras permite ainda ver os próprios "
+        "documentos em vez de reduzi-los a uma média.",
+        "Na tabela do histograma, oito documentos estão na faixa (400, 600] e três na faixa (1000, "
+        "2200]. A última faixa é muito mais larga. Uma barra de contagem informa quantos caíram "
+        "nela; altura por si só não informa a densidade por palavra. No relatório, explique o "
+        "significado das faixas e indique quais documentos ou abas da tabela permitem conferir a "
+        "figura.",
+        "faixas =",
+    ),
+    4: (
+        "Organize o relatório em torno de um achado",
+        "Escolha um contraste que a exploração tornou visível. Mostre a distribuição, leia um "
+        "registro que ajude a explicá-la e escreva uma interpretação que declare o recorte. Se o "
+        "resultado depender de um documento longo, apresente essa sensibilidade como parte do "
+        "achado. O relatório deixa preparada a pergunta da Unidade 5 sobre magnitude e incerteza "
+        "da comparação.",
+    ),
+}
+
+
 def nb(n,cells,requer_repositorio=False):
  publicadas=[adicionar_link_na_abertura(cells[0],U.name,n)]
  if requer_repositorio: publicadas.append(c(preparacao_colab(U.name)))
  publicadas.extend(cells[1:])
+ inserir_leitura(publicadas, *LEITURAS[int(n[:2])])
  d={"cells":publicadas,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"python","version":"3"}},"nbformat":4,"nbformat_minor":5}
  (U/n).write_text(json.dumps(d,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
 def dados():

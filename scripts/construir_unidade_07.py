@@ -10,6 +10,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -35,11 +36,79 @@ def code(valor: str) -> dict:
     }
 
 
+LEITURAS = {
+    0: (
+        "De duas variáveis a um modelo",
+        "O interesse aplicado é entender a distribuição de equipamentos culturais entre municípios "
+        "fictícios. Um modelo simples resume a associação com renda. A inclusão de urbanização, "
+        "escolaridade ou região modifica a comparação. Use a sequência para decidir qual é a "
+        "resposta, quais condições são mantidas e o que uma previsão representa.",
+    ),
+    1: (
+        "Ler a inclinação na unidade da pergunta",
+        "Ajustamos uma reta para resumir como a taxa de equipamentos varia com renda por pessoa. A "
+        "inclinação está em equipamentos por 100 mil habitantes para uma unidade de renda. "
+        "Multiplicar por 500 produz um contraste mais fácil de comunicar. Um resíduo é o valor "
+        "observado menos o ajustado, na mesma escala da resposta.",
+        "O aumento de 500 unidades de renda corresponde a cerca de 0,70 equipamento por 100 mil no "
+        "ajuste simples. O R² de 0,412 resume a fração da variação explicada pelo ajuste nesta "
+        "base. M150 aparece entre os maiores resíduos, de modo que a reta não descreve igualmente "
+        "bem todos os municípios. O próximo passo acrescenta variáveis para formular comparações "
+        "condicionadas.",
+    ),
+    2: (
+        "O que fica fixo numa comparação múltipla",
+        "Considere dois municípios com a mesma escolaridade, urbanização e distância, mas rendas "
+        "diferentes. O coeficiente de renda no modelo múltiplo responde à diferença ajustada entre "
+        "perfis assim definidos. Uma categoria de referência permite fazer o mesmo para região, "
+        "formulando cada comparação em relação a uma categoria identificada.\n\n"
+        "Experimente interpretar o coeficiente de uma região imaginando perfis iguais nas "
+        "variáveis numéricas. O contraste depende da região de referência, mas as previsões dos "
+        "mesmos perfis não deveriam mudar só porque trocamos essa categoria de referência.",
+        "O coeficiente de renda passa de aproximadamente 0,0014 no modelo simples a 0,0011 no "
+        "primeiro ajuste múltiplo. O RMSE na base passa de 0,591 a 0,517. A queda do erro no "
+        "ajuste não estabelece desempenho fora da amostra nem um efeito de renda. Os perfis mantêm "
+        "explícita a comparação. A seguir perguntamos se a inclinação pode mudar conforme outra "
+        "variável.",
+    ),
+    3: (
+        "Quando uma inclinação depende de outra variável",
+        "Com interação entre urbanização e escolaridade, um aumento em urbanização tem inclinação "
+        "diferente para perfis com escolaridades distintas. Ao centrar as variáveis, o coeficiente "
+        "isolado de urbanização passa a se referir à escolaridade média. Compare linhas previstas "
+        "e resíduos para identificar onde a simplificação perde informação.",
+        "O ajuste com todos os casos tem RMSE de 0,639; sem M150, o valor é 0,547. Como muda o "
+        "conjunto avaliado, a comparação serve para examinar sensibilidade, sem demonstrar que "
+        "M150 seja erro de registro. Para mudar a pergunta de taxa de equipamentos para presença "
+        "de biblioteca, precisamos também de outra escala de resposta.",
+    ),
+    4: (
+        "Da presença observada à probabilidade",
+        "Cada município pode ter biblioteca (1) ou não (0), mas o modelo produz uma probabilidade "
+        "entre zero e um. O coeficiente atua na escala do logito. Para comunicar o resultado, "
+        "podemos prever a probabilidade em perfis definidos e comparar médias previstas com "
+        "proporções observadas em faixas.",
+        "Na primeira faixa exibida, 30 municípios têm proporção observada de 0,367 e probabilidade "
+        "média prevista de 0,322. Leia a diferença como checagem agregada dessa faixa, sem "
+        "convertê-la em certeza para um município individual. A oficina pede que você escolha a "
+        "resposta, justifique a escala e mostre um diagnóstico coerente com essa escolha.",
+    ),
+    5: (
+        "Mostre o contraste que o modelo sustenta",
+        "Construa dois perfis e declare exatamente o que muda entre eles. Acompanhe a previsão com "
+        "um diagnóstico, como resíduo importante ou diferença entre proporção observada e prevista "
+        "numa faixa. Defenda a conclusão na escala da resposta. A discussão sobre previsão prepara "
+        "a Unidade 8, que reserva casos para avaliar o desempenho.",
+    ),
+}
+
+
 def salvar_notebook(nome: str, celulas: list[dict], requer_dados: bool = True) -> None:
     publicadas = [adicionar_link_na_abertura(celulas[0], UNIDADE.name, nome)]
     if requer_dados:
         publicadas.append(code(preparacao_colab(UNIDADE.name)))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     documento = {
         "cells": publicadas,
         "metadata": {

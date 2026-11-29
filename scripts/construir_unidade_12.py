@@ -4,11 +4,80 @@ import csv,json
 from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
+from apoio_leitura import inserir_leitura
 R=Path(__file__).resolve().parents[1];U=R/"unidade_12";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
+LEITURAS = {
+    0: (
+        "Uma resposta convincente ainda precisa de fonte",
+        "O relatório F002 informa matrículas. Uma pergunta sobre conclusões do curso exige outra "
+        "evidência. Use esse contraste para acompanhar o que o sistema recebe, o que responde e o "
+        "que o documento de fato sustenta. A unidade trabalha com saídas hipotéticas para separar "
+        "desenho do teste, busca de trechos e qualidade da resposta.",
+    ),
+    1: (
+        "Vizinhança é uma propriedade da representação",
+        "Uma busca lexical favorece conteúdo com palavras em comum. Uma representação densa pode "
+        "aproximar textos por padrões menos diretamente ligados à grafia. Na demonstração, o vetor "
+        "denso é produzido localmente para ilustrar a comparação; ele não é a saída de um "
+        "transformer. A atenção entra na discussão como mecanismo que permite a um modelo "
+        "contextualizar elementos de uma sequência.",
+        "F005 aparece à frente de F002 no ranking TF-IDF exibido. Esse dado informa a ordenação "
+        "sob a representação, sem mostrar qual relatório responde à pergunta. Leia os trechos "
+        "antes de decidir pertinência. Uma vez escolhida a evidência, precisamos definir o que o "
+        "sistema deve fazer com ela e como julgar a resposta.",
+    ),
+    2: (
+        "Definir a tarefa ajuda a localizar o erro",
+        "Extrair um número, resumir um trecho e classificar uma afirmação são tarefas diferentes. "
+        "Uma instrução de extração pode especificar o campo procurado, o documento e o que fazer "
+        "quando o campo não está disponível. Para testar redações alternativas, mantenha os casos "
+        "e o critério de avaliação fixos.",
+        "P02 pede concluintes, enquanto F002 documenta matrículas. Responder “Sessenta estudantes "
+        "concluíram o curso” acrescenta um valor ausente. A tabela também mostra que uma resposta "
+        "contraditória pode declarar fonte. A próxima etapa separa um problema anterior à redação: "
+        "se a busca recuperou os trechos necessários.",
+    ),
+    3: (
+        "Decompor a pergunta antes de buscar",
+        "Para responder quantas matrículas foram registradas e quantas presenças eram regulares, "
+        "procure as duas informações separadamente. Os candidatos são ordenados por similaridade, "
+        "e a pontuação indica proximidade lexical sob o TF-IDF e o cosseno. Abra os primeiros "
+        "trechos e verifique a cobertura de cada parte da pergunta antes de compor uma resposta.\n\n"
+        "Para auditar uma citação, confira o documento, copie o fragmento que contém o valor e "
+        "diga a qual parte da pergunta ele responde. Um trecho pode ser pertinente ao tema sem "
+        "conter a data, o número ou a distinção solicitada.",
+        "O ranking põe F009 primeiro e F002 em segundo. F009 sustenta 97 matrículas e 68 presenças "
+        "regulares; F002 sustenta 84 matrículas. Se apenas F002 fosse recuperado, ainda poderíamos "
+        "informar 84 matrículas com a fonte, mas faltaria apoio para responder sobre presenças "
+        "regulares. A resposta exibida foi registrada no código como referência. O próximo "
+        "capítulo usa essa separação para avaliar recuperação, fidelidade e citação.",
+    ),
+    4: (
+        "Verificar a afirmação, o risco e a alternativa",
+        "Uma rubrica precisa separar a correção da frase, a presença de referência e a decisão de "
+        "se abster. Antes de usar uma ferramenta externa, também é preciso saber que informação "
+        "seria enviada e se ela pode sair do ambiente de pesquisa. O experimento local oferece uma "
+        "comparação auditável para tarefas de extração.",
+        "A tabela reúne seis casos e a taxa de saídas apoiadas é 0,5 conforme o critério usado no "
+        "código. A linha de contradição tem proporção de fonte igual a 1,0: o identificador de uma "
+        "fonte apareceu mesmo com a afirmação contrariando o trecho. Na oficina, compare com uma "
+        "referência simples sob a mesma rubrica e examine o texto de cada erro importante.",
+    ),
+    5: (
+        "Planeje o teste que poderia mudar sua decisão",
+        "Prepare casos respondíveis, ambíguos e sem evidência. Anote antecipadamente que "
+        "afirmações seriam apoiadas e qual erro impediria a adoção. Compare respostas sob o mesmo "
+        "critério e guarde os trechos. Essa ficha de experimentação servirá na Unidade 13 para "
+        "explicitar a validade e os limites da conclusão.",
+    ),
+}
+
+
 def salvar(n,cs,d=True):
  o=[adicionar_link_na_abertura(cs[0],U.name,n)];o+=([code(preparacao_colab(U.name,(("sklearn","scikit-learn>=1.5,<2"),)))] if d else []);o+=cs[1:]
+ inserir_leitura(o, *LEITURAS[int(n[:2])])
  (U/n).write_text(json.dumps({"cells":o,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"Python","version":"3"}},"nbformat":4,"nbformat_minor":5},ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
 def dados():
  D.mkdir(parents=True,exist_ok=True)

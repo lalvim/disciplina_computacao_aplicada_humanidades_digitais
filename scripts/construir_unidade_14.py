@@ -4,11 +4,82 @@ import csv,hashlib,json
 from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
+from apoio_leitura import inserir_leitura
 R=Path(__file__).resolve().parents[1];U=R/"unidade_14";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
+LEITURAS = {
+    0: (
+        "Prepare o projeto para outro leitor",
+        "Imagine que outra pessoa recebe o relatório e quer conferir uma alegação sem ter "
+        "participado da pesquisa. Ela precisa descobrir a versão dos dados, o caminho para "
+        "executar e os limites de compartilhamento. Use o inventário fictício para distinguir "
+        "materiais de entrada, produtos e instruções. A entrega final deve reunir esses caminhos "
+        "numa entrada legível.",
+    ),
+    1: (
+        "O inventário explica como os arquivos trabalham juntos",
+        "Um README orienta a primeira execução; o dicionário explica os campos; a proveniência "
+        "registra origem e transformação. Versionar esses arquivos permite ligar uma decisão à "
+        "revisão em que ela foi tomada. Um manifesto acrescenta função e condição de acesso de "
+        "cada item.",
+        "O manifesto mostra dados derivados com acesso restrito. A auditoria marca `True` para a "
+        "presença de documentação e justificativa de acesso. Isso indica que o inventário contém "
+        "essas evidências, deixando em aberto sua qualidade e a execução. O próximo passo verifica "
+        "arquivos e condições concretas de reexecução.",
+    ),
+    2: (
+        "Distinguir identidade dos dados e sanidade do resultado",
+        "Uma soma SHA-256 permite conferir se os bytes de um arquivo coincidem com a versão "
+        "documentada. Um teste de sanidade verifica propriedades esperadas, como número de linhas "
+        "ou intervalos válidos. Registrar o ambiente e as duas verificações ajuda a localizar "
+        "diferenças quando outra pessoa reexecuta o projeto.",
+        "O notebook exibe a assinatura da entrada e as versões do ambiente, e os testes de linhas, "
+        "colunas e intervalos passam. Um arquivo com assinatura diferente pede revisão da versão "
+        "ou da transformação. Uma execução bem-sucedida ainda precisa ser comunicada: o próximo "
+        "capítulo mostra como ligar estimativa, intervalo e alcance numa figura.",
+    ),
+    3: (
+        "A legenda faz parte da evidência",
+        "Para mostrar um resultado, declare a métrica, a unidade e o contexto de avaliação. Depois "
+        "identifique o que cada ponto e intervalo representa e inclua a referência simples. A "
+        "figura e a legenda devem permitir que o leitor formule uma afirmação proporcional ao "
+        "desenho do estudo.",
+        "A estimativa principal é 0,71, com intervalo de 0,64 a 0,77; a análise de sensibilidade "
+        "tem estimativa de 0,68. A referência simples aparece em 0,50. Esses valores localizam o "
+        "resultado e uma alternativa. Sobreposição de intervalos, por si só, não decide um teste "
+        "direto entre métodos. O capítulo seguinte trata das evidências que podem acompanhar a "
+        "figura de modo responsável.",
+    ),
+    4: (
+        "Uma combinação pode identificar quem um campo isolado esconde",
+        "Remover um nome pode deixar uma pessoa reconhecível por faixa etária, local e tema em "
+        "conjunto. Conte a frequência de cada combinação para sinalizar casos raros. Esse "
+        "diagnóstico ajuda a decidir que campos precisam de agregação ou acesso controlado, "
+        "considerando também a finalidade do compartilhamento.\n\n"
+        "Uma transformação útil pode combinar faixas etárias ou agrupar temas raros. Depois, conte "
+        "novamente as combinações e confira se a análise ainda responde à pergunta. Se a agregação "
+        "destruir a medida necessária, documente uma condição de acesso compatível com a "
+        "verificação.",
+        "Seis linhas são únicas pela combinação usada. R001 e R003, por exemplo, compartilham "
+        "faixa etária, local e tema, formando um grupo de tamanho 2. Ter um par não garante "
+        "proteção, pois informação externa pode distinguir os registros. Na oficina, registre o "
+        "que pode ser aberto, o que requer controle e como um leitor verificará a análise em cada "
+        "condição.",
+    ),
+    5: (
+        "Faça um ensaio de entrega",
+        "Peça a outra pessoa que encontre a pergunta, execute ou confira uma etapa e rastreie uma "
+        "afirmação até a evidência. Ofereça a rota de acesso documentada para materiais restritos "
+        "e um exemplo que possa ser consultado publicamente quando pertinente. Feche a "
+        "apresentação com uma contribuição e a condição que delimita seu alcance.",
+    ),
+}
+
+
 def salvar(n,cs,d=True):
  o=[adicionar_link_na_abertura(cs[0],U.name,n)];o+=([code(preparacao_colab(U.name))] if d else []);o+=cs[1:]
+ inserir_leitura(o, *LEITURAS[int(n[:2])])
  (U/n).write_text(json.dumps({"cells":o,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"Python","version":"3"}},"nbformat":4,"nbformat_minor":5},ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
 def dados():
  D.mkdir(parents=True,exist_ok=True)

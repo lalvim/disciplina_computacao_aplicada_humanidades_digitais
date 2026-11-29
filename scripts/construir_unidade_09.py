@@ -9,6 +9,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 
 RAIZ = Path(__file__).resolve().parents[1]
 UNIDADE = RAIZ / "unidade_09"
@@ -23,6 +24,72 @@ def code(texto: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": dedent(texto).strip().splitlines(keepends=True)}
 
 
+LEITURAS = {
+    0: (
+        "Do rótulo conhecido ao grupo proposto",
+        "Sem classes previamente anotadas, podemos perguntar quais instituições têm perfis "
+        "parecidos ou quais documentos compartilham vocabulário. Cada agrupamento depende das "
+        "variáveis, da escala e da distância escolhidas. A entrega compara pelo menos uma "
+        "alternativa e volta aos casos que sustentam os nomes propostos.",
+    ),
+    1: (
+        "A distância incorpora uma escolha",
+        "Um orçamento com valores muito altos pode dominar a distância euclidiana em relação a "
+        "contagens pequenas, ainda que ambos importem para caracterizar a instituição. Padronizar "
+        "coloca as variáveis na escala de seus desvios-padrão. Depois disso, escolha o número de "
+        "grupos considerando separação e utilidade dos perfis.",
+        "A inércia cai a cada novo grupo na tabela, o que é esperado quando mais centros podem ser "
+        "usados. A silhueta atinge 0,653 em três grupos e cai para 0,551 em quatro. Isso oferece "
+        "uma razão para investigar a solução com três, sob essa escala. O capítulo seguinte "
+        "verifica se outra construção recupera grupos semelhantes e se os perfis são legíveis.",
+    ),
+    2: (
+        "Passe do dendrograma aos casos",
+        "O agrupamento hierárquico mostra quais grupos se unem quando o critério de corte é "
+        "relaxado. Uma vez cortada a árvore, compare os perfis e releia instituições próximas e "
+        "distantes do centro. Uma descrição de grupo precisa fazer sentido tanto como resumo "
+        "quanto para seus integrantes.",
+        "O índice de Rand ajustado é 1,0 entre hierárquico e K-means. Isso indica a mesma "
+        "partição, mesmo que os números dos grupos sejam trocados. As 20 comparações de "
+        "estabilidade mostradas também dão 1,0 sob a perturbação usada. Esse acordo é condicionado "
+        "aos dados fictícios e às escolhas testadas. Para documentos, a próxima escolha será a "
+        "representação do vocabulário.",
+    ),
+    3: (
+        "Escolha um nome que possa voltar ao documento",
+        "A proximidade textual vem do perfil de termos representado por TF-IDF. Um centro de grupo "
+        "é um resumo dos vetores, e não um documento. Para nomear o grupo, leia termos destacados, "
+        "documentos próximos do centro e pelo menos um caso que desafie a descrição.",
+        "A silhueta cosseno é 0,434. O grupo 0 destaca educação e ensino, e T005 e T011 aparecem "
+        "entre seus exemplos próximos ao centro. São pistas para uma hipótese de leitura. Um "
+        "documento que compartilha vocabulário educacional e sanitário já levanta outra "
+        "possibilidade: representá-lo como mistura de tópicos.",
+    ),
+    4: (
+        "Leia a curva como composição da coleção",
+        "A LDA descreve cada tópico por uma distribuição de palavras e cada documento por uma "
+        "mistura de tópicos. A média temporal dessas misturas depende de quais documentos entram "
+        "em cada período. Compare documentos exemplares e composição por gênero ou fonte antes de "
+        "atribuir a mudança ao fenômeno histórico.\n\n"
+        "Antes de nomear a diferença como mudança histórica, confira se dois períodos misturam os "
+        "mesmos tipos de publicação. Um tópico pode ganhar peso porque uma coleção passou a "
+        "incluir mais periódicos de um gênero, ainda que o vocabulário dentro do gênero tenha "
+        "mudado pouco.",
+        "O tópico 0 tem média 0,473 em 1890–1899, cai para 0,376 em 1900–1909 e sobe para 0,524 no "
+        "último período. Esses valores resumem a representação estimada, sob o modelo da "
+        "demonstração. Na oficina, mostre se o nome do tópico e a leitura temporal se sustentam "
+        "quando mudam o recorte ou o número de tópicos.",
+    ),
+    5: (
+        "Defenda o nome de um grupo com casos",
+        "Escolha um grupo ou tópico, proponha um nome e selecione um exemplo típico e outro que "
+        "desafie o nome. Registre as escolhas que produziram a solução, como distância ou número "
+        "de tópicos. A Unidade 10 retoma a leitura de documentos para extrair unidades mais "
+        "específicas, como menções, participantes e ações.",
+    ),
+}
+
+
 def salvar(nome: str, celulas: list[dict], dados: bool = True, scipy: bool = False) -> None:
     publicadas = [adicionar_link_na_abertura(celulas[0], UNIDADE.name, nome)]
     if dados:
@@ -30,6 +97,7 @@ def salvar(nome: str, celulas: list[dict], dados: bool = True, scipy: bool = Fal
         if scipy: pacotes.append(("scipy", "scipy>=1.11,<2"))
         publicadas.append(code(preparacao_colab(UNIDADE.name, tuple(pacotes))))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     doc = {"cells": publicadas, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python", "version": "3"}}, "nbformat": 4, "nbformat_minor": 5}
     (UNIDADE/nome).write_text(json.dumps(doc, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
 

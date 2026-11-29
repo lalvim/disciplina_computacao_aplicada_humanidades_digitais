@@ -4,11 +4,78 @@ import csv,json,math,random
 from pathlib import Path
 from textwrap import dedent
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
+from apoio_leitura import inserir_leitura
 R=Path(__file__).resolve().parents[1];U=R/"unidade_11";D=U/"dados"
 def md(s):return {"cell_type":"markdown","metadata":{},"source":dedent(s).strip().splitlines(keepends=True)}
 def code(s):return {"cell_type":"code","execution_count":None,"metadata":{},"outputs":[],"source":dedent(s).strip().splitlines(keepends=True)}
+LEITURAS = {
+    0: (
+        "A mudança depende da medida",
+        "Um aumento de eventos pode resultar de mudança na população, na definição administrativa "
+        "ou no próprio fenômeno. Siga a coluna que registra a definição antes de interpretar a "
+        "série. Na comparação territorial, faça a mesma pergunta sobre o denominador e sobre quem "
+        "faz parte de cada área. A oficina pede uma comparação cujo significado possa ser "
+        "reconstruído.",
+    ),
+    1: (
+        "Três medidas para uma mesma passagem de ano",
+        "Da contagem podemos perguntar quantos eventos foram registrados. Dividir pela população e "
+        "multiplicar por 100 mil permite comparar frequências relativas. Comparar a taxa à do ano "
+        "anterior mede a mudança relativa dessa taxa, quando a referência é diferente de zero.\n\n"
+        "A coluna de crescimento calculada no experimento usa a contagem de eventos. Para 1990, "
+        "(41 − 35) / 35 dá cerca de 17,1%. Uma taxa pode crescer em proporção diferente quando o "
+        "denominador também varia. Especifique a grandeza sempre que escrever “cresceu”.",
+        "Em 1989, foram registrados 35 eventos para 70.459 habitantes, cerca de 49,67 por 100 mil. "
+        "Em 1990, foram 41 para 71.727, cerca de 57,16 por 100 mil. Esse salto coincide com a "
+        "passagem do registro A para o B. Antes de tratá-lo como mudança do fenômeno, precisamos "
+        "ler a definição e examinar o entorno temporal, assunto do capítulo seguinte.",
+    ),
+    2: (
+        "Suavização preserva uma escolha de tempo",
+        "Uma média móvel troca cada ponto por um resumo da vizinhança. Uma janela curta preserva "
+        "mais oscilações e uma longa suaviza picos. Se a janela cruza uma mudança de definição, "
+        "sua média combina observações produzidas de modos diferentes, mesmo quando o traço parece "
+        "contínuo.",
+        "As médias de taxa dos períodos 1980–1989 e 1990–2004 são 44,07 e 64,93. Trate 1990 também "
+        "como uma mudança de definição administrativa. Compare janelas e segmentos para verificar "
+        "o quanto a leitura depende desse marco. Em corpora textuais, o problema reaparece quando "
+        "muda a quantidade ou o tipo de documentos disponíveis em cada ano.",
+    ),
+    3: (
+        "Cada ano oferece uma oportunidade de ocorrência",
+        "Contar palavras por ano pode confundir aumento de menções com aumento do volume de "
+        "documentos. A demonstração divide as menções pelo número de documentos e multiplica por "
+        "cem. A taxa assim construída expressa menções por cem documentos, podendo incluir várias "
+        "no mesmo documento.",
+        "Em 1960, 12 menções a patrimônio em 80 documentos dão 15 por cem. Em 2020, 34 em 80 dão "
+        "42,5. O volume igual nesses dois pontos facilita a comparação, mas mudanças de gênero ou "
+        "de acervo ainda podem explicar parte do padrão. No capítulo espacial, a composição entra "
+        "novamente na conta, agora na comparação entre populações.",
+    ),
+    4: (
+        "Comparar territórios na mesma composição",
+        "Uma taxa bruta descreve a frequência observada num território. Uma padronizada combina as "
+        "taxas de grupos com uma composição comum, para responder como ficaria a comparação sob os "
+        "mesmos pesos. Use a mesma escala visual para perceber diferenças produzidas pela mudança "
+        "da medida.",
+        "T01 passa de 265,6 para 279,0 por 100 mil, enquanto T02 passa de 225,1 a 307,0. A ordem "
+        "relativa se inverte porque a padronização altera os pesos da composição de cada "
+        "território. Isso descreve agregados, deixando em aberto as trajetórias individuais. Na "
+        "oficina, justifique qual taxa ou escala responde à pergunta do seu projeto.",
+    ),
+    5: (
+        "Mostre o que poderia mudar a leitura",
+        "Se trabalhar com tempo, marque uma alteração de cobertura e compare duas janelas. Se "
+        "trabalhar com espaço, explique os denominadores e compare taxas bruta e padronizada "
+        "quando pertinente. Inclua uma legenda capaz de responder quem entra em cada ponto ou "
+        "área. A rastreabilidade das afirmações volta a ser central na Unidade 12.",
+    ),
+}
+
+
 def salvar(n,cs,d=True):
  o=[adicionar_link_na_abertura(cs[0],U.name,n)];o+=([code(preparacao_colab(U.name))] if d else []);o+=cs[1:]
+ inserir_leitura(o, *LEITURAS[int(n[:2])])
  (U/n).write_text(json.dumps({"cells":o,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"python","version":"3"}},"nbformat":4,"nbformat_minor":5},ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
 def criar_dados():
  D.mkdir(parents=True,exist_ok=True);rng=random.Random(20261025);serie=[]

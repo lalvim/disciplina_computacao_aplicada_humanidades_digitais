@@ -246,6 +246,21 @@ Sempre que pertinente, seguir esta progressão:
 Nem todo tópico exige código. Células computacionais devem aparecer apenas nos
 pontos em que acrescentem valor demonstrativo ou analítico.
 
+### Leitura autônoma dos notebooks conceituais
+
+Escrever cada notebook conceitual como um capítulo curto que possa ser estudado
+com o texto e as saídas salvas. Retomar uma ideia ou decisão anterior e mostrar
+qual pergunta ela deixa em aberto. Desenvolver um exemplo das Humanidades antes
+do experimento: apresentar o caso, explicar os termos necessários e justificar
+a operação a partir da pergunta.
+
+Depois do experimento, ler com o estudante pelo menos um resultado concreto.
+Indicar o que observar, como chegar à interpretação e onde ela deixa de valer.
+Quando houver atividade, oferecer antes um exemplo resolvido que prepare a
+decisão pedida. Encerrar mostrando o que a etapa resolveu e por que o próximo
+passo é necessário. Ajustar a extensão à dificuldade do raciocínio e à função
+do notebook. Guias e oficinas têm funções próprias de orientação e prática.
+
 ## 7. Formatação das células Markdown
 
 - usar um único título de nível 1 (`#`) por notebook;
@@ -378,6 +393,9 @@ Antes de considerar um notebook pronto:
   qual ela não deve clonar nem instalar arquivos;
 - revisar a correspondência entre objetivo, atividade e produto;
 - conferir se resultados possuem interpretação e limites;
+- ler um notebook conceitual com as saídas salvas e verificar se é possível
+  explicar por que o método foi escolhido, como se chegou à interpretação e
+  por que a etapa seguinte é necessária;
 - verificar a identificação de dados fictícios;
 - revisar ortografia, títulos e hierarquia das seções;
 - confirmar que imagens possuem texto alternativo, créditos e arquivos locais;

@@ -13,6 +13,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -64,6 +65,67 @@ def notebook(celulas: list[dict]) -> dict:
     }
 
 
+LEITURAS = {
+    0: (
+        "A pergunta vem antes da planilha",
+        "Imagine uma pesquisa sobre como jornais apresentavam a escola noturna. A mesma "
+        "inquietação pode levar a três produtos diferentes: um inventário de menções, uma "
+        "comparação entre gêneros ou uma explicação de por que certas associações apareceram. Em "
+        "cada caso, a evidência necessária muda. Ao percorrer a unidade, anote primeiro a "
+        "afirmação que você gostaria de sustentar e depois o que um documento teria de mostrar "
+        "para apoiá-la.",
+    ),
+    1: (
+        "Três usos do mesmo corpus",
+        "Uma coleção de jornais permite perguntar quais temas aparecem, se editoriais e cartas os "
+        "distribuem de maneira diferente ou por quais mecanismos uma mudança se produziu. Um "
+        "quadro de frequências ajuda nas duas primeiras perguntas. Para a terceira, precisaríamos "
+        "acrescentar uma hipótese de mecanismo e evidências que confrontassem explicações "
+        "concorrentes.",
+        "Uma primeira formulação viável seria: “Como editoriais e cartas da coleção selecionada "
+        "associam escola noturna a trabalho entre 1890 e 1895?”. Gênero e período delimitam a "
+        "comparação. O passo seguinte é decidir o que contará como associação: os termos no mesmo "
+        "documento, na mesma frase ou explicitamente relacionados em um argumento? Essa decisão é "
+        "o problema de operacionalização.",
+    ),
+    2: (
+        "Uma escolha de representação muda a evidência",
+        "Suponha que uma carta defenda a instrução noturna e descreva as jornadas de trabalho dos "
+        "estudantes. Perguntar qual tema domina produz uma categoria por carta. Perguntar quais "
+        "temas convivem exige admitir mais de uma categoria. A escolha depende da propriedade que "
+        "queremos observar, e precisa ser exposta antes de contar.",
+        "Na saída, “trabalho” passa de 1 para 2 e “progresso”, de 0 para 1, quando o esquema "
+        "permite múltiplos temas. São os mesmos documentos. O que muda é a regra de registro, e os "
+        "totais da segunda coluna passam a representar incidências, não um total de documentos "
+        "distintos. Uma vez escolhida a regra, precisamos declarar a quais documentos ela será "
+        "aplicada e quem fica fora do corpus.",
+        "tema dominante",
+    ),
+    3: (
+        "A fronteira do corpus entra na conclusão",
+        "Se a pergunta compara como gêneros jornalísticos tratam a educação, restringir a coleta a "
+        "editoriais muda o objeto que podemos observar. Escreva o critério como se outra pessoa "
+        "fosse aplicá-lo: intervalo com limites inclusivos, gênero registrado e ação para os itens "
+        "cujo gênero não sabemos. Isso permite explicar a passagem de uma coleção disponível ao "
+        "conjunto analisado.",
+        "A tabela de comparação mostra seis documentos no recorte de 1890 a 1895 e quatro ao "
+        "restringir o grupo a editoriais. No primeiro recorte há dois documentos por tema. No "
+        "segundo, progresso conserva dois, e trabalho e educação ficam com um cada. A diferença "
+        "descreve o efeito do filtro nesta coleção fictícia. Na oficina, registre seu próprio "
+        "filtro e limite a afirmação ao conjunto que ele produziu.",
+        "comparacao =",
+    ),
+    4: (
+        "Como uma decisão chega à entrega",
+        "Se a pergunta compara editoriais e cartas, a ficha precisa indicar como distinguir esses "
+        "gêneros e o que fazer quando o catálogo não os informa. Mostre um documento que entra, um "
+        "que sai e um caso que exige decisão. Peça ao colega que aplique seu critério aos três. "
+        "Divergências são matéria-prima para a revisão da pergunta e da operacionalização. A "
+        "versão revisada fornece o ponto de partida do protocolo da Unidade 2.",
+    ),
+}
+
+
 def salvar_notebook(
     nome: str,
     celulas: list[dict],
@@ -73,6 +135,7 @@ def salvar_notebook(
     if requer_repositorio:
         publicadas.append(codigo(preparacao_colab(UNIDADE.name)))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     caminho = UNIDADE / nome
     caminho.write_text(
         json.dumps(notebook(publicadas), ensure_ascii=False, indent=1) + "\n",

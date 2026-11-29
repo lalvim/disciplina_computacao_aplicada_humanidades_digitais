@@ -10,6 +10,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -28,12 +29,76 @@ def code(valor: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": dedent(valor).strip().splitlines(keepends=True)}
 
 
+LEITURAS = {
+    0: (
+        "Escolha a forma da relação",
+        "Compare três perguntas: o tema educação é mais frequente num período? Extensão e "
+        "referências institucionais variam juntas? Que entidades aparecem no mesmo documento? A "
+        "primeira organiza categorias, a segunda pede pares de números e a terceira exige definir "
+        "uma aresta. O tipo de evidência determina o método e a afirmação admissível.",
+    ),
+    1: (
+        "Ler a tabela por dentro dos grupos",
+        "Se queremos saber que parcela de cada período menciona educação, o denominador deve ser o "
+        "total de documentos daquele período. A referência de independência pergunta como os "
+        "números se distribuiriam se conhecer o período não ajudasse a distinguir o tema.",
+        "São 13 de 40 no primeiro período e 25 de 40 no segundo, ou 32,5% e 62,5%. Sob "
+        "independência, a tabela esperada teria 19 registros com o tema em cada período. O V de "
+        "Cramér, 0,300, resume magnitude sem dizer qual célula está acima da referência. Para duas "
+        "medidas numéricas, precisaremos de outro modo de descrever a direção e a força.",
+    ),
+    2: (
+        "Ler os pares antes do coeficiente",
+        "Para saber se documentos mais longos também mencionam mais instituições, examine cada "
+        "documento como um ponto da dispersão. Pearson descreve alinhamento linear; Spearman "
+        "pergunta se os valores tendem a se ordenar juntos. Uma nuvem com pontos extremos ou "
+        "grupos separados pode tornar o coeficiente global pouco informativo.",
+        "O Pearson global é 0,530. Separando por local, ele fica perto de 0,366 na Capital e 0,606 "
+        "no Interior. Esse contraste sugere olhar as distribuições e a composição dos grupos. Ele "
+        "não identifica a causa da diferença. No caso de entidades, a relação que queremos "
+        "observar é uma presença conjunta, então mudamos de pares de medidas para uma matriz de "
+        "incidência.",
+    ),
+    3: (
+        "Uma aresta começa com uma regra de presença",
+        "Na matriz de incidência, cada linha é um documento e cada coluna indica se uma entidade "
+        "está presente. Duas colunas somam um encontro quando ambas estão marcadas na mesma linha. "
+        "Essa regra é observável, mas o sentido do encontro depende da unidade escolhida: "
+        "documento inteiro, parágrafo ou janela de palavras.",
+        "A projeção atribui peso 4 a Cooperativa Leste–Fábio C. A tabela de rastreio remete a "
+        "D009, D016, D020 e D024. Voltar a esses quatro documentos é o passo que permite "
+        "distinguir menção conjunta de colaboração. No próximo capítulo, veremos como essa "
+        "definição de peso afeta grau, força e comunidades.",
+    ),
+    4: (
+        "Desenho, vínculo e circulação",
+        "Em um grafo de coocorrência, uma entidade com muitos vizinhos tem grau alto. Uma entidade "
+        "que aparece repetidamente com poucos vizinhos pode ter força alta, pois a força soma "
+        "pesos. Em correspondência, remetente e destinatário dão direção à aresta e permitem "
+        "formular perguntas diferentes sobre enviar e receber.",
+        "O Jornal Horizonte tem grau normalizado de cerca de 0,846 e força 16 no grafo de "
+        "coocorrência. Na tabela dirigida, Fábio C. registra 6 cartas enviadas e 12 recebidas. "
+        "Essas medidas se referem a redes diferentes e às convenções de cada construção. Na "
+        "oficina, nomeie o vínculo, rastreie uma aresta e explique o que mudaria se a unidade ou a "
+        "direção fosse outra.",
+    ),
+    5: (
+        "Faça a afirmação voltar à observação",
+        "Na opção associativa, mostre os denominadores ou os pontos responsáveis pelo padrão. Na "
+        "opção de rede, abra os registros que sustentam uma aresta de peso elevado. Em ambos os "
+        "casos, leve para a entrega uma hipótese alternativa e uma evidência que ajudaria a "
+        "avaliá-la. A Unidade 7 retomará essa questão ao introduzir associações condicionadas.",
+    ),
+}
+
+
 def salvar_notebook(nome: str, celulas: list[dict], requer_dados: bool = True, networkx: bool = False) -> None:
     publicadas = [adicionar_link_na_abertura(celulas[0], UNIDADE.name, nome)]
     if requer_dados:
         pacotes = (("networkx", "networkx>=3,<4"),) if networkx else ()
         publicadas.append(code(preparacao_colab(UNIDADE.name, pacotes)))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     documento = {
         "cells": publicadas,
         "metadata": {

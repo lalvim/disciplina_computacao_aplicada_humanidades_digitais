@@ -9,6 +9,7 @@ from pathlib import Path
 from textwrap import dedent
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
+from apoio_leitura import inserir_leitura
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -24,11 +25,78 @@ def code(texto: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": dedent(texto).strip().splitlines(keepends=True)}
 
 
+LEITURAS = {
+    0: (
+        "Quem define a categoria que será prevista?",
+        "Antes de treinar um classificador para triagem de documentos, é preciso dizer o que torna "
+        "um caso relevante para a pesquisa. O percurso segue da anotação à separação de casos, à "
+        "comparação de modelos e à leitura de erros. Mantenha a regra de anotação à mão ao "
+        "interpretar qualquer métrica.",
+    ),
+    1: (
+        "O desacordo conta algo sobre a tarefa",
+        "Uma notícia que menciona o tema de passagem pode ser relevante para um anotador e "
+        "irrelevante para outro. A divergência ajuda a identificar onde a definição precisa de uma "
+        "regra operacional. Para interpretá-la, leia os trechos e as instruções usadas pelas duas "
+        "pessoas.",
+        "Nesta base, o acordo bruto é 84,4% e o kappa é 0,690. O primeiro mede a fração de "
+        "julgamentos iguais, e o segundo desconta o acordo esperado pelas frequências marginais "
+        "das categorias. A lista de divergências indica onde revisar a regra. A categoria "
+        "adjudicada servirá de referência ao separar treino e teste.",
+    ),
+    2: (
+        "Reserve uma pergunta para o teste",
+        "O treino pode orientar vocabulário, parâmetros e escolhas de modelo. O teste guarda casos "
+        "para uma avaliação posterior. Uma linha de base simples diz o que obteríamos com pouca "
+        "informação e indica a utilidade potencial de um modelo mais complexo.",
+        "A divisão tem 120 documentos no treino e 40 no teste, ambos com proporções iguais das "
+        "classes. A linha de base acerta metade do teste e tem revocação zero para a classe "
+        "relevante. Isso acontece quando ela escolhe sempre a outra classe. O próximo capítulo "
+        "avalia quais erros os modelos produzem mesmo quando a acurácia parece semelhante.",
+    ),
+    3: (
+        "Compare erros pelo uso pretendido",
+        "Se o sistema serve para encaminhar textos à leitura humana, perder um texto relevante "
+        "pode custar mais que encaminhar um a mais. Precisão mede a qualidade dos encaminhamentos; "
+        "revocação mede a cobertura dos documentos relevantes. O trade-off deve ser examinado "
+        "junto com exemplos de cada erro.\n\n"
+        "Se 10 de 20 documentos de um período forem relevantes, revocação de 0,1 significa "
+        "recuperar um deles; 0,9 significa recuperar nove de dez. Para decidir qual falha mais "
+        "importa, leia ao menos um documento perdido no primeiro período e veja se a regra de "
+        "anotação continua aplicável.",
+        "Logística e árvore têm acurácia de 0,475. A árvore recupera metade dos relevantes, e a "
+        "logística, um décimo. Na auditoria por período, o grupo de 1890–1899 tem revocação de 0,1 "
+        "e o de 1900–1909, 0,9 para o modelo examinado. A diferença orienta a leitura de casos. "
+        "Agora podemos testar se uma representação direta dos textos altera o padrão.",
+    ),
+    4: (
+        "Aprender pistas a partir do texto",
+        "O TF-IDF converte termos em variáveis e deixa o modelo combinar essas pistas. O "
+        "vocabulário precisa ser aprendido no treino, porque palavras do teste fazem parte do "
+        "material reservado. Uma pista útil para classificação ainda precisa ser lida em contexto "
+        "antes de virar interpretação sobre o corpus.",
+        "O pipeline alcança acurácia de 0,95 e F1 de 0,947. Na tabela de coeficientes, “serviço "
+        "sanitário” favorece a classe relevante. Essa associação é plausível neste conjunto "
+        "fictício, mas pode mudar quando mudam os gêneros ou o vocabulário. Inspecione os casos "
+        "errados antes de decidir na oficina se a triagem oferece ganho suficiente sobre a linha "
+        "de base.",
+    ),
+    5: (
+        "Escolha um ganho que faça sentido para a triagem",
+        "Entregue uma regra de anotação, a divisão dos dados, a referência simples e um caso em "
+        "que o modelo falhou. Explique qual erro é tolerável e por quê. Se o desempenho ou o custo "
+        "de revisão inviabilizar o uso, documente a decisão. Na Unidade 9, examinaremos o que pode "
+        "ser feito quando as categorias ainda estão em aberto.",
+    ),
+}
+
+
 def salvar(nome: str, celulas: list[dict], dados: bool = True) -> None:
     publicadas = [adicionar_link_na_abertura(celulas[0], UNIDADE.name, nome)]
     if dados:
         publicadas.append(code(preparacao_colab(UNIDADE.name, (("sklearn", "scikit-learn>=1.5,<2"),))))
     publicadas.extend(celulas[1:])
+    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
     doc = {"cells": publicadas, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python", "version": "3"}}, "nbformat": 4, "nbformat_minor": 5}
     (UNIDADE / nome).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

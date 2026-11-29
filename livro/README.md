@@ -4,6 +4,7 @@ O livro é a leitura de referência da disciplina. Os notebooks são os laborat�
 
 Os capítulos 1 e 2 têm redação integral, com exercícios comentados e percurso de laboratório. Os demais capítulos estão em elaboração. Cada um já tem um caso inicial, um plano de desenvolvimento e as ligações com a unidade correspondente.
 
+- [Prefácio dos autores](prefacio.qmd)
 - [Sumário clicável](sumario.qmd)
 - [Índice remissivo por assunto](indice-remissivo.qmd)
 - [Referências e fontes](referencias.qmd)

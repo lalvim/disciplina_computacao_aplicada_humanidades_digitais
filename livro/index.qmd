@@ -6,6 +6,7 @@ Leia o capítulo para entender o problema, acompanhar um exemplo e ponderar alte
 
 Esta é uma edição em elaboração. Os capítulos [1, sobre a pergunta de pesquisa](capitulos/01-perguntas/capitulo.qmd), e [2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), já reúnem exposição, exemplos trabalhados e exercícios comentados. Os capítulos seguintes apresentam os casos iniciais e a estrutura que será desenvolvida no manuscrito.
 
+- [Prefácio dos autores](prefacio.qmd)
 - [Sumário dos 14 capítulos](sumario.qmd)
 - [Índice remissivo para consultar conceitos](indice-remissivo.qmd)
 - [Referências e fontes para aprofundamento](referencias.qmd)

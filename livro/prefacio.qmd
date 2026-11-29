@@ -1,0 +1,15 @@
+# Prefácio {.unnumbered}
+
+Nas orientações de mestrado em Humanidades Digitais e nas aulas que lecionamos no PPGIHD da UFRRJ, voltávamos com frequência a uma pergunta que parece simples quando escrita no papel. O que precisamos observar para responder à pergunta da dissertação? Entre formulá-la e chegar a uma resposta, há decisões que ocupam boa parte do trabalho. É preciso saber quais fontes estão ao alcance, o que cada registro permite observar e como passar de um resultado de análise a uma afirmação que se possa defender diante de uma banca.
+
+Ao acompanhar a elaboração dessas pesquisas, começamos a reconhecer dificuldades que reapareciam em projetos muito diferentes. Como delimitar um corpus quando só parte do acervo está digitalizada? O que exatamente estamos contando quando um mesmo documento pode tratar de vários temas? Como saber se uma diferença encontrada na análise diz respeito ao fenômeno estudado ou às escolhas feitas na preparação dos dados? Essas perguntas nos ajudaram a identificar também os métodos e procedimentos que valia a pena ensinar, porque podíamos explicar que decisão cada um ajudaria a tomar.
+
+Daí veio a ideia de uma disciplina organizada pelas perguntas de pesquisa. Imagine, por exemplo, que você queira saber se um tema ganhou espaço nos jornais ao longo de duas décadas. Podemos começar examinando quantas edições de cada ano chegaram ao acervo e quais estão disponíveis para consulta. Veja o que muda se descobrimos uma lacuna de vários anos. Para os períodos cobertos, podemos contar ocorrências do tema ou contar quantas edições o mencionam. Se a quantidade de edições disponíveis varia muito de um ano para outro, podemos calcular a proporção das edições consultadas em que o tema aparece. Cada medida ajuda a responder a uma versão diferente da pergunta.
+
+O livro acompanha o percurso da disciplina, da formulação da pergunta à comunicação da evidência. Nos capítulos, trabalhamos com fontes e exemplos para que você possa acompanhar as escolhas, conferir os resultados e discutir o que eles sustentam. Nos notebooks, você pode refazer a análise, mudar um critério e observar o efeito dessa mudança. Experimente guardar um registro dessas decisões. Ele pode ajudar, meses depois, a explicar por que determinado documento entrou no corpus ou por que uma conclusão vale apenas para certo recorte.
+
+Se você já está elaborando uma dissertação, sugerimos que traga sua própria pergunta para a leitura, mesmo que ela ainda mude de uma semana para outra. Ao acompanhar um exemplo, vale perguntar de que evidência você precisaria para dar o mesmo passo em sua pesquisa. Às vezes, o momento mais produtivo de uma orientação é justamente esse, quando olhar de novo para uma fonte nos permite formular uma pergunta que ainda não sabíamos fazer.
+
+**Leandro Guimarães Marques Alvim**\
+**Ricardo Cordeiro Corrêa**\
+PPGIHD da UFRRJ

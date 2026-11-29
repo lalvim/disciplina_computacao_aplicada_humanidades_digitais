@@ -15,9 +15,13 @@ project:
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"
   subtitle: "Da pergunta de pesquisa à comunicação da evidência"
+  author:
+    - Leandro Guimarães Marques Alvim
+    - Ricardo Cordeiro Corrêa
   search: true
   chapters:
     - index.qmd
+    - prefacio.qmd
     - sumario.qmd
     - part: "Da pergunta à base"
       chapters:

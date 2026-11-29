@@ -2,6 +2,10 @@
 
 O percurso segue as 14 unidades da disciplina. Cada capítulo inclui links para os laboratórios associados.
 
+## Abertura
+
+- [Prefácio](prefacio.qmd)
+
 ## Da pergunta à base
 
 - Capítulo 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)

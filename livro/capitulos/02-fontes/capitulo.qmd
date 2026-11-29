@@ -66,9 +66,9 @@ Vamos traduzir essa distinção em filtros. O primeiro delimita o período, de *
 
 [B001](#ficha-fontes-b001) e [B002](#ficha-fontes-b002) são cartas localizadas e digitalizadas. Elas integram a lista de candidatos, mas, sem decisão registrada, continuam pendentes. [B003](#ficha-fontes-b003), uma fotografia, precisa também de uma cópia digital para entrar nessa etapa. [A003](#ficha-fontes-a003) tem ao menos duas barreiras, pois ainda não foi digitalizado e seu acesso está marcado como restrito. Atribua um campo a cada critério. Se uma barreira for resolvida, as demais continuam visíveis.
 
-O código abaixo aplica os critérios da @tbl-etapas-fontes ao [catálogo didático](#catalogo-didatico-de-fontes) e separa os itens públicos e os condicionados. Para testar outro recorte ou outra condição de acesso, execute o exemplo na pasta da Unidade 2, que contém `dados/`.
+O @lst-u02-selecao aplica os critérios ao [catálogo didático](#catalogo-didatico-de-fontes) e separa os itens públicos e os condicionados. A @tbl-etapas-fontes mostra as contagens dessa execução. Para testar outro recorte ou outra condição de acesso, execute o exemplo na pasta da Unidade 2, que contém `dados/`.
 
-~~~python
+~~~{#lst-u02-selecao .python lst-cap="Aplicação dos filtros de seleção e contagem dos itens por etapa."}
 import pandas as pd
 
 catalogo = pd.read_csv("dados/catalogo_fontes.csv")
@@ -80,13 +80,23 @@ candidatos = digitais.loc[
 ]
 publicos = candidatos.loc[candidatos["condicao_acesso"].eq("público")]
 pendentes = candidatos.loc[candidatos["condicao_acesso"].eq("mediante autorização")]
+
+etapas = {
+    "Catálogo completo": len(catalogo),
+    "Na janela": len(janela),
+    "Localizados": len(localizados),
+    "Localizados e digitalizados": len(digitais),
+    "Candidatos": len(candidatos),
+    "Públicos": len(publicos),
+}
+print(pd.Series(etapas).to_string())
 ~~~
 
 ### Como registrar mais de um motivo {#motivos-de-exclusao}
 
-Olhe de novo para [A003](#ficha-fontes-a003). Se o arquivo digitalizar o requerimento amanhã, o item já poderá ir para a lista pública? A restrição de acesso continua, mas desaparece do protocolo se anotarmos apenas que faltava a cópia digital. Podemos conservar os dois motivos numa tabela de auditoria, com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
+Olhe de novo para [A003](#ficha-fontes-a003). Se o arquivo digitalizar o requerimento amanhã, o item já poderá ir para a lista pública? A restrição de acesso continua, mas desaparece do protocolo se anotarmos apenas que faltava a cópia digital. O @lst-u02-motivos usa o catálogo e os candidatos do @lst-u02-selecao para conservar os dois motivos numa tabela de auditoria. Cada linha é um item e cada coluna booleana testa uma regra sobre o catálogo inteiro. A última coluna marca uma decisão pendente entre os candidatos.
 
-~~~python
+~~~{#lst-u02-motivos .python lst-cap="Auditoria dos motivos de exclusão e das autorizações pendentes."}
 motivos = pd.DataFrame({
     "id_fonte": catalogo["id_fonte"],
     "fora_periodo": ~catalogo["ano"].between(1890, 1900),
@@ -97,7 +107,18 @@ motivos = pd.DataFrame({
     ),
     "autorizacao_pendente": catalogo["id_fonte"].isin(pendentes["id_fonte"]),
 })
+print(motivos.set_index("id_fonte").loc[["A003", "B001", "B002"]].to_string())
 ~~~
+
+A @tbl-saida-motivos apresenta as três fichas selecionadas na saída do @lst-u02-motivos. “Sim” indica que a condição da coluna é verdadeira para aquele item.
+
+| Item | Fora do período | Não localizado | Sem digitalização | Acesso incompatível | Autorização pendente |
+|---|---|---|---|---|---|
+| [A003](#ficha-fontes-a003) | Não | Não | Sim | Sim | Não |
+| [B001](#ficha-fontes-b001) | Não | Não | Não | Não | Sim |
+| [B002](#ficha-fontes-b002) | Não | Não | Não | Não | Sim |
+
+: Recorte da auditoria com um item excluído e dois candidatos com autorização pendente. {#tbl-saida-motivos}
 
 Na linha [A003](#ficha-fontes-a003), as colunas de digitalização e acesso são verdadeiras. Nas linhas [B001](#ficha-fontes-b001) e [B002](#ficha-fontes-b002), somente a última coluna é verdadeira. Essa distinção permite contar candidatos e itens prontos para consulta separadamente.
 
@@ -121,9 +142,9 @@ O registro por item permite refazer a seleção. Para entender o efeito dos filt
 
 : Cobertura após a seleção, com o período de 1890 a 1900 fixado nas três colunas. Os grupos são categorias didáticas atribuídas aos registros. {#tbl-cobertura-fontes}
 
-Para reproduzir a @tbl-cobertura-fontes, conte os itens por grupo em cada lista e alinhe as contagens pelo nome do grupo. O zero indica que a lista não contém itens classificados naquele grupo. Mantenha valores ausentes do campo como uma categoria de auditoria à parte, se eles existirem em sua base.
+O @lst-u02-cobertura conta os itens por grupo em cada lista do @lst-u02-selecao e alinha as contagens pelo nome do grupo. A @tbl-cobertura-fontes apresenta essa saída com os totais de cada lista. O zero indica que a lista não contém itens classificados naquele grupo. Mantenha valores ausentes do campo como uma categoria de auditoria à parte, se eles existirem em sua base.
 
-~~~python
+~~~{#lst-u02-cobertura .python lst-cap="Comparação da cobertura por grupo na janela, entre candidatos e entre itens públicos."}
 campo = "grupo_representado"
 cobertura = pd.concat(
     {
@@ -133,6 +154,9 @@ cobertura = pd.concat(
     },
     axis=1,
 ).fillna(0).astype(int)
+cobertura_com_totais = cobertura.copy()
+cobertura_com_totais.loc["Total"] = cobertura.sum()
+print(cobertura_com_totais.to_string())
 ~~~
 
 Veja que interessante. O público leitor aparece em quatro registros nas três etapas. Mesmo assim, sua participação sobe de **4 de 12** no catálogo da janela para **4 de 9** entre os candidatos e chega a **4 de 7** entre os itens públicos. O numerador ficou igual. O que mudou? Outros registros saíram da lista.
@@ -143,10 +167,15 @@ Podemos voltar à @tbl-cobertura-fontes e acompanhar quem ficou de fora. Na linh
 
 Os registros do público leitor permaneceram, enquanto outros grupos perderam itens. Para investigar a diferença, pergunte se uma regra de entrada favorece certos registros. Se o estudo depende de arquivos digitais e certas instituições digitalizam menos cartas, por exemplo, a regra pode favorecer outros gêneros ou custodiantes. Há **viés de seleção** quando a chance de um item entrar na análise depende sistematicamente de uma característica relevante para a pergunta. Defina quais diferenças importam para sua pergunta. Compare a cobertura por período, localidade, instituição, gênero documental, tema ou grupo, usando os mesmos recortes nas etapas que pretende comparar.
 
-Para examinar a digitalização, aqui usamos os **16 registros do catálogo completo**, como no [notebook de cobertura](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/02_cobertura_vieses_e_silencios.ipynb). Na @tbl-digitalizacao-instituicao, compare os itens digitalizados com o total catalogado por instituição.
+Para examinar a digitalização, o @lst-u02-digitalizacao usa os **16 registros do catálogo completo** carregado no @lst-u02-selecao, como no [notebook de cobertura](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/02_cobertura_vieses_e_silencios.ipynb). Na @tbl-digitalizacao-instituicao, compare os itens digitalizados com o total catalogado por instituição.
 
-~~~python
+~~~{#lst-u02-digitalizacao .python lst-cap="Contagem de itens digitalizados e catalogados por instituição."}
 por_instituicao = pd.crosstab(catalogo["instituicao"], catalogo["digitalizado"])
+resultado_digitalizacao = pd.DataFrame({
+    "Digitalizados": por_instituicao.get("sim", 0),
+    "Total catalogado": por_instituicao.sum(axis=1),
+})
+print(resultado_digitalizacao.to_string())
 ~~~
 
 | Instituição | Digitalizados | Total catalogado |
@@ -205,9 +234,9 @@ Uma vez localizada [B002](#ficha-fontes-b002) pelo identificador, podemos usar s
 
 ### Auditar campos, identificadores e domínios {#auditoria-dos-metadados}
 
-Suponha que você abra o catálogo e encontre `talvez` no campo `digitalizado`. Como saber se o valor é previsto ou se precisa ser investigado? Comece pelo **esquema**, que define quais campos devem existir e como seus valores são representados. O dicionário torna o esquema legível e indica a origem das regras. Ele pode especificar, por exemplo, que o ano deve ser registrado como número inteiro e como distinguir um valor desconhecido de um inaplicável. Podemos usar essas regras para auditar o catálogo. O código compara os campos observados com os documentados, testa os identificadores e confere os valores permitidos em três campos.
+Suponha que você abra o catálogo e encontre `talvez` no campo `digitalizado`. Como saber se o valor é previsto ou se precisa ser investigado? Comece pelo **esquema**, que define quais campos devem existir e como seus valores são representados. O dicionário torna o esquema legível e indica a origem das regras. Ele pode especificar, por exemplo, que o ano deve ser registrado como número inteiro e como distinguir um valor desconhecido de um inaplicável. O @lst-u02-auditoria compara os campos carregados no @lst-u02-selecao com o [dicionário de dados](dados/dicionario_dados.csv), testa os identificadores e confere os valores permitidos em três campos.
 
-~~~python
+~~~{#lst-u02-auditoria .python lst-cap="Verificação de campos, identificadores e domínios do catálogo."}
 dicionario = pd.read_csv("dados/dicionario_dados.csv")
 observados = set(catalogo.columns)
 documentados = set(dicionario["campo"])
@@ -231,9 +260,26 @@ valores_inesperados = {
     for campo, dominio in dominios.items()
     if campo in observados
 }
+print("Campos sem documentação:", sem_documentacao)
+print("Campos documentados e ausentes:", campos_ausentes)
+print("Identificadores:", auditoria_id)
+print("Valores inesperados:", valores_inesperados)
 ~~~
 
-No catálogo, os dez campos coincidem com os dez documentados, os 16 identificadores são distintos e os três domínios testados são respeitados. Um valor `talvez` em `digitalizado` apareceria na lista de valores inesperados. Para decidir como tratá-lo, confira o catálogo de origem e o significado da incerteza. Registre valores ausentes separadamente, pois o último teste examina somente os preenchidos. A auditoria localiza inconsistências que precisam de investigação.
+A @tbl-saida-auditoria mostra o resultado do @lst-u02-auditoria para o catálogo distribuído com o capítulo.
+
+| Verificação | Resultado |
+|---|---|
+| Campos sem documentação | Nenhum |
+| Campos documentados e ausentes | Nenhum |
+| Identificadores | 0 ausentes, 0 duplicatas excedentes e 16 distintos |
+| Valores inesperados em `localizado` | Nenhum |
+| Valores inesperados em `digitalizado` | Nenhum |
+| Valores inesperados em `qualidade_metadados` | Nenhum |
+
+: Resultados da auditoria dos campos, identificadores e domínios do catálogo. {#tbl-saida-auditoria}
+
+Os dez campos do catálogo coincidem com os dez documentados. Um valor `talvez` em `digitalizado` apareceria na lista de valores inesperados. Para decidir como tratá-lo, confira o catálogo de origem e o significado da incerteza. Registre valores ausentes separadamente, pois o último teste examina somente os preenchidos. A auditoria localiza inconsistências que precisam de investigação.
 
 ### Rastrear a cadeia de produção {#cadeia-de-proveniencia}
 
@@ -276,9 +322,9 @@ Para ver o que uma verificação técnica consegue responder, voltemos ao catál
 
 : Evidências parciais para uma auditoria FAIR do catálogo. {#tbl-auditoria-fair}
 
-Antes de executar a auditoria, preveja quais evidências serão encontradas. Para reproduzir duas verificações do [notebook de governança](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/04_governanca_reuso_e_documentacao_de_bases.ipynb), abra o [registro de proveniência](dados/proveniencia_catalogo.json) e procure evidências de protocolo e licença no pacote.
+Antes de ler a saída, preveja quais evidências serão encontradas. O @lst-u02-fair reproduz duas verificações do [notebook de governança](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/04_governanca_reuso_e_documentacao_de_bases.ipynb). Abra o [registro de proveniência](dados/proveniencia_catalogo.json) e procure evidências de protocolo e licença no pacote.
 
-~~~python
+~~~{#lst-u02-fair .python lst-cap="Verificação de protocolo de acesso e licença no registro de proveniência."}
 import json
 from pathlib import Path
 
@@ -288,9 +334,19 @@ evidencias_de_reuso = {
     "protocolo_registrado": bool(proveniencia.get("protocolo_acesso")),
     "licenca_registrada": bool(proveniencia.get("licenca")),
 }
+print(evidencias_de_reuso)
 ~~~
 
-Os dois valores são falsos. O código procurou o protocolo e a licença no [arquivo de proveniência](dados/proveniencia_catalogo.json). Onde mais poderíamos procurar antes de decidir se o material é reutilizável? A documentação do repositório, a procedência dos itens e a orientação do custodiante podem esclarecer as condições.
+Na @tbl-saida-fair, os dois testes do @lst-u02-fair retornam `False`. Onde mais poderíamos procurar antes de decidir se o material é reutilizável?
+
+| Evidência procurada no JSON | Resultado |
+|---|---|
+| Protocolo de acesso registrado | `False` |
+| Licença registrada | `False` |
+
+: Resultado da busca por duas evidências de acesso e reuso no JSON. {#tbl-saida-fair}
+
+A verificação se limita ao [arquivo de proveniência](dados/proveniencia_catalogo.json). A documentação do repositório, a procedência dos itens e a orientação do custodiante podem esclarecer as condições.
 
 A presença de um procedimento de acesso também deixaria em aberto quem pode definir as condições de uso. Para examinar essa questão, volte ao caso dos dados indígenas e compare dois cenários. No primeiro, imagens, metadados e uma API aberta facilitam o acesso técnico. Descobrir que o povo relacionado ficou fora da decisão deixa em aberto questões de autoridade, benefícios e danos. No segundo, o próprio povo define quais imagens ficam restritas e publica metadados e um procedimento para solicitar consulta. Uma restrição documentada pode atender tanto à acessibilidade técnica quanto à decisão de governança. Para discutir os casos, identifique uma evidência FAIR, duas questões CARE e uma condição que mudaria sua decisão sobre abrir, restringir ou negociar o acesso.
 

@@ -149,14 +149,18 @@ Vamos aplicar esse recorte ao catálogo do laboratório. Ele tem doze registros 
 
 : Contagem por gênero e tema dominante entre 1890 e 1895 no catálogo fictício. {#tbl-generos-perguntas}
 
-Para reproduzir a @tbl-generos-perguntas, o código carrega o [catálogo fictício da Unidade 1](dados/documentos_exemplo.csv), filtra o ano e cruza gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero. Se quiser executar o exemplo, use a pasta da Unidade 1 como diretório de trabalho.
+Para reproduzir a @tbl-generos-perguntas, o @lst-u01-generos carrega o [catálogo fictício da Unidade 1](dados/documentos_exemplo.csv), filtra o ano e cruza gênero e tema. Nas colunas temáticas, cada célula conta os documentos que satisfazem as condições da linha e da coluna. A coluna *Documentos* mostra o total por gênero. Se quiser executar o exemplo, use a pasta da Unidade 1 como diretório de trabalho.
 
-~~~python
+~~~{#lst-u01-generos .python lst-cap="Contagem por gênero e tema dominante na janela de 1890 a 1895."}
 import pandas as pd
 
 documentos = pd.read_csv("dados/documentos_exemplo.csv")
 janela = documentos.loc[documentos["ano"].between(1890, 1895)]
 contagem_por_genero = pd.crosstab(janela["genero"], janela["tema"])
+resultado = contagem_por_genero.assign(
+    documentos=contagem_por_genero.sum(axis=1)
+)
+print(resultado.to_string())
 ~~~
 
 Os dois editoriais da janela foram classificados como progresso. Isso descreve o campo de tema dominante desses dois documentos. Para estimar quantos editoriais discutem educação em algum ponto, precisamos de uma anotação que admita temas secundários. Para responder à pergunta sobre a justificativa da escola noturna, precisamos ainda dos textos e dos trechos que sustentem a anotação. Os metadados resumidos na @tbl-generos-perguntas ajudam a definir o recorte e localizar a evidência que falta.
@@ -207,9 +211,9 @@ A @tbl-temas-perguntas registra os temas de cada documento. Na @fig-u01-temas, c
 
 Duas novas setas levam o total de três a cinco atribuições. À esquerda, trabalho é o tema dominante de um documento. À direita, aparece em [D002](#experimento-temas-d002) e [D003](#experimento-temas-d003). Se a pergunta é “em quantos documentos foi atribuído o tema trabalho?”, contamos **dois de três documentos**. Se a pergunta é “que parte das atribuições é de trabalho?”, contamos **duas de cinco atribuições**. Na primeira leitura, as porcentagens por tema podem somar mais de 100%, pois o mesmo documento pode aparecer em várias categorias.
 
-Podemos transformar cada seta do painel direito da @fig-u01-temas em uma linha. O código usa as listas da @tbl-temas-perguntas e conserva uma linha para cada par documento–tema preenchido e distinto. Assim podemos refazer a contagem das cinco atribuições.
+Podemos transformar cada seta do painel direito da @fig-u01-temas em uma linha. O @lst-u01-pares-temas usa as listas da @tbl-temas-perguntas e conserva uma linha para cada par documento–tema preenchido e distinto. Assim podemos refazer a contagem das cinco atribuições.
 
-~~~python
+~~~{#lst-u01-pares-temas .python lst-cap="Expansão das listas de temas e contagem de pares distintos."}
 import pandas as pd
 
 documentos_temas = pd.DataFrame(
@@ -226,7 +230,18 @@ relacoes = documentos_temas.explode("temas_atribuidos")
 pares = relacoes.dropna(subset=["id", "temas_atribuidos"])
 pares = pares.drop_duplicates(subset=["id", "temas_atribuidos"])
 contagem = pares["temas_atribuidos"].value_counts()
+print(contagem.to_string())
 ~~~
+
+A @tbl-saida-temas mostra a contagem obtida no @lst-u01-pares-temas.
+
+| Tema | Pares documento–tema |
+|---|---:|
+| educação | 2 |
+| trabalho | 2 |
+| progresso | 1 |
+
+: Frequências após expandir as listas de temas e manter os pares distintos. {#tbl-saida-temas}
 
 O comando `explode` mantém o identificador e separa os itens da lista em linhas. A contagem usa os pares distintos, de modo que uma repetição acidental na lista não infle o número de documentos associados a um tema. A filtragem vale para a tabela de atribuições. Para calcular proporções por documento, volte à tabela original e registre quais textos foram efetivamente avaliados. Uma lista ausente pode indicar que a anotação ainda não foi feita.
 
@@ -262,9 +277,9 @@ No [notebook de dados](https://github.com/lalvim/disciplina_computacao_aplicada_
 
 ### Inspeção dos arquivos e ficha do corpus {#ficha-do-corpus}
 
-Depois de fixar a janela de comparação, registre na ficha quais informações dizem respeito ao catálogo inteiro e quais foram calculadas para o recorte. O código lê o [catálogo CSV](dados/documentos_exemplo.csv), os [metadados JSON](dados/metadados_exemplo.json) e o [trecho em TXT](dados/texto_exemplo.txt) e calcula o resumo do intervalo de 1890 a 1895. Para experimentar outro recorte, execute o código na pasta da Unidade 1, onde estão os arquivos em `dados/`.
+Depois de fixar a janela de comparação, registre na ficha quais informações dizem respeito ao catálogo inteiro e quais foram calculadas para o recorte. O @lst-u01-ficha-corpus lê o [catálogo CSV](dados/documentos_exemplo.csv), os [metadados JSON](dados/metadados_exemplo.json) e o [trecho em TXT](dados/texto_exemplo.txt) e calcula o resumo do intervalo de 1890 a 1895. Para experimentar outro recorte, execute o código na pasta da Unidade 1, onde estão os arquivos em `dados/`.
 
-~~~python
+~~~{#lst-u01-ficha-corpus .python lst-cap="Resumo do recorte e contagem por localidade no catálogo."}
 import json
 from pathlib import Path
 import pandas as pd
@@ -285,9 +300,23 @@ resumo = {
     "generos": sorted(janela["genero"].unique()),
 }
 contagem_por_local = documentos["local"].value_counts()
+print(resumo)
+print(contagem_por_local.to_string())
 ~~~
 
-A ficha do recorte tem seis documentos, três periódicos, três gêneros e limites de 1890 a 1895. A contagem do catálogo inteiro dá seis registros para Capital e seis para Interior. Essa igualdade descreve as categorias de local no catálogo, sem informar a circulação dos jornais ou a proporção de leitores em cada região. O [JSON de metadados](dados/metadados_exemplo.json) documenta uma coleção fictícia com cobertura descontínua. O [arquivo TXT](dados/texto_exemplo.txt) permite examinar conteúdo textual, com uma unidade diferente da linha da tabela. Registre essas diferenças na sua ficha do corpus e descreva como uma saída chegará a uma interpretação.
+A @tbl-saida-ficha-corpus organiza os dois resultados do @lst-u01-ficha-corpus. Repare que o resumo descreve seis documentos da janela, enquanto a contagem por localidade abrange o catálogo inteiro.
+
+| Conjunto | Medida | Resultado |
+|---|---|---|
+| Janela de comparação | Documentos | 6 |
+| Janela de comparação | Anos inicial e final | 1890 e 1895 |
+| Janela de comparação | Periódicos distintos | 3 |
+| Janela de comparação | Gêneros | carta, editorial e notícia |
+| Catálogo inteiro | Registros por localidade | 6 na Capital e 6 no Interior |
+
+: Resumo da janela de comparação e contagem por localidade no catálogo inteiro. {#tbl-saida-ficha-corpus}
+
+A igualdade entre Capital e Interior descreve as categorias de local no catálogo. Para falar sobre circulação dos jornais ou proporção de leitores, precisaríamos de outros dados. O [JSON de metadados](dados/metadados_exemplo.json) documenta uma coleção fictícia com cobertura descontínua. O [arquivo TXT](dados/texto_exemplo.txt) permite examinar conteúdo textual, com uma unidade diferente da linha da tabela. Registre essas diferenças na sua ficha do corpus e descreva como uma saída chegará a uma interpretação.
 
 - [Guia da Unidade 1 e diagnóstico inicial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/00_guia_da_unidade.ipynb)
 - [Perguntas e problemas computacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_01/01_perguntas_e_problemas_computacionais.ipynb)

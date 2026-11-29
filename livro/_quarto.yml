@@ -1,6 +1,9 @@
 lang: pt-BR
 fig-cap-location: bottom
 tbl-cap-location: bottom
+crossref:
+  lst-title: Código
+  lst-prefix: Código
 
 project:
   type: book

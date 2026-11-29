@@ -12,6 +12,8 @@ Um assunto está coberto quando o livro o ensina com a profundidade necessária 
 
 O plano da unidade determina a pergunta, os conceitos e o produto cumulativo. Ao transpor um experimento, reconstrua o argumento em prosa e confira a versão da fonte, a unidade de análise, os parâmetros e os números da saída. Use o notebook como complemento executável. Para atividades de laboratório e de oficina, apresente no livro o raciocínio que o leitor deverá aplicar e a interpretação esperada.
 
+Ao apresentar código, diga o que ele permite verificar, remeta à sua legenda numerada e mostre o resultado de uma execução com os dados do exemplo. Escolha a forma de saída que ajude o leitor a interpretar o resultado sem precisar executar o notebook. Quando houver código de preparação, mostre a transformação que ele produziu ou a saída em que ela será usada. Siga as [diretrizes de formatação do código](diretrizes-formatacao.md#tipografia-linguagem-e-código).
+
 Um capítulo desenvolvido deve expandir o que o notebook concentra. Explique a construção da medida, mostre de onde vem a evidência, compare métodos plausíveis e desenvolva pelo menos um caso em que a decisão inicial produziria uma leitura inadequada. A extensão acompanha a complexidade do argumento. Use exemplos trabalhados e transições que explicitem dependências em vez de preencher um número de páginas.
 
 ### Apresentação de cada corpus ou conjunto de dados

@@ -16,6 +16,8 @@ A edição principal é lida em navegador. A hierarquia das seções, as legenda
 - Use parágrafos com uma ideia desenvolvida, itálico para termos introduzidos ou títulos de obras e negrito com parcimônia. Reserve listas para sequências ou conjuntos de itens.
 - Em prosa e tabelas, mantenha notação brasileira para números e explicite a unidade. No código, preserve a sintaxe da linguagem. Introduza os símbolos das fórmulas, explique a leitura e trabalhe um valor de exemplo.
 - Use blocos de código com linguagem identificada. Mostre os trechos necessários para explicar a operação e vincule o notebook para a execução completa. Escreva a interpretação do resultado também em texto.
+- Dê a cada bloco de código didático um identificador `lst-` e uma legenda numerada e breve, como **Código 1.1:** seguida da operação demonstrada. Mencione o bloco pelo número no texto, usando a referência cruzada do Quarto, e confira a legenda e o link após renderizar.
+- Mostre o resultado observado na execução em uma tabela, figura ou saída textual legível. Identifique a que código ele corresponde. Se exibir somente parte do resultado, declare o recorte. Use uma tabela ou figura já existente quando ela mostrar a saída do código.
 
 ## Imagens, tabelas e acesso
 

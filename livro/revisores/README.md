@@ -18,7 +18,7 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 1. Registre a versão em revisão e reúna capítulo, ementa, notebooks, fontes e edição renderizada. Use as [diretrizes editoriais](../diretrizes-editoriais.md) e as [diretrizes de formatação](../diretrizes-formatacao.md).
 2. Aplique os perfis antes de consolidar. Em uma banca com várias pessoas, recolha a leitura de cada pessoa antes de circular os demais pareceres.
 3. Registre para cada achado o local, a evidência, a consequência, a correção e a verificação. A consolidação identifica divergências que precisam de decisão editorial.
-4. Revise o capítulo e verifique os resultados e remissões que a mudança afeta. Registre pendências de teste manual junto às condições de publicação.
+4. Revise o capítulo e verifique os resultados e remissões que a mudança afeta. Para cada bloco de código, confira a legenda numerada e a remissão no capítulo renderizado e compare a saída publicada com a execução. Registre pendências de teste manual junto às condições de publicação.
 5. Anexe ao parecer a [matriz de cobertura](modelo-de-matriz-de-cobertura.md) e o inventário visual. Em cada revisão, confira os itens de `notes/contexto_disciplina.md` e os conteúdos e ilustrações de todos os notebooks da unidade.
 
 ## Gravidade e decisão

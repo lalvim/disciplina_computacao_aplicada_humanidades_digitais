@@ -5,6 +5,7 @@ A edição principal é lida em navegador. A hierarquia das seções, as legenda
 ## Estrutura e navegação
 
 - Use um título de nível 1 por capítulo, nível 2 para seções e nível 3 para subseções. Use títulos específicos, pesquisáveis e consistentes com o sumário.
+- Na abertura dos capítulos numerados, apresente **Capítulo 1**, **Capítulo 2** e assim por diante em uma linha própria. Na linha seguinte, coloque o título em destaque e deixe espaço antes do primeiro parágrafo. Use a numeração gerada pelo livro.
 - Cadastre capítulos e partes em `_quarto.yml`. Atualize o sumário e o índice remissivo na mesma revisão em que mudar uma seção.
 - Atribua identificadores estáveis e em minúsculas às seções remissivas, com palavras separadas por hífen. Use referências cruzadas para figuras, tabelas e equações numeradas. Confira os links no HTML gerado.
 - Use textos de link descritivos e inclua o nome da seção ou do notebook. Para uma edição fechada, fixe os links de laboratório na tag ou revisão correspondente.

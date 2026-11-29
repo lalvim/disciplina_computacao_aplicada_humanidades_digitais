@@ -46,6 +46,7 @@ execute:
 format:
   html:
     theme: cosmo
+    css: estilo-livro.css
     toc: true
     toc-depth: 3
     number-sections: true

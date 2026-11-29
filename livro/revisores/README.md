@@ -4,13 +4,14 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 
 | Perfil | Decisão central |
 |---|---|
-| [Arquitetura editorial](01-arquitetura-editorial.md) | O capítulo cumpre a ementa e prepara o próximo? |
+| [Arquitetura editorial](01-arquitetura-editorial.md) | A sequência do capítulo é coerente e prepara o próximo? |
 | [Rigor metodológico](02-rigor-metodologico.md) | A operação e a evidência sustentam a afirmação? |
 | [Humanidades Digitais e ética](03-humanidades-fontes-etica.md) | Quem produziu os registros e o que a representação conserva ou apaga? |
 | [Didática e leitura autônoma](04-didatica-leitura-autonoma.md) | O estudante consegue reconstruir, testar e transferir o raciocínio? |
 | [Reprodutibilidade computacional](05-reproducibilidade-computacional.md) | Os dados e o código produzem os resultados interpretados? |
 | [Edição acadêmica e referências](06-edicao-academica-e-referencias.md) | As fontes sustentam as afirmações e podem ser localizadas? |
 | [Edição digital e acessibilidade](07-edicao-digital-e-acessibilidade.md) | A edição pode ser navegada e compreendida em seus formatos de leitura? |
+| [Cobertura curricular e dos notebooks](08-cobertura-curricular-e-notebooks.md) | Onde o livro ensina cada item do programa e dos notebooks? |
 
 ## Condução da rodada
 
@@ -18,6 +19,7 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 2. Aplique os perfis antes de consolidar. Em uma banca com várias pessoas, recolha a leitura de cada pessoa antes de circular os demais pareceres.
 3. Registre para cada achado o local, a evidência, a consequência, a correção e a verificação. A consolidação identifica divergências que precisam de decisão editorial.
 4. Revise o capítulo e verifique os resultados e remissões que a mudança afeta. Registre pendências de teste manual junto às condições de publicação.
+5. Anexe ao parecer a [matriz de cobertura](modelo-de-matriz-de-cobertura.md). Em cada revisão, confira tanto os itens de `notes/contexto_disciplina.md` quanto os conteúdos de todos os notebooks da unidade.
 
 ## Gravidade e decisão
 
@@ -26,8 +28,10 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 - **Média.** Problema localizado de clareza, sustentação ou transferência. Corrija antes de fechar a versão ou justifique a pendência.
 - **Baixa.** Refinamento editorial sem efeito substantivo. Registre conforme a prioridade.
 
-A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto com pendências** ou **aprovado para fechamento**. Um capítulo aprovado para leitura-piloto já pode ser lido para colher devolutivas. O fechamento exige resolver os achados altos e bloqueantes e concluir os testes manuais previstos para a edição.
+A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto com pendências** ou **aprovado para fechamento**. Um capítulo aprovado para leitura-piloto já pode ser lido para colher devolutivas. O fechamento exige cobertura integral validada na matriz, resolução dos achados altos e bloqueantes e conclusão dos testes manuais previstos para a edição.
 
 ## Rodadas registradas
 
 - [Capítulo 1 · Primeira rodada](pareceres/capitulo-01-rodada-01.md)
+- [Capítulo 1 · Parecer e matriz de cobertura](pareceres/capitulo-01-matriz-de-cobertura.md)
+- [Capítulo 2 · Parecer e matriz de cobertura](pareceres/capitulo-02-matriz-de-cobertura.md)

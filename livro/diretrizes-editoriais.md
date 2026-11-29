@@ -4,7 +4,11 @@ O livro deve permitir que um estudante de pós-graduação em Humanidades recons
 
 ## Escopo e relação com os notebooks
 
-Cada capítulo corresponde a uma unidade do [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas). O plano da unidade determina a pergunta, os conceitos e o produto cumulativo. Os notebooks fornecem experimentos, dados, saídas e atividades. Ao transpor um experimento, reconstrua o argumento em prosa e confira a versão da fonte, a unidade de análise, os parâmetros e os números da saída. Vincule o leitor à etapa executável.
+Cada capítulo corresponde a uma unidade do [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas). O livro deve cobrir integralmente **todos os itens do conteúdo programático de `notes/contexto_disciplina.md` e todos os conteúdos didáticos dos notebooks das unidades**. Isso inclui assuntos que aparecem apenas nos notebooks, como conceitos, distinções, procedimentos, exemplos, interpretações de saídas, limitações e aprendizagens trabalhadas nas atividades.
+
+Um assunto está coberto quando o livro o ensina com a profundidade necessária para que o leitor o compreenda e saiba aplicá-lo ou interpretá-lo. Menções, listas de tópicos e links para notebooks contam como remissões. O capítulo pode integrar exemplos, reorganizar a exposição e remeter a uma seção de outro capítulo que desenvolva o assunto. A matriz deve indicar onde esse ensino ocorre.
+
+O plano da unidade determina a pergunta, os conceitos e o produto cumulativo. Ao transpor um experimento, reconstrua o argumento em prosa e confira a versão da fonte, a unidade de análise, os parâmetros e os números da saída. Use o notebook como complemento executável. Para atividades de laboratório e de oficina, apresente no livro o raciocínio que o leitor deverá aplicar e a interpretação esperada.
 
 Um capítulo desenvolvido deve expandir o que o notebook concentra. Explique a construção da medida, mostre de onde vem a evidência, compare métodos plausíveis e desenvolva pelo menos um caso em que a decisão inicial produziria uma leitura inadequada. A extensão acompanha a complexidade do argumento. Use exemplos trabalhados e transições que explicitem dependências em vez de preencher um número de páginas.
 
@@ -28,3 +32,5 @@ As atividades devem passar de interpretação guiada a decisão autônoma. Em qu
 Use fontes primárias para dados, definições normativas e resultados de pesquisa. Relacione a literatura à decisão que ela fundamenta. Confira autoria, título, ano, veículo e identificador. Em citações diretas, indique a página ou localização. Use um estilo bibliográfico único na edição e documente a escolha antes de diagramar. O [levantamento por unidade](referencias.qmd) serve de ponto de partida.
 
 Antes de fechar um capítulo, aplique os [perfis e o protocolo de revisão do livro](revisores/README.md). Confronte exemplos e afirmações com as saídas executadas. Peça a alguém que leia o capítulo sem explicação oral e reconstrua a passagem da pergunta ao resultado. Registre os pontos onde a leitura parou, a causa e a correção feita. Use os [critérios de revisão da disciplina](../notes/revisores/README.md) para conferir os materiais de laboratório.
+
+O [revisor de cobertura curricular e dos notebooks](revisores/08-cobertura-curricular-e-notebooks.md) mantém uma [matriz de cobertura](revisores/modelo-de-matriz-de-cobertura.md) para cada capítulo. O fechamento editorial exige que cada item inventariado esteja coberto e tenha uma seção do livro indicada como evidência. Revise a matriz quando o conteúdo programático ou os notebooks mudarem.

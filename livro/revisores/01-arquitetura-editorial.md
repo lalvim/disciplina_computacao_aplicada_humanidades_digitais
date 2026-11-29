@@ -8,4 +8,4 @@ Mapeie o problema, os pré-requisitos e o produto do capítulo no conteúdo prog
 
 ## Entrega
 
-Entregue um mapa conciso de cobertura e indique pelo menos uma decisão sobre sequência, escopo ou ligação com o projeto cumulativo. Use o [modelo de parecer](modelo-de-parecer.md) e vincule cada achado à seção examinada.
+Entregue um mapa da sequência e indique pelo menos uma decisão sobre encadeamento, distribuição de tópicos ou ligação com o projeto cumulativo. Use o [modelo de parecer](modelo-de-parecer.md) e vincule cada achado à seção examinada. Consulte a matriz do [revisor de cobertura curricular e dos notebooks](08-cobertura-curricular-e-notebooks.md) para examinar a distribuição dos itens entre capítulos.

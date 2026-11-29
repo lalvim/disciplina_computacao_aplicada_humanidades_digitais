@@ -1,0 +1,11 @@
+# Sobre os autores {.unnumbered}
+
+Os autores são docentes do Departamento de Ciência da Computação do Instituto Multidisciplinar e atuam no Programa de Pós-Graduação Interdisciplinar em Humanidades Digitais (PPGIHD) da Universidade Federal Rural do Rio de Janeiro (UFRRJ). Ambos integram a linha de pesquisa em Mineração de Dados Digitais. [Equipe do PPGIHD](https://www.dcc.ufrrj.br/ppgihd/index.php/equipe/)
+
+## Leandro Guimarães Marques Alvim {.unnumbered}
+
+Doutor em Informática pela Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio), pesquisa aprendizado de máquina e processamento de linguagem natural. No PPGIHD, orientou pesquisas que usam métodos computacionais para estudar textos, entre elas uma dissertação sobre como grupos antagônicos expressam fundamentos morais em publicações no Twitter. [Perfil na UFRRJ](https://institucional.ufrrj.br/ruralpesquisa/leandro-guimaraes-marques-alvim/) · [Currículo Lattes de Leandro Alvim](https://lattes.cnpq.br/3810771931191838)
+
+## Ricardo Cordeiro Corrêa {.unnumbered}
+
+Doutor em Informática pelo Institut National Polytechnique de Grenoble, pesquisa algoritmos, grafos, otimização combinatória e mineração de textos. Entre as pesquisas que orientou no PPGIHD está uma dissertação que usa análise de tópicos para auxiliar a classificação de publicações em Humanidades Digitais. [Perfil na UFRRJ](https://sigaa.ufrrj.br/sigaa/public/docente/portal.jsf?siape=360704) · [Currículo Lattes de Ricardo Corrêa](https://lattes.cnpq.br/8599181647215929)

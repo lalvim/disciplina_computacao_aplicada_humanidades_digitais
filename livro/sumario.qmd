@@ -5,6 +5,7 @@ O percurso segue as 14 unidades da disciplina. Cada capítulo inclui links para 
 ## Abertura
 
 - [Prefácio](prefacio.qmd)
+- [Sobre os autores](sobre-os-autores.qmd)
 
 ## Da pergunta à base
 

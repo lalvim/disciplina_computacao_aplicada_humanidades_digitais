@@ -2,7 +2,7 @@
 
 O livro é a leitura de referência da disciplina. Os notebooks são os laboratórios onde o estudante pode executar o código, conferir resultados e alterar escolhas. Os 14 capítulos seguem o [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas).
 
-Os capítulos 1 e 2 têm redação integral, com exercícios comentados e percurso de laboratório. Os demais capítulos estão em elaboração. Cada um já tem um caso inicial, um plano de desenvolvimento e as ligações com a unidade correspondente.
+Os capítulos 1 e 2 têm redação integral, com exercícios comentados e percurso de laboratório. O Capítulo 3 já desenvolve a importação dos arquivos e a extração de texto. Os capítulos 4 a 14 têm um caso inicial, um plano de desenvolvimento e as ligações com a unidade correspondente.
 
 - [Prefácio dos autores](prefacio.qmd)
 - [Sobre os autores](sobre-os-autores.qmd)

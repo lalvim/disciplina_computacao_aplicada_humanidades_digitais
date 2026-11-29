@@ -1,33 +1,215 @@
 # Da fonte à base processável
 
-Como transformar fontes em dados analisáveis?
+Numa planilha, o código de uma localidade aparece como `00123`. Depois da importação, a tabela ainda tem as mesmas linhas e colunas, mas o código virou `123`. A diferença passa despercebida até tentarmos buscar o registro num catálogo que usa cinco caracteres. Podemos conferir as duas versões e descobrir em qual etapa os zeros desapareceram. Para isso, precisamos ter guardado a planilha recebida e saber como ela foi lida.
 
-Uma planilha apresenta o código de um município com zeros à esquerda. A importação que trata o campo como número mantém o tamanho da tabela, mas pode alterar a chave usada para ligar fontes. A cópia bruta permite reconhecer a perda e reconstruir a transformação.
+No [Capítulo 2](../02-fontes/capitulo.qmd), documentamos quais fontes estavam disponíveis e em que condições podíamos consultá-las. Agora vamos trabalhar com as fontes selecionadas. Como preparar arquivos de naturezas diferentes para a análise e ainda conseguir voltar ao documento que deu origem a cada valor? Na @fig-u03-abertura, observe que os documentos também seguem para um arquivo à parte. É a esses exemplares que podemos retornar quando uma tabela derivada suscitar uma dúvida.
 
-## Exemplo de partida {#dados-e-transformacoes}
+![Fontes preservadas e produtos de uma transformação. Ilustração conceitual gerada com IA para o guia da Unidade 3.](imagens/00_abertura_conceitual.png){#fig-u03-abertura fig-alt="Páginas, imagens e tabelas atravessam etapas de transformação e dão origem a grades e textos derivados. Um conjunto de fontes fica preservado à parte."}
 
-O código do município mostra que um valor pode permanecer legível e ainda assim perder sua função. Uma data incompleta traz o mesmo problema para outra operação, a comparação no tempo.
+## O que guardar antes de transformar {#dados-e-transformacoes}
 
-Uma data anotada apenas como 1892 merece tratamento distinto de uma data completa ou desconhecida. Conserve o valor de origem, registre a precisão e escolha uma agregação compatível. A mesma lógica orienta OCR, resolução de duplicatas e junções, nas quais uma transformação pode criar mais linhas do que documentos.
+Podemos organizar o trabalho em três camadas. As **entradas brutas** são as cópias que recebemos, com as limitações da fonte e da coleta. Se uma ficha veio com uma grafia incerta, é essa grafia que preservamos. Nos **intermediários**, registramos o valor original e o que fizemos com ele, como a interpretação de uma data. Os **derivados** são as tabelas ou os textos preparados para uma análise. O código deve permitir refazer cada passagem. Na @fig-u03-percurso, acompanhe o caminho até a entrega e veja onde a auditoria pode exigir que voltemos a uma etapa anterior.
 
-## Desenvolvimento previsto
+![Percurso do capítulo e retorno às etapas de preparação quando um teste falha.](imagens/00_percurso_unidade.svg){#fig-u03-percurso fig-alt="O fluxo parte de fontes preservadas e passa pela leitura, estruturação, integração e organização da entrega. Uma seta de retorno indica que a auditoria pode provocar revisão."}
 
-Os exemplos do código e da data indicam o que acompanhar ao transformar as fontes. A importação precisa conservar informação suficiente para que a limpeza e as junções possam ser revistas.
+A decisão de preservar o valor recebido ganha importância quando alguém discorda de uma correção. Uma grafia repetida pode ser um erro de digitação ou uma variante que interessa à pesquisa. Antes de substituir valores, convém registrar quem fez a alteração, com qual regra e para qual pergunta. O capítulo começa por uma etapa anterior a essa decisão, que é descobrir o que de fato lemos de cada arquivo.
 
-- Formatos, importação e OCR
-- Unidade da linha e estrutura larga e longa
-- Limpeza e ausências
-- Chaves, cardinalidade e junções
-- Entradas, intermediários e produtos reprodutíveis
+### O catálogo e os documentos do exemplo {#catalogo-da-transformacao}
+
+A equipe docente criou um **catálogo fictício de oito fichas documentais**, com jornais, cartas e um manifesto. O [CSV delimitado por ponto e vírgula](dados/brutos/catalogo_messy.csv) e a [planilha XLSX](dados/brutos/catalogo_messy.xlsx) representam as mesmas fichas. Cada linha descreve uma ficha registrada, com seu identificador, título, data como recebida, município, código municipal, gênero e número de palavras quando informado. As datas conhecidas vão de 1890 a 1901. O material inclui, de propósito, grafias alternativas, uma data sem mês e dia, uma data desconhecida, um valor ausente e uma possível duplicata. São exemplos distintos dos catálogos dos capítulos anteriores.
+
+Na @tbl-u03-fichas, compare [D001](#u03-ficha-d001) com [D003](#u03-ficha-d003). O ano de D003 permite situar a ficha numa comparação anual. Uma comparação por mês precisará tratar essa ficha como um caso de mês desconhecido. A célula sem contagem de palavras também deixa uma pergunta aberta sobre o documento. Veja ainda que as duas fichas de Correio do Vale trazem a mesma quantidade de palavras, mas registram a data de maneiras diferentes. A semelhança dá motivo para conferi-las.
+
+| Ficha | Título | Data recebida | Município | Palavras |
+|---|---|---|---|---:|
+| [D001]{#u03-ficha-d001 .registro-dado} | Jornal Aurora | 1890-01-05 | São Paulo | 860 |
+| [D003]{#u03-ficha-d003 .registro-dado} | Correio do Vale | 1892 | Belo Horizonte | |
+| [D006]{#u03-ficha-d006 .registro-dado} | Correio do Vale | 1900-08-20 | Belo Horizonte | 420 |
+| [D006-copia]{#u03-ficha-d006-copia .registro-dado} | Correio do Vale | 20/08/1900 | Belo horizonte | 420 |
+
+: Quatro fichas do catálogo fictício. Os espaços nas extremidades dos títulos foram suprimidos para leitura. A célula vazia mantém a ausência no arquivo. {#tbl-u03-fichas}
+
+O catálogo descreve os documentos. Uma segunda entrada registra como alguns deles se ligam a arquivos de texto e a temas. Os [metadados em JSON](dados/brutos/metadados.json) contêm três objetos, cada um com um identificador e uma lista de temas. Os [metadados em XML](dados/brutos/metadados.xml) são um recorte com dois elementos de documento, ambos dentro de uma coleção. Os trechos fictícios em [TXT de D001](dados/brutos/D001.txt) e [TXT de D002](dados/brutos/D002.txt) permitem ler o conteúdo associado a essas fichas. Para [D003](#u03-ficha-d003), o JSON registra `null` no campo de arquivo. Temos a descrição da ficha e um tema atribuído, mas o pacote não fornece seu texto.
+
+## O formato orienta a leitura {#formatos-e-importacao}
+
+Depois de distinguir as fichas dos metadados, podemos perguntar o que cada arquivo nos deixa recuperar. Uma linha do CSV corresponde a uma ficha no nosso exemplo. No JSON, um único objeto pode conter uma lista de temas. Forçar os dois a caber no mesmo tipo de tabela sem decidir antes o que cada linha representará pode esconder essa diferença.
+
+A @fig-u03-cronologia reúne formatos criados ou documentados para resolver problemas diferentes. Compare os dois últimos marcos. A RFC de 2005 documenta convenções de um formato tabular já em circulação. A data de 2006 corresponde à primeira edição do padrão Office Open XML, que inclui o XLSX. Os rótulos da linha do tempo ajudam a distinguir desenvolvimento, divulgação e padronização. [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) · [ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/) · [Fontes dos demais marcos](../../referencias.qmd)
+
+![Marcos de desenvolvimento e documentação de HTML, XML, JSON, YAML, CSV e XLSX.](imagens/01_linha_tempo_formatos.svg){#fig-u03-cronologia fig-alt="A linha do tempo passa pelo HTML no projeto Web em 1990, pelo desenvolvimento e pela recomendação do XML entre 1996 e 1998, pela apresentação do JSON e pelo rascunho do YAML em 2001, pela RFC do CSV em 2005 e pela primeira edição do padrão do XLSX em 2006."}
+
+Que diferença esses formatos fazem quando abrimos os arquivos? Na @fig-u03-estrutura, compare a grade do CSV com a árvore do JSON. No CSV, identificamos os campos por separadores e cabeçalho. No XLSX, a pasta de trabalho pode conter várias abas, formatação e fórmulas. No JSON, objetos e listas guardam relações internas. O XML também organiza hierarquias, com elementos e atributos. Para ler um TXT, precisamos conhecer a codificação e, a partir do texto, decidir o que constitui uma linha, um trecho ou um documento. Com essas expectativas, podemos escolher um leitor e verificar se o que ele devolve corresponde ao que o arquivo oferece.
+
+![Estruturas que a leitura precisa recuperar em CSV, XLSX, JSON e XML.](imagens/01_formatos_estruturas.svg){#fig-u03-estrutura fig-alt="Quatro painéis comparam o CSV como tabela plana, o XLSX como arquivo com abas e recursos de planilha, o JSON como objetos e listas, e o XML como elementos organizados em árvore."}
+
+### Quando a tabela abre e o identificador muda {#conferir-a-importacao}
+
+Vamos experimentar duas conferências. No @lst-u03-importacao, o separador do [CSV](dados/brutos/catalogo_messy.csv) e a aba do [XLSX](dados/brutos/catalogo_messy.xlsx) vêm da inspeção dos arquivos. Declaramos o código municipal como texto porque seu trabalho é identificar um lugar. Depois montamos em memória uma tabela de uma linha com o identificador fictício da abertura. Podemos ler o mesmo conteúdo duas vezes e conferir o efeito de declarar o tipo. Para executar o exemplo, use Python com pandas e openpyxl, na pasta da Unidade 3 ou numa pasta que contenha as entradas do capítulo na estrutura `dados/brutos`.
+
+~~~{#lst-u03-importacao .python lst-cap="Comparação das leituras do catálogo e teste de preservação de um identificador."}
+from io import StringIO
+from pathlib import Path
+
+import pandas as pd
+
+pasta = Path("dados/brutos")
+tipos = {"codigo_municipio": "string"}
+csv = pd.read_csv(pasta / "catalogo_messy.csv", sep=";", dtype=tipos)
+xlsx = pd.read_excel(
+    pasta / "catalogo_messy.xlsx", sheet_name="documentos", dtype=tipos
+)
+print("Dimensões do CSV e do XLSX:", csv.shape, xlsx.shape)
+print("Coincidem em valores e tipos:", csv.equals(xlsx))
+
+amostra = "codigo,ocorrencias\n00123,4\n"
+inferido = pd.read_csv(StringIO(amostra))
+preservado = pd.read_csv(StringIO(amostra), dtype={"codigo": "string"})
+print("Dimensões das duas leituras:", inferido.shape, preservado.shape)
+print("Códigos lidos:", inferido.loc[0, "codigo"], preservado.loc[0, "codigo"])
+~~~
+
+Na @tbl-u03-importacao, a coincidência entre CSV e XLSX confirma o resultado da leitura dessas duas cópias com os parâmetros escolhidos. Repare que as duas leituras da amostra também têm as mesmas dimensões, embora produzam códigos diferentes. Se quisermos testar a condição que importa para a pesquisa, podemos comparar o código lido com o identificador recebido e conferir se ele ainda encontra sua ficha na fonte de referência.
+
+| Verificação | Resultado |
+|---|---|
+| Dimensões do catálogo nas duas leituras | 8 linhas e 7 colunas em cada uma |
+| Valores e tipos do catálogo coincidem | Sim |
+| Dimensões nas duas leituras da amostra | 1 linha e 2 colunas em cada uma |
+| Identificador com o tipo inferido pelo leitor | `123` |
+| Identificador com o tipo declarado como texto | `00123` |
+
+: Saída do teste de importação do catálogo e da amostra com zero à esquerda. {#tbl-u03-importacao}
+
+### Registrar qual base pública entrou na análise {#extrato-municipios}
+
+Com os códigos preservados, podemos preparar a referência para conferir os municípios. O [extrato didático dos códigos do IBGE](dados/brutos/extrato_codigos_municipios_ibge.csv) tem uma linha por município e reúne quatro registros reais selecionados para o exercício. Cada linha tem código, nome do município e sigla da unidade da federação. Os municípios são reais. Sua associação aos documentos do catálogo é parte do exemplo fictício.
+
+A cópia acompanha o livro para que a leitura possa ser refeita com os mesmos registros. O [registro de proveniência](dados/brutos/proveniencia_base_publica.json) informa a origem, a data de acesso registrada no material e a necessidade de conferir os códigos antes de reutilizá-los. Em uma dissertação, guarde a versão ou data da coleta, o endereço, o critério de seleção e as condições de uso aplicáveis. Assim, quem consultar uma edição posterior da tabela poderá comparar as entradas. Para documentos históricos, verifique também se referências territoriais contemporâneas são compatíveis com os lugares e os limites do período estudado.
+
+O @lst-u03-municipios lê o extrato e recupera a fonte e a data registradas no JSON. A @tbl-u03-municipios mostra as quatro linhas obtidas. A data que acompanha o extrato é 31 de julho de 2026.
+
+~~~{#lst-u03-municipios .python lst-cap="Leitura do extrato municipal e de sua proveniência."}
+import json
+from pathlib import Path
+
+import pandas as pd
+
+pasta = Path("dados/brutos")
+municipios = pd.read_csv(
+    pasta / "extrato_codigos_municipios_ibge.csv",
+    dtype={"codigo_municipio": "string"},
+)
+proveniencia = json.loads(
+    (pasta / "proveniencia_base_publica.json").read_text(encoding="utf-8")
+)
+print(proveniencia["fonte"], "— acesso:", proveniencia["data_de_acesso"])
+print(municipios.to_string(index=False))
+~~~
+
+| Código | Município | UF |
+|---|---|---|
+| `3550308` | São Paulo | SP |
+| `3106200` | Belo Horizonte | MG |
+| `3304557` | Rio de Janeiro | RJ |
+| `2611606` | Recife | PE |
+
+: Registros do extrato didático dos códigos municipais do IBGE. {#tbl-u03-municipios}
+
+## Da página ao texto {#extracao-pdf-e-ocr}
+
+No extrato do IBGE, a tabela já vinha organizada por município. Quando a entrada é uma página, primeiro precisamos descobrir quais partes do documento um programa consegue ler. Um PDF pode trazer caracteres codificados, imagens ou ambos. Tente selecionar uma linha e colá-la como texto simples. Confira o resultado na página, sobretudo em documentos com colunas, tabelas ou notas. Em um mesmo PDF, as condições podem variar de uma página para outra. A @fig-u03-pdf indica como escolher a operação a partir desse diagnóstico. [Documentação do pypdf sobre extração de texto](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)
+
+![Diagnóstico da página para decidir entre extração da camada textual e OCR.](imagens/01_pdf_texto_imagem_ocr.svg){#fig-u03-pdf fig-alt="Quando a página contém uma camada textual utilizável, o caminho é extrair seus caracteres. Quando só há uma imagem, o caminho passa pelo OCR. Nas duas rotas, o texto obtido deve ser comparado com a página."}
+
+O [PDF sintético de uma página](dados/brutos/documento_textual.pdf) foi produzido para testar a primeira rota. Tem uma linha de controle ligada à ficha [D001](#u03-ficha-d001). O @lst-u03-pdf a recupera usando pypdf. A @tbl-u03-pdf mostra o resultado do código.
+
+~~~{#lst-u03-pdf .python lst-cap="Extração dos caracteres da camada textual do PDF sintético."}
+from pypdf import PdfReader
+
+pdf = PdfReader("dados/brutos/documento_textual.pdf")
+for numero, pagina in enumerate(pdf.pages, start=1):
+    print(numero, (pagina.extract_text() or "").strip())
+~~~
+
+| Página | Texto extraído |
+|---:|---|
+| 1 | Documento D001 com camada textual |
+
+: Texto recuperado da página do PDF didático. {#tbl-u03-pdf}
+
+Em um jornal de duas colunas, a extração pode misturar trechos que na página se leem em sequência. Vale comparar uma amostra de páginas com a saída e verificar a ordem dos parágrafos, a hifenização e os acentos. Quando só temos a imagem da página, precisamos estimar os caracteres a partir dela.
+
+### O que um erro de OCR muda na pesquisa {#ocr}
+
+O **reconhecimento óptico de caracteres (OCR)** estima quais caracteres correspondem às marcas visíveis numa imagem. Resolução, inclinação, contraste, fonte, arranjo da página e idioma podem mudar essa estimativa. Para isolar uma parte do problema, o experimento usa uma linha tipográfica sintética em duas condições. A @fig-u03-ocr-limpa preserva a nitidez das letras e a @fig-u03-ocr-degradada mostra a mesma linha após redução, ampliação, inclinação, desfoque e adição de marcas. Procure o zero e a letra O antes de consultar o resultado. [Manual do Tesseract](https://tesseract-ocr.github.io/tessdoc/)
+
+![Linha tipográfica sintética em condições de boa legibilidade.](dados/brutos/pagina_digitalizada.png){#fig-u03-ocr-limpa fig-alt="Linha de controle legível com os dizeres ESCOLA NOTURNA E TRABALHO, seguidos de um travessão e do ano 1890."}
+
+![A mesma linha sintética após degradação controlada da imagem.](dados/brutos/pagina_digitalizada_degradada.png){#fig-u03-ocr-degradada fig-alt="A linha ESCOLA NOTURNA E TRABALHO — 1890 aparece inclinada, com letras desfocadas e marcas sobre a imagem."}
+
+Para medir os erros, precisamos de uma [transcrição de referência](dados/brutos/ocr_referencia.txt) conferida contra a imagem. Compare-a com a [saída fornecida para a imagem limpa](dados/brutos/ocr_precomputado.txt) e com a [saída didática para a imagem degradada](dados/brutos/ocr_precomputado_degradado.txt), que contém trocas preparadas para o exercício. A **distância de edição** conta o menor número de inserções, remoções e substituições para igualar duas sequências. Dividimos esse número pelo comprimento da referência para obter a taxa de erro por caractere (*character error rate*, CER) ou por palavra (*word error rate*, WER). Neste teste, a divisão por espaços trata o travessão como uma unidade na WER. Os espaços entram na contagem de caracteres.
+
+O @lst-u03-ocr calcula as taxas com os arquivos distribuídos, de modo que o leitor pode reconstruir a @tbl-u03-ocr sem instalar Tesseract. O laboratório também permite rodar o reconhecedor nas imagens e comparar uma nova saída com a mesma referência.
+
+~~~{#lst-u03-ocr .python lst-cap="Comparação de transcrições com a referência em caracteres e palavras."}
+from pathlib import Path
+
+
+def distancia_edicao(referencia, observado):
+    anterior = list(range(len(observado) + 1))
+    for i, esperado in enumerate(referencia, start=1):
+        atual = [i]
+        for j, encontrado in enumerate(observado, start=1):
+            atual.append(min(
+                atual[-1] + 1,
+                anterior[j] + 1,
+                anterior[j - 1] + (esperado != encontrado),
+            ))
+        anterior = atual
+    return anterior[-1]
+
+
+pasta = Path("dados/brutos")
+referencia = (pasta / "ocr_referencia.txt").read_text(encoding="utf-8").strip()
+for condicao, arquivo in [
+    ("Limpa", "ocr_precomputado.txt"),
+    ("Degradada", "ocr_precomputado_degradado.txt"),
+]:
+    texto = (pasta / arquivo).read_text(encoding="utf-8").strip()
+    erros_c = distancia_edicao(referencia, texto)
+    erros_p = distancia_edicao(referencia.split(), texto.split())
+    print(condicao, texto, erros_c, erros_p, sep=" | ")
+    print(f"CER: {erros_c / len(referencia):.1%}")
+    print(f"WER: {erros_p / len(referencia.split()):.1%}")
+~~~
+
+| Imagem | Transcrição comparada | Erros em caracteres | CER | Erros em palavras | WER |
+|---|---|---:|---:|---:|---:|
+| Limpa | ESCOLA NOTURNA E TRABALHO — 1890 | 0 | 0,0% | 0 | 0,0% |
+| Degradada | ESC0LA NOTURNA E TRABALH0 — 189O | 3 | 9,4% | 3 | 50,0% |
+
+: Resultado da comparação das duas transcrições fornecidas com a linha de referência. {#tbl-u03-ocr}
+
+Veja o que acontece com a busca literal por “escola”. Na versão degradada, mesmo que a busca ignore maiúsculas e minúsculas, ela perde a palavra `ESC0LA` porque há um zero no lugar da letra O. Os três erros correspondem a 3 de 32 caracteres e afetam 3 das 6 unidades separadas por espaços. A taxa de erro ajuda a localizar um problema, mas a decisão depende do uso. Podemos usar o OCR para localizar páginas e conferir cada citação no original. Se a pesquisa compara frequências de palavras, precisamos investigar se erros como esse se concentram em certos periódicos, períodos ou tipos de página. Guarde a imagem, a saída de OCR, a versão e os parâmetros da ferramenta e a amostra usada para aferir a qualidade. [Estudo de Hill e Hengchen sobre OCR e análise histórica](https://doi.org/10.1093/llc/fqz024)
+
+## Próximas etapas da base {#preparacao-da-base}
+
+Agora podemos abrir as entradas, recuperar texto e descobrir onde uma representação perde informação. A etapa seguinte é decidir como as tabelas vão guardar o que recuperamos. Uma ficha como [D003](#u03-ficha-d003) oferece um ponto de partida. Sabemos o ano e desconhecemos o mês. Para compará-la com outras fichas, vamos precisar de uma regra que conserve essa diferença.
+
+- **Estruturar e limpar.** Definir o que uma linha representa, passar de uma tabela larga para uma longa e registrar ausências, precisão de datas, grafias e hipóteses de duplicação.
+- **Integrar.** Ligar documentos a textos, temas, municípios e indicadores usando chaves e verificando o número de linhas em cada etapa.
+- **Empacotar.** Organizar os arquivos, as regras e os testes para que outra pessoa possa refazer a primeira base processável.
 
 ## Aplicação ao projeto
 
-Na base do seu projeto, escolha uma transformação que possa alterar uma chave, a precisão de um campo ou o número de linhas. Entregue a primeira base processável com a trilha de transformações e testes que permitam verificar essas mudanças.
+Comece pelo inventário de uma fonte do seu projeto. O que ela contém, como você vai lê-la e qual valor daria um sinal de que a leitura falhou? Registre o arquivo recebido, os parâmetros escolhidos, a unidade de observação e um teste que você consiga refazer. Para uma página de jornal digitalizada, por exemplo, você pode comparar uma linha da saída automática com a imagem e avaliar se o erro encontrado impede a busca que a pesquisa precisa fazer. Esse inventário vai orientar as regras e os testes da primeira base processável.
 
 ## Laboratórios da unidade
 
-Para testar a transformação antes de aplicá-la ao seu corpus, percorra a importação, a limpeza e a junção nos exemplos dos notebooks. Na oficina, use o mesmo percurso para conferir sua base.
+Para reproduzir os experimentos e testar alterações, use os notebooks na ordem em que o catálogo será transformado. No laboratório de formatos, comece pelo teste do identificador e depois varie a condição de OCR. As atividades seguintes levam o mesmo inventário à limpeza, à integração e à oficina.
 
+- [Guia da Unidade 3 e diagnóstico](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/00_guia_da_unidade.ipynb)
 - [Formatos, importação e extração](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/01_formatos_importacao_e_extracao.ipynb)
 - [Estrutura tabular, limpeza e qualidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/02_estrutura_limpeza_e_qualidade.ipynb)
 - [Junções, integração e reprodutibilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/03_juncoes_integracao_e_reprodutibilidade.ipynb)

@@ -6,9 +6,13 @@ Uma tabela por período mostra quanto varia a frequência de um tema. Uma rede d
 
 ## Exemplo de partida {#associacao-redes}
 
+A regra que produz uma aresta também determina se o vínculo permanece visível quando exigimos mais evidência. Podemos testar o efeito dessa escolha sem trocar o conjunto de entidades.
+
 Um vínculo que aparece uma única vez some sob um limiar de dois documentos. Manter os mesmos nós ajuda a isolar o efeito da escolha sobre o grau. Para interpretar uma aresta importante, volte às fontes e distinga a presença conjunta de um vínculo histórico de correspondência ou colaboração.
 
 ## Desenvolvimento previsto
+
+O efeito do limiar na rede oferece um caso de sensibilidade. O mesmo cuidado vale para outras medidas de associação, cuja interpretação depende dos casos, das variáveis e da forma de representá-los.
 
 - Contingência e magnitude de associação
 - Correlação e sensibilidade
@@ -18,9 +22,11 @@ Um vínculo que aparece uma única vez some sob um limiar de dois documentos. Ma
 
 ## Aplicação ao projeto
 
-Apresente uma análise associativa ou uma rede com regra de construção auditável.
+Apresente uma análise associativa ou uma rede com regra de construção auditável. Escolha um contraste ou um vínculo relevante para a pergunta e verifique se a interpretação resiste a uma mudança na regra.
 
 ## Laboratórios da unidade
+
+Use os notebooks para identificar uma verificação adequada. Na rede, acompanhe o efeito da regra sobre as arestas e confira documentos que sustentam um vínculo. Na análise de variáveis, compare a medida com a tabela ou com o gráfico de origem.
 
 - [Associação entre variáveis categóricas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/01_associacao_variaveis_categoricas.ipynb)
 - [Correlação, forma e causalidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/02_correlacao_variaveis_numericas.ipynb)
@@ -30,6 +36,6 @@ Apresente uma análise associativa ou uma rede com regra de construção auditá
 
 ## Continuidade
 
-No capítulo seguinte, a pergunta de associação inclui outras variáveis e exige tornar explícito o que se mantém fixo.
+Uma associação pode ter intensidade diferente conforme a região ou o período. O passo seguinte é tornar explícito o que se mantém fixo ao comparar essas relações.
 
 [Continuar em Regressão linear e logística](../07-regressao/capitulo.qmd)

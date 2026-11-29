@@ -4,7 +4,7 @@ Os perfis orientam a revisão de um livro didático de pós-graduação. Cada pe
 
 | Perfil | Decisão central |
 |---|---|
-| [Arquitetura editorial](01-arquitetura-editorial.md) | A sequência do capítulo é coerente e prepara o próximo? |
+| [Arquitetura editorial](01-arquitetura-editorial.md) | Cada seção e subseção decorre da anterior, e o capítulo prepara o seguinte? |
 | [Rigor metodológico](02-rigor-metodologico.md) | A operação e a evidência sustentam a afirmação? |
 | [Humanidades Digitais e ética](03-humanidades-fontes-etica.md) | Quem produziu os registros e o que a representação conserva ou apaga? |
 | [Didática e leitura autônoma](04-didatica-leitura-autonoma.md) | O estudante consegue reconstruir, testar e transferir o raciocínio? |

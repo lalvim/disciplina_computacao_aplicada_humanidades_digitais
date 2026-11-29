@@ -8,9 +8,9 @@ Antes de ler o protocolo, imagine que somente os jornais estejam digitalizados. 
 
 ## Fontes e população de interesse {#fontes-e-populacao}
 
-Retomemos a pergunta sobre como educação e trabalho eram associados. Um jornal permite examinar argumentos publicados. Atas podem mostrar como uma instituição registrou decisões sobre horários e frequência. Cartas podem trazer pedidos ou avaliações que a ata resume. Cada fonte foi produzida para uma finalidade. Compará-las exige distinguir o que cada tipo de registro deixa observar e o que ele tende a omitir.
+Se começarmos pelos jornais digitalizados, podemos examinar como a imprensa associava educação e trabalho nos argumentos publicados. Para saber como uma instituição registrou decisões sobre horários e frequência, precisaríamos das atas. As cartas poderiam trazer pedidos ou avaliações que a ata resume. Cada fonte foi produzida para uma finalidade. Compará-las exige distinguir o que cada tipo de registro deixa observar e o que ele tende a omitir.
 
-A distinção entre **fonte primária** e **secundária** depende da pergunta. Uma ata pode ser fonte primária para estudar como uma instituição registrou uma decisão. Um estudo posterior que transcreve e interpreta atas é fonte secundária para essa decisão, mas pode ser fonte primária para uma história da historiografia. Uma série de contagens extraída das atas é um **dado derivado**. Sua utilidade depende do acesso às fontes e da documentação da regra de extração.
+O papel de um registro também muda com a pergunta. A ata é uma **fonte primária** para estudar como a instituição registrou uma decisão. Um estudo posterior que transcreve e interpreta essa ata é uma **fonte secundária** para a mesma decisão e pode servir como fonte primária numa história da historiografia. Se a pesquisa extrair uma série de contagens das atas, produzirá um **dado derivado**. Sua utilidade depende do acesso às fontes e da documentação da regra de extração.
 
 Dados governamentais, institucionais e documentais também pedem perguntas próprias. Um cadastro governamental pode reunir apenas instituições que atenderam a uma regra de registro. Uma planilha administrativa pode contar atendimentos, e a pesquisa precisar contar pessoas. Um acervo documental pode conservar materiais de um órgão melhor do que os de outro. Antes de combinar essas fontes, confira quem produziu cada registro, para qual finalidade, em qual período e com qual unidade.
 
@@ -18,7 +18,7 @@ Neste capítulo, o [catálogo fictício da Unidade 2](https://github.com/lalvim/
 
 ## Seleção e registro das exclusões {#cobertura-selecao}
 
-Vamos planejar uma coleta de itens datados de **1890 a 1900**, inclusive. Para a etapa digital, exigimos que o item esteja localizado e digitalizado. Entre os que atendem a essas condições, distinguimos os de acesso público dos que exigem autorização. Neste cenário de planejamento, nenhuma autorização foi ainda registrada. Os itens públicos formam a lista para a primeira consulta. O corpus analítico só se completa depois que os documentos são obtidos e conferidos.
+Para passar dos registros do catálogo a uma lista de consulta, precisamos separar o que interessa à pesquisa do que pode ser obtido nesta etapa. O primeiro filtro delimita o período, de **1890 a 1900**, inclusive. Dentro dessa janela, selecionamos os itens localizados e digitalizados. Entre eles, distinguimos os de acesso público dos que exigem autorização. Como ainda não há autorizações registradas, os itens públicos formam a lista para a primeira consulta. O corpus analítico só se completa depois que os documentos são obtidos e conferidos.
 
 | Etapa | Itens | Como interpretar |
 |---|---:|---|
@@ -51,7 +51,7 @@ pendentes = candidatos.loc[candidatos["condicao_acesso"].eq("mediante autorizaç
 
 ### Como registrar mais de um motivo {#motivos-de-exclusao}
 
-Construa uma tabela de auditoria com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
+Os filtros mostram em que lista um item entrou. Para recuperar os motivos de exclusão, tome A003 como exemplo. Se registrarmos apenas que falta uma cópia digital, a restrição de acesso ficará invisível mesmo depois da digitalização. Construa uma tabela de auditoria com uma linha por item e uma coluna booleana por regra. Calcule cada motivo sobre o catálogo inteiro para preservar barreiras simultâneas. A última coluna marca uma decisão pendente entre os candidatos.
 
 ~~~python
 motivos = pd.DataFrame({
@@ -74,7 +74,7 @@ As condições foram estabelecidas antes da contagem. Se a pergunta exigir uma c
 
 ## Cobertura, representatividade e silêncios {#vieses-e-silencios}
 
-**Cobertura** descreve a presença de determinados recortes ou tipos de registro. **Representatividade** é um argumento sobre em que medida o desenho da coleta permite afirmar algo sobre a população de interesse. Uma coleção pode cobrir diferentes décadas e continuar concentrada em uma instituição, em um grupo ou em um gênero. Para ver onde a seleção alterou o material, compare os mesmos grupos ao longo das etapas.
+O registro por item permite refazer a seleção. Para entender o efeito dos filtros no conjunto, compare quais grupos e tipos de registro aparecem em cada etapa. Essa presença é a **cobertura**. Para saber o que ela permite afirmar sobre a população de interesse, precisamos examinar a **representatividade**, isto é, em que medida o desenho da coleta sustenta essa afirmação. Uma coleção pode cobrir diferentes décadas e continuar concentrada em uma instituição, em um grupo ou em um gênero. No quadro, a janela de tempo permanece fixa para que se possa acompanhar a perda de itens por grupo nas etapas posteriores.
 
 | Grupo mais diretamente registrado | Catálogo na janela | Candidatos | Públicos |
 |---|---:|---:|---:|
@@ -106,7 +106,7 @@ O público leitor aparece em **4 de 12** registros da janela, **4 de 9** candida
 
 ### Como a seleção favorece certos registros {#mecanismos-de-selecao}
 
-Há **viés de seleção** quando a chance de um item entrar na análise depende sistematicamente de uma característica relevante para a pergunta. Por exemplo, se o estudo depende de arquivos digitais e certas instituições digitalizam menos cartas, a regra pode favorecer outros gêneros ou custodiantes. Defina quais diferenças importam para sua pergunta. Compare a cobertura por período, localidade, instituição, gênero documental, tema ou grupo, usando os mesmos recortes nas etapas que pretende comparar.
+Os registros do público leitor permaneceram, enquanto outros grupos perderam itens. Para investigar a diferença, pergunte se uma regra de entrada favorece certos registros. Se o estudo depende de arquivos digitais e certas instituições digitalizam menos cartas, por exemplo, a regra pode favorecer outros gêneros ou custodiantes. Há **viés de seleção** quando a chance de um item entrar na análise depende sistematicamente de uma característica relevante para a pergunta. Defina quais diferenças importam para sua pergunta. Compare a cobertura por período, localidade, instituição, gênero documental, tema ou grupo, usando os mesmos recortes nas etapas que pretende comparar.
 
 Para examinar a digitalização, aqui usamos os **16 registros do catálogo completo**, como no notebook. A pergunta é quantos itens de cada instituição estão digitalizados entre os itens catalogados por ela.
 
@@ -129,6 +129,8 @@ O notebook de cobertura também compara grupos no catálogo completo e na lista 
 
 ### Em que etapa surgiu a ausência?
 
+A comparação por instituição localizou uma barreira na digitalização. Para investigar as outras lacunas da matriz de cobertura, identifique se a ausência está em um campo, na seleção do corpus ou no próprio conjunto de fontes conhecidas.
+
 - **O campo está vazio.** O registro existe, mas um valor específico, como a autoria, não foi preenchido. Verifique se ele era desconhecido, inaplicável ou omitido.
 - **O item ficou fora do corpus.** Há uma referência no catálogo, mas uma regra de período, acesso ou formato excluiu o documento. O protocolo permite recuperar o motivo.
 - **O registro não foi localizado ou pode nunca ter sido produzido.** A questão envolve produção, preservação, catalogação e descoberta das fontes. Procure evidências sobre o funcionamento do acervo e contraste com fontes de outra natureza.
@@ -139,7 +141,7 @@ Schwartz e Cook chamam atenção para decisões de seleção, descrição e pres
 
 ## Metadados, identificadores e proveniência {#metadados-e-proveniencia}
 
-O protocolo precisa informar como outra pessoa reconhecerá cada item e lerá seus campos. **Metadados** descrevem o documento e sua condição de uso. O **dicionário de dados** explica o significado e o domínio de cada campo, quem o atribuiu e o que um valor ausente quer dizer. Um **identificador** permite reencontrar o item se o título, a grafia ou a posição da linha mudar.
+Se uma carta aparece no catálogo, precisamos recuperar o que foi registrado sobre ela para entender por que ficou fora da consulta. Os **metadados** descrevem o documento e sua condição de uso. O **dicionário de dados** explica o significado e o domínio de cada campo, quem o atribuiu e o que um valor ausente quer dizer. Com um **identificador**, podemos reencontrar o item mesmo quando o título, a grafia ou a posição da linha muda. O quadro mostra como essas informações entram no protocolo.
 
 | Campo | Significado no catálogo | Decisão para o projeto |
 |---|---|---|
@@ -154,11 +156,11 @@ Verifique que os identificadores estejam preenchidos e sejam únicos no nível d
 
 ### Para que servem os metadados {#tipos-de-metadados}
 
-Para a carta B002, metadados **descritivos**, como gênero e data, ajudam a localizar e identificar o item. Metadados **administrativos** registram a custódia e a condição de acesso. Metadados **estruturais** indicariam, por exemplo, a ordem das duas imagens de uma carta digitalizada frente e verso. Metadados de **proveniência** registram quem obteve a cópia ou atribuiu uma categoria, quando e por qual procedimento. O mesmo campo pode apoiar mais de uma função.
+Uma vez localizada B002 pelo identificador, podemos usar seus metadados para responder a perguntas diferentes. Para saber que documento é e de quando data, consultamos metadados **descritivos**, como gênero e data. Para saber quem guarda a carta e em que condições podemos consultá-la, buscamos metadados **administrativos**. Metadados **estruturais** indicariam, por exemplo, a ordem das duas imagens de uma carta digitalizada frente e verso. Metadados de **proveniência** registram quem obteve a cópia ou atribuiu uma categoria, quando e por qual procedimento. O mesmo campo pode apoiar mais de uma função.
 
 ### Auditar campos, identificadores e domínios {#auditoria-dos-metadados}
 
-Um **esquema** especifica que campos devem existir e como os valores devem ser representados. O dicionário torna essas regras legíveis e indica sua origem. Ele pode documentar, por exemplo, um ano inteiro, um conjunto de valores permitidos e a distinção entre valor desconhecido e inaplicável.
+Para consultar a data ou a condição de acesso de uma carta, precisamos que os campos existam e sigam regras conhecidas de preenchimento. Essas regras compõem o **esquema**. O dicionário torna o esquema legível e indica a origem das regras. Ele pode especificar, por exemplo, que o ano deve ser registrado como número inteiro e como distinguir um valor desconhecido de um inaplicável. A auditoria abaixo compara os campos observados com os documentados, testa os identificadores e confere os valores permitidos em três campos.
 
 ~~~python
 dicionario = pd.read_csv("dados/dicionario_dados.csv")
@@ -190,25 +192,29 @@ No catálogo, os dez campos coincidem com os dez documentados, os 16 identificad
 
 ### Rastrear a cadeia de produção {#cadeia-de-proveniencia}
 
-A **proveniência** liga a fonte às versões e transformações. Em uma coleta real, para B002 essa trilha incluiria a referência do acervo, a versão consultada, a data, o responsável pela obtenção, a transformação realizada e o vínculo para a cópia preservada, se o acesso permitir. Registre também quem atribuiu `grupo_representado` e com base em quê. A cópia, a atribuição da categoria e a pessoa ou instituição responsável são exemplos de entidade, atividade e agente. [W3C PROV-O](https://www.w3.org/TR/prov-o/)
+Se a auditoria encontrasse um valor inesperado, o primeiro passo seria localizar a fonte do registro e verificar quem introduziu aquele valor. Esse vínculo entre a fonte, as versões e as transformações é a **proveniência**. Numa coleta real, a trilha de uma carta como B002 incluiria a referência do acervo, a versão consultada, a data, o responsável pela obtenção, a transformação realizada e o vínculo para a cópia preservada, se o acesso permitir. Registre também quem atribuiu `grupo_representado` e com base em quê. A cópia, a atribuição da categoria e a pessoa ou instituição responsável são exemplos de entidade, atividade e agente. [W3C PROV-O](https://www.w3.org/TR/prov-o/)
 
 Abra `dados/proveniencia_catalogo.json` para comparar a trilha do arquivo didático com a de um item real. O JSON identifica a origem simulada, a equipe responsável, a data de criação e três transformações. Uma delas é a normalização dos nomes de instituições. O arquivo documenta a produção do catálogo e suas restrições pedagógicas. Uma base de pesquisa precisa ainda conservar referências que permitam retornar a cada fonte.
 
 ## Governança, reuso e responsabilidade {#governanca-e-reuso}
 
+A trilha de produção identifica de onde veio a cópia e quem a transformou. Se outra pessoa quiser consultar ou reutilizar esse material, precisará saber quem define as condições de cada uso. A carta B002 ajuda a entender por que essa informação deve acompanhar a proveniência no protocolo.
+
 ### Acesso, direitos e proteção de pessoas {#direitos-e-protecao}
 
-**Acesso** descreve a possibilidade de encontrar e consultar um item. Uma **autorização** registra uma permissão para usos e pessoas sob condições definidas. Uma **licença** explicita permissões de uso nos limites dos direitos de quem a concede. **Termos de uso** podem estabelecer condições de consulta ou distribuição de uma plataforma ou acervo. Documente a origem de cada condição. Um jornal consultável publicamente pode conter imagens de terceiros. Para publicar a reprodução de uma imagem no projeto, verifique os direitos e as condições aplicáveis a ela. Para as cartas pendentes, uma autorização de leitura para anotação temática pode deixar de abranger a distribuição das imagens. [Lei 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
+A ficha de B002 permite localizar a carta, cuja consulta ainda depende de uma decisão do museu. Chamamos de **acesso** a possibilidade de encontrar e consultar um item. Uma **autorização** registra a permissão para usos e pessoas sob condições definidas. Para documentar um uso posterior, verifique também a **licença**, que explicita permissões nos limites dos direitos de quem a concede, e os **termos de uso**, que podem estabelecer condições de consulta ou distribuição de uma plataforma ou acervo. Documente a origem de cada condição. Um jornal consultável publicamente pode conter imagens de terceiros. Para publicar a reprodução de uma imagem no projeto, verifique os direitos e as condições aplicáveis a ela. Para as cartas pendentes, uma autorização de leitura para anotação temática pode deixar de abranger a distribuição das imagens. [Lei 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
 
-Em uma pesquisa com dados pessoais, identifique as pessoas e comunidades afetadas e verifique se há dados sensíveis, como informações sobre saúde ou origem racial ou étnica vinculadas a uma pessoa. Documente a finalidade, os campos necessários, as condições de armazenamento, os papéis de acesso e a avaliação ética pertinente. Mesmo com os nomes retirados, uma combinação rara de idade, ocupação e localidade pode permitir reidentificar uma pessoa. Considere o risco também na divulgação de tabelas, trechos e arquivos. No Brasil, identifique o regime aplicável ao projeto com a orientação da ANPD e os procedimentos da instituição. [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [Guia orientativo da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-tratamento-de-dados-pessoais-para-fins-academicos-e-para-a-realizacao-de-estudos-e-pesquisas)
+Ao avaliar o que pode ser divulgado, examine também o que as imagens, os trechos e as tabelas revelam sobre as pessoas. Em uma pesquisa com dados pessoais, identifique as pessoas e comunidades afetadas e verifique se há dados sensíveis, como informações sobre saúde ou origem racial ou étnica vinculadas a uma pessoa. Documente a finalidade, os campos necessários, as condições de armazenamento, os papéis de acesso e a avaliação ética pertinente. Mesmo com os nomes retirados, uma combinação rara de idade, ocupação e localidade pode permitir reidentificar uma pessoa. No Brasil, identifique o regime aplicável ao projeto com a orientação da ANPD e os procedimentos da instituição. [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [Guia orientativo da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-tratamento-de-dados-pessoais-para-fins-academicos-e-para-a-realizacao-de-estudos-e-pesquisas)
 
 ### O que FAIR e CARE ajudam a decidir {#auditoria-fair-e-care}
 
+As decisões de consulta e divulgação abrem duas perguntas complementares. Que informações permitem a outra pessoa encontrar a base e entender como usá-la? Em pesquisas com dados indígenas, quem pode definir essas condições e quem será afetado por elas? Os princípios FAIR ajudam a examinar a primeira pergunta. Os princípios CARE orientam a segunda.
+
 Os princípios **FAIR** orientam a organização de dados e metadados para que possam ser encontrados, acessados por procedimentos definidos, combinados com outros e reutilizados sob condições documentadas. Um catálogo consultável ajuda na encontrabilidade. Identificadores e vocabulários documentados ajudam na interoperabilidade. Descrever a proveniência e as condições de uso prepara o reuso. O princípio de acessibilidade admite autenticação e autorização quando necessárias. Assim, pode haver um catálogo público com procedimentos claros para solicitar os arquivos restritos. [Wilkinson et al., 2016](https://pmc.ncbi.nlm.nih.gov/articles/4792175/)
 
-Os princípios **CARE** se referem à soberania e à governança de dados indígenas. Propõem examinar benefício coletivo, autoridade para controlar, responsabilidade e ética. Pense em um acervo sobre um povo indígena que mantém a descrição de uma coleção pesquisável e restringe determinadas imagens. A documentação técnica ajuda a localizar a coleção e entender o procedimento de acesso. A decisão sobre quem pode autorizar usos, em quais finalidades e com que retorno exige governança com o povo envolvido. Esse exemplo é separado do catálogo fictício do capítulo. [Carroll et al., 2020](https://datascience.codata.org/articles/10.5334/dsj-2020-043)
+Um procedimento claro de solicitação deixa visível o caminho de acesso. Quando a coleção envolve dados indígenas, também importa saber quem tem autoridade para estabelecer esse caminho. Os princípios **CARE** tratam da soberania e da governança de dados indígenas e propõem examinar benefício coletivo, autoridade para controlar, responsabilidade e ética. Pense em um acervo sobre um povo indígena que mantém a descrição de uma coleção pesquisável e restringe determinadas imagens. A documentação técnica ajuda a localizar a coleção e entender o procedimento de acesso. A decisão sobre quem pode autorizar usos, em quais finalidades e com que retorno exige governança com o povo envolvido. Esse exemplo é separado do catálogo fictício do capítulo. [Carroll et al., 2020](https://datascience.codata.org/articles/10.5334/dsj-2020-043)
 
-O notebook transforma os princípios FAIR em verificações locais. A tabela registra o que foi examinado e o que ainda falta investigar. Ela ajuda a preparar o reuso, cuja decisão também depende da finalidade, da autoridade e das condições de uso.
+Para ver o que uma verificação técnica consegue responder, voltemos ao catálogo didático. O notebook traduz os princípios FAIR em verificações locais. O quadro indica a evidência disponível para cada princípio e a pergunta que ainda precisa ser investigada antes de decidir sobre o reuso.
 
 | Princípio | Evidência no catálogo didático | Questão que permanece |
 |---|---|---|
@@ -235,11 +241,11 @@ evidencias_de_reuso = {
 
 Os dois valores são falsos. A verificação está limitada a esse arquivo. Antes de decidir sobre reutilização, busque a documentação do repositório, a procedência dos itens e a orientação do custodiante.
 
-Compare dois cenários sobre dados indígenas. No primeiro, imagens, metadados e uma API aberta facilitam o acesso técnico. Descobrir que o povo relacionado ficou fora da decisão deixa em aberto questões de autoridade, benefícios e danos. No segundo, o próprio povo define quais imagens ficam restritas e publica metadados e um procedimento para solicitar consulta. Uma restrição documentada pode atender tanto à acessibilidade técnica quanto à decisão de governança. Para discutir os casos, identifique uma evidência FAIR, duas questões CARE e uma condição que mudaria sua decisão sobre abrir, restringir ou negociar o acesso.
+A presença de um procedimento de acesso também deixaria em aberto quem pode definir as condições de uso. Para examinar essa questão, volte ao caso dos dados indígenas e compare dois cenários. No primeiro, imagens, metadados e uma API aberta facilitam o acesso técnico. Descobrir que o povo relacionado ficou fora da decisão deixa em aberto questões de autoridade, benefícios e danos. No segundo, o próprio povo define quais imagens ficam restritas e publica metadados e um procedimento para solicitar consulta. Uma restrição documentada pode atender tanto à acessibilidade técnica quanto à decisão de governança. Para discutir os casos, identifique uma evidência FAIR, duas questões CARE e uma condição que mudaria sua decisão sobre abrir, restringir ou negociar o acesso.
 
 ### Documentar o ciclo de vida da base {#ficha-de-governanca}
 
-Uma ficha de base inspirada em *Datasheets for Datasets* acompanha o ciclo de vida do conjunto. Eis uma ficha curta para o laboratório. [Gebru et al., 2021](https://doi.org/10.1145/3458723)
+Os dois cenários mostram por que vale preservar as razões para abrir ou restringir o acesso e registrar quem pode rever a decisão. Uma ficha inspirada em *Datasheets for Datasets* guarda essas informações junto das decisões sobre criação, processamento, distribuição e manutenção da base. A ficha curta abaixo aplica essa estrutura ao catálogo didático. [Gebru et al., 2021](https://doi.org/10.1145/3458723)
 
 - **Motivação e composição.** Ensinar seleção e cobertura. Cada linha contém um item documental fictício. A janela de trabalho é 1890 a 1900.
 - **Coleta e processamento.** Registros simulados pela equipe docente, com identificadores atribuídos e nomes de instituições normalizados. Registre os filtros e a versão do dicionário.
@@ -250,7 +256,7 @@ Em uma ficha de projeto, acrescente as evidências FAIR verificadas, as decisõe
 
 ## Laboratório e protocolo do projeto {#protocolo-da-base}
 
-Na seção **Critérios antes da filtragem** do notebook de seleção, confira por que B002 passa pelo filtro inicial. No notebook de cobertura, compare as contagens por grupo. A comparação original usa o catálogo completo como referência. Para reproduzir a tabela deste capítulo, restrinja o denominador à janela e acrescente a coluna de itens públicos. Use o dicionário e a proveniência da unidade para verificar quais campos descrevem o catálogo e quais decisões você precisa documentar separadamente.
+Para testar se outra pessoa consegue reconstruir uma decisão da ficha, acompanhe B002 desde a seleção até a contagem de cobertura. Na seção **Critérios antes da filtragem** do notebook de seleção, confira por que a carta passa pelo filtro inicial. No notebook de cobertura, compare as contagens por grupo. A comparação original usa o catálogo completo como referência. Para reproduzir a tabela deste capítulo, restrinja o denominador à janela e acrescente a coluna de itens públicos. Use o dicionário e a proveniência da unidade para verificar quais campos descrevem o catálogo e quais decisões você precisa documentar separadamente.
 
 - [Fontes, população e seleção](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/01_fontes_populacao_e_selecao.ipynb)
 - [Cobertura, vieses e silêncios](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_02/02_cobertura_vieses_e_silencios.ipynb)
@@ -262,29 +268,33 @@ No seu projeto, entregue a pergunta, a finalidade e estrutura analítica, a unid
 
 ### Viabilidade e contingência {#viabilidade-e-contingencia}
 
-Planeje um piloto com dois itens públicos de gêneros diferentes. Cronometre obtenção, conferência e documentação para estimar o trabalho com os demais, considerando que a dificuldade pode variar por gênero ou instituição. Registre as dependências de acesso, equipe e infraestrutura. Se a autorização das cartas continuar pendente na data prevista, explicite quais contrastes ficaram inviáveis. Se decidir começar pelos itens públicos, reformule a pergunta para esse conjunto e mantenha as cartas pendentes no protocolo. Informe quais materiais ficarão de fora e em que condição retomaria a questão original.
+Depois da revisão em dupla, teste se o protocolo cabe no tempo e nas condições de acesso do projeto. Comece com um piloto de dois itens públicos de gêneros diferentes. Cronometre obtenção, conferência e documentação para estimar o trabalho com os demais, considerando que a dificuldade pode variar por gênero ou instituição. Registre as dependências de acesso, equipe e infraestrutura. Se a autorização das cartas continuar pendente na data prevista, explicite quais contrastes ficaram inviáveis. Se decidir começar pelos itens públicos, reformule a pergunta para esse conjunto e mantenha as cartas pendentes no protocolo. Informe quais materiais ficarão de fora e em que condição retomaria a questão original.
 
 Na autoavaliação, marque cada parte do protocolo como ausente, parcial ou defensável e indique a evidência que sustenta seu julgamento. Decida se a base pode ser mantida, se precisa de reformulação ou se a fonte principal inviabiliza a proposta como formulada.
 
 ## Exercícios {#exercicios-fontes}
 
+Na oficina, o plano de contingência depende de saber o que muda quando uma fonte se torna consultável. Para testar essa decisão, comece pela cobertura do conjunto público. Depois, altere uma condição de cada vez e veja o que precisa ser revisto no protocolo.
+
 ### Exercício 1 · O que mudou na cobertura? {.unnumbered}
 
-O público leitor passa de 4 de 12 no catálogo na janela para 4 de 7 entre os itens públicos. Que alteração produziu a diferença? Que afirmação sobre os jornais do período o resultado permite sustentar?
+No plano inicial de consulta, o público leitor passa de 4 de 12 registros do catálogo na janela para 4 de 7 entre os itens públicos. Que alteração produziu a diferença? Que afirmação sobre os jornais do período o resultado permite sustentar?
 
 ### Exercício 2 · Uma autorização com finalidade delimitada {.unnumbered}
 
-O museu autoriza consultar B002 para anotar temas. A autorização não inclui a publicação de imagens. B001 continua pendente. Atualize as listas, diga o que acontece com a cobertura de mulheres associadas e descreva o que pode constar na entrega pública.
+Use a cobertura dos itens públicos como ponto de partida para avaliar uma mudança no plano. O museu autoriza consultar B002 para anotar temas, sem incluir a publicação de imagens. B001 continua pendente. Atualize as listas, diga o que acontece com a cobertura de mulheres associadas e descreva o que pode constar na entrega pública.
 
 ### Exercício 3 · Reconstruir uma exclusão {.unnumbered}
 
-O arquivo municipal produz uma cópia digital de A003, mas mantém o acesso restrito. Qual campo muda? A cópia permite incluir o requerimento na primeira etapa pública? Que outros dados você guardaria para reavaliar a decisão?
+No caso de B002, a mudança foi na autorização. Desta vez, o arquivo municipal produz uma cópia digital de A003 e mantém o acesso restrito. Qual campo muda? A cópia permite incluir o requerimento na primeira etapa pública? Que outros dados você guardaria para reavaliar a decisão?
 
 ### Exercício 4 · Auditar o que o catálogo documenta {.unnumbered}
 
-Um catálogo tem identificadores únicos e uma condição de acesso em cada linha. A descrição de uma coleção indígena é pública. O formulário para solicitar imagens cita um contato técnico. Que evidências você registraria? O que precisa saber antes de recomendar a divulgação das imagens?
+Nos dois casos anteriores, o protocolo registrou separadamente a existência de uma cópia digital e a autorização para usá-la. Aplique essa distinção a outro catálogo. Ele tem identificadores únicos e uma condição de acesso em cada linha. A descrição de uma coleção indígena é pública, e o formulário para solicitar imagens cita um contato técnico. Que evidências você registraria? O que precisa saber antes de recomendar a divulgação das imagens?
 
 ### Respostas comentadas {#respostas-fontes}
+
+O formulário do último exercício ajuda a localizar a via de consulta. Para conferir o que cada situação permite, separe na sua resposta o que mudou na documentação, na lista de consulta e no uso autorizado. Comece pelo plano inicial e observe quais mudanças alteram de fato a cobertura.
 
 1. Outros registros saíram do denominador enquanto os quatro registros de público leitor permaneceram. A diferença caracteriza as listas produzidas pelas regras de seleção. Para falar da presença desse público no conjunto de jornais do período, seria necessário avaliar a cobertura dos títulos e dos exemplares que o catálogo inclui.
 2. A lista inicial de itens públicos continua com sete. A lista de itens consultáveis para essa finalidade passa a oito, com B002, e B001 segue pendente. Mulheres associadas passam a ter um item consultável nessa etapa. Registre a decisão e apresente somente resultados e informações que possam ser divulgados nas condições acordadas. A imagem continua fora da entrega pública.
@@ -293,9 +303,11 @@ Um catálogo tem identificadores únicos e uma condição de acesso em cada linh
 
 ## Síntese e continuidade
 
-A composição de uma base acompanha uma cadeia de decisões sobre o que é documentado, localizado, obtido e autorizado para análise. Um protocolo útil permite reconstruir essa cadeia e perceber onde ela limita a pergunta. Depois de decidir o que consultar e como rastrear cada item, precisamos converter arquivos e registros em estruturas que possam ser analisadas. Esse é o problema do [Capítulo 3 · Da fonte à base processável](../03-transformacao/capitulo.qmd).
+Os exercícios mostraram como decisões separadas sobre digitalização, acesso e uso afetam o corpus. O protocolo permite reconstruir essas decisões desde a localização da fonte e identificar onde a seleção limita a pergunta. Depois de decidir o que consultar e como rastrear cada item, precisamos converter arquivos e registros em estruturas que possam ser analisadas. Esse é o problema do [Capítulo 3 · Da fonte à base processável](../03-transformacao/capitulo.qmd).
 
 ## Leituras para aprofundamento
+
+Para fundamentar as decisões que o protocolo registra, comece pela questão mais próxima do seu projeto. Schwartz e Cook tratam de como os arquivos moldam a cobertura, e Gebru e colegas discutem como documentar as escolhas ao longo do ciclo de vida de uma base. Wilkinson e colegas e Carroll e colegas ajudam a examinar condições de acesso e autoridade sobre os dados. O guia da ANPD trata da proteção de dados pessoais em pesquisa.
 
 - ANPD. *Tratamento de dados pessoais para fins acadêmicos e para a realização de estudos e pesquisas*. [Guia orientativo](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-tratamento-de-dados-pessoais-para-fins-academicos-e-para-a-realizacao-de-estudos-e-pesquisas)
 - CARROLL, Stephanie Russo et al. The CARE Principles for Indigenous Data Governance. *Data Science Journal*, v. 19, art. 43, 2020. [Artigo](https://doi.org/10.5334/dsj-2020-043)

@@ -6,9 +6,13 @@ Um classificador de cobertura sanitária pode acertar em média e falhar no per�
 
 ## Exemplo de partida {#validade-robustez}
 
+A média de acertos encobre o que ocorreu no período de interesse. Abrir a avaliação por período permite investigar se a conclusão depende de quem entrou na avaliação ou de como a tarefa foi definida.
+
 Uma estimativa com intervalo trata da variação sob um procedimento. Uma análise de sensibilidade investiga escolhas, como representação ou recorte. Abrir os erros por período ajuda a formular hipóteses sobre vocabulário e cobertura, mas identificar o mecanismo requer evidência adicional.
 
 ## Desenvolvimento previsto
+
+Os erros por período ajudam a localizar a ameaça, mas ainda é preciso saber qual afirmação ela compromete. O percurso distingue problemas na medida, na inferência e no uso da conclusão em outro contexto.
 
 - Validades de construto, interna e externa
 - Métricas e leitura qualitativa
@@ -18,9 +22,11 @@ Uma estimativa com intervalo trata da variação sob um procedimento. Uma análi
 
 ## Aplicação ao projeto
 
-Revise uma conclusão e documente ameaças, evidências e ações de verificação.
+Parta de uma conclusão do seu projeto. Identifique a ameaça mais relevante, escolha uma verificação e use o resultado para revisar a afirmação e documentar o que ainda precisa ser conferido.
 
 ## Laboratórios da unidade
+
+Nos notebooks, compare o resultado agregado com a avaliação por grupo e confronte a sensibilidade a decisões do estudo. Use a oficina para registrar quanta evidência sua afirmação ainda exige.
 
 - [Validade de construto, interna e externa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/01_validade_de_construto_interna_e_externa.ipynb)
 - [Avaliação quantitativa e qualitativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/02_avaliacao_quantitativa_e_qualitativa.ipynb)
@@ -30,6 +36,6 @@ Revise uma conclusão e documente ameaças, evidências e ações de verificaç�
 
 ## Continuidade
 
-O livro fecha com o desafio de comunicar uma conclusão calibrada e oferecer os elementos que permitem verificá-la.
+Uma conclusão revista depende das evidências e condições que delimitam seu alcance. O passo final é comunicar a afirmação com esses limites e tornar as verificações localizáveis na entrega.
 
 [Continuar em Reprodutibilidade, comunicação e compartilhamento](../14-comunicacao/capitulo.qmd)

@@ -6,9 +6,13 @@ Um relatório contém o número de matrículas. Outro informa presenças regular
 
 ## Exemplo de partida {#modelos-recuperacao}
 
+No caso das matrículas e presenças, a resposta depende de localizar os dois trechos e atribuir o valor certo a cada indicador. Podemos examinar essas operações mesmo quando o texto gerado parece convincente.
+
 Avalie separadamente a busca, a resposta e a citação. Um texto fluente pode inventar um número, e um identificador correto pode acompanhar uma afirmação que a fonte não sustenta. Uma abstenção adequada merece crédito na decisão geral, com um denominador próprio para avaliar as respostas efetivamente dadas.
 
 ## Desenvolvimento previsto
+
+A falha pode ocorrer na busca, na formulação ou na decisão de responder diante de evidência insuficiente. O percurso relaciona essas possibilidades às escolhas de representação, instrução e avaliação.
 
 - Representações e transformers
 - Tarefas, instruções e desenho experimental
@@ -18,9 +22,11 @@ Avalie separadamente a busca, a resposta e a citação. Um texto fluente pode in
 
 ## Aplicação ao projeto
 
-Compare uma tarefa de linguagem com uma referência simples e documente risco e decisão de uso.
+Escolha uma tarefa de linguagem cujas respostas possam ser conferidas nos documentos. Compare o desempenho do modelo com um procedimento simples e use a comparação para justificar a decisão de uso, levando em conta os riscos identificados.
 
 ## Laboratórios da unidade
+
+Use os notebooks para variar uma instrução ou o acesso aos documentos e manter uma forma comum de avaliação. A oficina ajuda a identificar qual mudança afetou a resposta ou a citação.
 
 - [Representações vetoriais e transformers](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/01_representacoes_e_transformers.ipynb)
 - [Tarefas, prompting e sensibilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/02_tarefas_prompting_e_sensibilidade.ipynb)
@@ -30,6 +36,6 @@ Compare uma tarefa de linguagem com uma referência simples e documente risco e 
 
 ## Continuidade
 
-O capítulo seguinte generaliza essas perguntas para a validade, a robustez e a mudança de contexto em diferentes métodos.
+Confrontar a resposta com os trechos verifica uma condição de validade da tarefa. O próximo capítulo estende a outros métodos a pergunta sobre o que a medida e a conclusão sustentam em cada contexto.
 
 [Continuar em Validade, robustez, incerteza e vieses](../13-validade/capitulo.qmd)

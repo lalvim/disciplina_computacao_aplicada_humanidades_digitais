@@ -6,9 +6,13 @@ Um aumento no número registrado de eventos pode decorrer do crescimento da popu
 
 ## Exemplo de partida {#tempo-espaco-taxas}
 
+Assim como a contagem ao longo do tempo depende da população e da definição de evento, comparar territórios exige examinar quem compõe o denominador em cada lugar.
+
 Na comparação de territórios, calcule a taxa bruta pela soma de ocorrências e populações. Calcule a taxa padronizada a partir das mesmas ocorrências e populações, primeiro por faixa etária e depois com pesos comuns. A diferença entre os resultados mostra quanto a leitura depende da composição.
 
 ## Desenvolvimento previsto
+
+A comparação de taxas separa parte do efeito da composição. A mesma pergunta orienta a leitura de uma ruptura na série ou de uma mudança no vocabulário quando o corpus muda de composição.
 
 - Contagem, taxa e crescimento
 - Tendência, médias móveis e rupturas
@@ -18,9 +22,11 @@ Na comparação de territórios, calcule a taxa bruta pela soma de ocorrências 
 
 ## Aplicação ao projeto
 
-Produza uma série ou um mapa e teste a influência do recorte, do denominador ou da definição.
+Produza uma série ou um mapa com os dados do seu projeto. Escolha uma mudança aparente e teste se ela persiste sob outro denominador, outro recorte ou outra definição de evento.
 
 ## Laboratórios da unidade
+
+Nos notebooks, acompanhe como o resultado reage à escolha de período, tema ou população de referência. Use essa comparação para justificar o recorte na oficina.
 
 - [Datas, taxas de crescimento e séries](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/01_datas_taxas_e_series.ipynb)
 - [Tendência, médias móveis e rupturas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/02_tendencias_medias_moveis_e_rupturas.ipynb)
@@ -30,6 +36,6 @@ Produza uma série ou um mapa e teste a influência do recorte, do denominador o
 
 ## Continuidade
 
-O capítulo seguinte volta à linguagem e pergunta como conferir quais documentos sustentam uma resposta gerada.
+Para conferir a definição de um indicador, precisamos localizar os registros que lhe deram origem. A mesma exigência vale quando uma comparação entre documentos aparece numa resposta gerada.
 
 [Continuar em Modelos de linguagem, recuperação e avaliação](../12-modelos-linguagem/capitulo.qmd)

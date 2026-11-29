@@ -6,11 +6,13 @@ Qual é a diferença esperada na disponibilidade de equipamentos culturais entre
 
 ## Exemplo de partida {#regressao-logistica}
 
+A presença de biblioteca exige uma probabilidade entre zero e um. A escala usada para representar a mudança nessa probabilidade condiciona a leitura do coeficiente.
+
 Na regressão logística, um coeficiente atua sobre o logito, o logaritmo da razão entre a probabilidade do evento e a do não evento. Suponha que, em dois perfis hipotéticos, uma mudança de covariável dobre essa razão. O efeito em pontos percentuais depende da probabilidade de partida. Partindo de 20%, a razão é 0,20 ÷ 0,80 = 0,25. Dobrá-la dá 0,50, que corresponde a cerca de 33,3%. Partindo de 60%, a razão é 1,50. Dobrá-la dá 3,00, que corresponde a 75%. A mesma razão multiplicativa produz aumentos de aproximadamente 13,3 e 15 pontos percentuais.
 
 ## Da resposta observada à probabilidade estimada {#probabilidade-estimada}
 
-A unidade de análise é o município, e a variável resposta é a presença de biblioteca. Para os dados de uma pesquisa, precisamos definir presença antes de atribuir 0 ou 1. Uma sala de leitura cadastrada conta? Uma biblioteca fechada para reforma continua disponível? Respostas diferentes mudam as observações que o modelo tenta descrever. Para um estudo sobre acesso, o cadastro da instalação e o funcionamento efetivo podem produzir dois indicadores complementares.
+Os contrastes do exemplo partiram de probabilidades hipotéticas. Para estimá-las com dados, precisamos primeiro definir o evento no nível do município. Uma sala de leitura cadastrada conta como biblioteca? Uma biblioteca fechada para reforma continua disponível? Respostas diferentes mudam as observações que o modelo recebe como 0 ou 1. Para um estudo sobre acesso, o cadastro da instalação e o funcionamento efetivo podem produzir dois indicadores complementares.
 
 Com $Y=1$ para presença e $Y=0$ para ausência, chamamos de $p$ a probabilidade de $Y=1$ para um perfil municipal. A regressão logística escreve a combinação das variáveis numa escala que pode assumir qualquer valor real e a transforma em probabilidade.
 
@@ -26,17 +28,23 @@ $$
 
 ### Interpretar dois perfis
 
+A expressão no logito permite calcular o contraste associado a uma mudança de urbanização. Para interpretá-lo na escala de probabilidade, vamos comparar os resultados estimados para dois perfis.
+
 Defina dois perfis iguais em escolaridade, renda, região e demais covariáveis e altere apenas a urbanização. Estime a probabilidade de presença de biblioteca em cada perfil. Se os valores hipotéticos forem 0,30 e 0,45, o contraste é de 15 pontos percentuais. Isso descreve uma diferença prevista sob o modelo. Para tornar a comparação substantiva, informe os valores fixados e confira se os dois perfis são plausíveis na base.
 
 Se os municípios mais urbanizados também pertencem sobretudo a uma região, alguns perfis construídos podem ficar longe do que foi observado. Nessa situação, compare cenários com apoio nos dados ou mostre que o contraste depende de extrapolação. A escolha de controles também depende da pergunta. Fixar escolaridade muda o significado do contraste e não basta para atribuir a diferença a um efeito causal da urbanização.
 
 ### Diagnóstico e passagem à classificação {#da-probabilidade-a-classificacao}
 
+Conferir se os perfis são plausíveis ajuda a delimitar a comparação. Uma pergunta diferente é se as probabilidades estimadas se aproximam das frequências observadas entre municípios com previsões semelhantes.
+
 No laboratório, a primeira faixa de probabilidade reúne 30 municípios. A média prevista é 0,322 e a proporção observada de presença de biblioteca é 0,367. A diferença é de cerca de 4,5 pontos percentuais na faixa. Essa leitura se refere ao grupo e aos mesmos casos usados no ajuste. Para estudar desempenho em casos novos, reserve dados que ficaram fora do ajuste e das decisões de modelagem.
 
 Uma tarefa institucional pode acrescentar uma decisão, por exemplo encaminhar para verificação municípios com baixa probabilidade estimada de ter biblioteca. Essa decisão exige escolher um limiar e considerar o custo de visitas a casos desnecessários e de deixar localidades sem atendimento. O [capítulo de classificação](../08-classificacao/capitulo.qmd) formaliza essa passagem em um acervo de documentos.
 
 ## Desenvolvimento previsto
+
+O exemplo logístico liga a escolha da resposta, a escala do coeficiente, a comparação de perfis e o diagnóstico. Essas decisões também organizam o percurso pela regressão linear, com a escala da resposta apropriada a cada modelo.
 
 - Regressão simples e unidade do coeficiente
 - Ajuste múltiplo e categorias de referência
@@ -46,9 +54,11 @@ Uma tarefa institucional pode acrescentar uma decisão, por exemplo encaminhar p
 
 ## Aplicação ao projeto
 
-Ajuste um modelo de associação condicionada e interprete um diagnóstico e seus limites.
+Ajuste um modelo para interpretar uma associação condicionada. Defina o contraste substantivo e use um diagnóstico para mostrar onde a leitura tem apoio e onde exige cautela.
 
 ## Laboratórios da unidade
+
+Nos notebooks, acompanhe como a interpretação muda quando se incluem covariáveis ou interações. Na oficina, explicite a diferença entre o que o modelo estima e o que os dados permitem afirmar.
 
 - [Regressão linear simples](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_regressao_linear_simples.ipynb)
 - [Regressão múltipla, categorias e controle estatístico](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_regressao_multipla_e_categorias.ipynb)
@@ -58,6 +68,6 @@ Ajuste um modelo de associação condicionada e interprete um diagnóstico e seu
 
 ## Continuidade
 
-Uma probabilidade também pode orientar uma decisão. O capítulo seguinte mostra como escolher uma regra de classificação e medir seus erros em casos reservados.
+Para encaminhar um município à verificação, a equipe precisa converter a probabilidade estimada em uma regra e medir os erros que ela produz em casos reservados. Essa passagem da estimativa à decisão orienta o próximo capítulo.
 
 [Continuar em Classificação supervisionada e análise dos erros](../08-classificacao/capitulo.qmd)

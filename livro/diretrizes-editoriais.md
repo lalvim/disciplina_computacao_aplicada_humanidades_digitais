@@ -21,6 +21,16 @@ Um capítulo desenvolvido deve expandir o que o notebook concentra. Explique a c
 5. **Laboratório e transferência.** Indique o notebook e a seção exata. Proponha uma alteração com consequência observável. Depois, peça ao estudante que aplique o raciocínio ao seu corpus.
 6. **Síntese, prática e continuidade.** Retome o resultado e o limite, proponha exercícios com feedback comentado e faça o próximo capítulo nascer de uma pergunta que ainda resta.
 
+Toda seção e subseção deve fazer uma ponte com o trecho anterior. Retome uma decisão, uma pergunta, um resultado ou um caso e mostre como ele motiva o passo seguinte. A ponte pode estar no fecho anterior ou na abertura seguinte. Ao passar para exercícios, laboratórios ou leituras, indique o que o leitor poderá testar, aplicar ou aprofundar. A [revisão de arquitetura editorial](revisores/01-arquitetura-editorial.md#continuidade-entre-seções-e-subseções) verifica essas passagens em sequência.
+
+A frase de transição precisa se ligar também à frase que vem depois dela. Se a transição anuncia uma escolha, explicite o critério antes de apresentar a primeira categoria. Leia em sequência o fecho anterior, a ponte e o início da explicação para conferir se o leitor consegue acompanhar o raciocínio frase a frase.
+
+No Capítulo 1, a expressão “tipo de resposta” prepara a distinção entre finalidades de pesquisa. A abertura pode explicitar essa relação antes de definir a primeira finalidade.
+
+> Para decidir o que observar na fonte que você anotou, comece pelo tipo de resposta que espera obter. Para isso, vamos distinguir três finalidades de pesquisa.
+>
+> Uma pergunta **descritiva** procura caracterizar o material estudado.
+
 ## Casos, exercícios e evidência
 
 Use um caso condutor quando ele ajudar a transferir decisões entre capítulos. Inclua casos de contraste que cubram outras áreas das Humanidades, gêneros documentais e contextos brasileiros ou latino-americanos quando houver fontes pertinentes. Identifique no texto e nas legendas se os dados são reais, fictícios, anonimizados ou simulados. Para dados reais, documente proveniência, acesso, licença e transformações. Para os fictícios, explicite o que eles permitem demonstrar.

@@ -6,9 +6,13 @@ Comparar a extensão de documentos da Capital e do Interior exige declarar a ord
 
 ## Exemplo de partida {#incerteza-similaridade}
 
+Na comparação de extensões, mudar a inclusão de um documento altera o contraste. Ao comparar o conteúdo dos textos, outra escolha pode alterar o resultado, a própria medida de proximidade.
+
 Comparar documentos exige definir proximidade. Jaccard usa a presença de termos. O cosseno compara a direção de vetores e pode ponderar as palavras. Uma inversão de ordem entre as medidas pede leitura dos documentos para descobrir qual critério atende melhor à pergunta.
 
 ## Desenvolvimento previsto
+
+Os dois casos mostram formas de investigar a sensibilidade de uma comparação. Podemos examinar a variação do contraste quantitativo e testar o que acontece ao representar os mesmos textos de outra maneira.
 
 - Estimativas e tamanho de efeito
 - Bootstrap, hipóteses e permutação
@@ -18,9 +22,11 @@ Comparar documentos exige definir proximidade. Jaccard usa a presença de termos
 
 ## Aplicação ao projeto
 
-Justifique uma comparação quantitativa ou textual, com análise de sensibilidade.
+Justifique uma comparação quantitativa ou textual do seu projeto. Para avaliar a sensibilidade da interpretação, compare o resultado sob dois recortes plausíveis ou sob duas formas de representar os textos.
 
 ## Laboratórios da unidade
+
+Os notebooks permitem experimentar esses dois caminhos. Reproduza um contraste ou um ordenamento, mude uma escolha e anote o que aconteceu com a interpretação.
 
 - [Estimativas e tamanhos de efeito](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/01_estimativas_e_tamanhos_de_efeito.ipynb)
 - [Variabilidade, intervalos e testes de hipótese](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/02_incerteza_e_testes_de_hipotese.ipynb)
@@ -30,6 +36,6 @@ Justifique uma comparação quantitativa ou textual, com análise de sensibilida
 
 ## Continuidade
 
-A etapa seguinte passa de contrastes entre grupos à investigação de relações entre variáveis e entidades.
+O contraste entre Capital e Interior colocou lado a lado dois grupos. Podemos agora perguntar se outras características dos documentos, como extensão e gênero, também variam juntas.
 
 [Continuar em Associação, coocorrência e redes](../06-associacao/capitulo.qmd)

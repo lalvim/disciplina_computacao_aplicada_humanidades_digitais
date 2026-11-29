@@ -6,9 +6,13 @@ Em um periódico fictício, Santa Rita pode designar tanto uma localidade quanto
 
 ## Exemplo de partida {#extracao-vinculacao}
 
+Distinguir a localidade da embarcação resolve a identidade de Santa Rita em uma ocorrência. Para registrar o que aconteceu, precisamos ainda saber o papel desse referente e o que o texto efetivamente afirma.
+
 Mesmo com o referente certo, extrair um evento exige atribuir papéis e situar a alegação. Uma negação pode conter as mesmas palavras que a regra busca. Guarde trecho, proveniência e estatuto da alegação antes de agregar eventos numa rede.
 
 ## Desenvolvimento previsto
+
+Da forma encontrada no texto à linha na tabela, há decisões sobre identidade, papéis e contexto. Um erro no primeiro passo pode mudar a relação ou o evento registrado ao final.
 
 - Reconhecimento de entidades
 - Normalização, vinculação e desambiguação
@@ -18,9 +22,11 @@ Mesmo com o referente certo, extrair um evento exige atribuir papéis e situar a
 
 ## Aplicação ao projeto
 
-Entregue uma tabela derivada que permita voltar de cada registro ao documento.
+Escolha um caso em que a vinculação ou a atribuição de um papel exija conferência. Na tabela derivada da sua análise, conserve a referência do trecho que permite a outra pessoa revisar a decisão.
 
 ## Laboratórios da unidade
+
+Os exemplos nos notebooks permitem seguir cada passagem, da menção à tabela. Leve para a oficina um trecho cuja interpretação mude quando a identidade ou o papel for corrigido.
 
 - [Reconhecimento de entidades nomeadas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/01_reconhecimento_de_entidades.ipynb)
 - [Desambiguação e vinculação de entidades](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/02_desambiguacao_e_vinculacao.ipynb)
@@ -30,6 +36,6 @@ Entregue uma tabela derivada que permita voltar de cada registro ao documento.
 
 ## Continuidade
 
-Datas e lugares extraídos podem formar séries e mapas quando sua origem, granularidade e cobertura estão documentadas.
+A tabela que conserva o vínculo com os trechos permite conferir a origem, a granularidade e a cobertura das datas e dos lugares antes de agregá-los em uma série ou num mapa.
 
 [Continuar em Séries temporais e distribuição espacial](../11-tempo-espaco/capitulo.qmd)

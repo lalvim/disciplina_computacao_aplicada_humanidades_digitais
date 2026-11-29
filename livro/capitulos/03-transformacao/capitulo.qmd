@@ -6,9 +6,13 @@ Uma planilha apresenta o código de um município com zeros à esquerda. A impor
 
 ## Exemplo de partida {#dados-e-transformacoes}
 
+O código do município mostra que um valor pode permanecer legível e ainda assim perder sua função. Uma data incompleta traz o mesmo problema para outra operação, a comparação no tempo.
+
 Uma data anotada apenas como 1892 merece tratamento distinto de uma data completa ou desconhecida. Conserve o valor de origem, registre a precisão e escolha uma agregação compatível. A mesma lógica orienta OCR, resolução de duplicatas e junções, nas quais uma transformação pode criar mais linhas do que documentos.
 
 ## Desenvolvimento previsto
+
+Os exemplos do código e da data indicam o que acompanhar ao transformar as fontes. A importação precisa conservar informação suficiente para que a limpeza e as junções possam ser revistas.
 
 - Formatos, importação e OCR
 - Unidade da linha e estrutura larga e longa
@@ -18,9 +22,11 @@ Uma data anotada apenas como 1892 merece tratamento distinto de uma data complet
 
 ## Aplicação ao projeto
 
-Entregue uma primeira base processável com trilha de transformações e testes.
+Na base do seu projeto, escolha uma transformação que possa alterar uma chave, a precisão de um campo ou o número de linhas. Entregue a primeira base processável com a trilha de transformações e testes que permitam verificar essas mudanças.
 
 ## Laboratórios da unidade
+
+Para testar a transformação antes de aplicá-la ao seu corpus, percorra a importação, a limpeza e a junção nos exemplos dos notebooks. Na oficina, use o mesmo percurso para conferir sua base.
 
 - [Formatos, importação e extração](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/01_formatos_importacao_e_extracao.ipynb)
 - [Estrutura tabular, limpeza e qualidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/02_estrutura_limpeza_e_qualidade.ipynb)
@@ -29,6 +35,6 @@ Entregue uma primeira base processável com trilha de transformações e testes.
 
 ## Continuidade
 
-A base processável permite explorar distribuições e documentos antes de escolher um modelo.
+Com uma base cuja estrutura e cujas transformações podem ser conferidas, você pode explorar distribuições e documentos antes de escolher um modelo.
 
 [Continuar em Exploração quantitativa, textual e visual](../04-exploracao/capitulo.qmd)

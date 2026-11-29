@@ -6,9 +6,13 @@ Um arquivo quer encaminhar textos sobre saneamento para leitura. Antes de treina
 
 ## Exemplo de partida {#classificacao-avaliacao}
 
+Depois de decidir o que conta como texto relevante, precisamos converter a estimativa do modelo em uma regra de encaminhamento. O limiar altera quais documentos a equipe vai ler.
+
 Um valor estimado de 0,70 pode ser convertido em classe com um limiar de 0,50. Se o objetivo é evitar fontes perdidas, a taxa de recuperação de relevantes importa, mas encaminhar textos demais também custa tempo. Reserve casos para avaliar o desempenho final depois de escolher o procedimento.
 
 ## Desenvolvimento previsto
+
+O limiar só pode ser avaliado em relação aos rótulos e ao custo dos erros. A sequência começa pela anotação, passa pela comparação de regras e termina com a revisão dos documentos classificados.
 
 - Categorias e anotação
 - Acordo, treino, validação e teste
@@ -18,9 +22,11 @@ Um valor estimado de 0,70 pode ser convertido em classe com um limiar de 0,50. S
 
 ## Aplicação ao projeto
 
-Desenvolva ou rejeite, com justificativa, um protótipo de classificação.
+Leve ao seu projeto o problema do encaminhamento. Explicite o custo de uma fonte perdida e o de uma leitura desnecessária, depois use esses critérios para justificar a adoção ou a rejeição de um protótipo.
 
 ## Laboratórios da unidade
+
+Os notebooks ajudam a testar essa decisão com uma linha de base, uma regra de avaliação e exemplos de erros que a média pode esconder.
 
 - [Categorias, anotação e concordância](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/01_categorias_anotacao_e_concordancia.ipynb)
 - [Treinamento, teste e linha de base](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/02_treinamento_teste_e_linha_de_base.ipynb)
@@ -30,6 +36,6 @@ Desenvolva ou rejeite, com justificativa, um protótipo de classificação.
 
 ## Continuidade
 
-O próximo capítulo trata de perguntas para as quais a categoria ainda não foi definida.
+A revisão dos erros pode revelar textos que cabem mal nas categorias disponíveis. Quando a tarefa é descobrir que grupos ou temas existem, precisamos partir dos documentos e da maneira de representá-los.
 
 [Continuar em Agrupamentos e modelagem de tópicos](../09-agrupamentos/capitulo.qmd)

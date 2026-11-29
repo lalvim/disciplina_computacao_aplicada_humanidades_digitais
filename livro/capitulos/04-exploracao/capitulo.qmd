@@ -6,9 +6,13 @@ Uma coleção de 24 documentos contém um texto muito mais longo que os outros. 
 
 ## Exemplo de partida {#distribuicao-exploracao}
 
+O texto excepcional mostra o que uma medida de centro deixa de contar. Um histograma ajuda a situá-lo na distribuição, desde que saibamos ler as faixas e suas escalas.
+
 Quando as faixas de um histograma têm larguras diferentes, a área corresponde à contagem e a altura à densidade. Para o vocabulário, também é necessário declarar a base da comparação: dividir pelo total de tokens e dividir pelos tokens de conteúdo respondem a perguntas distintas.
 
 ## Desenvolvimento previsto
+
+O tamanho dos documentos pode afetar tanto a distribuição observada quanto as comparações de vocabulário. O percurso combina resumos, gráficos e leitura de casos para investigar esses efeitos.
 
 - Variáveis, frequências e denominadores
 - Centro, dispersão e distribuição
@@ -18,9 +22,11 @@ Quando as faixas de um histograma têm larguras diferentes, a área corresponde 
 
 ## Aplicação ao projeto
 
-Produza um relatório exploratório que relacione resumos, figuras e casos.
+Escolha um padrão que apareça no gráfico e um documento que permita examiná-lo. No relatório exploratório, relacione resumos, figuras e casos para justificar uma hipótese que mereça investigação.
 
 ## Laboratórios da unidade
+
+Para construir esse relatório, compare os resumos quantitativos, os trechos recuperados na exploração textual e as formas de mostrar o mesmo padrão em um gráfico.
 
 - [Exploração quantitativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/01_exploracao_quantitativa.ipynb)
 - [Exploração textual](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/02_exploracao_textual.ipynb)
@@ -29,6 +35,6 @@ Produza um relatório exploratório que relacione resumos, figuras e casos.
 
 ## Continuidade
 
-A exploração sugere contrastes. O capítulo seguinte pergunta como estimar sua magnitude e como ler a incerteza.
+Os casos lidos no laboratório ajudam a interpretar os contrastes que aparecem nos resumos. Se um deles merecer investigação, resta estimar sua magnitude e examinar a incerteza.
 
 [Continuar em Comparações, incerteza e similaridade](../05-comparacao/capitulo.qmd)

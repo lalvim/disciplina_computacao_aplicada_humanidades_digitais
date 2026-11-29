@@ -6,9 +6,11 @@ Uma leitora recebe um relatório e tenta reconstruir uma figura. Precisa encontr
 
 ## Exemplo de partida {#reproducao-compartilhamento}
 
-A documentação também deve explicar o que se pode compartilhar. Retirar nomes pode deixar combinações raras de idade, lugar e tema. Quando houver restrições, preserve uma forma de inspecionar a estrutura e executar a parte permitida, e documente o caminho para acesso autorizado.
+A leitora precisa saber quais materiais da trilha da figura pode consultar e quais exigem acesso controlado. Retirar nomes pode deixar combinações raras de idade, lugar e tema. Quando houver restrições, preserve uma forma de inspecionar a estrutura e executar a parte permitida, e documente o caminho para acesso autorizado.
 
 ## Desenvolvimento previsto
+
+A possibilidade de reproduzir a figura e as condições de acesso orientam a preparação da entrega. Reúna as informações sobre os arquivos, as verificações e as responsabilidades necessárias para que a leitora reconstrua a análise.
 
 - Manifesto, documentação e versionamento
 - Ambiente, verificações e identidade dos arquivos
@@ -18,9 +20,11 @@ A documentação também deve explicar o que se pode compartilhar. Retirar nomes
 
 ## Aplicação ao projeto
 
-Entregue o projeto cumulativo com execução documentada, evidência verificável e limites de compartilhamento.
+Use a figura que melhor sustenta uma conclusão do seu projeto para testar a entrega final. Confira se outra pessoa consegue localizar os dados de entrada, executar a transformação permitida e entender as condições de compartilhamento.
 
 ## Laboratórios da unidade
+
+Os notebooks ajudam a testar esse percurso, da verificação dos arquivos à redação da legenda e à decisão sobre acesso. Na oficina final, faça o teste com o conjunto que será entregue.
 
 - [Notebooks, documentação e versionamento](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/01_documentacao_e_versionamento.ipynb)
 - [Ambiente, execução e verificações reprodutíveis](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/02_execucao_e_verificacoes.ipynb)
@@ -30,4 +34,4 @@ Entregue o projeto cumulativo com execução documentada, evidência verificáve
 
 ## Continuidade
 
-Na apresentação final, deixe explícitas a contribuição que a evidência sustenta e a condição que delimita seu alcance.
+Use a trilha da figura na apresentação final para explicar como o resultado foi obtido, qual contribuição ele sustenta e em que condições pode ser interpretado.

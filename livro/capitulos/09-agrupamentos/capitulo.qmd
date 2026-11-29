@@ -6,9 +6,13 @@ Uma tipologia de instituições pode mudar quando o orçamento entra na distânc
 
 ## Exemplo de partida {#agrupamentos-topicos}
 
+Alterar a escala do orçamento muda quais instituições parecem próximas. O teste seguinte é observar se os grupos reaparecem quando o conjunto de instituições também muda.
+
 Perfis claramente separados podem reaparecer em quase todas as subamostras. Com grupos sobrepostos, a partição pode oscilar e os casos fronteiriços exigem leitura. Em textos, um tópico probabilístico admite misturas, enquanto um agrupamento comum atribui um rótulo ao documento.
 
 ## Desenvolvimento previsto
+
+A estabilidade depende da representação e dos casos incluídos. Para entender o resultado, precisamos examinar como se constrói a distância, como se forma a partição e como ficam os casos fronteiriços.
 
 - Escala, distância e K-means
 - Hierarquia, perfis e estabilidade
@@ -18,9 +22,11 @@ Perfis claramente separados podem reaparecer em quase todas as subamostras. Com 
 
 ## Aplicação ao projeto
 
-Produza perfis ou temas e teste se resistem a uma escolha alternativa.
+Produza perfis ou temas e teste se resistem a outra escolha. Compare, por exemplo, os perfis com e sem padronização ou examine como os temas de cada documento mudam quando a configuração do modelo é alterada.
 
 ## Laboratórios da unidade
+
+Nos notebooks, produza duas soluções comparáveis e leia os casos que mudaram. Use a oficina para registrar como essa leitura alterou o nome ou o alcance do perfil proposto.
 
 - [Padronização, distância e K-means](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/01_padronizacao_distancia_e_kmeans.ipynb)
 - [Agrupamento hierárquico, caracterização e estabilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/02_hierarquia_caracterizacao_e_estabilidade.ipynb)
@@ -30,6 +36,6 @@ Produza perfis ou temas e teste se resistem a uma escolha alternativa.
 
 ## Continuidade
 
-O próximo capítulo troca o perfil global de um documento pela localização de menções, papéis e acontecimentos em trechos específicos.
+Para interpretar perfis e tópicos, voltamos a documentos inteiros. Em um trecho específico, podemos fazer outra pergunta, sobre quem aparece, que papel assume ou que acontecimento é relatado.
 
 [Continuar em Entidades, relações e eventos](../10-extracao/capitulo.qmd)

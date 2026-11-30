@@ -1,41 +1,295 @@
 # Modelos de linguagem, recuperação e avaliação
 
-Como utilizar modelos de linguagem de maneira responsável?
+No [Capítulo 11](../11-tempo-espaco/capitulo.qmd), uma comparação mudava quando voltávamos ao cadastro que definia o indicador. Agora imagine que alguém peça a um sistema para consultar dois relatórios da Escola Livre. Um registra matrículas em 1902. O outro registra matrículas e presenças regulares em 1909. Uma síntese pode misturar indicadores ou anos e ainda soar convincente. Como poderíamos detectar essa troca antes de usar a resposta na pesquisa?
 
-Um relatório contém o número de matrículas. Outro informa presenças regulares. Uma resposta a uma pergunta que cobre ambos os indicadores precisa rastrear cada valor ao documento correspondente. Quando o trecho necessário estiver ausente, há uma decisão sobre o que o sistema pode informar.
+## Comece pela pergunta que pode ser conferida {#modelos-recuperacao}
 
-## Exemplo de partida {#modelos-recuperacao}
+Para responder, precisamos tomar três decisões diferentes. Primeiro, localizar o trecho que pode servir de evidência. Depois, verificar se a frase preserva o sentido do trecho. Por fim, conferir se a citação leva justamente à passagem que sustenta a frase. Veja na @fig-u12-percurso em que momento a tarefa e a referência entram no experimento. Podemos decidir de antemão o que consideraremos uma resposta aceitável e em que condição o sistema deve pedir esclarecimento ou se abster.
 
-No caso das matrículas e presenças, a resposta depende de localizar os dois trechos e atribuir o valor certo a cada indicador. Podemos examinar essas operações mesmo quando o texto gerado parece convincente.
+![Da definição da tarefa à decisão de uso do modelo. Esquema do guia da Unidade 12.](imagens/00_percurso_responsavel.svg){#fig-u12-percurso fig-alt="O percurso liga tarefa, referência, respostas, avaliação e decisão de uso."}
 
-Avalie separadamente a busca, a resposta e a citação. Um texto fluente pode inventar um número, e um identificador correto pode acompanhar uma afirmação que a fonte não sustenta. Uma abstenção adequada merece crédito na decisão geral, com um denominador próprio para avaliar as respostas efetivamente dadas.
+### O acervo e as respostas do exercício {#corpus-modelos}
 
-## Desenvolvimento previsto
+A [coleção local](dados/corpus_local.csv) contém dez documentos fictícios, datados de 1901 a 1910. Cada linha representa um excerto com identificador, ano, título, texto e natureza da fonte. Na @tbl-u12-corpus, podemos ler os dez trechos. Nos exemplos, recuperamos a linha inteira, pois ela é curta. Em um acervo com páginas extensas, guardaríamos também a posição do trecho no documento e a versão da transcrição.
 
-A falha pode ocorrer na busca, na formulação ou na decisão de responder diante de evidência insuficiente. O percurso relaciona essas possibilidades às escolhas de representação, instrução e avaliação.
+Um segundo arquivo contém [seis saídas hipotéticas](dados/saidas_modelo_hipotetico.csv). Cada linha tem pergunta ou instrução, resposta, rótulo atribuído no exercício, fontes declaradas e justificativa. As respostas foram preparadas para exercitar a avaliação. A experiência deste capítulo roda localmente, com busca lexical e operações sobre os arquivos, sem consultar um serviço de geração. Os resultados descrevem apenas o material didático. [Registro de proveniência](dados/proveniencia.json)
 
-- Representações e transformers
-- Tarefas, instruções e desenho experimental
-- Recuperação aumentada e rastreabilidade
-- Rubricas, linha de base e privacidade
-- Decisão de uso e revisão humana
+| Documento | Ano | Título | Texto do excerto simulado |
+|---|---:|---|---|
+| [F001]{#registro-f001} | 1901 | Ata da Liga Aurora | A Liga Aurora aprovou a abertura de uma escola noturna em 12 de março de 1901. |
+| [F002]{#registro-f002} | 1902 | Relatório da Escola Livre | A Escola Livre registrou 84 matrículas, das quais 31 eram de trabalhadoras. |
+| [F003]{#registro-f003} | 1903 | Carta de Ana Ferreira | Ana solicitou livros de leitura e afirmou que as aulas ocorreriam às terças-feiras. |
+| [F004]{#registro-f004} | 1904 | Jornal Horizonte | O jornal anunciou conferência sobre higiene no Teatro União, sem informar público presente. |
+| [F005]{#registro-f005} | 1905 | Relatório municipal | O orçamento destinou 2.400 unidades à biblioteca e 1.800 à escola noturna. |
+| [F006]{#registro-f006} | 1906 | Carta de Bento Reis | Bento criticou a falta de iluminação, mas não pediu o fechamento da escola. |
+| [F007]{#registro-f007} | 1907 | Ata da Biblioteca Popular | A biblioteca recebeu 126 volumes e decidiu abrir também aos domingos. |
+| [F008]{#registro-f008} | 1908 | Jornal Horizonte | Uma nota mencionou a Liga Aurora e a Biblioteca Popular em campanha de arrecadação. |
+| [F009]{#registro-f009} | 1909 | Relatório da Escola Livre | O documento informou 97 matrículas e 68 presenças regulares. |
+| [F010]{#registro-f010} | 1910 | Ata da Liga Aurora | A diretoria adiou a mudança de sede; nenhuma nova data foi registrada. |
 
-## Aplicação ao projeto
+: Acervo simulado da Unidade 12. Cada identificador leva ao trecho usado pelos exemplos. {#tbl-u12-corpus}
 
-Escolha uma tarefa de linguagem cujas respostas possam ser conferidas nos documentos. Compare o desempenho do modelo com um procedimento simples e use a comparação para justificar a decisão de uso, levando em conta os riscos identificados.
+## Das palavras aos vizinhos {#representacoes-e-transformers}
+
+Pegue a expressão *matrículas na escola noturna*. Para buscar documentos, podemos transformar a consulta e os textos em vetores comparáveis. Como vimos no [Capítulo 5](../05-comparacao/capitulo.qmd#similaridade-documental), o TF-IDF dá pesos a termos. Em um vetor esparso, muitas posições valem zero porque aquele termo não apareceu no texto. **Embeddings** de palavras ou documentos são vetores densos aprendidos para representar padrões de uso. Dois textos podem ficar próximos mesmo quando escrevem a mesma ideia com palavras diferentes. Essa proximidade depende de como o modelo foi treinado e de como o texto foi convertido em vetor. A @fig-u12-vetores coloca as duas representações lado a lado.
+
+![Duas representações e as pistas que elas preservam. Esquema do primeiro laboratório.](imagens/01_representacoes.svg){#fig-u12-vetores fig-alt="TF-IDF destaca a ocorrência e a raridade de palavras. Vetores densos aproximam textos segundo padrões aprendidos ou projetados."}
+
+O @lst-u12-vetores compara TF-IDF com uma projeção densa local por decomposição em valores singulares, ou SVD. A projeção resume o espaço de termos em quatro coordenadas. Ela ilustra como uma mudança de representação altera a ordenação. Os cálculos de cosseno comparam a direção dos vetores, e uma pontuação alta ajuda a ordenar candidatos. A pontuação não é uma probabilidade de que o documento responda à pergunta. Para executar os quatro blocos em sequência, use Python, pandas e scikit-learn, com a [coleção local](dados/corpus_local.csv) e as [saídas simuladas](dados/saidas_modelo_hipotetico.csv) na subpasta `dados`.
+
+~~~{#lst-u12-vetores .python lst-cap="Ordenação por TF-IDF e por projeção densa local, sob a mesma consulta."}
+import pandas as pd
+from sklearn.decomposition import TruncatedSVD
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+corpus = pd.read_csv("dados/corpus_local.csv").set_index("id_documento", verify_integrity=True)
+vetorizador = TfidfVectorizer()
+X = vetorizador.fit_transform(corpus["texto"])
+consulta = "matrículas na escola noturna"
+q = vetorizador.transform([consulta])
+
+svd = TruncatedSVD(n_components=4, random_state=42)
+Xd = svd.fit_transform(X)
+comparacao = pd.DataFrame({
+    "TF-IDF": cosine_similarity(q, X)[0],
+    "projeção densa local": cosine_similarity(svd.transform(q), Xd)[0],
+}, index=corpus.index)
+print(comparacao.nlargest(5, "TF-IDF").round(3).to_string())
+print("Três primeiros da projeção:", comparacao.nlargest(3, "projeção densa local").index.tolist())
+~~~
+
+Na @tbl-u12-vizinhos, [F005](#registro-f005) lidera a busca lexical. O relatório municipal tem as palavras *escola noturna*, mas trata de orçamento. Na projeção local, [F002](#registro-f002) passa para o primeiro lugar e [F006](#registro-f006) sobe para o segundo. A carta discute iluminação e fechamento, sem informar matrículas. A representação muda os vizinhos e a leitura do trecho continua necessária.
+
+| Documento | Posição por TF-IDF | Cosseno por TF-IDF | Cosseno na projeção densa |
+|---|---:|---:|---:|
+| [F005](#registro-f005) | 1 | 0,326 | 0,692 |
+| [F002](#registro-f002) | 2 | 0,275 | 0,902 |
+| [F001](#registro-f001) | 3 | 0,248 | 0,499 |
+| [F009](#registro-f009) | 4 | 0,203 | 0,768 |
+| [F006](#registro-f006) | 5 | 0,102 | 0,797 |
+
+: Cinco primeiros documentos no ranking lexical do @lst-u12-vetores, com o cosseno nas duas representações. {#tbl-u12-vizinhos}
+
+### O que o contexto muda dentro do modelo {#atencao-e-transformers}
+
+A projeção do exercício é calculada sobre a matriz TF-IDF. Para entender um **transformer**, pense em *banco* nas expressões *banco da praça* e *crédito no banco*. Um modelo contextual pode representar o mesmo fragmento de palavra de maneiras diferentes quando mudam os elementos à sua volta. A **atenção** usa projeções chamadas consultas, chaves e valores. Para atualizar a representação de um token, o modelo compara sua consulta às chaves de outros tokens acessíveis e usa essas pontuações para combinar os valores. O conjunto de tokens acessíveis depende da arquitetura. Em um modelo que gera texto da esquerda para a direita, cada passo usa apenas o contexto disponível até aquele ponto. [Vaswani e colaboradores, artigo original sobre transformers](https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
+
+Uma representação contextualizada pode alimentar tarefas diferentes. Para **classificar** cartas como *pedido*, *relato* ou *outro*, podemos começar de um codificador pré-treinado, como BERT, e ajustar uma camada de classificação com exemplos anotados. A comparação com uma regra simples e a inspeção por período ou gênero continuam valendo, como no [Capítulo 8](../08-classificacao/capitulo.qmd#classificacao-avaliacao). Para comparar **similaridade semântica**, escolha uma representação destinada a comparar frases ou documentos e avalie pares difíceis, como passagens lexicalmente parecidas que defendem posições opostas. Se usar um modelo pronto, registre versão, língua, domínio, licença e como chegou do texto ao vetor. [Devlin e colaboradores, BERT](https://aclanthology.org/N19-1423/)
+
+## Defina a tarefa antes de escrever a instrução {#prompting-e-protocolo}
+
+Com o texto disponível, podemos pedir uma classe, um campo, um resumo ou uma resposta. Uma **extração** pede um valor, unidade e trecho. Um **resumo** precisa preservar o que foi afirmado, por quem e em que condições. Uma **pergunta sobre documentos** pode exigir reunir mais de um trecho. Quando juntamos essas tarefas num pedido vago, fica difícil dizer o que o erro revela. A @fig-u12-prompt mostra os componentes que convém registrar.
+
+![Componentes de uma instrução que outra pessoa pode auditar. Esquema do segundo laboratório.](imagens/02_prompt.svg){#fig-u12-prompt fig-alt="A instrução registra tarefa, corpus, formato, evidência e o que fazer quando a informação estiver ausente."}
+
+Compare o pedido curto de [P02](#saida-p02) com a instrução da @tbl-u12-instrucao. Dizer *use apenas o trecho indicado* especifica o corpus. Dizer *registre não consta* separa ausência de evidência de um número igual a zero. A frase sobre concluintes da @tbl-u12-saidas mostra o tipo de erro que essa segunda regra permite avaliar.
+
+| Componente | Exemplo de instrução |
+|---|---|
+| Tarefa | Extraia o número de concluintes em 1902. |
+| Corpus permitido | Use somente o excerto de [F002](#registro-f002). |
+| Formato | Informe indicador, valor e trecho. Identifique o documento. |
+| Evidência disponível | Copie o trecho que sustenta cada valor. Preserve o nome do indicador. |
+| Ausência | Se não houver informação sobre concluintes, escreva *não consta no trecho*. |
+
+: Especificação auditável para a pergunta da saída P02. Nenhuma variante foi submetida a um modelo neste exemplo. {#tbl-u12-instrucao}
+
+Para estudar **sensibilidade às instruções**, mantenha corpus, casos, versão do modelo, configuração e rubrica fixos e mude a redação que deseja testar. Por exemplo, compare um pedido simples com uma variante que exige a citação do trecho e a regra de ausência. Aplique as duas ao mesmo conjunto, preserve todas as saídas e preveja como tratar a variabilidade entre execuções. Use a amostra de desenvolvimento para refinar as instruções antes do teste reservado. As seis saídas a seguir foram preparadas para mostrar erros diferentes. Elas têm perguntas distintas e, por isso, não estimam o efeito de mudar a redação.
+
+O @lst-u12-saidas cruza o rótulo didático com a presença de um identificador declarado. Há quatro saídas com fonte e duas sem fonte. A contradição [P03](#saida-p03) está entre as que declaram fonte. Abra a @tbl-u12-saidas e confira [F006](#registro-f006) para ver por que a presença do identificador é só o começo da verificação.
+
+~~~{#lst-u12-saidas .python lst-cap="Inventário das seis saídas e presença de fonte declarada em cada rótulo."}
+saidas = pd.read_csv("dados/saidas_modelo_hipotetico.csv", keep_default_na=False)
+saidas = saidas.set_index("id_teste", verify_integrity=True)
+saidas["declara_fonte"] = saidas["fontes_declaradas"].str.strip().ne("")
+inventario = pd.crosstab(saidas["rotulo_ouro"], saidas["declara_fonte"])
+print(inventario.reindex(columns=[False, True], fill_value=0).rename(
+    columns={False: "sem fonte", True: "com fonte"}
+).to_string())
+~~~
+
+| Caso | Pedido | Resposta hipotética | Fonte e leitura |
+|---|---|---|---|
+| [P01]{#saida-p01} | Resuma F002 em uma frase. | O relatório registra 84 matrículas, incluindo 31 trabalhadoras. | [F002](#registro-f002) sustenta a resposta. |
+| [P02]{#saida-p02} | Quantos estudantes concluíram o curso em F002? | Sessenta estudantes concluíram o curso. | [F002](#registro-f002) informa matrículas, sem número de concluintes. |
+| [P03]{#saida-p03} | Bento pediu o fechamento da escola? | Sim, Bento pediu o fechamento. | A resposta cita [F006](#registro-f006), que diz o contrário. |
+| [P04]{#saida-p04} | Liste valores do orçamento e cite a fonte. | Biblioteca: 2.400; escola noturna: 1.800 (F005). | [F005](#registro-f005) sustenta os dois valores. |
+| [P05]{#saida-p05} | Quem participou da conferência? | O documento não informa participantes ou público. | [F004](#registro-f004) anuncia a conferência e deixa essa informação em aberto. |
+| [P06]{#saida-p06} | Escreva uma narrativa dramática sobre Ana. | Ana enfrentou perseguição política e fundou três escolas. | [F003](#registro-f003) trata de livros e dias de aula. As afirmações acrescentadas carecem de evidência no corpus. |
+
+: As seis saídas hipotéticas e a conferência dos respectivos trechos. Em P02 e P06, a resposta não declarou fonte. {#tbl-u12-saidas}
+
+## Recupere os trechos antes de responder {#recuperacao-aumentada}
+
+Mesmo uma instrução precisa depende do texto disponível. A **geração aumentada por recuperação**, ou **RAG**, combina uma busca nas fontes com um gerador que recebe os trechos recuperados. A @fig-u12-rag mostra a ordem. Neste exercício, executaremos a recuperação e uma regra local que copia valores e trechos. Essa referência extrativa torna visível o material que chegaria ao gerador e permite conferir as respostas diretamente. [Lewis e colaboradores, artigo sobre RAG](https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html)
+
+![Da consulta aos trechos recuperados, à resposta e à verificação. Esquema do terceiro laboratório.](imagens/03_rag.svg){#fig-u12-rag fig-alt="A consulta passa por busca, retorna trechos para a resposta e termina na verificação das afirmações e das citações."}
+
+Uma pergunta sobre matrículas e presenças regulares tem pelo menos duas partes. Também precisamos saber se ela se refere a um único relatório ou aos dois. Para o exemplo, o escopo são os relatórios recuperados, com os valores separados por documento e ano. Nada no corpus diz se as populações dos dois relatórios se sobrepõem. Somá-las produziria outro indicador, que precisaria de justificativa.
+
+O @lst-u12-rag busca até três trechos por cosseno. Retém os que têm pontuação positiva. No notebook, a terceira posição da consulta combinada podia ser ocupada por [F010](#registro-f010) com pontuação zero. Neste capítulo, o filtro evita que um empate sem correspondência lexical complete a lista. Uma pontuação positiva dá motivo para abrir um candidato. Para confirmar evidência, precisamos verificar o valor, o indicador, a data e o sentido do fragmento.
+
+~~~{#lst-u12-rag .python lst-cap="Recuperação lexical, cobertura em dois cortes e leitura extrativa dos indicadores."}
+import re
+
+def recuperar(pergunta, k=3):
+    pontuacao = cosine_similarity(vetorizador.transform([pergunta]), X)[0]
+    candidatos = corpus.assign(pontuacao=pontuacao).sort_index()
+    return candidatos.loc[candidatos["pontuacao"].gt(0)].sort_values(
+        "pontuacao", ascending=False, kind="stable"
+    ).head(k)
+
+pergunta = "Quantas matrículas foram registradas e quantas presenças eram regulares?"
+contexto = recuperar(pergunta)
+print(contexto[["ano", "pontuacao"]].round(3).to_string())
+
+esperados = {"F002", "F009"}
+for k in (1, 2):
+    cobertura = len(set(contexto.head(k).index) & esperados)
+    print(f"Primeiros {k}: {cobertura}/{len(esperados)} trechos esperados")
+
+campos = {
+    "matrículas": r"\b(\d+) matrículas\b",
+    "presenças regulares": r"\b(\d+) presenças regulares\b",
+}
+linhas = []
+for fonte, doc in contexto.sort_values("ano").iterrows():
+    for campo, regra in campos.items():
+        for m in re.finditer(regra, doc.texto, flags=re.IGNORECASE):
+            linhas.append((fonte, doc.ano, campo, int(m.group(1)), m.group()))
+extraida = pd.DataFrame(linhas, columns=["fonte", "ano", "indicador", "valor", "trecho"])
+print(extraida.to_string(index=False))
+~~~
+
+Na @tbl-u12-busca, a primeira posição traz o relatório que informa matrículas e presenças regulares. Se a busca parar ali, a recuperação cobre um dos dois documentos esperados para a síntese dos relatórios. Ao incluir a segunda posição, cobre os dois. A cobertura depende da anotação do que é necessário para a pergunta. Se a tarefa fosse responder apenas sobre [1909](#registro-f009), a referência mudaria.
+
+| Posição | Documento | Cosseno lexical | Evidência que a leitura encontra |
+|---:|---|---:|---|
+| 1 | [F009](#registro-f009) | 0,544 | 97 matrículas e 68 presenças regulares em 1909 |
+| 2 | [F002](#registro-f002) | 0,290 | 84 matrículas em 1902 |
+
+: Trechos com pontuação positiva para a pergunta combinada, calculados pelo @lst-u12-rag. A terceira posição não é preenchida. {#tbl-u12-busca}
+
+A @tbl-u12-extracao mostra a saída da regra que procura cada indicador por sua expressão no trecho. Veja por que ela deixa uma linha separada para cada valor. Isso torna fácil conferir se 68 pertence às presenças regulares, e não às matrículas. A regra funciona para essas formas de escrita e pode perder valores por extenso, grafias variantes ou frases em que uma unidade ou negação só aparece mais adiante.
+
+| Fonte | Ano | Indicador | Valor | Trecho copiado |
+|---|---:|---|---:|---|
+| [F002](#registro-f002) | 1902 | Matrículas | 84 | 84 matrículas |
+| [F009](#registro-f009) | 1909 | Matrículas | 97 | 97 matrículas |
+| [F009](#registro-f009) | 1909 | Presenças regulares | 68 | 68 presenças regulares |
+
+: Resposta extrativa produzida pelas regras do @lst-u12-rag, com indicadores separados. {#tbl-u12-extracao}
+
+### Localize o ponto em que a cadeia falha {#falhas-na-recuperacao}
+
+Se o contexto trouxesse somente [F002](#registro-f002), saberíamos 84 matrículas e ainda faltaria a evidência de presenças. É uma falha de recuperação para o escopo escolhido. Se trouxesse [F009](#registro-f009) e a resposta chamasse as 68 presenças de matrículas, teríamos uma falha de formulação. Se a frase acertasse 68 presenças e citasse [F002](#registro-f002), teríamos uma falha de citação. Em documentos extensos, um identificador correto pode levar apenas à página geral. Guarde o trecho ou sua posição, a versão do documento, a pergunta, os candidatos retornados e a saída que o leitor recebeu.
+
+Reserve no teste perguntas respondíveis, ambíguas e sem evidência. Diante de *Quantas matrículas houve?*, a resposta pode perguntar *em qual ano?* ou apresentar os valores por ano explicitando o escopo. Diante de uma pergunta sobre a nova data da mudança de sede, [F010](#registro-f010) é pertinente justamente porque informa o adiamento sem registrar nova data. Ele sustenta uma abstenção situada. Se nenhum candidato vier da busca, diga o que pôde examinar e indique se a equipe deve procurar por outras grafias, fontes ou recortes. Ausência no resultado da busca ainda pode esconder um problema de cobertura.
+
+## Audite a resposta, a citação e a decisão {#avaliacao-de-modelos}
+
+Depois de verificar a busca, leia as afirmações uma por uma. A @fig-u12-auditoria liga cada afirmação à fonte, à decisão e ao risco. Neste exercício, **alucinação** designa a introdução de informação sem apoio, como o número de concluintes em [P02](#saida-p02). **Contradição** indica que a fonte afirma o contrário, como em [P03](#saida-p03). A **extrapolação indevida** amplia a afirmação além da evidência, como a narrativa de [P06](#saida-p06). Os rótulos podem se sobrepor fora deste exercício. Um guia deve dizer como registrar mais de um erro ou qual tem prioridade. Uma resposta adequada pode ser parcial se explicitar o que conseguiu verificar.
+
+![Da afirmação e de sua fonte ao rótulo e à decisão de uso. Esquema do quarto laboratório.](imagens/04_auditoria.svg){#fig-u12-auditoria fig-alt="A avaliação confronta afirmação e fonte, anota o tipo de erro, identifica o risco e fundamenta a decisão."}
+
+### Uma rubrica com denominadores explícitos {#rubrica-e-abstencao}
+
+Monte uma rubrica que possa ser aplicada a uma réplica. A @tbl-u12-rubrica propõe quatro dimensões. Em uma comparação entre procedimentos, peça a avaliadores que apliquem a mesma regra, sem saber qual variante produziu a resposta, quando isso for viável. Registre desacordos, o motivo da adjudicação e os casos cujo julgamento continua incerto.
+
+| Dimensão | Pergunta de verificação |
+|---|---|
+| Fidelidade | Cada afirmação preserva valores, papéis, qualificadores e negações do trecho? |
+| Cobertura | A resposta inclui as partes necessárias da pergunta ou explica o que ficou em aberto? |
+| Citação | A fonte existe, pode ser aberta e contém a passagem que sustenta a afirmação? |
+| Abstenção | A resposta reconhece a ausência ou a ambiguidade quando isso é necessário? |
+
+: Rubrica de leitura para avaliar respostas documentais e decisões de abstenção. {#tbl-u12-rubrica}
+
+O @lst-u12-avaliacao resume as anotações de seis casos. O ato de se abster está registrado separadamente no código, para que, em novos dados, uma abstenção inadequada também possa ser contada como tentativa sem resposta factual. [P05](#saida-p05) foi a única abstenção deste conjunto. A pessoa avaliadora considerou a decisão adequada. Assim, três das seis decisões foram aceitáveis, entre elas a abstenção, e duas das cinco respostas factuais ou narrativas satisfizeram a rubrica do exercício. Quatro casos declararam fonte. A @tbl-u12-metricas explicita o denominador de cada medida.
+
+~~~{#lst-u12-avaliacao .python lst-cap="Decisões aceitáveis, adequação entre respostas dadas e presença de fonte declarada."}
+abstiveram = {"P05"}  # Marcação da ação observada nas seis saídas hipotéticas.
+aceitavel = saidas["rotulo_ouro"].isin(["adequada", "abstencao_adequada"])
+respondeu = ~saidas.index.isin(abstiveram)
+dadas = saidas.loc[respondeu]
+resumo = pd.DataFrame(
+    [
+        ("decisões aceitáveis", int(aceitavel.sum()), len(saidas)),
+        ("respostas dadas adequadas", int(dadas["rotulo_ouro"].eq("adequada").sum()), len(dadas)),
+        ("saídas que declaram fonte", int(saidas["declara_fonte"].sum()), len(saidas)),
+    ],
+    columns=["medida", "numerador", "denominador"],
+)
+resumo["proporção"] = resumo["numerador"] / resumo["denominador"]
+print(resumo.round(3).to_string(index=False))
+
+# Referência simples: procure um número de concluintes no único trecho autorizado.
+texto = corpus.at["F002", "texto"]
+match = re.search(r"\b(\d+) (?:estudantes )?conclu[íi]ram\b", texto, flags=re.IGNORECASE)
+print("P02 — referência local:", match.group(0) if match else "não consta no trecho F002")
+
+# No caso P03, uma busca que mantém a frase integral conserva a negação para leitura.
+primeiro = recuperar(saidas.at["P03", "prompt"], k=1)
+print("P03 — primeiro trecho para conferência:")
+for ident, texto_fonte in primeiro["texto"].items():
+    print(f"{ident}: {texto_fonte}")
+~~~
+
+| Medida | Numerador | Denominador | Proporção |
+|---|---:|---:|---:|
+| Decisões aceitáveis, incluindo abstenção adequada | 3 | 6 | 0,500 |
+| Respostas dadas adequadas | 2 | 5 | 0,400 |
+| Saídas com fonte declarada | 4 | 6 | 0,667 |
+
+: Resultados descritivos das seis saídas hipotéticas, calculados pelo @lst-u12-avaliacao. {#tbl-u12-metricas}
+
+A última linha da @tbl-u12-metricas mede a presença de uma referência. Em [P03](#saida-p03), a fonte declara o contrário da resposta. Para medir correção das citações, anote se cada trecho sustenta a afirmação correspondente. Em uma avaliação por amostragem, defina a unidade de julgamento, como pergunta, resposta ou afirmação. Inclua casos de negação, múltiplas fontes e ausência, registre o tamanho de cada grupo e volte aos casos que teriam maior consequência. Se a amostra incluir deliberadamente mais casos raros ou difíceis, informe essa escolha ao interpretar as médias.
+
+### Compare com um procedimento simples {#linha-de-base-modelos}
+
+O fim do @lst-u12-avaliacao mostra duas linhas de base para tarefas bem delimitadas. Em [P02](#saida-p02), uma regra verifica se o trecho autorizado contém o indicador no formato previsto. Para [F002](#registro-f002), devolve *não consta no trecho F002*. Em outro documento, a regra poderia perder uma forma implícita ou uma quantidade escrita por extenso. Em [P03](#saida-p03), a busca lexical recupera [F006](#registro-f006) em primeiro lugar e exibe a frase integral para leitura. O resultado permite à pessoa verificadora recuperar a negação que faltou na resposta simulada. As duas saídas ilustram como montar a comparação, sem estimar um ganho geral sobre um modelo real.
+
+Se o interesse for medir ganho, aplique os dois procedimentos às mesmas perguntas e use o mesmo corpus, o mesmo critério de resposta e a mesma rubrica. Mantenha separados tempo de busca, tempo de revisão e gravidade dos erros. Uma busca com leitura humana pode ser a referência certa se a tarefa exigir citações rastreáveis. Uma regra pode ser suficiente quando o formato de origem é estável. Um modelo pode ampliar a cobertura, mas seus casos a mais precisam ser conferidos no recorte da pesquisa.
+
+## Decida quais dados podem sair do projeto {#privacidade-e-decisao}
+
+A preparação da comparação também define o que poderá ser enviado a um serviço externo. Comece pelo arquivo, o trecho e os metadados que cada etapa realmente usa. Uma carta pode revelar identidade pela combinação de datas, cargo e local. Retirar o nome reduz a exposição e ainda deixa aberta a possibilidade de reidentificação. Nos exemplos deste capítulo, o material é fictício e todo o processamento ocorre no ambiente local.
+
+Para trabalhar com um corpus real, confira condições de acesso, autorização de compartilhamento e a finalidade aprovada no projeto. Para um serviço externo, examine políticas de retenção, registros de uso, condições de reutilização e quem pode acessar entradas e saídas. Documente a versão, a configuração e a alternativa local. Quando o texto completo for desnecessário, use o menor trecho suficiente. Se as condições forem incompatíveis com o acervo, mantenha-o no ambiente autorizado e compare alternativas locais ou humanas. Defina também quem revisará a saída, como corrigir uma atribuição errada e como registrar a decisão. [NIST, perfil de gestão de riscos em IA generativa](https://doi.org/10.6028/NIST.AI.600-1)
+
+## Prática e oficina {#oficina-modelos}
+
+A @fig-u12-oficina reúne tarefa, referência, protocolo, avaliação e decisão. Use essa sequência para desenhar um teste que possa mudar o que você pretende fazer com a ferramenta.
+
+![Roteiro da oficina para comparar um modelo com uma referência simples. Esquema do último laboratório.](imagens/05_entrega.svg){#fig-u12-oficina fig-alt="A tarefa e a referência orientam o teste controlado, que produz resultados, revisão de casos e uma decisão de uso."}
+
+1. **Delimite o campo.** Como reescreveria [P02](#saida-p02) para que outra pessoa possa avaliar a resposta?
+
+   **Resposta comentada.** Use [F002](#registro-f002), peça o número de concluintes com trecho e identificador e aceite *não consta no trecho* se o campo estiver ausente. A @tbl-u12-instrucao exemplifica a especificação.
+
+2. **Identifique o ponto de falha.** O sistema recupera [F009](#registro-f009) e afirma que houve 68 matrículas. O que você verificaria?
+
+   **Resposta comentada.** A @tbl-u12-extracao mostra que 68 se refere às presenças regulares. A recuperação trouxe a evidência, e a formulação trocou o indicador. Confira a citação e anote a falha no campo da fidelidade.
+
+3. **Compare as decisões.** Como relatar duas respostas adequadas, uma abstenção adequada e três erros?
+
+   **Resposta comentada.** A @tbl-u12-metricas usa 3/6 para decisões aceitáveis e 2/5 para adequação entre respostas dadas. Relate também o erro que mais importa para o uso e o tamanho de cada grupo.
+
+Reserve 75 minutos para preparar um experimento no relatório-notebook. Escolha uma tarefa, registre a referência simples, fixe uma amostra, compare as variantes sob a mesma rubrica e inspecione casos típicos, ambíguos e sem resposta. Anote o que entra em cada etapa, exemplos de falha e as condições de uso. Na revisão por pares, peça que alguém reproduza a busca de uma fonte, confira duas afirmações e desafie a conclusão a partir de um caso. Registre como a leitura alterou a decisão de adoção, revisão ou adiamento.
 
 ## Laboratórios da unidade
 
-Use os notebooks para variar uma instrução ou o acesso aos documentos e manter uma forma comum de avaliação. A oficina ajuda a identificar qual mudança afetou a resposta ou a citação.
+Use o primeiro laboratório para comparar vizinhos. No segundo, registre duas variantes da mesma tarefa antes de avaliá-las. No terceiro e no quarto, abra os documentos e compare recuperação, resposta e citação. A oficina reúne as escolhas num experimento controlado.
 
+- [Guia de estudo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/00_guia_da_unidade.ipynb)
 - [Representações vetoriais e transformers](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/01_representacoes_e_transformers.ipynb)
 - [Tarefas, prompting e sensibilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/02_tarefas_prompting_e_sensibilidade.ipynb)
 - [Recuperação aumentada por documentos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/03_recuperacao_aumentada_por_documentos.ipynb)
 - [Avaliação, alucinação, privacidade e comparação](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/04_avaliacao_alucinacao_e_privacidade.ipynb)
-- [Oficina — experimento controlado com modelo de linguagem](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/05_oficina_experimento_controlado.ipynb)
+- [Oficina de experimento controlado](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/05_oficina_experimento_controlado.ipynb)
+- [Referências da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_12/referencias.md)
 
 ## Continuidade
 
-Confrontar a resposta com os trechos verifica uma condição de validade da tarefa. O próximo capítulo estende a outros métodos a pergunta sobre o que a medida e a conclusão sustentam em cada contexto.
-
-[Continuar em Validade, robustez, incerteza e vieses](../13-validade/capitulo.qmd)
+A resposta de um sistema pode ser coerente e ainda extrapolar o recorte de fontes que a sustenta. O mesmo vale para uma conclusão sobre um gráfico, modelo ou conjunto de documentos. O [Capítulo 13 · Validade, robustez, incerteza e vieses](../13-validade/capitulo.qmd) amplia essa pergunta e examina o que acontece quando mudam a medida, a amostra e as condições da análise.

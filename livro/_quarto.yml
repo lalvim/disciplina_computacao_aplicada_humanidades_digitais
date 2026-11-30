@@ -25,6 +25,7 @@ project:
     - capitulos/09-agrupamentos/dados/*
     - capitulos/10-extracao/dados/*
     - capitulos/11-tempo-espaco/dados/*
+    - capitulos/12-modelos-linguagem/dados/*
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

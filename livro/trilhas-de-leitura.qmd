@@ -10,9 +10,22 @@ A ordem do livro acompanha o trabalho de uma pesquisa. Os primeiros capítulos a
 
 Para chegar a uma evidência que outra pessoa possa conferir, pense na decisão que sua pesquisa pede agora. Se você ainda está delimitando a pergunta, comece pelo [Capítulo 1, sobre a formulação do problema](capitulos/01-perguntas/capitulo.qmd). Se já tem uma pergunta e um corpus, consulte o [Capítulo 2, sobre a seleção das fontes](capitulos/02-fontes/capitulo.qmd), para conferir o que o recorte permite observar. Quando precisar transformar as fontes em uma base que possa analisar e conferir, siga para o [Capítulo 3, sobre a preparação dos dados](capitulos/03-transformacao/capitulo.qmd).
 
-Na @fig-trilhas-leitura, veja como a árvore se abre em vários ramos a partir do mesmo tronco. Delimitar a pergunta, escolher as fontes e preparar os dados dão sustentação a diferentes percursos. Escolha os capítulos e, dentro deles, as seções que ajudam a responder à sua pergunta. Se uma leitura direta das fontes e uma comparação bem delimitada já sustentam a conclusão, você pode dedicar o tempo restante a conferir o resultado e documentar a análise. Se encontrar uma lacuna nas fontes durante a análise, volte à seleção e revise o recorte. Uma trilha pode mudar quando a pesquisa avança.
+Na @fig-trilhas-leitura, parta do nó **Pergunta de pesquisa** e siga a seta para o problema mais próximo do seu. Cada ramo indica os capítulos sugeridos. Nos exemplos abaixo, você pode abrir cada capítulo, ver em que situação ele entra no percurso e escolher as seções que respondem à sua dúvida. Se uma leitura direta das fontes e uma comparação bem delimitada já sustentam a conclusão, você pode passar à conferência do resultado e à documentação da análise. Se encontrar uma lacuna nas fontes durante a análise, volte à seleção e revise o recorte.
 
-![Árvore dos percursos de pesquisa. As raízes e o tronco representam a pergunta, as fontes e a preparação dos dados. Os ramos representam escolhas de análise que dependem da pergunta. Ilustração gerada com IA para esta edição.](imagens/arvore-trilhas-de-leitura.webp){#fig-trilhas-leitura fig-alt="Árvore com raízes visíveis ligadas a um tronco comum que se divide em vários ramos."}
+```{mermaid}
+%%| label: fig-trilhas-leitura
+%%| fig-cap: "Árvore de trilhas de leitura. As setas ligam a pergunta de pesquisa a cinco problemas. Os números em cada nó indicam os capítulos sugeridos."
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 18, "padding": 8}}}%%
+flowchart LR
+    accTitle: Árvore de trilhas de leitura
+    accDescr: A pergunta de pesquisa tem cinco ramos. Para comparar jornais, capítulos 2, 3, 4 e 5, e 11 se a pergunta for quando houve a mudança. Para mapear correspondências, capítulos 2, 3 e 6, com o 10 quando for preciso extrair nomes e papéis. Para comparar municípios, capítulos 2, 4 e 5, e 7 para associações ajustadas. Para organizar entrevistas, capítulos 3 e 4, seguidos do 8 para categorias já definidas ou do 9 para explorar temas. Para buscar evidências em atas, capítulos 3 e 12.
+    pergunta["Pergunta<br/>de pesquisa"]
+    pergunta --> jornais["Comparar jornais<br/>2, 3, 4 e 5<br/>11 para estudar<br/>quando mudou"]
+    pergunta --> cartas["Mapear correspondências<br/>2, 3 e 6<br/>10 se for preciso<br/>extrair nomes e papéis"]
+    pergunta --> bibliotecas["Comparar municípios<br/>2, 4 e 5<br/>7 para considerar<br/>outras variáveis"]
+    pergunta --> entrevistas["Organizar entrevistas<br/>3 e 4, depois 8 ou 9"]
+    pergunta --> atas["Buscar evidências em atas<br/>3 e 12"]
+```
 
 ## Cinco perguntas, cinco percursos
 

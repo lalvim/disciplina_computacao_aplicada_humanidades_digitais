@@ -1,0 +1,20 @@
+{
+  "qualidade": {
+    "fichas": 8,
+    "datas_sem_dia": 2,
+    "datas_apenas_ano": 1,
+    "datas_desconhecidas": 1,
+    "datas_invalidas": 0,
+    "contagens_de_palavras_ausentes_ou_invalidas": 1,
+    "codigos_ausentes_ou_invalidos": 0,
+    "generos_sem_mapeamento": 0,
+    "fichas_sinalizadas": 2
+  },
+  "juncao_municipal": {
+    "linhas_antes": 8,
+    "linhas_depois": 8,
+    "ids_distintos_antes": 8,
+    "ids_distintos_depois": 8,
+    "sem_correspondencia": 0
+  }
+}

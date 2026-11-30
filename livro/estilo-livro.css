@@ -27,6 +27,24 @@
   text-wrap: balance;
 }
 
+main figcaption.quarto-float-caption {
+  color: var(--bs-body-color);
+}
+
+@media (max-width: 767.98px) {
+  main figure.quarto-float-tbl {
+    max-inline-size: 100%;
+  }
+
+  main figure.quarto-float-tbl > div[aria-describedby] {
+    overflow-x: auto;
+  }
+
+  main figure.quarto-float-tbl table {
+    overflow-wrap: anywhere;
+  }
+}
+
 .registro-dado {
   scroll-margin-block-start: 7rem;
 }

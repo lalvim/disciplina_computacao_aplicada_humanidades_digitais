@@ -16,7 +16,7 @@ A decisão de preservar o valor recebido ganha importância quando alguém disco
 
 ### O catálogo e os documentos do exemplo {#catalogo-da-transformacao}
 
-A equipe docente criou um **catálogo fictício de oito fichas documentais**, com jornais, cartas e um manifesto. O [CSV delimitado por ponto e vírgula](dados/brutos/catalogo_messy.csv) e a [planilha XLSX](dados/brutos/catalogo_messy.xlsx) representam as mesmas fichas. Cada linha descreve uma ficha registrada, com seu identificador, título, data como recebida, município, código municipal, gênero e número de palavras quando informado. As datas conhecidas vão de 1890 a 1901. O material inclui, de propósito, grafias alternativas, uma data sem mês e dia, uma data desconhecida, um valor ausente e uma possível duplicata. São exemplos distintos dos catálogos dos capítulos anteriores.
+Para acompanhar o que acontece entre a cópia recebida e a primeira leitura, vamos usar um **catálogo fictício de oito fichas documentais**, criado pela equipe docente com jornais, cartas e um manifesto. O [CSV delimitado por ponto e vírgula](dados/brutos/catalogo_messy.csv) e a [planilha XLSX](dados/brutos/catalogo_messy.xlsx) representam as mesmas fichas. Cada linha descreve uma ficha registrada, com seu identificador, título, data como recebida, município, código municipal, gênero e número de palavras quando informado. As datas conhecidas vão de 1890 a 1901. A equipe introduziu grafias alternativas, uma data sem mês e dia, uma data desconhecida, um valor ausente e uma possível duplicata. Os identificadores pertencem ao catálogo da Unidade 3.
 
 Na @tbl-u03-fichas, compare [D001](#u03-ficha-d001) com [D003](#u03-ficha-d003). O ano de D003 permite situar a ficha numa comparação anual. Uma comparação por mês precisará tratar essa ficha como um caso de mês desconhecido. A célula sem contagem de palavras também deixa uma pergunta aberta sobre o documento. Veja ainda que as duas fichas de Correio do Vale trazem a mesma quantidade de palavras, mas registram a data de maneiras diferentes. A semelhança dá motivo para conferi-las.
 
@@ -27,7 +27,7 @@ Na @tbl-u03-fichas, compare [D001](#u03-ficha-d001) com [D003](#u03-ficha-d003).
 | [D006]{#u03-ficha-d006 .registro-dado} | Correio do Vale | 1900-08-20 | Belo Horizonte | 420 |
 | [D006-copia]{#u03-ficha-d006-copia .registro-dado} | Correio do Vale | 20/08/1900 | Belo horizonte | 420 |
 
-: Quatro fichas do catálogo fictício. Os espaços nas extremidades dos títulos foram suprimidos para leitura. A célula vazia mantém a ausência no arquivo. {#tbl-u03-fichas}
+: Quatro fichas do catálogo fictício. Os espaços nas extremidades dos títulos foram suprimidos para leitura. A contagem de palavras de D003 está ausente no arquivo. {#tbl-u03-fichas}
 
 O catálogo descreve os documentos. Uma segunda entrada registra como alguns deles se ligam a arquivos de texto e a temas. Os [metadados em JSON](dados/brutos/metadados.json) contêm três objetos, cada um com um identificador e uma lista de temas. Os [metadados em XML](dados/brutos/metadados.xml) são um recorte com dois elementos de documento, ambos dentro de uma coleção. Os trechos fictícios em [TXT de D001](dados/brutos/D001.txt) e [TXT de D002](dados/brutos/D002.txt) permitem ler o conteúdo associado a essas fichas. Para [D003](#u03-ficha-d003), o JSON registra `null` no campo de arquivo. Temos a descrição da ficha e um tema atribuído, mas o pacote não fornece seu texto.
 
@@ -81,9 +81,40 @@ Na @tbl-u03-importacao, a coincidência entre CSV e XLSX confirma o resultado da
 
 : Saída do teste de importação do catálogo e da amostra com zero à esquerda. {#tbl-u03-importacao}
 
+### Ler as relações entre fichas, textos e temas {#ler-metadados-e-textos}
+
+Na importação do catálogo, usamos a linha para encontrar o identificador. Nos metadados, podemos recuperar o mesmo identificador em estruturas diferentes. No [JSON](dados/brutos/metadados.json), cada item da lista tem um campo `id_documento`. No [XML](dados/brutos/metadados.xml), o identificador é um atributo de cada elemento `documento`. O @lst-u03-metadados usa essas duas formas de percorrer os arquivos e lê o [TXT de D001](dados/brutos/D001.txt) como texto em UTF-8.
+
+~~~{#lst-u03-metadados .python lst-cap="Leitura dos identificadores em JSON e XML e do trecho em TXT."}
+import json
+from pathlib import Path
+from xml.etree import ElementTree
+
+pasta = Path("dados/brutos")
+metadados = json.loads((pasta / "metadados.json").read_text(encoding="utf-8"))
+colecao = ElementTree.parse(pasta / "metadados.xml").getroot()
+ids_json = [ficha["id_documento"] for ficha in metadados]
+ids_xml = [elemento.attrib["id"] for elemento in colecao.findall("documento")]
+texto_d001 = (pasta / "D001.txt").read_text(encoding="utf-8").strip()
+
+print("JSON:", ", ".join(ids_json))
+print("XML:", ", ".join(ids_xml))
+print("TXT:", texto_d001)
+~~~
+
+Na @tbl-u03-metadados, [D003](#u03-ficha-d003) aparece no JSON. O XML é um recorte com duas fichas, e o TXT lido pertence apenas a [D001](#u03-ficha-d001). A diferença de cobertura faz parte das entradas, como podemos confirmar abrindo os arquivos. Se a pergunta for quantos documentos têm texto disponível, precisamos conferir o campo de arquivo de cada ficha e a existência do arquivo indicado. Contar identificadores no JSON responderia quantas fichas foram descritas ali.
+
+| Entrada | Resultado da leitura |
+|---|---|
+| [JSON](dados/brutos/metadados.json) | [D001](#u03-ficha-d001), [D002](dados/brutos/D002.txt), [D003](#u03-ficha-d003) |
+| [XML](dados/brutos/metadados.xml) | [D001](#u03-ficha-d001), [D002](dados/brutos/D002.txt) |
+| [TXT de D001](dados/brutos/D001.txt) | A escola noturna foi apresentada como sinal de progresso. |
+
+: Identificadores recuperados dos dois arquivos de metadados e conteúdo de um arquivo de texto. {#tbl-u03-metadados}
+
 ### Registrar qual base pública entrou na análise {#extrato-municipios}
 
-Com os códigos preservados, podemos preparar a referência para conferir os municípios. O [extrato didático dos códigos do IBGE](dados/brutos/extrato_codigos_municipios_ibge.csv) tem uma linha por município e reúne quatro registros reais selecionados para o exercício. Cada linha tem código, nome do município e sigla da unidade da federação. Os municípios são reais. Sua associação aos documentos do catálogo é parte do exemplo fictício.
+Os identificadores dos documentos permitem ligar fichas aos textos. O código municipal faz um trabalho parecido quando queremos relacionar as fichas a uma referência geográfica externa. O [extrato didático dos códigos do IBGE](dados/brutos/extrato_codigos_municipios_ibge.csv) reúne quatro registros reais selecionados para o exercício, com código, nome e sigla da unidade da federação. A associação desses municípios aos documentos do catálogo faz parte do exemplo fictício.
 
 A cópia acompanha o livro para que a leitura possa ser refeita com os mesmos registros. O [registro de proveniência](dados/brutos/proveniencia_base_publica.json) informa a origem, a data de acesso registrada no material e a necessidade de conferir os códigos antes de reutilizá-los. Em uma dissertação, guarde a versão ou data da coleta, o endereço, o critério de seleção e as condições de uso aplicáveis. Assim, quem consultar uma edição posterior da tabela poderá comparar as entradas. Para documentos históricos, verifique também se referências territoriais contemporâneas são compatíveis com os lugares e os limites do período estudado.
 
@@ -142,7 +173,7 @@ Em um jornal de duas colunas, a extração pode misturar trechos que na página 
 
 ### O que um erro de OCR muda na pesquisa {#ocr}
 
-O **reconhecimento óptico de caracteres (OCR)** estima quais caracteres correspondem às marcas visíveis numa imagem. Resolução, inclinação, contraste, fonte, arranjo da página e idioma podem mudar essa estimativa. Para isolar uma parte do problema, o experimento usa uma linha tipográfica sintética em duas condições. A @fig-u03-ocr-limpa preserva a nitidez das letras e a @fig-u03-ocr-degradada mostra a mesma linha após redução, ampliação, inclinação, desfoque e adição de marcas. Procure o zero e a letra O antes de consultar o resultado. [Manual do Tesseract](https://tesseract-ocr.github.io/tessdoc/)
+O **reconhecimento óptico de caracteres (OCR)** estima quais caracteres correspondem às marcas visíveis numa imagem. Resolução, inclinação, contraste, fonte, arranjo da página e idioma podem mudar essa estimativa. Para isolar uma parte do problema, o experimento usa uma linha tipográfica sintética em duas condições. A @fig-u03-ocr-limpa preserva a nitidez das letras e a @fig-u03-ocr-degradada mostra a mesma linha após redução, ampliação, inclinação, desfoque e adição de marcas. Nas duas imagens, compare o O de “ESCOLA” com o zero no fim de “1890”. Em qual versão a diferença é mais fácil de perceber? [Manual do Tesseract](https://tesseract-ocr.github.io/tessdoc/)
 
 ![Linha tipográfica sintética em condições de boa legibilidade.](dados/brutos/pagina_digitalizada.png){#fig-u03-ocr-limpa fig-alt="Linha de controle legível com os dizeres ESCOLA NOTURNA E TRABALHO, seguidos de um travessão e do ano 1890."}
 
@@ -191,23 +222,380 @@ for condicao, arquivo in [
 
 : Resultado da comparação das duas transcrições fornecidas com a linha de referência. {#tbl-u03-ocr}
 
-Veja o que acontece com a busca literal por “escola”. Na versão degradada, mesmo que a busca ignore maiúsculas e minúsculas, ela perde a palavra `ESC0LA` porque há um zero no lugar da letra O. Os três erros correspondem a 3 de 32 caracteres e afetam 3 das 6 unidades separadas por espaços. A taxa de erro ajuda a localizar um problema, mas a decisão depende do uso. Podemos usar o OCR para localizar páginas e conferir cada citação no original. Se a pesquisa compara frequências de palavras, precisamos investigar se erros como esse se concentram em certos periódicos, períodos ou tipos de página. Guarde a imagem, a saída de OCR, a versão e os parâmetros da ferramenta e a amostra usada para aferir a qualidade. [Estudo de Hill e Hengchen sobre OCR e análise histórica](https://doi.org/10.1093/llc/fqz024)
+Veja o que acontece com a busca literal por “escola”. Na saída da imagem degradada, mesmo que a busca ignore maiúsculas e minúsculas, ela perde a palavra `ESC0LA` porque há um zero no lugar da letra O. Os três erros correspondem a 3 de 32 caracteres e afetam 3 das 6 unidades separadas por espaços. A taxa de erro ajuda a localizar um problema, mas a decisão depende do uso. Podemos usar o OCR para localizar páginas e conferir cada citação no original. Se a pesquisa compara frequências de palavras, precisamos investigar se erros como esse se concentram em certos periódicos, períodos ou tipos de página. Para que outra pessoa possa repetir a avaliação, guarde a imagem, a saída, a referência e a versão da ferramenta. Registre o idioma, o modo de segmentação da página e o pré-processamento aplicado. [Estudo de Hill e Hengchen sobre OCR e análise histórica](https://researchportal.helsinki.fi/en/publications/quantifying-the-impact-of-dirty-ocr-on-historical-text-analysis-e/)
 
-## Próximas etapas da base {#preparacao-da-base}
+## O que uma linha representa {#preparacao-da-base}
 
-Agora podemos abrir as entradas, recuperar texto e descobrir onde uma representação perde informação. A etapa seguinte é decidir como as tabelas vão guardar o que recuperamos. Uma ficha como [D003](#u03-ficha-d003) oferece um ponto de partida. Sabemos o ano e desconhecemos o mês. Para compará-la com outras fichas, vamos precisar de uma regra que conserve essa diferença.
+Depois de recuperar um texto, precisamos decidir onde ele cabe. Se vamos comparar documentos, cada linha da tabela principal corresponde a uma ficha e cada coluna guarda uma variável, como gênero ou data. Se a pergunta é sobre os temas atribuídos, uma linha pode representar a associação entre um documento e um tema. Nesse caso, a mesma ficha pode aparecer mais de uma vez. Em uma organização tabular, mantenha cada tipo de observação em sua própria tabela e diga o que identifica uma linha. Uma tabela pode ter mais linhas sem que o corpus tenha ganhado documentos. [Wickham, *Tidy Data*](https://www.jstatsoft.org/article/view/v059i10)
 
-- **Estruturar e limpar.** Definir o que uma linha representa, passar de uma tabela larga para uma longa e registrar ausências, precisão de datas, grafias e hipóteses de duplicação.
-- **Integrar.** Ligar documentos a textos, temas, municípios e indicadores usando chaves e verificando o número de linhas em cada etapa.
-- **Empacotar.** Organizar os arquivos, as regras e os testes para que outra pessoa possa refazer a primeira base processável.
+### Da tabela larga à longa {#formato-largo-longo}
 
-## Aplicação ao projeto
+Vamos aplicar essa distinção aos [indicadores didáticos](dados/brutos/indicadores_largos.csv), uma tabela fictícia preparada pela equipe docente. Ela traz três fichas do catálogo e quatro contagens simuladas por ficha. O nome de cada coluna combina um tema e um período. Os períodos rotulam as contagens do exercício. Eles são dimensões dos indicadores e podem diferir do ano registrado na ficha. Os zeros foram fornecidos como contagens e devem acompanhar os demais valores.
 
-Comece pelo inventário de uma fonte do seu projeto. O que ela contém, como você vai lê-la e qual valor daria um sinal de que a leitura falhou? Registre o arquivo recebido, os parâmetros escolhidos, a unidade de observação e um teste que você consiga refazer. Para uma página de jornal digitalizada, por exemplo, você pode comparar uma linha da saída automática com a imagem e avaliar se o erro encontrado impede a busca que a pesquisa precisa fazer. Esse inventário vai orientar as regras e os testes da primeira base processável.
+Na @fig-u03-largo-longo, acompanhe uma célula da tabela da esquerda até a linha correspondente à direita. No **formato largo**, cada linha reúne as quatro contagens de uma ficha. No **formato longo**, cada linha corresponde a uma combinação documento, tema e período. Assim podemos agrupar as contagens pelo campo `tema` sem precisar escolher uma lista de colunas para cada agrupamento.
+
+![A mesma contagem, primeiro numa coluna de tema e período e depois numa linha que explicita essas dimensões.](imagens/02_largo_longo.svg){#fig-u03-largo-longo fig-alt="A tabela larga tem uma linha por documento e colunas para as combinações de tema e período. Na tabela longa, cada combinação ocupa sua própria linha, com tema, período e contagem em colunas distintas."}
+
+O @lst-u03-indicadores usa `melt` para converter essas colunas em linhas. A operação transfere o cabeçalho para `tema_periodo` e o valor da célula para `ocorrencias`. Em seguida, separamos o ano pelo último sublinhado. O teste compara quantidade de linhas, unicidade da combinação e soma antes e depois. No fechamento, também poderíamos comparar cada valor reconstruindo a tabela larga. A @tbl-u03-indicadores mostra as quatro linhas de [D001](#u03-ficha-d001) no resultado.
+
+~~~{#lst-u03-indicadores .python lst-cap="Passagem dos indicadores de largo para longo e conferência das contagens."}
+import pandas as pd
+
+largo = pd.read_csv("dados/brutos/indicadores_largos.csv")
+indicadores = largo.melt(
+    id_vars="id_documento", var_name="tema_periodo", value_name="ocorrencias"
+)
+dimensoes = indicadores.pop("tema_periodo").str.extract(
+    r"^(?P<tema>.+)_(?P<periodo>[0-9]{4})$"
+)
+if dimensoes.isna().any().any():
+    raise ValueError("Há colunas de indicador sem tema ou período válido.")
+
+indicadores = indicadores.join(dimensoes)
+chave_indicador = ["id_documento", "tema", "periodo"]
+indicadores = indicadores[chave_indicador + ["ocorrencias"]]
+assert len(indicadores) == len(largo) * (len(largo.columns) - 1)
+assert not indicadores.duplicated(chave_indicador).any()
+assert indicadores["ocorrencias"].sum() == largo.drop(columns="id_documento").sum().sum()
+print(len(largo), "linhas no formato largo;", len(indicadores), "no longo")
+print("Total de ocorrências:", indicadores["ocorrencias"].sum())
+print(indicadores.loc[indicadores["id_documento"].eq("D001")].to_string(index=False))
+~~~
+
+| Ficha | Tema no arquivo | Período | Ocorrências |
+|---|---|---:|---:|
+| [D001](#u03-ficha-d001) | educacao | 1890 | 3 |
+| [D001](#u03-ficha-d001) | trabalho | 1890 | 1 |
+| [D001](#u03-ficha-d001) | educacao | 1900 | 2 |
+| [D001](#u03-ficha-d001) | trabalho | 1900 | 2 |
+
+: Recorte de D001 após a transformação. Três linhas de entrada produzem 12 linhas, que preservam as 24 ocorrências simuladas. {#tbl-u03-indicadores}
+
+Veja o que podemos conferir em uma única linha. O número 3 continua associado a educação em 1890 para [D001](#u03-ficha-d001). Se ele aparecesse junto a trabalho, a soma geral continuaria igual e o teste de cada combinação revelaria a troca. Escolha o formato largo quando for útil mostrar as medidas lado a lado. Use o longo quando a pergunta exigir agrupar, filtrar ou comparar pelas dimensões que estavam nos cabeçalhos.
+
+## Limpeza com regras que o leitor pode conferir {#limpeza-e-qualidade}
+
+Ao transformar o cabeçalho dos indicadores, conseguimos voltar de uma combinação ao valor recebido. Podemos exigir o mesmo das mudanças no catálogo. Se duas grafias divergentes vão compartilhar uma chave, precisamos guardar a grafia anterior, descrever a regra e conferir se ela aproximou registros que deveriam permanecer separados. Rawson e Muñoz observam que o trabalho chamado de limpeza pode esconder decisões de interpretação. Uma variante de escrita que atrapalha a procura de candidatos a duplicata pode ser a própria evidência em uma pesquisa sobre usos da língua. [Rawson e Muñoz, *Against Cleaning*](https://dhdebates.gc.cuny.edu/read/untitled-f2acf72c-a469-49d8-be35-67f9ac1e3a60/section/07154de9-4903-428e-9c61-7a92a6f22e51)
+
+### Padronizar nomes, categorias, datas e códigos {#normalizacao-e-ausencias}
+
+Para comparar as grafias deste catálogo, vamos gerar chaves de busca em minúsculas, sem acentos e com um único espaço entre palavras. Os nomes para leitura continuam como vieram da fonte. Para o gênero, usamos um vocabulário explícito. A forma de busca `noticia` leva à categoria `notícia`. Uma categoria nova merece revisão, pois a regra só mapeia formas previstas. Quanto ao código municipal, retiramos espaços nas extremidades e validamos sete algarismos para a referência usada aqui. Se o comprimento estiver errado, consultamos a fonte antes de preencher ou corrigir o valor. Outros cadastros podem usar códigos de outro comprimento ou alfanuméricos.
+
+A mesma exigência vale para datas. A @fig-u03-rastreio mostra como manter o valor recebido ao lado da regra, do resultado e da precisão. Se a ficha traz `1892`, sabemos o ano. Para uma análise mensal, convém registrar o mês como desconhecido. Já `06/02/1891` tem dia, mês e ano na convenção documentada para este corpus. Em uma base recebida de outra instituição, a mesma grafia pode exigir confirmação da ordem de dia e mês. Uma sequência como `31/02/1891` tem o formato esperado, mas é impossível no calendário.
+
+![Como conservar uma data recebida junto da regra, do resultado e da precisão que a fonte permite.](imagens/02_transformacao_rastreavel.svg){#fig-u03-rastreio fig-alt="A data bruta permanece preservada. Uma regra produz um valor derivado e registra precisão e razão de ausência. O log e os testes permitem reconstruir a transformação."}
+
+Agora podemos separar três situações em que a tela parece mostrar a mesma lacuna. Zero é uma quantidade observada, como nas contagens simuladas do [arquivo de indicadores](dados/brutos/indicadores_largos.csv). Uma contagem vazia em [D003](#u03-ficha-d003) informa que o catálogo não forneceu o número. Em uma ficha de fotografia, por exemplo, a extensão em palavras seria inaplicável se o campo só se destinasse a documentos escritos. Guarde a razão em coluna própria e explicite quais casos compõem o denominador quando resumir os dados.
+
+O @lst-u03-normalizacao lê novamente o [CSV bruto](dados/brutos/catalogo_messy.csv) para manter a forma recebida. Ele cria o intermediário em memória e mostra como algumas fichas ficam depois da regra. A @tbl-u03-normalizacao traz um recorte das colunas e das linhas impressas. Para reproduzir a preparação da base, execute a partir do @lst-u03-indicadores até a exportação, na ordem em que aparecem e no mesmo ambiente Python. Use a pasta deste capítulo como diretório de trabalho, ou monte uma cópia com suas entradas em `dados/brutos`.
+
+~~~{#lst-u03-normalizacao .python lst-cap="Normalização do catálogo com preservação dos valores recebidos e das razões de ausência."}
+from datetime import datetime
+import re
+import unicodedata
+
+import pandas as pd
+
+
+def chave_textual(texto):
+    texto = " ".join(texto.casefold().split())
+    letras = unicodedata.normalize("NFD", texto)
+    return "".join(letra for letra in letras if not unicodedata.combining(letra))
+
+
+def interpretar_data(valor):
+    texto = valor.strip()
+    if not texto or texto.casefold() == "data desconhecida":
+        return pd.NA, pd.NA, "desconhecida", "data não informada"
+    if re.fullmatch(r"[0-9]{4}", texto) and int(texto) > 0:
+        return pd.NA, int(texto), "ano", "dia e mês não informados"
+    formatos = [
+        (r"[0-9]{4}-[0-9]{2}-[0-9]{2}", "%Y-%m-%d"),
+        (r"[0-9]{2}/[0-9]{2}/[0-9]{4}", "%d/%m/%Y"),
+    ]
+    for padrao, formato in formatos:
+        if re.fullmatch(padrao, texto):
+            try:
+                data = datetime.strptime(texto, formato).date()
+            except ValueError:
+                return pd.NA, pd.NA, "inválida", "data impossível no calendário"
+            return data.isoformat(), data.year, "dia", pd.NA
+    return pd.NA, pd.NA, "inválida", "formato não reconhecido"
+
+
+catalogo = pd.read_csv(
+    "dados/brutos/catalogo_messy.csv", sep=";", dtype="string",
+    keep_default_na=False,
+)
+catalogo["titulo_chave"] = catalogo["titulo"].map(chave_textual)
+catalogo["municipio_chave"] = catalogo["municipio"].map(chave_textual)
+generos = {
+    "editorial": "editorial", "noticia": "notícia",
+    "carta": "carta", "manifesto": "manifesto",
+}
+catalogo["genero_padronizado"] = catalogo["genero"].map(chave_textual).map(generos)
+codigo = catalogo["codigo_municipio"].str.strip()
+catalogo["codigo_municipio_chave"] = codigo.where(codigo.str.fullmatch(r"[0-9]{7}"))
+
+campos_data = ["data_normalizada", "ano_documento", "precisao_data", "razao_data"]
+datas = catalogo["data_documento"].map(interpretar_data)
+catalogo[campos_data] = pd.DataFrame(datas.tolist(), columns=campos_data)
+catalogo["ano_documento"] = catalogo["ano_documento"].astype("Int64")
+
+palavras = catalogo["palavras"].str.strip()
+catalogo["total_palavras"] = palavras.where(palavras.str.fullmatch(r"[0-9]+")).astype("Int64")
+catalogo["razao_palavras"] = pd.Series(pd.NA, index=catalogo.index, dtype="string")
+catalogo.loc[palavras.eq(""), "razao_palavras"] = "contagem não informada"
+catalogo.loc[palavras.ne("") & catalogo["total_palavras"].isna(),
+             "razao_palavras"] = "contagem inválida"
+
+amostra = catalogo["id_documento"].isin(["D002", "D003", "D005"])
+campos = ["id_documento", "genero_padronizado", "data_documento",
+          "data_normalizada", "ano_documento", "precisao_data", "razao_palavras"]
+print(catalogo.loc[amostra, campos].to_string(index=False))
+~~~
+
+| Ficha | Gênero padronizado | Data recebida | Data com precisão de dia | Ano | Precisão | Razão da ausência de palavras |
+|---|---|---|---|---:|---|---|
+| [D002](dados/brutos/D002.txt) | notícia | 06/02/1891 | 1891-02-06 | 1891 | dia | — |
+| [D003](#u03-ficha-d003) | carta | 1892 | — | 1892 | ano | Contagem não informada |
+| [D005]{#u03-ficha-d005 .registro-dado} | notícia | data desconhecida | — | — | desconhecida | — |
+
+: Três fichas após a normalização. O travessão assinala campos derivados sem valor ou sem razão de ausência a registrar. {#tbl-u03-normalizacao}
+
+Em [D005](#u03-ficha-d005), o ano também ficou ausente. Se trocássemos as duas datas ausentes por primeiro de janeiro de um ano arbitrário, criaríamos um pico sem fonte numa distribuição mensal. Para saber quantas fichas podem entrar nesse tipo de análise, registre as datas com precisão de dia e quantas ficaram de fora. Para comparar o ano, a ficha [D003](#u03-ficha-d003) pode entrar.
+
+### Sinalizar possíveis duplicatas antes de decidir {#possiveis-duplicatas}
+
+Ao preservar a precisão das datas, também evitamos que duas fichas com o mesmo ano pareçam ter saído no mesmo dia. Volte às fichas [D006](#u03-ficha-d006) e [D006-copia](#u03-ficha-d006-copia) da @tbl-u03-fichas. Depois da normalização, elas coincidem em título, data completa, código do local e contagem de palavras. O @lst-u03-duplicatas marca coincidências nesses campos quando todos estão preenchidos. A opção `keep=False` marca as duas fichas do grupo. Se um identificador se repete por erro de importação, trate isso em separado. Um identificador repetido pode violar a chave da tabela mesmo quando o restante dos campos diverge.
+
+~~~{#lst-u03-duplicatas .python lst-cap="Sinalização de fichas semelhantes e resumo de qualidade do intermediário."}
+campos_comparaveis = [
+    "titulo_chave", "data_normalizada", "codigo_municipio_chave", "total_palavras",
+]
+completas = catalogo[campos_comparaveis].replace("", pd.NA).notna().all(axis=1)
+catalogo["possivel_duplicata"] = False
+catalogo.loc[completas, "possivel_duplicata"] = (
+    catalogo.loc[completas].duplicated(campos_comparaveis, keep=False)
+)
+sinalizadas = catalogo.loc[catalogo["possivel_duplicata"], "id_documento"]
+qualidade = {
+    "fichas": len(catalogo),
+    "datas_sem_dia": int(catalogo["data_normalizada"].isna().sum()),
+    "datas_apenas_ano": int(catalogo["precisao_data"].eq("ano").sum()),
+    "datas_desconhecidas": int(catalogo["precisao_data"].eq("desconhecida").sum()),
+    "datas_invalidas": int(catalogo["precisao_data"].eq("inválida").sum()),
+    "contagens_de_palavras_ausentes_ou_invalidas": int(catalogo["total_palavras"].isna().sum()),
+    "codigos_ausentes_ou_invalidos": int(catalogo["codigo_municipio_chave"].isna().sum()),
+    "generos_sem_mapeamento": int(catalogo["genero_padronizado"].isna().sum()),
+    "fichas_sinalizadas": int(catalogo["possivel_duplicata"].sum()),
+}
+print(pd.Series(qualidade).to_string())
+print("IDs sinalizados:", ", ".join(sinalizadas))
+~~~
+
+A @tbl-u03-qualidade resume a execução. As duas fichas sinalizadas formam um grupo nesse critério. Ainda precisamos conferir se os arquivos, páginas ou registros de custódia representam uma cópia da mesma peça, versões do mesmo texto ou itens distintos. Dependendo da pergunta, podemos manter as duas fichas, relacioná-las, fundir descrições ou excluir uma cópia da análise. Registre a evidência, o responsável e a regra de contagem em qualquer um desses casos.
+
+| Indicador de qualidade | Resultado |
+|---|---|
+| Fichas no intermediário | 8 |
+| Datas sem dia | 2 |
+| Datas registradas apenas como ano | 1 |
+| Datas desconhecidas | 1 |
+| Datas inválidas | 0 |
+| Contagens de palavras ausentes ou inválidas | 1 |
+| Códigos ausentes ou inválidos | 0 |
+| Gêneros sem mapeamento | 0 |
+| Fichas sinalizadas | 2 |
+| Identificadores sinalizados | [D006](#u03-ficha-d006), [D006-copia](#u03-ficha-d006-copia) |
+
+: Relatório de qualidade antes de resolver possíveis duplicatas. A contagem de datas sem dia inclui a ficha com ano conhecido e a com data desconhecida. {#tbl-u03-qualidade}
+
+Antes da junção, sabemos quantas fichas existem e quais precisam ser conferidas. Vamos manter as oito no intermediário e na tabela integrada. Essa contagem é de fichas com identificador próprio. Para anunciar oito documentos distintos num relatório histórico, ainda seria preciso resolver a hipótese de duplicação.
+
+## Ligar as tabelas sem multiplicar fichas {#juncoes-e-cardinalidade}
+
+Com os identificadores preservados, podemos acrescentar o nome oficial do município sem repetir os valores de referência em cada fonte recebida. Uma **chave de junção** é o campo, ou conjunto de campos, que estabelece a correspondência entre tabelas. A **cardinalidade** informa quantas linhas podem corresponder a uma linha do outro lado. Na @fig-u03-cardinalidades, compare uma ligação um para um (1:1), uma um para muitos (1:N) e uma muitos para muitos (N:N). No nosso caso, várias fichas podem citar o mesmo código e cada código do extrato deve aparecer uma única vez. Visto a partir das fichas, é uma junção muitos para um (N:1).
+
+![Cardinalidades e multiplicação de linhas numa junção.](imagens/03_cardinalidades.svg){#fig-u03-cardinalidades fig-alt="Três painéis mostram relações um para um, um para muitos e muitos para muitos. Em uma chave repetida dos dois lados, a junção combina cada linha de um lado com cada linha do outro."}
+
+### Uma referência de município para cada ficha {#auditar-juncao-municipal}
+
+Se o código de São Paulo aparecer duplicado na referência, cada ficha com esse código encontraria duas linhas. Já se um código faltar no extrato, uma junção interna manteria só as fichas com correspondência. Neste exercício, escolhemos uma **junção à esquerda**, pois queremos preservar também as fichas sem município de referência. A auditoria registra onde o vínculo faltou. Chaves ausentes merecem atenção. O pandas pode fazer dois nulos corresponderem, por isso exigimos que a chave municipal da referência venha preenchida. [Documentação de junções do pandas](https://pandas.pydata.org/docs/reference/api/pandas.merge.html)
+
+O @lst-u03-juncao lê o [extrato municipal](dados/brutos/extrato_codigos_municipios_ibge.csv), valida a relação esperada e cria uma coluna de diagnóstico. A @tbl-u03-juncao registra o que aconteceu com as fichas neste exemplo.
+
+~~~{#lst-u03-juncao .python lst-cap="Junção municipal muitos para um com auditoria de chaves e correspondências."}
+municipios = pd.read_csv(
+    "dados/brutos/extrato_codigos_municipios_ibge.csv",
+    dtype={"codigo_municipio": "string"},
+)
+validos = municipios["codigo_municipio"].str.fullmatch(r"[0-9]{7}").fillna(False)
+if not validos.all():
+    raise ValueError("A referência municipal contém códigos ausentes ou inválidos.")
+
+integrada = catalogo.merge(
+    municipios.rename(columns={"codigo_municipio": "codigo_municipio_chave"}),
+    on="codigo_municipio_chave", how="left",
+    validate="many_to_one", indicator="vinculo_municipio",
+)
+auditoria_juncao = {
+    "linhas_antes": len(catalogo),
+    "linhas_depois": len(integrada),
+    "ids_distintos_antes": catalogo["id_documento"].nunique(),
+    "ids_distintos_depois": integrada["id_documento"].nunique(),
+    "sem_correspondencia": int(integrada["vinculo_municipio"].eq("left_only").sum()),
+}
+print(pd.Series(auditoria_juncao).to_string())
+~~~
+
+| Verificação | Resultado |
+|---|---:|
+| Linhas antes | 8 |
+| Linhas depois | 8 |
+| IDs distintos antes | 8 |
+| IDs distintos depois | 8 |
+| Fichas sem município correspondente | 0 |
+
+: Auditoria da junção com o extrato didático do IBGE. {#tbl-u03-juncao}
+
+Experimente prever o resultado se faltar o código de Recife no extrato. A junção à esquerda ainda retorna oito fichas, mas agora uma fica sem correspondência. Se duplicarmos a linha de São Paulo, a validação interrompe a junção antes de multiplicar as fichas. São falhas diferentes, e a contagem de linhas sozinha só ajuda a diagnosticar parte delas. Em um projeto que combine períodos, teste também se a chave deveria incluir o ano ou a versão do cadastro.
+
+### Textos, temas e indicadores em suas próprias unidades {#integracao-relacional}
+
+A junção municipal preservou uma linha por ficha. O mesmo vale para o texto quando existe até um arquivo textual por ficha, como neste material. Já os temas exigem outra unidade. Na @fig-u03-modelo, siga a ficha até a relação documento–tema. Se trouxéssemos todos os temas para a tabela central por uma junção direta, [D001](#u03-ficha-d001) apareceria duas vezes. Se cruzássemos esses temas com os quatro indicadores de D001 usando somente o ID, teríamos oito combinações. Elas seriam produto da junção, sem evidência de oito ocorrências ou oito documentos.
+
+![Tabelas derivadas e chaves do modelo documental.](imagens/03_modelo_relacional_base.svg){#fig-u03-modelo fig-alt="Uma tabela central de documentos se liga a municípios pelo código municipal e a textos, relações de tema e indicadores pelo identificador documental. Textos têm até uma linha por ficha. Temas e indicadores podem ter várias."}
+
+O @lst-u03-integracao lê o [JSON de metadados](dados/brutos/metadados.json) trabalhado no @lst-u03-metadados. Ele percorre cada ficha, registra cada associação temática em uma linha e lê os textos indicados para [D001](dados/brutos/D001.txt) e [D002](dados/brutos/D002.txt). Para marcar a origem, o nome do arquivo acompanha o conteúdo. O vínculo textual usa a mesma junção à esquerda, agora com validação um para um.
+
+~~~{#lst-u03-integracao .python lst-cap="Integração dos textos e construção da tabela de relações documento–tema."}
+import json
+from pathlib import Path
+
+pasta = Path("dados/brutos")
+metadados = json.loads((pasta / "metadados.json").read_text(encoding="utf-8"))
+linhas_temas = []
+linhas_textos = []
+for ficha in metadados:
+    id_documento = ficha["id_documento"]
+    for tema in ficha["temas"]:
+        linhas_temas.append((id_documento, tema))
+    arquivo = ficha["arquivo_texto"]
+    if arquivo is not None:
+        texto = (pasta / arquivo).read_text(encoding="utf-8")
+        linhas_textos.append((id_documento, arquivo, texto))
+
+temas = pd.DataFrame(linhas_temas, columns=["id_documento", "tema"])
+textos = pd.DataFrame(linhas_textos, columns=["id_documento", "arquivo_texto", "texto"])
+base_documentos = integrada.merge(
+    textos, on="id_documento", how="left",
+    validate="one_to_one", indicator="vinculo_texto",
+)
+print(temas.to_string(index=False))
+print("Textos disponíveis:", len(textos))
+print("Fichas antes e depois da junção textual:", len(integrada), len(base_documentos))
+~~~
+
+Na @tbl-u03-temas, [D003](#u03-ficha-d003) aparece com um tema atribuído apesar de o pacote não trazer seu TXT. A tabela central manteve as oito fichas depois da junção textual e duas ganharam texto. Para contar temas por documento, trabalhe com a relação abaixo. Para contar palavras em textos disponíveis, delimite o subconjunto com vinculação textual e registre seu tamanho.
+
+| Ficha | Tema atribuído |
+|---|---|
+| [D001](#u03-ficha-d001) | educação |
+| [D001](#u03-ficha-d001) | progresso |
+| [D002](dados/brutos/D002.txt) | trabalho |
+| [D003](#u03-ficha-d003) | educação |
+
+: As quatro relações documento–tema recuperadas dos metadados. {#tbl-u03-temas}
+
+## Primeira base processável do projeto {#oficina-base-processavel}
+
+Temos agora uma tabela que conserva as fichas e outras em que cada linha representa uma relação. Uma entrega precisa mostrar como foram produzidas e onde começa cada análise. Na @fig-u03-pacote, veja como os testes e a revisão por pares podem levar de volta aos registros brutos ou às regras. Se o número de fichas crescer depois de uma junção, por exemplo, a saída sozinha pode não revelar em que operação a expansão começou.
+
+![Componentes da entrega e caminho de volta para corrigir uma transformação.](imagens/04_pacote_processavel.svg){#fig-u03-pacote fig-alt="Dados brutos, código, dados derivados e documentação formam um pacote. Os testes e a revisão por pares podem apontar correções nas entradas ou nas regras de transformação."}
+
+### Conferir, exportar e reconstruir {#exportacao-reprodutivel}
+
+Para alguém poder repetir o percurso, indique a ordem dos notebooks, as versões das bibliotecas e o diretório de trabalho. Separe a preparação das entradas da exportação dos resultados. Comece com um ambiente novo e execute as células na ordem, da importação aos testes. A base intermediária preserva o vínculo entre valor recebido e valor normalizado. Se ela for relida do CSV, declare os tipos novamente, pois o texto exportado não guarda os tipos do ambiente Python.
+
+O @lst-u03-exportacao verifica o esquema mínimo, o domínio das categorias derivadas, a unicidade das fichas e os vínculos das tabelas antes da exportação. O bloco grava um [catálogo intermediário](dados/intermediarios/catalogo_normalizado.csv), um [relatório de qualidade](dados/derivados/relatorio_qualidade.json) e os três produtos da @tbl-u03-produtos. As verificações de integridade testam vínculos e estrutura. O relatório mantém pendências, como a suspeita de duplicação, para que a análise possa lidar com elas.
+
+~~~{#lst-u03-exportacao .python lst-cap="Validação e exportação do catálogo, das relações e do relatório de qualidade."}
+ids = base_documentos["id_documento"]
+dominio_generos = set(generos.values())
+assert {"id_documento", "codigo_municipio_chave", "ano_documento", "texto"}.issubset(
+    base_documentos.columns
+)
+assert ids.notna().all() and ids.ne("").all() and ids.is_unique
+assert set(ids) == set(catalogo["id_documento"]) and len(ids) == len(catalogo)
+assert set(base_documentos["genero_padronizado"].dropna()).issubset(dominio_generos)
+assert not temas.duplicated(["id_documento", "tema"]).any()
+assert not indicadores.duplicated(chave_indicador).any()
+for tabela in (temas, textos, indicadores):
+    assert tabela["id_documento"].isin(ids).all()
+
+intermediarios = Path("dados/intermediarios")
+derivados = Path("dados/derivados")
+intermediarios.mkdir(parents=True, exist_ok=True)
+derivados.mkdir(parents=True, exist_ok=True)
+catalogo.to_csv(intermediarios / "catalogo_normalizado.csv", index=False)
+produtos = {
+    "documentos_processaveis.csv": base_documentos,
+    "documentos_temas.csv": temas,
+    "indicadores_longos.csv": indicadores,
+}
+for arquivo, tabela in produtos.items():
+    tabela.to_csv(derivados / arquivo, index=False)
+    recarregada = pd.read_csv(derivados / arquivo, dtype={"id_documento": "string"})
+    assert len(recarregada) == len(tabela)
+    assert recarregada["id_documento"].tolist() == tabela["id_documento"].tolist()
+    print(arquivo, len(recarregada), "linhas")
+
+relatorio = {"qualidade": qualidade, "juncao_municipal": auditoria_juncao}
+(derivados / "relatorio_qualidade.json").write_text(
+    json.dumps(relatorio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)
+~~~
+
+| Produto reaberto depois da exportação | Unidade da linha | Linhas |
+|---|---|---:|
+| [Documentos processáveis](dados/derivados/documentos_processaveis.csv) | Ficha documental | 8 |
+| [Documentos e temas](dados/derivados/documentos_temas.csv) | Associação documento–tema | 4 |
+| [Indicadores longos](dados/derivados/indicadores_longos.csv) | Combinação documento–tema–período | 12 |
+
+: Os três produtos exportados e reabertos pelo código. A contagem de fichas inclui as duas possíveis duplicatas. {#tbl-u03-produtos}
+
+Veja como usar o pacote para repetir uma decisão. Podemos abrir [D003 no catálogo](#u03-ficha-d003), procurar seu ID no [intermediário](dados/intermediarios/catalogo_normalizado.csv) e confirmar que o ano foi mantido sem dia ou mês. Em seguida, a [base integrada](dados/derivados/documentos_processaveis.csv) mostra a ficha com município e sem texto. O vínculo com educação aparece na tabela de relações, e os indicadores simulados ficam na tabela de combinações por tema e período. Cada afirmação pode ser conferida na unidade a que pertence.
+
+### Aplicação ao projeto e revisão entre pares {#inventario-e-parecer}
+
+O caminho de [D003](#u03-ficha-d003) sugere como organizar a entrega do seu projeto. Comece pelo inventário técnico de uma fonte. Registre a pergunta de pesquisa, o arquivo recebido e sua proveniência, o leitor e seus parâmetros, a unidade de observação, um teste e a saída esperada.
+
+Experimente preencher esse inventário para uma página de jornal digitalizada que você pretende localizar pela palavra “escola”. O que você testaria se ela já trouxesse texto selecionável? E se trouxesse apenas a imagem?
+
+Uma resposta possível é começar tentando extrair uma linha da camada textual e compará-la com a página. Se houver só imagem, registre o idioma e o modo de segmentação escolhidos para o OCR. Em ambos os casos, use a página e uma transcrição conferida para testar se a palavra pode ser encontrada. A saída esperada é o texto da página vinculado à imagem de origem, com uma anotação dos erros que afetam a busca. Se a finalidade for citar o jornal, acrescente a conferência do trecho que será citado.
+
+Em seguida, escolha uma transformação que possa alterar o sentido, a unidade ou a quantidade de registros. No log, anote campo original, regra e justificativa, resultado esperado, perda possível e teste. Para [D003](#u03-ficha-d003), por exemplo, esperaríamos que o teste confirmasse o ano de 1892 e a ausência de dia e mês. Se houver uma segunda tabela, desenhe o plano de integração com a chave, a cardinalidade, o tipo de junção e o que fazer sem correspondência. Inclua no relatório o tratamento dado a lacunas e possíveis duplicatas.
+
+A @tbl-u03-rubrica orienta a autoavaliação. Entregue o inventário, a ficha de proveniência, a ordem de execução e o ambiente dos notebooks, a base e suas tabelas de relações, o log e a evidência dos testes. Quando houver material restrito, indique como a reconstrução pode ser conferida nas condições autorizadas, seguindo o [Capítulo 2](../02-fontes/capitulo.qmd#direitos-e-protecao).
+
+| Critério | 0 · Ausente | 1 · Parcial | 2 · Verificável |
+|---|---|---|---|
+| Preservação e proveniência | Entrada original indisponível ou sobrescrita | Entrada guardada, origem incompleta | Entrada preservada e versão, origem e recorte registrados |
+| Importação e extração | Operação implícita | Leitor ou parâmetros incompletos | Estrutura, parâmetros e teste descritos |
+| Limpeza | Valores substituídos sem trilha | Regra registrada sem teste | Original, regra, justificativa e teste acessíveis |
+| Ausências e duplicatas | Casos descartados sem registro | Casos identificados | Tratamento e efeitos na contagem justificados |
+| Junções | Chaves ou vínculos implícitos | Chave declarada | Cardinalidade, não correspondências e efeitos sobre as linhas auditados |
+| Integração | Tabelas soltas | Relações descritas | Unidades separadas e integridade das chaves verificada |
+| Reprodutibilidade | Etapas manuais sem instruções | Ordem ou ambiente parcial | Outro leitor consegue reconstruir e verificar a saída |
+
+: Rubrica de autoavaliação da primeira base processável. Use a evidência de cada critério para justificar sua avaliação. {#tbl-u03-rubrica}
+
+Troque a entrega com um colega. Peça que escolha uma ficha, localize o valor recebido e refaça uma transformação. Depois, peça que encontre uma regra cuja perda seria irreversível sem a fonte, uma junção que poderia multiplicar linhas e um limite ainda sem registro. Anote o que mudou após o parecer e indique uma análise exploratória possível e uma afirmação para a qual a base ainda não oferece evidência.
 
 ## Laboratórios da unidade
 
-Para reproduzir os experimentos e testar alterações, use os notebooks na ordem em que o catálogo será transformado. No laboratório de formatos, comece pelo teste do identificador e depois varie a condição de OCR. As atividades seguintes levam o mesmo inventário à limpeza, à integração e à oficina.
+Para experimentar os testes que um colega pode propor, use os notebooks na ordem em que o catálogo é transformado. Comece pelo inventário e pelo teste de OCR. Na limpeza, acrescente uma data impossível numa cópia de trabalho e verifique se a razão fica registrada. Na integração, retire ou duplique uma chave na tabela auxiliar e compare os diagnósticos. Na oficina, use o percurso que funcionou para documentar sua própria entrega.
 
 - [Guia da Unidade 3 e diagnóstico](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/00_guia_da_unidade.ipynb)
 - [Formatos, importação e extração](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_03/01_formatos_importacao_e_extracao.ipynb)
@@ -217,6 +605,6 @@ Para reproduzir os experimentos e testar alterações, use os notebooks na ordem
 
 ## Continuidade
 
-Com uma base cuja estrutura e cujas transformações podem ser conferidas, você pode explorar distribuições e documentos antes de escolher um modelo.
+O código com zeros da abertura mostrou que uma importação aparentemente correta pode desfazer um vínculo. Agora podemos conferir o código recebido, a regra de leitura e as correspondências de cada ficha. Sabemos também quais ficaram sem texto, quais só informam o ano e quais ainda merecem revisão por possível duplicação. Com esses limites documentados, podemos começar a explorar distribuições e textos. Se um padrão chamar a atenção, já temos como voltar à base e investigar se ele vem dos documentos ou das escolhas de preparação.
 
 [Continuar em Exploração quantitativa, textual e visual](../04-exploracao/capitulo.qmd)

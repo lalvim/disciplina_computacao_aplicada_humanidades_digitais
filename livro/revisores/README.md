@@ -37,3 +37,5 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Capítulo 2 · Parecer e matriz de cobertura](pareceres/capitulo-02-matriz-de-cobertura.md)
 - [Capítulos 1 e 2 · Parecer de voz autoral](pareceres/capitulos-01-e-02-voz-autoral.md)
 - [Capítulos 1 e 2 · Conferência das ilustrações](pareceres/capitulos-01-e-02-ilustracoes.md)
+- [Capítulo 3 · Revisão da primeira parte](pareceres/capitulo-03-rodada-01.md)
+- [Capítulo 3 · Revisão integral e matriz de cobertura](pareceres/capitulo-03-rodada-02.md)

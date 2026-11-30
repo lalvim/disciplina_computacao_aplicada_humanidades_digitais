@@ -4,7 +4,7 @@ Como passar de uma pergunta sobre documentos, práticas ou instituições a uma 
 
 Leia o capítulo para entender o problema, acompanhar um exemplo e ponderar alternativas. Abra os notebooks indicados para reproduzir a análise ou testar uma escolha diferente. O projeto cumulativo liga as duas formas de trabalho. A cada capítulo, registre uma decisão que afete sua própria pesquisa e a evidência que a sustenta.
 
-Esta é uma edição em elaboração. Os capítulos [1, sobre a pergunta de pesquisa](capitulos/01-perguntas/capitulo.qmd), [2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), [3, sobre a transformação das fontes](capitulos/03-transformacao/capitulo.qmd), [4, sobre exploração](capitulos/04-exploracao/capitulo.qmd) e [5, sobre comparações](capitulos/05-comparacao/capitulo.qmd) já reúnem exposição, exemplos trabalhados e atividades comentadas. Os capítulos 6 a 14 apresentam os casos iniciais e a estrutura que será desenvolvida no manuscrito.
+Esta é uma edição em elaboração. Os capítulos [1, sobre a pergunta de pesquisa](capitulos/01-perguntas/capitulo.qmd), [2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), [3, sobre a transformação das fontes](capitulos/03-transformacao/capitulo.qmd), [4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), [5, sobre comparações](capitulos/05-comparacao/capitulo.qmd) e [6, sobre associação e redes](capitulos/06-associacao/capitulo.qmd) já reúnem exposição, exemplos trabalhados e atividades comentadas. Os capítulos 7 a 14 apresentam os casos iniciais e a estrutura que será desenvolvida no manuscrito.
 
 - [Prefácio dos autores](prefacio.qmd)
 - [Sobre os autores](sobre-os-autores.qmd)

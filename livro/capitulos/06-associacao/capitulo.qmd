@@ -1,41 +1,523 @@
+---
+html-math-method: mathml
+---
+
 # Associação, coocorrência e redes
 
-Como investigar relações entre características?
+Dois nomes aparecem numa mesma ficha. Podemos registrar que a fonte os menciona juntos. Se a pergunta é se houve troca de cartas entre as pessoas, precisaríamos de outra evidência. Veja como muda a leitura de uma linha quando trocamos a regra que a produziu. O mesmo cuidado vale para dizer que um tema é mais frequente em certo período ou que documentos mais longos citam mais instituições.
 
-Uma tabela por período mostra quanto varia a frequência de um tema. Uma rede de coocorrência mostra quais entidades dividem documentos. Antes de calcular, defina o denominador da primeira comparação ou a regra que transforma dois nomes em uma aresta.
+No [Capítulo 5](../05-comparacao/capitulo.qmd), escolhemos uma diferença para comparar dois grupos. Agora vamos perguntar como duas características variam juntas e como uma relação documental se transforma em aresta. Na @fig-u06-percurso, siga da pergunta à regra e depois faça o caminho de volta aos casos. É nas fontes que podemos verificar se a medida descreve a relação que nos interessa.
 
-## Exemplo de partida {#associacao-redes}
+![Percurso da pergunta à regra de associação e à conferência dos casos.](imagens/00_percurso_associacao.svg){#fig-u06-percurso fig-alt="A pergunta leva a uma regra de relação e a uma medida. A leitura dos casos permite qualificar a conclusão e rever a regra."}
 
-A regra que produz uma aresta também determina se o vínculo permanece visível quando exigimos mais evidência. Podemos testar o efeito dessa escolha sem trocar o conjunto de entidades.
+## Qual relação os dados permitem afirmar? {#associacao-redes}
 
-Um vínculo que aparece uma única vez some sob um limiar de dois documentos. Manter os mesmos nós ajuda a isolar o efeito da escolha sobre o grau. Para interpretar uma aresta importante, volte às fontes e distinga a presença conjunta de um vínculo histórico de correspondência ou colaboração.
+Para decidir o que conferir, precisamos saber o que cada linha representa. A equipe docente simulou as entradas da @tbl-u06-fontes para construir três relações distintas. Os arquivos e as contagens pertencem à Unidade 6. Um identificador igual ao de outro capítulo pode representar outro exemplo.
 
-## Desenvolvimento previsto
+| Material | Composição e unidade | O que permite examinar |
+|---|---|---|
+| [Registros associativos](dados/registros_associacao.csv) | 80 fichas documentais, de 1890 a 1909. Cada linha tem ID, período, local, gênero, classificação de educação e de ilustração, extensão, referências institucionais, circulação estimada e qualidade do OCR. | Associação entre categorias e entre medidas numéricas. |
+| [Documentos e entidades](dados/documentos_entidades.csv) | 24 fichas, de 1894 a 1905. Cada uma tem ano, local, nota de origem e três nomes de pessoas ou instituições separados por ponto e vírgula. | Coocorrência pelo critério de aparecer na mesma ficha. |
+| [Correspondência direta](dados/correspondencia_direta.csv) | 12 registros simulados de 1895 a 1906. Cada linha reúne um remetente, um destinatário, um ano e a quantidade de cartas atribuída àquele par. | Direção, repetições do par e volume de cartas. |
+| [Lista de arestas de referência](dados/arestas_coocorrencia.csv) | 42 pares distintos com peso igual ao número de documentos em comum. É um derivado das fichas de documentos e entidades. | Conferência da projeção e dos pesos calculados. |
 
-O efeito do limiar na rede oferece um caso de sensibilidade. O mesmo cuidado vale para outras medidas de associação, cuja interpretação depende dos casos, das variáveis e da forma de representá-los.
+: Entradas e produto de referência da Unidade 6. O [registro de proveniência](dados/proveniencia.json) documenta a simulação. {#tbl-u06-fontes}
 
-- Contingência e magnitude de associação
-- Correlação e sensibilidade
-- Matrizes de incidência e coocorrência
-- Grafos, centralidades e comunidades
-- Validação documental das relações
+O @lst-u06-base lê as entradas e confere o que está disponível para cada percurso. A @tbl-u06-base registra as três contagens e os identificadores distintos. Trate uma célula vazia de maneira explícita antes de calcular. Um documento sem classificação temática, por exemplo, exigiria dizer se ficou fora da comparação ou se a ausência será uma categoria examinada.
 
-## Aplicação ao projeto
+~~~{#lst-u06-base .python lst-cap="Leitura da proveniência e contagem das unidades nas três entradas."}
+import json
+from pathlib import Path
 
-Apresente uma análise associativa ou uma rede com regra de construção auditável. Escolha um contraste ou um vínculo relevante para a pergunta e verifique se a interpretação resiste a uma mudança na regra.
+import pandas as pd
+
+pasta = Path("dados")
+imagens = Path("imagens")
+prov = json.loads((pasta / "proveniencia.json").read_text(encoding="utf-8"))
+registros = pd.read_csv(pasta / "registros_associacao.csv")
+documentos = pd.read_csv(pasta / "documentos_entidades.csv")
+correspondencia = pd.read_csv(pasta / "correspondencia_direta.csv")
+
+print(prov["natureza"])
+for nome, tabela, chave in [
+    ("Associação", registros, "id_registro"),
+    ("Documentos e entidades", documentos, "id_documento"),
+    ("Correspondência", correspondencia, None),
+]:
+    ids = tabela[chave].nunique() if chave is not None else "sem ID próprio"
+    print(nome, len(tabela), ids)
+~~~
+
+| Entrada | Linhas | Identificadores distintos da unidade |
+|---|---:|---|
+| Associação | 80 | 80 |
+| Documentos e entidades | 24 | 24 |
+| Correspondência | 12 | Sem ID próprio na tabela |
+
+: Conferência dos tamanhos e dos identificadores dos dados inteiramente fictícios. {#tbl-u06-base}
+
+Em dupla, escolha uma afirmação. “Textos mais longos citam mais instituições”, “educação tornou-se mais central porque a circulação cresceu” ou “duas instituições são próximas porque aparecem no mesmo documento”. Em 15 minutos, explicite a unidade, a evidência, uma explicação alternativa e o limite da frase. Uma reformulação possível da última é “as duas instituições aparecem juntas nesta ficha segundo a regra de coocorrência”. Agora podemos ver que tipo de medida caberia em cada caso.
+
+## Quando duas categorias variam juntas {#associacao-categorica}
+
+Na primeira base, vamos perguntar qual parcela das fichas recebeu a classificação “sim” para educação em cada período. A **tabela de contingência** conta as combinações de categorias. Na @fig-u06-condicional, observe a passagem das contagens para as proporções e para as frequências esperadas. O denominador da proporção é o total da linha, pois a pergunta compara o tema **dentro de cada período**.
+
+![Contagens conjuntas, proporções condicionais e referência de independência.](imagens/01_tabela_condicional.svg){#fig-u06-condicional fig-alt="As contagens observadas passam a proporções dentro dos grupos, frequências esperadas sob independência e uma medida de associação."}
+
+### Comparar proporções e medir a discrepância {#contingencia-e-cramer}
+
+No @lst-u06-categorias, comparamos as contagens com uma referência simples. Se período e tema fossem independentes, conhecer o período deixaria a proporção de educação igual à do conjunto. Para a primeira linha, esperamos $40\times38/80=19$ fichas com educação, dadas as margens. Em geral, $n_{i\cdot}$ e $n_{\cdot j}$ são os totais de linha e coluna, e $n$ é a quantidade de fichas incluídas.
+
+$$
+E_{ij}=\frac{n_{i\cdot}n_{\cdot j}}{n}.
+$$
+
+O **qui-quadrado de Pearson** soma $(O_{ij}-E_{ij})^2/E_{ij}$ em todas as células. A soma cresce à medida que a tabela se afasta da referência de independência. Para obter o **V de Cramér**, usamos $k$, o menor número entre linhas e colunas com dados.
+
+$$
+V=\sqrt{\frac{\chi^2}{n(k-1)}}.
+$$
+
+O V vai de zero a um e resume a magnitude da associação categórica. Para saber que combinação produziu a diferença, volte à comparação entre observado e esperado da @tbl-u06-categorias. A @fig-u06-barras destaca a diferença que motivou a conta. Neste capítulo, qui-quadrado e V descrevem a tabela. Um teste de hipótese exigiria as condições do desenho e da distribuição de referência discutidas no capítulo anterior. [NIST, teste de independência qui-quadrado](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/chistest.htm)
+
+~~~{#lst-u06-categorias .python lst-cap="Proporções por período, contagens esperadas, qui-quadrado e V de Cramér."}
+import numpy as np
+
+from graficos import plotar_proporcoes
+
+observada = pd.crosstab(registros["periodo"], registros["tema_educacao"])
+proporcoes = observada.div(observada.sum(axis=1), axis=0)
+valores = observada.to_numpy()
+n = valores.sum()
+esperada = pd.DataFrame(
+    np.outer(valores.sum(axis=1), valores.sum(axis=0)) / n,
+    index=observada.index, columns=observada.columns,
+)
+qui2 = float(((observada - esperada) ** 2 / esperada).to_numpy().sum())
+v = np.sqrt(qui2 / (n * (min(valores.shape) - 1)))
+print(observada.to_string())
+print((100 * proporcoes).round(1).to_string())
+print(esperada.to_string())
+print(f"Qui-quadrado: {qui2:.3f} | V de Cramér: {v:.3f}")
+plotar_proporcoes(proporcoes["sim"], imagens)
+~~~
+
+| Período | Educação observada | Sem educação observada | Total | Educação esperada | Sem educação esperada |
+|---|---:|---:|---:|---:|---:|
+| 1890–1899 | 13 (32,5%) | 27 (67,5%) | 40 | 19 | 21 |
+| 1900–1909 | 25 (62,5%) | 15 (37,5%) | 40 | 19 | 21 |
+
+: Contagens observadas, porcentagens por linha e contagens esperadas sob independência. Qui-quadrado de 7,218 e V de Cramér de 0,300. {#tbl-u06-categorias}
+
+![Proporção de fichas classificadas com tema educação dentro de cada período.](imagens/proporcoes.svg){#fig-u06-barras fig-alt="As duas barras partem de zero. De 1890 a 1899 são 32,5% de 40 fichas. De 1900 a 1909 são 62,5% de 40 fichas."}
+
+### Voltar à regra de classificação e à composição {#conferir-categorias}
+
+O aumento de 30 pontos percentuais na @tbl-u06-categorias nos leva a perguntar como os documentos foram classificados. Podemos abrir [R002](#u06-r002) e [R004](#u06-r004), marcados com educação no primeiro período, [R013](#u06-r013), marcado no segundo, e [R030](#u06-r030), marcado como “não” no primeiro. As fichas são simulações de metadados. Em uma pesquisa documental, casos limítrofes pediriam a descrição da regra de anotação e exemplos de aplicação na fonte.
+
+| Ficha | Local | Ano | Educação | Extensão em palavras | Referências institucionais | Circulação estimada |
+|---|---|---:|---|---:|---:|---:|
+| [R002]{#u06-r002 .registro-dado} | Capital | 1891 | sim | 438 | 3 | 1.464 |
+| [R004]{#u06-r004 .registro-dado} | Interior | 1893 | sim | 479 | 4 | 1.458 |
+| [R013]{#u06-r013 .registro-dado} | Capital | 1902 | sim | 586 | 4 | 2.137 |
+| [R030]{#u06-r030 .registro-dado} | Capital | 1899 | não | 554 | 1 | 1.760 |
+
+: Quatro fichas para examinar classificação, extensão e medidas que serão retomadas na correlação. {#tbl-u06-registros}
+
+O [CSV dos registros](dados/registros_associacao.csv) também indica que a composição muda. A Capital tem 24 fichas no primeiro período e 16 no segundo. O Interior tem 16 e 24. Uma verificação é comparar os períodos dentro de cada local e conferir gênero, seleção e critérios de anotação. Como exercício, troque o cruzamento para local e presença de ilustração. Declare o denominador, recalcule o V e examine ao menos quatro fichas antes de redigir a conclusão.
+
+## Quando duas quantidades variam juntas {#correlacao-numerica}
+
+As fichas da @tbl-u06-registros informam tanto a extensão quanto as referências institucionais. Podemos colocar as duas quantidades lado a lado para cada documento. Nesse ponto, as fronteiras escolhidas para uma tabela de categorias perderiam informação que o gráfico de dispersão pode mostrar.
+
+### Ler a nuvem antes dos coeficientes {#pearson-e-spearman}
+
+Na @fig-u06-dispersao, cada ponto corresponde a um documento com ambas as medidas. Procure tendências, curvas, pontos afastados e grupos reconhecíveis. Num **gráfico de dispersão**, uma associação linear positiva aparece quando o aumento em uma coordenada tende a acompanhar o aumento na outra. Uma curva crescente também ordena os casos de maneira semelhante, mesmo quando a relação tem pouca forma de reta.
+
+![Extensão e referências institucionais por documento, com forma e cor para cada local.](imagens/dispersao.svg){#fig-u06-dispersao fig-alt="O eixo horizontal mostra palavras e o vertical, referências a instituições. Os pontos da Capital e do Interior têm símbolos diferentes. A tendência global é crescente e há sobreposição."}
+
+A **correlação de Pearson** usa a covariância $s_{xy}$, que resume os produtos dos desvios de cada variável em relação à sua média. Dividimos pelo produto dos desvios-padrão $s_x$ e $s_y$ para obter uma medida sem unidade.
+
+$$
+s_{xy}=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{n-1}.
+$$
+
+$$
+r=\frac{s_{xy}}{s_xs_y}.
+$$
+
+A **correlação de Spearman** calcula Pearson nos postos, com posto médio em caso de empate. Responde à tendência **monotônica** de ordenar os casos juntos ou em sentido inverso. Os dois coeficientes vão de −1 a 1, quando definidos. Exigem pares observados e variação em ambas as medidas. Um Pearson próximo de zero é compatível com uma forma em U. Nela, um ramo crescente e um decrescente podem se compensar na tendência linear.
+
+O @lst-u06-correlacao calcula os coeficientes sobre pares completos e repete a conta por local. Na @tbl-u06-correlacao, a relação tem sentido positivo no conjunto e nos dois estratos. A intensidade varia. Capital e Interior têm a mesma quantidade de fichas, mas as nuvens e a forma da relação ainda precisam ser lidas separadamente.
+
+~~~{#lst-u06-correlacao .python lst-cap="Pearson e Spearman para extensão e referências, no conjunto e por local."}
+from graficos import plotar_dispersao
+
+
+def correlacoes(quadro, coluna_x, coluna_y):
+    pares = quadro[[coluna_x, coluna_y]].dropna()
+    x, y = pares[coluna_x], pares[coluna_y]
+    return {
+        "n": len(pares),
+        "pearson": x.corr(y),
+        "spearman": x.rank(method="average").corr(y.rank(method="average")),
+    }
+
+
+x_nome, y_nome = "extensao_palavras", "referencias_instituicoes"
+recortes = {"Conjunto": registros, **dict(tuple(registros.groupby("local")))}
+comparacao = pd.DataFrame.from_dict(
+    {nome: correlacoes(quadro, x_nome, y_nome) for nome, quadro in recortes.items()},
+    orient="index",
+)
+print(comparacao.round(3).to_string())
+plotar_dispersao(registros, x_nome, y_nome, imagens)
+~~~
+
+| Recorte | Pares | Pearson | Spearman |
+|---|---:|---:|---:|
+| Conjunto | 80 | 0,530 | 0,513 |
+| Capital | 40 | 0,366 | 0,354 |
+| Interior | 40 | 0,606 | 0,586 |
+
+: Correlação entre extensão e referências institucionais, com estratificação por local. Os valores individuais estão no [CSV de registros](dados/registros_associacao.csv). {#tbl-u06-correlacao}
+
+### Separar sensibilidade, confundimento e hipótese causal {#sensibilidade-e-causalidade}
+
+Estratificar por local muda a composição em cada cálculo. Agora investiguemos outra decisão, a inclusão de um valor extremo. Para isso mantemos fixo o par de variáveis **extensão e circulação estimada** e mudamos apenas o recorte. O @lst-u06-extremo retira temporariamente [R013](#u06-r013), a maior circulação. Na @tbl-u06-extremo, o Pearson passa de 0,745 a 0,733. Comparar o segundo valor com a correlação de referências institucionais da @tbl-u06-correlacao misturaria uma mudança no recorte com a troca de variável.
+
+~~~{#lst-u06-extremo .python lst-cap="Sensibilidade da correlação entre extensão e circulação ao maior valor de circulação."}
+maior_circulacao = registros["circulacao_estimada"].idxmax()
+pares_circulacao = registros[["extensao_palavras", "circulacao_estimada"]]
+todas = pares_circulacao.dropna()
+sem_maior = pares_circulacao.drop(index=maior_circulacao).dropna()
+print("Registro retirado no recorte:", registros.at[maior_circulacao, "id_registro"])
+for nome, quadro in [("Completo", todas), ("Sem maior circulação", sem_maior)]:
+    print(nome, len(quadro), f"{quadro.iloc[:, 0].corr(quadro.iloc[:, 1]):.3f}")
+~~~
+
+| Recorte de extensão e circulação | Pares | Pearson |
+|---|---:|---:|
+| Completo | 80 | 0,745 |
+| Sem [R013](#u06-r013) | 79 | 0,733 |
+
+: Contraste de sensibilidade que conserva o mesmo par de variáveis. {#tbl-u06-extremo}
+
+As duas verificações sugerem perguntas diferentes. A nuvem global pode reunir locais com composições distintas. Em uma análise histórica, o **gênero** poderia afetar simultaneamente a extensão e o número de referências. Seria então um candidato a **fator de confusão** na pergunta sobre efeito da extensão. Estratificar permite investigar um fator, mas diferenças remanescentes podem envolver período, seleção, forma de medição e outras características.
+
+Na @fig-u06-causas, considere alternativas à primeira explicação. Uma variável pode influenciar a outra, a direção pode ser inversa, um fator comum pode produzir as duas, ou a seleção pode induzir o padrão. Uma **correlação espúria** pode surgir, por exemplo, se a proporção de páginas digitalizadas e o número absoluto de menções recuperadas sobem com o ano. A segunda série pode acompanhar a primeira por cobertura do acervo. Para testar essa possibilidade, precisaríamos de denominadores e dados de cobertura por período. As correlações do exercício são descritivas. Para uma afirmação causal, especifique ordem temporal, mecanismo e desenho que permitam confrontar explicações rivais.
+
+![Possíveis explicações para uma associação observada.](imagens/02_correlacao_causalidade.svg){#fig-u06-causas fig-alt="Uma associação é compatível com influência direta, causa reversa, fator comum, seleção ou coincidência."}
+
+Reaplique a auditoria ao seu corpus. Comece pelo gráfico, calcule os coeficientes com os mesmos pares, estratifique por uma variável pertinente e teste a influência de um caso sem descartá-lo da base principal. Descreva que evidência distinguiria uma explicação rival. Esse cuidado com a unidade volta a ser decisivo quando a observação deixa de ser um par de medidas e passa a ser a presença de dois nomes numa fonte.
+
+## De ocorrências a pares {#coocorrencia}
+
+Na correlação, as duas quantidades pertenciam à mesma ficha. Na **coocorrência**, a unidade compartilhada permite formar um par. Ela pode ser uma janela de palavras, uma frase, uma cena ou um documento inteiro. Uma janela curta aproxima termos vizinhos. Uma janela ampla pode reunir palavras que pertencem a passagens com funções muito diferentes.
+
+### A janela de palavras define a vizinhança {#janela-textual}
+
+No Capítulo 4, o bigrama exigia adjacência e distinguia a ordem. Agora o @lst-u06-janela usa a sequência didática “educação trabalho associação biblioteca educação curso”. O critério aceita pares separados por até dois passos, conta ocorrências de posições e reúne as duas ordens em um único par. Para evitar contagem em dobro, cada posição olha apenas adiante. Se houver vários textos, execute a operação separadamente em cada um antes de somar.
+
+~~~{#lst-u06-janela .python lst-cap="Pares de palavras em janelas de um e de dois passos."}
+from collections import Counter
+
+tokens = "educação trabalho associação biblioteca educação curso".split()
+
+
+def pares_na_janela(tokens, passos):
+    return Counter(
+        tuple(sorted((palavra, vizinha)))
+        for i, palavra in enumerate(tokens)
+        for vizinha in tokens[i + 1:i + 1 + passos]
+    )
+
+
+janela_1 = pares_na_janela(tokens, 1)
+janela_2 = pares_na_janela(tokens, 2)
+for par in sorted(janela_2):
+    print(" · ".join(par), janela_1[par], janela_2[par])
+~~~
+
+Na @tbl-u06-janela, “associação” e “educação” ficam a dois passos em duas posições da sequência. Com a janela de um passo, o par desaparece. O sentido da perda está na regra. Essa mesma frase, isoladamente, pouco diria sobre uma comunidade histórica ou uma relação social.
+
+| Par de palavras | Até um passo | Até dois passos |
+|---|---:|---:|
+| associação · biblioteca | 1 | 1 |
+| associação · educação | 0 | 2 |
+| associação · trabalho | 1 | 1 |
+| biblioteca · curso | 0 | 1 |
+| biblioteca · educação | 1 | 1 |
+| biblioteca · trabalho | 0 | 1 |
+| curso · educação | 1 | 1 |
+| educação · trabalho | 1 | 1 |
+
+: Contagens de pares sem direção para duas janelas da mesma sequência. {#tbl-u06-janela}
+
+### Projetar uma matriz documento–entidade {#incidencia-e-projecao}
+
+Quando a pergunta é quais pessoas e instituições aparecem na mesma fonte, podemos usar o documento como unidade. Na @fig-u06-projecao, a primeira relação é **bipartida**. Documentos de um lado ligam-se a entidades do outro. Na matriz de incidência $B$, $B_{de}=1$ indica a presença da entidade $e$ no documento $d$, e zero indica ausência segundo a anotação. Repetir o nome na mesma ficha mantém o valor 1.
+
+![Da incidência documento–entidade à projeção em pares de entidades.](imagens/03_projecao_bipartida.svg){#fig-u06-projecao fig-alt="A primeira matriz liga documentos e entidades. Na projeção, duas entidades recebem um vínculo ponderado pelos documentos que compartilham. A ligação ao documento precisa ser preservada em separado."}
+
+A projeção transforma a matriz bipartida em uma matriz **entidade–entidade**. Fora da diagonal, a célula conta quantas linhas têm 1 nas duas colunas.
+
+$$
+C=B^{\mathsf T}B,\qquad C_{ij}=\sum_d B_{di}B_{dj}.
+$$
+
+A diagonal, antes de ser zerada, conta os documentos de cada entidade. Aqui a removemos para produzir pares de **entidades distintas**. Um documento com três entidades gera três pares. Documentos muito densos em nomes contribuem com muitos pares. Se as fichas tiverem tamanhos e níveis de detalhe diferentes, teste o efeito dessas diferenças ou adote uma ponderação justificada.
+
+O @lst-u06-projecao lê as listas de entidades que carregamos do [CSV de documentos](dados/documentos_entidades.csv), separa os nomes e constrói a incidência. Em paralelo, registra cada par com o ID da ficha que lhe deu origem. Podemos conferir a projeção com a [lista de arestas de referência](dados/arestas_coocorrencia.csv) e abrir a [trilha completa de arestas](dados/trilha-arestas.csv). A @tbl-u06-incidencia mostra um recorte da primeira matriz. A @tbl-u06-fontes-arestas confere três resultados da segunda e seus documentos.
+
+~~~{#lst-u06-projecao .python lst-cap="Matriz de incidência, projeção de coocorrência e trilha documental de cada aresta."}
+from itertools import combinations
+
+mencoes = documentos.assign(entidade=documentos["entidades"].str.split(";")).explode("entidade")
+mencoes["entidade"] = mencoes["entidade"].str.strip()
+mencoes = mencoes.dropna(subset=["entidade"]).loc[lambda d: d["entidade"].ne("")]
+mencoes = mencoes.drop_duplicates(["id_documento", "entidade"])
+incidencia = pd.crosstab(mencoes["id_documento"], mencoes["entidade"]).reindex(
+    documentos["id_documento"], fill_value=0,
+)
+incidencia = incidencia.gt(0).astype(int)
+projecao = incidencia.T @ incidencia
+for entidade in projecao.columns:
+    projecao.at[entidade, entidade] = 0
+
+trilha = []
+for id_documento, grupo in mencoes.groupby("id_documento"):
+    for origem, destino in combinations(sorted(grupo["entidade"]), 2):
+        trilha.append((origem, destino, id_documento))
+
+fontes = pd.DataFrame(trilha, columns=["origem", "destino", "id_documento"])
+arestas = fontes.groupby(["origem", "destino"], as_index=False).agg(
+    peso=("id_documento", "size"),
+    documentos=("id_documento", lambda ids: ";".join(ids)),
+)
+colunas = ["origem", "destino", "peso"]
+referencia = pd.read_csv(pasta / "arestas_coocorrencia.csv").sort_values(colunas)
+conferida = referencia.reset_index(drop=True).equals(
+    arestas[colunas].sort_values(colunas).reset_index(drop=True)
+)
+assert all(projecao.at[r.origem, r.destino] == r.peso for r in arestas.itertuples())
+arestas.to_csv(pasta / "trilha-arestas.csv", index=False)
+print("Incidência:", incidencia.shape, "| Arestas:", len(arestas), "| Referência confere:", conferida)
+print(incidencia.loc[["D001", "D003", "D017"], ["Ana F.", "Escola Livre", "Jornal Horizonte"]])
+alvos = [("Ana F.", "Jornal Horizonte"), ("Ana F.", "Escola Livre"),
+         ("Cooperativa Leste", "Fábio C.")]
+print(arestas.set_index(["origem", "destino"]).loc[alvos].to_string())
+~~~
+
+| Ficha | Ana F. | Escola Livre | Jornal Horizonte |
+|---|---:|---:|---:|
+| [D001](#u06-d001) | 1 | 1 | 0 |
+| [D003](#u06-d003) | 1 | 1 | 1 |
+| [D017](#u06-d017) | 1 | 1 | 0 |
+
+: Três linhas e três colunas da incidência completa de 24 documentos e 14 entidades. {#tbl-u06-incidencia}
+
+| Entidade A | Entidade B | Peso | Documentos em comum |
+|---|---|---:|---|
+| Ana F. | Jornal Horizonte | 1 | [D003](#u06-d003) |
+| Ana F. | Escola Livre | 3 | [D001](#u06-d001), [D003](#u06-d003), [D017](#u06-d017) |
+| Cooperativa Leste | Fábio C. | 4 | [D009](#u06-d009), [D016](#u06-d016), [D020](#u06-d020), [D024](#u06-d024) |
+
+: Três das 42 arestas, com as fichas que sustentam o peso. A projeção reproduz a lista de referência. {#tbl-u06-fontes-arestas}
+
+### Verificar o que o par compartilha {#trilha-documental}
+
+Volte aos três uns de [D003](#u06-d003) na @tbl-u06-incidencia. A mesma ficha gera os pares Ana F.–Escola Livre, Ana F.–Jornal Horizonte e Escola Livre–Jornal Horizonte. Depois de projetar, o grafo mostra os pares, mas é a trilha que permite reconhecer a origem comum. Compare [D003](#u06-d003) com [D001](#u06-d001) na @tbl-u06-documentos. A primeira ficha inclui o Jornal Horizonte e a segunda inclui a Liga Aurora, embora ambas contribuam para Ana F.–Escola Livre.
+
+| Documento | Ano | Local | Entidades listadas |
+|---|---:|---|---|
+| [D001]{#u06-d001 .registro-dado} | 1895 | Capital | Ana F., Liga Aurora, Escola Livre |
+| [D003]{#u06-d003 .registro-dado} | 1897 | Capital | Ana F., Jornal Horizonte, Escola Livre |
+| [D009]{#u06-d009 .registro-dado} | 1903 | Capital | Fábio C., Cooperativa Leste, Teatro União |
+| [D016]{#u06-d016 .registro-dado} | 1898 | Interior | Fábio C., Cooperativa Leste, Círculo Sul |
+| [D017]{#u06-d017 .registro-dado} | 1899 | Capital | Ana F., Escola Livre, Sindicato Norte |
+| [D020]{#u06-d020 .registro-dado} | 1902 | Interior | Fábio C., Teatro União, Cooperativa Leste |
+| [D024]{#u06-d024 .registro-dado} | 1894 | Interior | Fábio C., Cooperativa Leste, Biblioteca Popular |
+
+: Fichas usadas para conferir os vínculos escolhidos da projeção. {#tbl-u06-documentos}
+
+Experimente restringir a trilha à Capital. No par Fábio C.–Cooperativa Leste, resta [D009](#u06-d009) entre as quatro fichas da @tbl-u06-documentos. Ana F.–Escola Livre conserva três. A mudança revela uma diferença de cobertura entre os pares. Para investigar contato, filiação ou colaboração, precisaríamos encontrar na fonte o papel de cada pessoa ou instituição, o trecho em que aparece e a ação descrita. Registre também regras de identificação para grafias variantes e homônimos.
+
+## Como ler a posição em um grafo {#grafos-e-centralidades}
+
+As tabelas identificam quais entidades se ligam. Um **grafo** organiza essas relações em **nós** e **arestas**. Neste exemplo, os nós representam pessoas e instituições, e as arestas registram coocorrência entre entidades distintas. O **peso** conta documentos em comum. Um **atributo** acrescenta informação ao nó ou à aresta, como tipo de entidade, primeiro ano ou fonte. A trilha pode ficar numa tabela ligada à aresta pelo par de entidades.
+
+### Grau, força e intermediação respondem a perguntas distintas {#medidas-e-comunidades}
+
+Na @fig-u06-centralidades, pergunte o que mudaria se um nó conservasse os mesmos vizinhos, mas um vínculo passasse de um para quatro documentos. O **grau** conta vizinhos distintos num grafo simples sem laços. Podemos normalizá-lo dividindo por $N-1$, o número de outros nós possíveis. A **força** soma os pesos incidentes e aumenta no exemplo. A **intermediação** mede que fração dos caminhos mínimos entre os outros nós passa pela entidade. Neste cálculo, cada aresta tem o mesmo custo de travessia. Se o algoritmo usar um peso para caminho mínimo, ele o tratará como distância. Uma frequência maior de coocorrência costuma significar intensidade, razão para justificar a transformação antes de usá-la como custo. [Documentação do NetworkX sobre intermediação](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.betweenness_centrality.html)
+
+![Grau, força e intermediação como leituras diferentes da posição no grafo.](imagens/04_centralidades.svg){#fig-u06-centralidades fig-alt="O grau observa vizinhos, a força soma pesos e a intermediação destaca nós que aparecem em caminhos mínimos."}
+
+Uma **comunidade algorítmica** é um conjunto de nós reunido por uma regra que privilegia ligações internas. Aqui usamos uma heurística que tenta aumentar a modularidade ponderada. O resultado depende da regra de projeção, dos pesos, do recorte e do algoritmo. Para caracterizar socialmente um grupo, volte aos documentos e teste se a partição é razoavelmente estável sob decisões plausíveis.
+
+O @lst-u06-grafo monta o grafo com os nós da incidência e os pares auditados. O [arquivo das métricas](dados/metricas-grafo.csv) contém os resultados para todos os 14 nós. Na @tbl-u06-centralidades, compare o Jornal Horizonte, a Biblioteca Popular e Fábio C. A @fig-u06-grafo permite localizar os nós e ver como as medidas entram no desenho.
+
+~~~{#lst-u06-grafo .python lst-cap="Construção do grafo, centralidades e partição por modularidade ponderada."}
+import networkx as nx
+
+from graficos import plotar_grafo
+
+grafo = nx.Graph()
+grafo.add_nodes_from(incidencia.columns)
+grafo.add_weighted_edges_from(
+    arestas[["origem", "destino", "peso"]].itertuples(index=False, name=None),
+    weight="peso",
+)
+
+
+def comunidades_de(grafo):
+    if grafo.number_of_edges() == 0:
+        return {no: numero for numero, no in enumerate(sorted(grafo.nodes), 1)}
+    grupos = nx.community.greedy_modularity_communities(grafo, weight="peso")
+    return {
+        no: numero
+        for numero, grupo in enumerate(sorted(grupos, key=min), 1)
+        for no in grupo
+    }
+
+
+metricas = pd.DataFrame({
+    "grau": dict(grafo.degree()),
+    "grau_normalizado": nx.degree_centrality(grafo),
+    "forca": dict(grafo.degree(weight="peso")),
+    "intermediacao": nx.betweenness_centrality(grafo, weight=None),
+    "comunidade": comunidades_de(grafo),
+})
+metricas.to_csv(pasta / "metricas-grafo.csv", index_label="entidade")
+print("Nós:", grafo.number_of_nodes(), "| Arestas:", grafo.number_of_edges())
+print(metricas.loc[["Jornal Horizonte", "Biblioteca Popular", "Fábio C."]].round(3))
+plotar_grafo(grafo, metricas, imagens)
+~~~
+
+| Entidade | Grau | Grau normalizado | Força | Intermediação | Comunidade |
+|---|---:|---:|---:|---:|---:|
+| Jornal Horizonte | 11 | 0,846 | 16 | 0,311 | 1 |
+| Biblioteca Popular | 9 | 0,692 | 12 | 0,204 | 2 |
+| Fábio C. | 4 | 0,308 | 8 | 0,003 | 2 |
+
+: Três nós do grafo de 14 entidades e 42 arestas. A intermediação é normalizada e calculada sem peso nas distâncias. {#tbl-u06-centralidades}
+
+![Grafo de coocorrência documental com tamanho por força, espessura por peso e forma e cor por comunidade.](imagens/grafo-coocorrencia.svg){#fig-u06-grafo fig-alt="O grafo tem 14 entidades e 42 vínculos. Círculos e quadrados distinguem duas comunidades. O Jornal Horizonte aparece com maior força e a linha entre Fábio C. e Cooperativa Leste está entre as mais espessas."}
+
+Na @fig-u06-grafo, a espessura representa quantos documentos sustentam o par, e o tamanho do nó representa a força. Forma e cor identificam a comunidade. As posições vêm de um desenho por forças com semente 2026. As distâncias no desenho servem à leitura visual. Para interpretar a posição de uma entidade, use as métricas e a trilha documental. Uma posição central em um grafo de personagens pode orientar a leitura do enredo, desde que a regra de vínculo explicite o que foi anotado, como presença na mesma cena ou troca de fala. [Franco Moretti, *Network Theory, Plot Analysis*](https://litlab.stanford.edu/projects/network-theory-plot-analysis/)
+
+### Mudar o limiar sem mudar o universo de nós {#limiar-e-sensibilidade}
+
+Na @tbl-u06-fontes-arestas, Ana F.–Jornal Horizonte aparece uma vez. O que aconteceria se exigíssemos dois documentos por aresta? No @lst-u06-limiar, copiamos o grafo e retiramos apenas as arestas de peso 1. Assim os 14 nós permanecem, inclusive se algum perder todos os vínculos. O denominador do grau normalizado continua sendo 13. A @tbl-u06-limiar também mostra o número de comunidades ao aplicar novamente o mesmo algoritmo. A modularidade de um grafo filtrado é calculada sobre vínculos diferentes e deve ser interpretada em seu próprio recorte.
+
+~~~{#lst-u06-limiar .python lst-cap="Sensibilidade das arestas, do grau e das comunidades ao limiar de peso."}
+filtrado = grafo.copy()
+filtrado.remove_edges_from([(a, b) for a, b, p in grafo.edges(data="peso") if p < 2])
+linhas_limiar = []
+for nome, g in [("Todas as arestas", grafo), ("Peso mínimo 2", filtrado)]:
+    linhas_limiar.append({
+        "recorte": nome,
+        "nós": g.number_of_nodes(),
+        "arestas": g.number_of_edges(),
+        "isolados": nx.number_of_isolates(g),
+        "comunidades": len(set(comunidades_de(g).values())),
+        "vizinhos do jornal": g.degree("Jornal Horizonte"),
+        "grau normalizado do jornal": nx.degree_centrality(g)["Jornal Horizonte"],
+    })
+sensibilidade = pd.DataFrame(linhas_limiar)
+print(sensibilidade.round(3).to_string(index=False))
+~~~
+
+| Recorte | Nós | Arestas | Isolados | Comunidades | Vizinhos do Jornal Horizonte | Grau normalizado do jornal |
+|---|---:|---:|---:|---:|---:|---:|
+| Todas as arestas | 14 | 42 | 0 | 2 | 11 | 0,846 |
+| Peso mínimo 2 | 14 | 23 | 0 | 3 | 5 | 0,385 |
+
+: Comparação sob dois limiares, com o universo de nós preservado. {#tbl-u06-limiar}
+
+O par Ana F.–Jornal Horizonte some sob o segundo limiar, mas [D003](#u06-d003) continua na base. A associação do mesmo jornal com Caio M. tem peso dois, com apoio em [D004 e D018](dados/documentos_entidades.csv). O peso 4 entre Fábio C. e Cooperativa Leste conserva os quatro documentos apresentados. Uma pesquisa interessada em contatos raros talvez examine exatamente os pares descartados. Por isso, registre quem deixa de aparecer, quais comunidades mudam e que recorte faz sentido para a pergunta.
+
+### Quando a aresta registra direção {#correspondencia-e-direcao}
+
+Até aqui, a aresta respondia à pergunta “em quantas fichas os dois nomes aparecem juntos?”. Na [tabela de correspondência](dados/correspondencia_direta.csv), o registro distingue remetente e destinatário. Usamos um **grafo dirigido** para preservar essa diferença. A direção `A → B` representa uma remessa de A para B. Uma aresta de citação poderia seguir do trabalho citante ao citado. Em grafos de personagens, a direção faria sentido para uma fala de um personagem a outro, enquanto o compartilhamento de uma cena poderia ser simétrico.
+
+As 12 linhas do exemplo de correspondência incluem várias observações do mesmo par. Um `DiGraph` simples guarda uma aresta por par dirigido. O @lst-u06-correspondencia agrega primeiro as quantidades e guarda os anos inicial e final e o número de registros como atributos. Se a pergunta exigir conservar cada evento como aresta, considere um multigrafo ou uma tabela de eventos ligada ao grafo. No exemplo, também preservamos o **laço** Fábio C.–Fábio C., que existe no dado simulado. Em uma coleção real, abra a fonte e confira se a identidade do remetente e do destinatário foi atribuída corretamente.
+
+~~~{#lst-u06-correspondencia .python lst-cap="Agregação da correspondência por par dirigido e cálculo de entradas e saídas."}
+cartas_por_par = correspondencia.groupby(
+    ["remetente", "destinatario"], as_index=False,
+).agg(
+    cartas=("cartas", "sum"),
+    primeiro_ano=("ano", "min"),
+    ultimo_ano=("ano", "max"),
+    registros=("ano", "size"),
+)
+dirigido = nx.from_pandas_edgelist(
+    cartas_por_par, source="remetente", target="destinatario",
+    edge_attr=["cartas", "primeiro_ano", "ultimo_ano", "registros"],
+    create_using=nx.DiGraph,
+)
+fluxos = pd.DataFrame({
+    "saída": dict(dirigido.out_degree()),
+    "entrada": dict(dirigido.in_degree()),
+    "enviadas": dict(dirigido.out_degree(weight="cartas")),
+    "recebidas": dict(dirigido.in_degree(weight="cartas")),
+})
+print(cartas_por_par.to_string(index=False))
+print(fluxos.sort_index().to_string())
+~~~
+
+Na @tbl-u06-pares-dirigidos, o par Ana F. → Bento R. resume duas linhas, dos anos de 1895 e 1901, com uma carta cada. O intervalo cobre o primeiro e o último registro. Para saber em quais anos houve registros intermediários, consulte a fonte.
+
+| Remetente | Destinatário | Cartas | Primeiro ano | Último ano | Registros |
+|---|---|---:|---:|---:|---:|
+| Ana F. | Bento R. | 2 | 1895 | 1901 | 2 |
+| Bento R. | Dora S. | 4 | 1896 | 1902 | 2 |
+| Caio M. | Fábio C. | 6 | 1897 | 1903 | 2 |
+| Dora S. | Bento R. | 2 | 1898 | 1904 | 2 |
+| Eva L. | Dora S. | 4 | 1899 | 1905 | 2 |
+| Fábio C. | Fábio C. | 6 | 1900 | 1906 | 2 |
+
+: Seis arestas dirigidas produzidas pela agregação das 12 linhas de correspondência. {#tbl-u06-pares-dirigidos}
+
+O **grau de saída** conta destinos e o **grau de entrada**, origens. Somar pesos calcula volume em cada direção. Na @tbl-u06-fluxos, Fábio C. tem uma aresta de saída e duas de entrada. Recebe seis cartas do par com Caio M. e seis do próprio laço. O laço contribui também com as seis cartas enviadas. Declarar essa convenção evita confundir a agregação das linhas com o volume da correspondência ou com o número de interlocutores distintos.
+
+| Pessoa | Grau de saída | Grau de entrada | Cartas enviadas | Cartas recebidas |
+|---|---:|---:|---:|---:|
+| Ana F. | 1 | 0 | 2 | 0 |
+| Bento R. | 1 | 2 | 4 | 4 |
+| Caio M. | 1 | 0 | 6 | 0 |
+| Dora S. | 1 | 2 | 2 | 8 |
+| Eva L. | 1 | 0 | 4 | 0 |
+| Fábio C. | 1 | 2 | 6 | 12 |
+
+: Graus e volumes dirigidos calculados com o laço registrado na tabela simulada. {#tbl-u06-fluxos}
+
+## Oficina de associação ou grafo {#oficina-associacao}
+
+Tanto as cartas quanto as coocorrências geram uma tabela de arestas, e a interpretação de cada uma volta à fonte que a produziu. Na @fig-u06-oficina, acompanhe a cadeia entre dados, modelo, resultado e afirmação limitada. Abra o mesmo relatório-notebook das unidades anteriores, salve uma nova versão e acrescente uma seção. Escolha um percurso principal.
+
+![Cadeia de evidência para uma associação ou um grafo no relatório incremental.](imagens/05_cadeia_argumento.svg){#fig-u06-oficina fig-alt="Dados documentados passam por um modelo relacional, um resultado, o retorno aos casos e uma interpretação com limites."}
+
+1. **Associação entre variáveis.** Declare universo, unidades, variáveis, classificação e denominadores. Apresente uma tabela cruzada e a medida de associação, ou uma dispersão com os coeficientes. Assinale observações excluídas e justifique os estratos ou o recorte alternativo.
+2. **Grafo.** Declare nós, arestas, direção, pesos, atributos, recorte e cobertura. Mostre uma lista ou matriz reproduzível com a trilha das arestas. Explique uma medida estrutural e teste se a interpretação resiste a uma mudança de limiar, janela ou ponderação.
+3. **Decisão fundamentada de adiar a análise.** Quando a base ainda não sustentar uma relação defensável, identifique a insuficiência e diga quais dados ou regras tornariam a análise possível. Por exemplo, uma lista conjunta de nomes permite coocorrência documental, enquanto um grafo de correspondência precisa registrar remetente e destinatário.
+
+Antes do código, diga a pergunta. Depois da tabela ou figura, interprete a saída e recupere três casos ou fontes que ajudem a explicar, contrariar ou limitar o padrão. Registre uma hipótese alternativa e a evidência necessária para avaliá-la. Uma formulação possível é “neste corpus simulado, o Jornal Horizonte tem onze vizinhos sob a regra de um documento compartilhado e cinco sob a regra de dois. A leitura de D003 explica um dos vínculos que saiu”. O argumento continua ligado à decisão de limiar e aos registros que o sustentam.
+
+Em 18 minutos de revisão por pares, peça a alguém que encontre a regra da relação, reconstrua uma saída, confira a interpretação da figura, proponha uma alternativa e indique uma revisão. Registre a versão, a seção acrescentada, os arquivos modificados, a resposta ao parecer, os limites de interpretação e a pergunta que levará ao capítulo seguinte.
 
 ## Laboratórios da unidade
 
-Use os notebooks para identificar uma verificação adequada. Na rede, acompanhe o efeito da regra sobre as arestas e confira documentos que sustentam um vínculo. Na análise de variáveis, compare a medida com a tabela ou com o gráfico de origem.
+Para reproduzir o resultado auditado, execute os códigos em ordem com Python, pandas, NumPy, Matplotlib e NetworkX. Use uma cópia de trabalho com os arquivos em `dados/` e o [módulo de gráficos](graficos.py) na pasta de execução. Nos notebooks, escolha a mudança que responde à dúvida do parecer e registre a diferença na evidência.
 
-- [Associação entre variáveis categóricas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/01_associacao_variaveis_categoricas.ipynb)
-- [Correlação, forma e causalidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/02_correlacao_variaveis_numericas.ipynb)
-- [Coocorrência e matrizes relacionais](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/03_coocorrencia_e_matrizes_relacionais.ipynb)
-- [Grafos, centralidades e comunidades](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/04_grafos_centralidade_e_comunidades.ipynb)
-- [Oficina — associação ou grafo no relatório incremental](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/05_oficina_associacao_ou_rede.ipynb)
+- [Guia e diagnóstico no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/00_guia_da_unidade.ipynb)
+- [Associação entre variáveis categóricas no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/01_associacao_variaveis_categoricas.ipynb)
+- [Correlação, forma e causalidade no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/02_correlacao_variaveis_numericas.ipynb)
+- [Coocorrência e matrizes relacionais no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/03_coocorrencia_e_matrizes_relacionais.ipynb)
+- [Grafos, centralidades e comunidades no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/04_grafos_centralidade_e_comunidades.ipynb)
+- [Oficina de associação ou grafo no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_06/05_oficina_associacao_ou_rede.ipynb)
 
 ## Continuidade
 
-Uma associação pode ter intensidade diferente conforme a região ou o período. O passo seguinte é tornar explícito o que se mantém fixo ao comparar essas relações.
-
-[Continuar em Regressão linear e logística](../07-regressao/capitulo.qmd)
+A correlação global reuniu dois locais com intensidades de associação distintas. Em uma pesquisa, podemos querer examinar como a extensão se relaciona com as referências institucionais depois de considerar local, gênero e período, e se a relação varia entre esses recortes. O [Capítulo 7 · Regressão linear e logística](../07-regressao/capitulo.qmd) introduz modelos para formular essas perguntas com as variáveis e condições explícitas.

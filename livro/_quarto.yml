@@ -20,6 +20,8 @@ project:
     - capitulos/05-comparacao/graficos.py
     - capitulos/06-associacao/dados/*
     - capitulos/06-associacao/graficos.py
+    - capitulos/07-regressao/dados/*
+    - capitulos/08-classificacao/dados/*
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

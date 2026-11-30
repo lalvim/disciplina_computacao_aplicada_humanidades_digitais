@@ -18,18 +18,18 @@ Na @fig-trilhas-leitura, parta do nó **Pergunta de pesquisa** e siga a seta par
 %%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 18, "padding": 8}}}%%
 flowchart LR
     accTitle: Árvore de trilhas de leitura
-    accDescr: A pergunta de pesquisa tem cinco ramos. Para comparar jornais, capítulos 2, 3, 4 e 5, e 11 se a pergunta for quando houve a mudança. Para mapear correspondências, capítulos 2, 3 e 6, com o 10 quando for preciso extrair nomes e papéis. Para comparar municípios, capítulos 2, 4 e 5, e 7 para associações ajustadas. Para organizar entrevistas, capítulos 3 e 4, seguidos do 8 para categorias já definidas ou do 9 para explorar temas. Para buscar evidências em atas, capítulos 3 e 12.
+    accDescr: A pergunta de pesquisa tem cinco ramos. Para comparar jornais, capítulos 2, 3, 4 e 5, e 11 se a pergunta for quando houve a mudança. Para mapear correspondências, capítulos 2, 3 e 6, com o 10 quando for preciso extrair nomes e papéis. Para comparar municípios, capítulos 2, 4 e 5, 7 para formular a tarefa e 8 para ajustar e avaliar. Para organizar entrevistas, capítulos 3 e 4, seguidos do 8 para categorias já definidas ou do 9 para explorar temas. Para buscar evidências em atas, capítulos 3 e 12.
     pergunta["Pergunta<br/>de pesquisa"]
     pergunta --> jornais["Comparar jornais<br/>2, 3, 4 e 5<br/>11 para estudar<br/>quando mudou"]
     pergunta --> cartas["Mapear correspondências<br/>2, 3 e 6<br/>10 se for preciso<br/>extrair nomes e papéis"]
-    pergunta --> bibliotecas["Comparar municípios<br/>2, 4 e 5<br/>7 para considerar<br/>outras variáveis"]
+    pergunta --> bibliotecas["Comparar municípios<br/>2, 4 e 5<br/>7 para formular a tarefa<br/>8 para ajustar e avaliar"]
     pergunta --> entrevistas["Organizar entrevistas<br/>3 e 4, depois 8 ou 9"]
     pergunta --> atas["Buscar evidências em atas<br/>3 e 12"]
 ```
 
 ## Cinco perguntas, cinco percursos
 
-Para ver como a pergunta muda o percurso, acompanhe estas cinco pesquisas possíveis. Cada exemplo mostra o que os capítulos sugeridos ajudam a decidir e em que ponto pode valer a pena mudar de direção. Nesta edição, os capítulos 1 a 6 têm redação integral. Os capítulos 7 a 14 já podem ser consultados como esboços, com casos iniciais e o desenvolvimento previsto.
+Para ver como a pergunta muda o percurso, acompanhe estas cinco pesquisas possíveis. Cada exemplo mostra o que os capítulos sugeridos ajudam a decidir e em que ponto pode valer a pena mudar de direção. Nesta edição, os capítulos 1 a 8 têm redação integral. Os capítulos 9 a 14 já podem ser consultados como esboços, com casos iniciais e o desenvolvimento previsto.
 
 ### O vocabulário sobre moradia mudou na imprensa entre dois períodos?
 
@@ -41,7 +41,7 @@ No [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), ex
 
 ### Como a presença de bibliotecas públicas varia entre municípios?
 
-Use o [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), para definir o que conta como biblioteca em funcionamento e identificar municípios sem informação. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), examine a cobertura do cadastro. O [Capítulo 5, sobre comparações](capitulos/05-comparacao/capitulo.qmd), ajuda a comparar a proporção de municípios com biblioteca em grupos de interesse. Se você quiser estimar como a probabilidade de ter biblioteca se associa à renda, considerando também o porte populacional, avance para o [Capítulo 7, sobre regressão](capitulos/07-regressao/capitulo.qmd).
+Use o [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), para definir o que conta como biblioteca em funcionamento e identificar municípios sem informação. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), examine a cobertura do cadastro. O [Capítulo 5, sobre comparações](capitulos/05-comparacao/capitulo.qmd), ajuda a comparar a proporção de municípios com biblioteca em grupos de interesse. Se quiser estimar como a probabilidade de ter biblioteca se associa à renda, considerando também a urbanização e outras características, formule a resposta no [Capítulo 7, sobre a escolha da tarefa](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa). Depois ajuste e avalie o modelo no [Capítulo 8, sobre classificação binária](capitulos/08-classificacao/capitulo.qmd#regressao-logistica).
 
 ### Como organizar um acervo de entrevistas com catalogação incompleta?
 

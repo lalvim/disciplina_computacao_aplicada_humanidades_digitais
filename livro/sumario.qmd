@@ -22,8 +22,8 @@ O sumário segue a ordem das 14 unidades da disciplina. Cada capítulo inclui li
 
 ## Modelagem e descoberta de padrões
 
-- Capítulo 7. [Regressão linear e logística](capitulos/07-regressao/capitulo.qmd)
-- Capítulo 8. [Classificação supervisionada e análise dos erros](capitulos/08-classificacao/capitulo.qmd)
+- Capítulo 7. [Da pergunta ao problema de previsão](capitulos/07-regressao/capitulo.qmd) — escolha da resposta, da tarefa e do uso.
+- Capítulo 8. [Regressão, classificação e análise dos erros](capitulos/08-classificacao/capitulo.qmd) — ajuste de modelos, treino, validação, teste e explicabilidade.
 - Capítulo 9. [Agrupamentos e modelagem de tópicos](capitulos/09-agrupamentos/capitulo.qmd)
 
 ## Documentos, tempo, espaço e linguagem

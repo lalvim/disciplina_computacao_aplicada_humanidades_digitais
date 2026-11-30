@@ -1,41 +1,603 @@
-# Classificação supervisionada e análise dos erros
+---
+html-math-method: mathml
+---
 
-Como atribuir categorias a documentos ou registros?
+# Regressão, classificação e análise dos erros
 
-Um arquivo quer encaminhar textos sobre saneamento para leitura. Antes de treinar, precisa definir se menções incidentais e anúncios contam como relevantes. A divergência entre anotadores ajuda a encontrar limites da regra.
+No [Capítulo 7](../07-regressao/capitulo.qmd), separamos duas perguntas sobre os mesmos municípios simulados. Uma pede a taxa de equipamentos por 100 mil habitantes. A outra pede a classe de presença de biblioteca. Aqui vamos aprender a ajustar modelos para as duas respostas e a avaliar o que acontece quando eles recebem casos novos. Começamos lendo o que os modelos resumem na base. Em seguida, separamos treino, validação e teste para medir erros fora do ajuste. Retomamos esse protocolo em um acervo textual, onde a própria definição da categoria pode explicar parte dos erros.
 
-## Exemplo de partida {#classificacao-avaliacao}
+## Regressão linear para estimar uma quantidade {#regressao-linear}
 
-Depois de decidir o que conta como texto relevante, precisamos converter a estimativa do modelo em uma regra de encaminhamento. O limiar altera quais documentos a equipe vai ler.
+Comecemos pela taxa de equipamentos. Se municípios com rendas mais altas tendem a ter taxas maiores, a regressão linear pode resumir a tendência com uma reta. Na @fig-u07-dispersao, cada ponto representa um município. Leia a renda no eixo horizontal e a taxa no eixo vertical. Veja que municípios com rendas próximas ainda podem apresentar taxas de oferta diferentes. A reta vai resumir a forma geral dessa relação.
 
-Um valor estimado de 0,70 pode ser convertido em classe com um limiar de 0,50. Se o objetivo é evitar fontes perdidas, a taxa de recuperação de relevantes importa, mas encaminhar textos demais também custa tempo. Reserve casos para avaliar o desempenho final depois de escolher o procedimento.
+![Renda per capita mensal e taxa de equipamentos culturais nos 150 municípios simulados. Cada ponto representa um município. Gráfico do primeiro laboratório.](imagens/renda-dispersao.png){#fig-u07-dispersao fig-alt="Dispersão com tendência crescente, variação nas taxas para rendas próximas e um ponto acima de oito equipamentos por 100 mil habitantes."}
 
-## Desenvolvimento previsto
+### Uma reta e a unidade da inclinação {#regressao-simples}
 
-O limiar só pode ser avaliado em relação aos rótulos e ao custo dos erros. A sequência começa pela anotação, passa pela comparação de regras e termina com a revisão dos documentos classificados.
+Para transformar a tendência que vimos em uma estimativa, escrevemos $\widehat y = b_0 + b_1x$. Aqui, $x$ é a renda mensal per capita e $\widehat y$ é a taxa estimada. A reta aproxima a taxa média esperada para cada renda. Um município com aquela renda pode ficar acima ou abaixo dela. O intercepto $b_0$ é o valor calculado na origem, em $x=0$. Como a base contém apenas rendas entre 1.158,11 e 2.932,65 unidades, uma leitura substantiva do intercepto nessa origem exigiria extrapolar. A inclinação $b_1$ diz quanto a taxa estimada varia por unidade monetária de renda.
 
-- Categorias e anotação
-- Acordo, treino, validação e teste
-- Linha de base, métricas e erros
-- Representação textual e análise por grupo
-- Decisão de uso ou não adoção
+Para encontrar a reta, calculamos a diferença vertical entre cada observação e a estimativa para aquela renda. Chamamos essa diferença de **resíduo**, $e=y-\widehat y$. Um resíduo positivo indica que a reta ficou abaixo do ponto. Por **mínimos quadrados**, escolhemos os coeficientes que minimizam a soma dos resíduos ao quadrado. A @fig-u07-reta-esquema organiza esse percurso. Procure na @fig-u07-reta-renda um ponto acima e outro abaixo da reta e imagine a distância vertical em cada caso.
 
-## Aplicação ao projeto
+![Dos valores observados aos resíduos que examinamos depois do ajuste. Esquema do primeiro laboratório.](imagens/01_reta_residuos.svg){#fig-u07-reta-esquema fig-alt="Ajusta-se uma reta aos casos observados e inspecionam-se os resíduos."}
 
-Leve ao seu projeto o problema do encaminhamento. Explicite o custo de uma fonte perdida e o de uma leitura desnecessária, depois use esses critérios para justificar a adoção ou a rejeição de um protótipo.
+![Reta de mínimos quadrados ajustada aos 150 municípios simulados. Os pontos são observações e a reta representa a taxa estimada para cada renda. Gráfico do primeiro laboratório.](imagens/renda-reta.png){#fig-u07-reta-renda fig-alt="Reta crescente atravessa a nuvem de pontos. O ponto com cerca de 8,4 equipamentos por 100 mil fica acima da reta."}
 
-## Laboratórios da unidade
+Nesta primeira etapa, vamos ajustar os modelos aos 150 casos para ler as estimativas e examinar seus resíduos. Na etapa seguinte, faremos novos ajustes só no treino e mediremos os erros nos casos reservados. O @lst-u07-linear ajusta a reta por mínimos quadrados e calcula três resumos. O **erro absoluto médio** (MAE) calcula a média das distâncias absolutas. A **raiz do erro quadrático médio** (RMSE) devolve o erro quadrático à unidade da taxa e dá mais peso a desvios grandes. O **$R^2$** compara o erro quadrático da reta, nos próprios dados de ajuste, com o de estimar sempre a taxa média. Execute os códigos em ordem com Python, NumPy, pandas e scikit-learn. Em uma pasta de trabalho, reúna na subpasta `dados` o [arquivo de municípios](../07-regressao/dados/municipios_culturais.csv) e, para o exemplo textual, os [documentos](dados/documentos_classificacao.csv) e as [anotações](dados/amostra_anotacao.csv).
 
-Os notebooks ajudam a testar essa decisão com uma linha de base, uma regra de avaliação e exemplos de erros que a média pode esconder.
+~~~{#lst-u07-linear .python lst-cap="Ajuste da regressão simples e diagnóstico dos resíduos na escala da taxa."}
+import numpy as np
+import pandas as pd
 
+dados = pd.read_csv("dados/municipios_culturais.csv")
+y = dados["equipamentos_culturais_100mil"].to_numpy()
+
+def ajustar_linear(preditores, resposta):
+    matriz = np.column_stack([np.ones(len(resposta)), preditores])
+    beta = np.linalg.lstsq(matriz, resposta, rcond=None)[0]
+    previsto = matriz @ beta
+    return beta, previsto
+
+def diagnosticar(observado, previsto):
+    residuos = observado - previsto
+    sse = np.sum(residuos ** 2)
+    sst = np.sum((observado - observado.mean()) ** 2)
+    return {
+        "r2": 1 - sse / sst,
+        "rmse": np.sqrt(np.mean(residuos ** 2)),
+        "mae": np.mean(np.abs(residuos)),
+    }
+
+beta, previstos = ajustar_linear(dados[["renda_pc"]], y)
+print(f"Intercepto: {beta[0]:.4f} | Inclinação: {beta[1]:.6f}")
+print(f"Contraste para +500 de renda: {500 * beta[1]:.2f}")
+print({nome: round(float(valor), 3) for nome, valor in diagnosticar(y, previstos).items()})
+
+i = dados.index[dados["id_municipio"].eq("M150")][0]
+print(f"M150: observado = {y[i]:.2f}; previsto = {previstos[i]:.3f}; "
+      f"resíduo = {y[i] - previstos[i]:.3f}")
+~~~
+
+Na @tbl-u07-linear, a inclinação pequena corresponde a uma diferença de cerca de **0,70 equipamento por 100 mil habitantes** quando comparamos rendas separadas por 500 unidades. A fração faz sentido porque estimamos uma taxa. O $R^2$ de 0,412 indica que a reta reduziu o erro quadrático em 41,2% em relação à média constante nesses dados. Ele diz respeito ao ajuste observado. Para saber como o modelo se comportaria em municípios novos, precisaríamos avaliá-lo em casos reservados. O resíduo de [M150](../07-regressao/capitulo.qmd#registro-m150) ajuda a ler a variação que ainda resta.
+
+| Resultado | Valor |
+|---|---:|
+| Intercepto | 1,2376 |
+| Inclinação por unidade monetária | 0,001406 |
+| Contraste para 500 unidades de renda | 0,70 |
+| $R^2$ | 0,412 |
+| RMSE | 0,591 |
+| MAE | 0,443 |
+| [M150](../07-regressao/capitulo.qmd#registro-m150), taxa observada | 8,40 |
+| [M150](../07-regressao/capitulo.qmd#registro-m150), taxa prevista | 5,225 |
+| [M150](../07-regressao/capitulo.qmd#registro-m150), resíduo | 3,175 |
+
+: Resultados da reta de renda e equipamentos nos 150 municípios simulados, calculados pelo @lst-u07-linear. {#tbl-u07-linear}
+
+### O que fica fixo na regressão múltipla? {#regressao-multipla}
+
+A inclinação da reta resume a associação bruta entre renda e taxa. Podemos perguntar se essa associação muda ao comparar perfis com a mesma urbanização, escolaridade e distância à capital. A **regressão múltipla** inclui um termo para cada uma dessas características. Em um modelo aditivo, para ler o coeficiente da renda, alteramos a renda e mantemos as demais variáveis do modelo nos mesmos valores. Esse é o sentido de **controle estatístico** na @fig-u07-controle. Vale conferir se há municípios com perfis comparáveis na faixa de renda escolhida. A equação aceita combinações de valores mesmo quando há pouco apoio para elas na base.
+
+![Ajuste com preditores numéricos e categoria de referência. Esquema do segundo laboratório.](imagens/02_controle_referencia.svg){#fig-u07-controle fig-alt="As variáveis numéricas e os indicadores regionais determinam a previsão. A categoria de referência ancora as comparações entre regiões."}
+
+Se incluirmos a região, podemos representá-la por quatro indicadores binários e escolher Centro-Oeste como **categoria de referência**. Os indicadores permitem comparar regiões sem impor uma ordem como a que surgiria se atribuíssemos os números de 1 a 5 a elas. Todos os indicadores valem zero para o Centro-Oeste. Para uma observação do Sul, o indicador *Sul* vale um e os demais valem zero. O coeficiente *Sul* é a diferença prevista entre Sul e Centro-Oeste para os mesmos valores dos preditores numéricos. Usar outra região como referência muda a forma de apresentar os coeficientes. O valor previsto para um mesmo perfil permanece igual.
+
+O @lst-u07-multiplo ajusta o modelo numérico, o modelo com região e o modelo com interação que usaremos a seguir. Para ler o modelo com região, compare primeiro na @tbl-u07-mult os três contrastes para 500 unidades de renda. A estimativa cai de 0,70 para 0,57 e depois para 0,43 equipamentos por 100 mil. Cada linha responde a uma comparação diferente. No último modelo, a diferença prevista para Sul em relação ao Centro-Oeste é 0,47 na mesma unidade. Esse coeficiente depende de quais variáveis entraram no modelo e do recorte usado no ajuste.
+
+~~~{#lst-u07-multiplo .python lst-cap="Regressão múltipla, cenários com região e sensibilidade da interação a M150."}
+campos = ["renda_pc", "urbanizacao_pct", "escolaridade_media_anos",
+          "distancia_capital_km"]
+X = dados[campos]
+
+beta_num, previsto_num = ajustar_linear(X, y)
+regioes = pd.get_dummies(dados["regiao"], dtype=float).drop(columns="Centro-Oeste")
+X_reg = pd.concat([X, regioes], axis=1)
+beta_reg, previsto_reg = ajustar_linear(X_reg, y)
+
+for nome, coef, ajuste in (
+    ("simples", beta, previstos),
+    ("múltiplo", beta_num, previsto_num),
+    ("com região", beta_reg, previsto_reg),
+):
+    medidas = diagnosticar(y, ajuste)
+    print(nome, f"+500: {500 * coef[1]:.2f}", f"R²: {medidas['r2']:.3f}",
+          f"RMSE: {medidas['rmse']:.3f}")
+print(f"Sul em relação ao Centro-Oeste: {beta_reg[X_reg.columns.get_loc('Sul') + 1]:.3f}")
+
+perfis = pd.DataFrame([[1500, 60, 9, 250], [2200, 85, 11, 250]], columns=campos)
+perfis = perfis.reindex(columns=X_reg.columns, fill_value=0)
+print("Perfis do Centro-Oeste:", (beta_reg[0] + perfis @ beta_reg[1:]).round(2).tolist())
+
+media_esc = X["escolaridade_media_anos"].mean()
+u = X["urbanizacao_pct"] - X["urbanizacao_pct"].mean()
+s = X["escolaridade_media_anos"] - media_esc
+fatores = pd.DataFrame({"urbanização": u, "escolaridade": s, "interação": u * s})
+b_inter, prev_inter = ajustar_linear(fatores, y)
+for anos in (8, 12):
+    contraste = 10 * (b_inter[1] + b_inter[3] * (anos - media_esc))
+    print(f"+10 pontos de urbanização, com {anos} anos de escolaridade: {contraste:.3f}")
+print(f"M150 no modelo com interação: {prev_inter[i]:.3f}; resíduo: {y[i] - prev_inter[i]:.3f}")
+matriz_inter = np.column_stack([np.ones(len(y)), fatores])
+q, _ = np.linalg.qr(matriz_inter)
+print(f"Alavancagem de M150: {np.sum(q[i] ** 2):.3f}")
+
+sem_m150 = dados["id_municipio"].ne("M150")
+b_sem, prev_sem = ajustar_linear(fatores.loc[sem_m150], y[sem_m150])
+for observado, ajuste in ((y, prev_inter), (y[sem_m150], prev_inter[sem_m150]),
+                           (y[sem_m150], prev_sem)):
+    print({nome: round(float(valor), 4) for nome, valor in diagnosticar(observado, ajuste).items()})
+print("Mudança média absoluta:", round(np.mean(np.abs(prev_inter[sem_m150] - prev_sem)), 4))
+~~~
+
+| Modelo | Contraste associado a 500 unidades de renda | $R^2$ | RMSE |
+|---|---:|---:|---:|
+| Simples | 0,70 | 0,412 | 0,591 |
+| Múltiplo com preditores numéricos | 0,57 | 0,551 | 0,517 |
+| Múltiplo com região | 0,43 | 0,650 | 0,456 |
+
+: Comparação entre ajustes aos mesmos 150 municípios. O contraste e o RMSE estão na escala dos equipamentos por 100 mil habitantes. {#tbl-u07-mult}
+
+O código também estima 3,23 e 4,45 equipamentos por 100 mil para dois perfis hipotéticos do Centro-Oeste, ambos a 250 km da capital. Passamos de 1.500 para 2.200 unidades de renda, de 60% para 85% de urbanização e de 9 para 11 anos de escolaridade. Veja que o contraste de 1,22 resume a mudança conjunta dos três atributos. Se quisermos interpretar apenas a renda, devemos variar apenas a renda ou usar a inclinação do modelo aditivo.
+
+### Quando a associação depende do contexto {#interacao}
+
+Os modelos anteriores atribuem à renda a mesma inclinação para todos os perfis. E se quisermos admitir, por exemplo, que a associação da urbanização com a taxa dependa da escolaridade? Podemos acrescentar ao modelo uma **interação**, o produto entre as duas variáveis. A @fig-u07-interacao-esquema indica o que muda. No lugar de uma única inclinação para urbanização, passamos a ter uma inclinação que depende da escolaridade.
+
+![A interação permite que a inclinação varie entre contextos. Esquema do terceiro laboratório.](imagens/03_interacao.svg){#fig-u07-interacao-esquema fig-alt="Dois contextos se ligam a uma interação e têm inclinações diferentes."}
+
+Nesse ajuste, usamos apenas urbanização e escolaridade para examinar a interação. Subtraímos de cada variável sua média na base. Se $u$ é a urbanização centrada e $s$ a escolaridade centrada, o modelo usa os termos $u$, $s$ e $us$. A inclinação de urbanização é $b_u+b_{us}s$. Assim, $b_u$ é a inclinação para a escolaridade média. No @lst-u07-multiplo, aumentar a urbanização em 10 pontos percentuais corresponde a aproximadamente 0,13 equipamento adicional por 100 mil para 8 anos de escolaridade e 0,26 para 12 anos. A @fig-u07-interacao mostra a inclinação mudando entre os cenários. As linhas representam estimativas do modelo. Trechos que combinam valores raros de urbanização e escolaridade merecem cautela, mesmo quando cada atributo isolado está dentro da faixa observada.
+
+![Taxa estimada em função da urbanização para três valores de escolaridade. Gráfico do terceiro laboratório, com os demais termos definidos pela especificação.](imagens/interacao-escolaridade.png){#fig-u07-interacao fig-alt="Linhas para 8, 10 e 12 anos de escolaridade. A linha de 12 anos tem a maior inclinação positiva."}
+
+### Resíduos, alavancagem e sensibilidade {#diagnostico-linear}
+
+As linhas da @fig-u07-interacao mostram como o modelo resume os cenários. Para ver onde esse resumo perde informação, precisamos retornar aos casos. A @fig-u07-diagnostico-esquema organiza o procedimento e a @fig-u07-diagnostico mostra dois gráficos complementares. No painel de resíduos por valor previsto, procure curvatura e mudanças na dispersão que possam indicar um padrão que o ajuste deixou de captar. No painel observado versus previsto, a diagonal marca coincidência entre ambos. Em uma análise real, o primeiro passo diante de um ponto distante é conferir a fonte e o que a medida representa.
+
+![Dos valores previstos à inspeção dos casos e à decisão de análise. Esquema do terceiro laboratório.](imagens/03_diagnostico.svg){#fig-u07-diagnostico-esquema fig-alt="Valores previstos levam aos resíduos, à inspeção dos casos e à decisão sobre o ajuste."}
+
+![Resíduos versus valores previstos e valores observados versus previstos no modelo com interação. Cada ponto é um município simulado. Gráficos do terceiro laboratório.](imagens/paineis-diagnostico.png){#fig-u07-diagnostico fig-alt="Painel à esquerda compara resíduos com previsões, com linha de referência em zero. À direita, valores observados e previstos aparecem com a diagonal de igualdade. Um caso aparece bem acima das duas referências."}
+
+[M150](../07-regressao/capitulo.qmd#registro-m150) recebeu um acréscimo deliberado na taxa para este exercício. Na interação, o modelo prevê 4,357 e observa-se 8,40. O resíduo de 4,043 indica distância na resposta. A **alavancagem** indica quão incomum é o perfil no espaço dos preditores. No ajuste, o caso tem alavancagem de cerca de 0,012, abaixo da média de $4/150\approx 0{,}027$ para esse modelo com quatro parâmetros. Um ponto pode ter resíduo grande e alavancagem baixa. Para avaliar sua **influência**, observe quanto as estimativas mudam quando o ajuste é refeito sem ele.
+
+Na @tbl-u07-sens, compare primeiro o RMSE de 0,639 com o de 0,5487. A primeira linha mede o erro incluindo o caso atípico. A segunda usa o mesmo ajuste e calcula o erro só para os outros 149 casos. Agora compare a segunda com a terceira, calculadas para os mesmos municípios. O ganho ao reajustar é pequeno e a mudança média absoluta nas previsões desses casos é de 0,0315. O fato de uma métrica melhorar quando se retira um caso difícil informa pouco sobre a qualidade de ajuste para os demais casos. Documente o que muda antes de decidir se há uma razão substantiva para exclusão.
+
+| Modelo | Casos usados para calcular o erro | RMSE |
+|---|---|---:|
+| Com [M150](../07-regressao/capitulo.qmd#registro-m150) | Todos os 150 | 0,639 |
+| Com [M150](../07-regressao/capitulo.qmd#registro-m150) | Os outros 149 | 0,5487 |
+| Reajustado sem [M150](../07-regressao/capitulo.qmd#registro-m150) | Os mesmos 149 | 0,5475 |
+
+: Sensibilidade do ajuste com interação. A comparação nas duas últimas linhas mantém a base de avaliação fixa. {#tbl-u07-sens}
+
+## Classificação binária com regressão logística {#regressao-logistica}
+
+Até aqui, a resposta foi a taxa de equipamentos. Voltemos ao campo *biblioteca pública* na @tbl-u07-dados. Agora cada município recebe um rótulo observado. Codificamos *sim* como 1 e *não* como 0 para ajustar o modelo. Esses valores identificam as classes. Para um município com determinado perfil, a regressão logística estima a probabilidade de pertencer à classe *sim*. A classificação acrescenta uma segunda escolha. A partir de que probabilidade estimada vamos atribuir esse rótulo?
+
+### Da resposta observada à probabilidade estimada {#probabilidade-estimada}
+
+Para entender a estimativa, acompanhe o percurso da @fig-u07-chance. Com probabilidade $p=0{,}20$, temos 20 ocorrências para 100 casos em média, ou 20 ocorrências para 80 não ocorrências. Esta segunda razão, $p/(1-p)=0{,}25$, é a **chance** (*odds*). O **logito** é o logaritmo natural da chance. O modelo escreve o logito como uma soma ponderada das características. Aplicando a função logística à soma, recuperamos a probabilidade estimada.
+
+![Probabilidade, chance e logito na regressão logística. Esquema do quarto laboratório.](imagens/04_probabilidade_chance.svg){#fig-u07-chance fig-alt="A probabilidade é transformada em chance e logito. O modelo usa o logito e pode ser convertido de volta para uma probabilidade."}
+
+O modelo escreve o logito $\eta=\log(p/(1-p))$ como
+
+$$
+\eta=b_0+b_1x_1+\cdots+b_kx_k.
+$$
+
+A probabilidade estimada vem de
+
+$$
+p=\frac{1}{1+e^{-\eta}}.
+$$
+
+A soma $\eta$ pode assumir qualquer valor real, enquanto $p$ fica entre zero e um. Se $\eta=0$, a chance é 1 e a probabilidade é 0,50. Se acrescentarmos $b_j$ a $\eta$ ao variar $x_j$ em uma unidade, a chance fica multiplicada por $e^{b_j}$. Suponha que ela dobre. Uma probabilidade de partida de 20% passa a cerca de 33,3%. Uma de 60% passa a 75%. O multiplicador é o mesmo nos dois casos, e os contrastes são de aproximadamente 13,3 e 15 pontos percentuais. Para falar de uma diferença de probabilidade, precisamos declarar o perfil de partida e calcular os dois valores.
+
+No ajuste municipal, cada preditor é **padronizado**. Subtraímos sua média e dividimos por seu desvio-padrão. Assim, na @tbl-u07-classes, a unidade de renda que acrescenta 0,780 ao logito é um desvio-padrão da renda, cerca de 352,22 unidades monetárias. Para a urbanização, um desvio-padrão corresponde a 11,01 pontos percentuais. A padronização coloca as colunas em escalas comparáveis para o ajuste numérico. Convém traduzir os contrastes de volta para as unidades legíveis no campo de pesquisa. Em aplicações preditivas, média e desvio-padrão vêm apenas dos dados de treino.
+
+O @lst-u07-logistico estima os coeficientes minimizando o erro logarítmico médio. Para um caso *sim*, a perda diminui à medida que a probabilidade prevista de *sim* sobe. Para um caso *não*, ela diminui à medida que essa probabilidade cai. O erro é especialmente alto quando o modelo atribui muita confiança à classe errada. A cada atualização, o código calcula a direção que reduz esse erro. O exemplo usa todos os 150 casos para que possamos reconstruir o ajuste e inspecionar suas saídas.
+
+~~~{#lst-u07-logistico .python lst-cap="Ajuste da regressão logística, probabilidades, classificação e contribuição dos preditores."}
+observado = dados["biblioteca_publica"].map({"sim": 1, "não": 0}).to_numpy()
+medias = X.mean()
+desvios = X.std(ddof=0)
+escalado = (X - medias) / desvios
+matriz = np.column_stack([np.ones(len(X)), escalado])
+
+def sigmoide(z):
+    return 1 / (1 + np.exp(-np.clip(z, -30, 30)))
+
+coef = np.zeros(matriz.shape[1])
+for _ in range(8000):
+    p = sigmoide(matriz @ coef)
+    gradiente = matriz.T @ (p - observado) / len(observado)
+    coef -= 0.08 * gradiente
+
+p = sigmoide(matriz @ coef)
+print(pd.DataFrame({"logito": coef, "chance": np.exp(coef)},
+                   index=["intercepto", *campos]).round(3))
+
+perfil = pd.DataFrame([medias, medias])
+perfil["urbanizacao_pct"] = [60, 80]
+print("Perfis com 60% e 80%:", sigmoide(coef[0] + ((perfil - medias) / desvios) @ coef[1:]).round(3).tolist())
+for limiar in (0.50, 0.70):
+    print("Limiar", limiar)
+    print(pd.crosstab(observado, (p >= limiar).astype(int),
+                      rownames=["observado"], colnames=["estimado"]))
+
+faixas = pd.DataFrame({"observado": observado, "previsto": p})
+faixas["faixa"] = pd.qcut(p, 5)
+print(faixas.groupby("faixa", observed=True)[["observado", "previsto"]].mean().round(3))
+
+j = dados.index[dados["id_municipio"].eq("M007")][0]
+print("Contribuições ao logito:", (matriz[j] * coef).round(4).tolist())
+print(f"M007: logito = {matriz[j] @ coef:.4f}; probabilidade = {p[j]:.3f}")
+~~~
+
+| Termo | Coeficiente no logito | Multiplicador da chance |
+|---|---:|---:|
+| Renda per capita | 0,780 | 2,182 |
+| Urbanização | 0,480 | 1,616 |
+| Escolaridade média | 0,208 | 1,231 |
+| Distância à capital | −0,042 | 0,959 |
+
+: Coeficientes para mais um desvio-padrão do preditor, mantendo os outros fixos. O intercepto é 0,825 e corresponde aos preditores nas suas médias. {#tbl-u07-classes}
+
+Para voltar da @tbl-u07-classes a uma pergunta legível, imagine dois perfis iguais nas médias de renda, escolaridade e distância, mas com 60% e 80% de urbanização. O ajuste estima respectivamente 55,2% e 74,6% de probabilidade de presença de biblioteca, uma diferença de cerca de 19,5 pontos percentuais calculada antes do arredondamento. Na @fig-u07-curva, a mudança na probabilidade depende de onde começamos a comparação. Em um estudo substantivo, confira se há observações próximas dos perfis construídos antes de interpretar a diferença.
+
+![Probabilidade estimada de presença de biblioteca por urbanização, com renda, escolaridade e distância fixadas nas médias. Gráfico do quarto laboratório.](imagens/curva-urbanizacao.png){#fig-u07-curva fig-alt="Curva crescente da probabilidade modelada de presença de biblioteca. Ela passa por cerca de 55% aos 60% de urbanização e por 75% aos 80% de urbanização."}
+
+### Do limiar aos erros e à calibração {#da-probabilidade-a-classificacao}
+
+Os perfis da @fig-u07-curva ainda são probabilidades. Se a tarefa exigir uma classe, podemos atribuir *sim* aos casos com $p$ igual ou superior a um **limiar**. Em [M007](../07-regressao/capitulo.qmd#registro-m007), a probabilidade estimada é 67,2%, embora a resposta observada seja *não*. A 0,50, o classificador prevê *sim* e comete um falso positivo. A 0,70, prevê *não* para esse mesmo perfil. O modelo e a probabilidade ficaram iguais. Só mudou a regra que converteu a estimativa em decisão.
+
+Na @tbl-u07-limiares, veja o que ocorreu com os demais casos ao elevar o limiar. Há menos falsos positivos e mais falsos negativos. Se o uso fosse triar municípios para verificar a ausência de biblioteca, seria preciso definir quais erros custam mais nesse atendimento, considerando que o caso de interesse pode ser justamente aquele com rótulo *não*. O procedimento seria testado em casos separados do ajuste e da escolha do limiar. Na seção de avaliação deste capítulo, vamos reservar os casos antes de ajustar os dois modelos.
+
+| Limiar de *sim* | Sim observado, sim previsto | Não observado, sim previsto | Sim observado, não previsto | Não observado, não previsto |
+|---|---:|---:|---:|---:|
+| 0,50 | 87 | 31 | 12 | 20 |
+| 0,70 | 60 | 15 | 39 | 36 |
+
+: Classificação pelos dois limiares no conjunto usado para ajustar o modelo. As contagens mostram o efeito de mudar a regra nesses dados. {#tbl-u07-limiares}
+
+Uma equipe que só precisa da probabilidade pode dispensar o limiar e inspecionar a **calibração**. Isto é, entre casos com probabilidades previstas semelhantes, a frequência observada se aproxima da média dessas probabilidades? Na @tbl-u07-calibracao, cada faixa reúne 30 municípios ordenados pela probabilidade prevista. Na primeira, a proporção observada supera em aproximadamente 4,5 pontos percentuais a previsão média. Na terceira, a proporção observada fica abaixo da prevista. A inspeção descreve apenas cinco grupos do ajuste. Para avaliar se a calibração se mantém, precisaríamos de dados reservados com tamanho e cobertura adequados. Se o interesse for comunicar a incerteza de um contraste entre perfis, será preciso estimar um intervalo por um procedimento compatível com o desenho da pesquisa e com as hipóteses do modelo.
+
+| Faixa de probabilidade, da menor para a maior | N | Probabilidade média prevista | Proporção observada de *sim* |
+|---|---:|---:|---:|
+| 1 | 30 | 0,322 | 0,367 |
+| 2 | 30 | 0,566 | 0,533 |
+| 3 | 30 | 0,701 | 0,633 |
+| 4 | 30 | 0,803 | 0,833 |
+| 5 | 30 | 0,908 | 0,933 |
+
+: Calibração descritiva por quintis nos mesmos municípios usados no ajuste, calculada pelo @lst-u07-logistico. {#tbl-u07-calibracao}
+
+## Explicabilidade, diagnóstico e alcance da afirmação {#explicabilidade}
+
+Até aqui, vimos como obter uma taxa estimada, uma probabilidade e uma classe. Cada uma admite uma pergunta de explicabilidade. Por que a taxa estimada difere entre dois perfis? Por que este município recebeu 67,2%? O que levou a equipe a atribuir *sim*? Para responder, podemos examinar o comportamento do modelo em vários perfis, reconstruir o cálculo de um caso e discutir, em outra etapa, o que os dados permitem afirmar sobre o fenômeno.
+
+### Do comportamento geral à previsão de um caso {#explicacao-global-local}
+
+Comece pela **explicação global**, que resume o comportamento do modelo. A inclinação da reta nos diz quanto a taxa prevista muda quando variamos a renda. Já a @fig-u07-interacao mostra que uma única inclinação seria insuficiente para resumir a associação da urbanização com a taxa em perfis com escolaridades diferentes. Na classificação, a @fig-u07-curva faz trabalho semelhante para a probabilidade. Declare sempre o que varia, o que se mantém fixo e em que parte da base existem perfis comparáveis. Ordenar variáveis pelo tamanho do coeficiente só ganha sentido com unidades e comparações explícitas. Mesmo padronizados, coeficientes descrevem a especificação escolhida e podem mudar quando dois preditores carregam informações semelhantes.
+
+A **explicação local** responde pela estimativa de um registro. Retomemos [M007](../07-regressao/capitulo.qmd#registro-m007), que ficou acima do limiar de 0,50. Na @tbl-u07-contribuicoes, podemos reconstruir, com o @lst-u07-logistico, a soma que produziu a probabilidade de 67,2%. O ponto de partida é o intercepto, correspondente a valores médios dos preditores. Como a renda de [M007](../07-regressao/capitulo.qmd#registro-m007) fica abaixo da média, seu termo reduz a soma em cerca de 0,0970. A urbanização um pouco acima da média acrescenta cerca de 0,0237. Liste as contribuições na escala em que a soma é válida. Aplicamos a função logística uma vez à soma. Depois, se houver classificação, comparamos a probabilidade com o limiar.
+
+| Parcela do cálculo para [M007](../07-regressao/capitulo.qmd#registro-m007) | Contribuição ao logito |
+|---|---:|
+| Intercepto | +0,8245 |
+| Renda per capita | −0,0970 |
+| Urbanização | +0,0237 |
+| Escolaridade | −0,0350 |
+| Distância à capital | +0,0029 |
+| Soma, calculada antes do arredondamento | 0,7192 |
+
+: Decomposição local da previsão logística de M007. A função logística aplicada à soma produz a probabilidade estimada de 67,2%. {#tbl-u07-contribuicoes}
+
+Veja que podemos reconstruir a previsão e, ainda assim, identificar um erro em relação ao cadastro. A explicabilidade torna visível como o modelo chegou a um resultado e oferece pistas para voltar à fonte. Podemos perguntar se o município tem características pouco representadas, se o registro de ausência foi verificado ou se a equipe precisa de um preditor que o cadastro atual não contém. Cada hipótese pede uma investigação diferente.
+
+### Da explicação do modelo ao argumento sobre o fenômeno {#causalidade-e-limites}
+
+Ao voltar à fonte, a nossa pergunta muda. “Por que o modelo atribuiu 67,2%?” se responde pela especificação e pelos valores de [M007](../07-regressao/capitulo.qmd#registro-m007). “O que explica a presença de bibliotecas em municípios reais?” exige dados e um desenho de pesquisa sobre oferta cultural. Uma associação ajustada descreve diferenças previstas entre perfis sob as condições do modelo. Interpretá-la como efeito de uma intervenção exige justificar como o desenho distingue essa intervenção de outras razões para a diferença observada.
+
+Imagine que um cadastro real inclua renda e escolaridade, mas deixe de fora a história de investimentos em cultura. Municípios com mais investimentos podem ter, ao mesmo tempo, maior oferta de equipamentos e características socioeconômicas diferentes. Incluir mais variáveis por conveniência também pode alterar a própria pergunta. Algumas características podem estar no caminho entre a exposição e a resposta. Para decidir o que ajustar, explicite como as variáveis foram produzidas, a ordem temporal e quais diferenças podem impedir uma comparação defensável. Uma redação compatível com este exercício é “no modelo ajustado aos municípios simulados, a maior urbanização está associada à maior probabilidade estimada de biblioteca para perfis iguais nas outras variáveis usadas”. Um estudo causal, quando for o objetivo, precisa de uma estratégia de identificação própria.
+
+## Como separar treino, validação e teste {#treino-validacao-teste}
+
+As estimativas anteriores ajudam a ler os modelos nos dados em que foram ajustados. Agora vamos fazer a pergunta que ficou em aberto. Qual erro esperar em municípios que ficaram fora do ajuste? A @fig-u08-particao mostra a decisão fundamental. Reserve o teste antes de ajustar. Se houver escolhas a fazer, como comparar modelos ou escolher um limiar, reserve também uma validação dentro do conjunto de desenvolvimento.
+
+![O teste permanece reservado enquanto a equipe ajusta e compara procedimentos. Esquema da Unidade 8.](imagens/02_treino_teste.svg){#fig-u08-particao fig-alt="Os dados rotulados se dividem em treino para ajuste e teste reservado para avaliar o procedimento fixado."}
+
+- **Treino.** Aprenda os coeficientes e quaisquer parâmetros de preparação, como médias, desvios, vocabulário e pesos TF-IDF.
+- **Validação.** Use casos fora do treino para escolher uma configuração, representar o texto de outra forma ou escolher um limiar. Quando a base é pequena, a validação cruzada pode repetir essa comparação em partições internas do conjunto de desenvolvimento. Mantenha o teste reservado durante essas escolhas.
+- **Teste.** Meça o desempenho do procedimento já definido. Se a inspeção dos erros motivar uma nova versão, prepare outra avaliação independente para medir o ganho. Ajustar uma regra com os casos de teste transforma esses casos em dados de desenvolvimento.
+
+Como escolher os casos reservados? A divisão aleatória é uma opção quando os registros representam unidades distintas e esperamos casos semelhantes aos da amostra. Quando a aplicação é em outro período, reserve um período. Se trechos, cópias ou versões compartilham a mesma fonte, mantenha o grupo inteiro em uma partição. Pense no tipo de novidade que o teste precisa representar. Distribuir as classes proporcionalmente em uma divisão aleatória, ou **estratificar**, mantém cada classe representada, mas uma divisão por fonte ou tempo pode revelar um problema que essa proporção esconde.
+
+Há **vazamento** quando uma informação indisponível na aplicação chega ao ajuste ou quando informação do conjunto reservado orienta decisões sobre o procedimento. Entre os exemplos estão calcular a padronização na base inteira, descobrir o vocabulário de teste antes de treinar ou usar a contagem de bibliotecas para prever se há biblioteca. Uma maneira prática de se proteger é aprender toda transformação dentro do treino e aplicar a transformação já aprendida aos demais casos.
+
+### Um teste municipal para duas respostas {#teste-municipal}
+
+Vamos separar os 150 municípios da simulação em 90 para treino, 30 para validação e 30 para teste. Usaremos a mesma divisão para a taxa e a presença de biblioteca. Estratificamos pela classe de presença e usamos renda, urbanização, escolaridade e distância como preditores. Para a regressão, a referência é estimar sempre a taxa média do treino. Para a classificação, é atribuir sempre a classe mais frequente no treino. Uma **linha de base** mostra o que já conseguiríamos com uma regra simples.
+
+O @lst-u08-teste-municipal ajusta a regressão linear múltipla com os termos fixados de antemão. Para a classificação, ajusta a regressão logística com padronização aprendida no treino. Na validação, escolhe entre três limiares usando o custo didático de duas unidades para perder um município com biblioteca e uma para sinalizar biblioteca onde o cadastro diz que está ausente. Esses pesos seriam definidos pela equipe em uma aplicação real. O teste avalia a configuração escolhida.
+
+~~~{#lst-u08-teste-municipal .python lst-cap="Separação dos municípios e avaliação dos dois modelos em registros reservados."}
+from sklearn.dummy import DummyClassifier, DummyRegressor
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.metrics import confusion_matrix, mean_absolute_error, mean_squared_error
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+desenvolvimento, teste_m = train_test_split(
+    dados, test_size=30, random_state=42, stratify=dados["biblioteca_publica"]
+)
+treino_m, validacao_m = train_test_split(
+    desenvolvimento, test_size=30, random_state=43,
+    stratify=desenvolvimento["biblioteca_publica"],
+)
+alvo_taxa = "equipamentos_culturais_100mil"
+alvo_classe = "biblioteca_publica"
+regressores = {"média do treino": DummyRegressor(), "linear múltipla": LinearRegression()}
+for nome, modelo in regressores.items():
+    modelo.fit(treino_m[campos], treino_m[alvo_taxa])
+    estimado = modelo.predict(teste_m[campos])
+    real = teste_m[alvo_taxa]
+    print(nome, f"MAE: {mean_absolute_error(real, estimado):.3f}",
+          f"RMSE: {np.sqrt(mean_squared_error(real, estimado)):.3f}")
+
+estimado = regressores["linear múltipla"].predict(teste_m[campos])
+erros_taxa = teste_m.assign(estimado=estimado, erro=real - estimado)
+print(erros_taxa.loc[erros_taxa["erro"].abs().nlargest(2).index,
+                     ["id_municipio", alvo_taxa, "estimado", "erro"]].round(3))
+
+classificador = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+classificador.fit(treino_m[campos], treino_m[alvo_classe])
+posicao_sim = list(classificador.classes_).index("sim")
+
+def probabilidade_sim(base):
+    return classificador.predict_proba(base[campos])[:, posicao_sim]
+
+def contagens(observado, decidido):
+    matriz = confusion_matrix(observado, decidido, labels=[False, True])
+    return tuple(int(valor) for valor in matriz.ravel())
+
+prob_val = probabilidade_sim(validacao_m)
+custos = {}
+for corte in (0.35, 0.50, 0.65):
+    _, fp, fn, _ = contagens(validacao_m[alvo_classe].eq("sim"), prob_val >= corte)
+    custos[corte] = fp + 2 * fn
+limiar = min(custos, key=custos.get)
+print("Custos na validação:", custos, "| Limiar:", limiar)
+
+padrao = DummyClassifier(strategy="most_frequent").fit(treino_m[campos], treino_m[alvo_classe])
+real_classe = teste_m[alvo_classe].eq("sim")
+prob_teste = probabilidade_sim(teste_m)
+print("Maioria no teste:", contagens(real_classe, padrao.predict(teste_m[campos]) == "sim"))
+print("Logística no teste:", contagens(real_classe, prob_teste >= limiar))
+erros_classe = teste_m.assign(probabilidade=prob_teste, classe=(prob_teste >= limiar))
+print(erros_classe.loc[erros_classe["classe"].ne(real_classe),
+                       ["id_municipio", alvo_classe, "probabilidade"]].round(3))
+~~~
+
+### Ler os erros da regressão {#erros-de-regressao}
+
+A @tbl-u08-erros-numericos traz os erros nos 30 municípios de teste. Em média, o modelo linear errou cerca de 0,38 equipamento por 100 mil em valor absoluto. A regra da média do treino errou cerca de 0,60. Essa melhora mostra o que os preditores acrescentaram nessa partição simulada. O RMSE reage mais fortemente a erros grandes. Vale comparar as duas medidas e abrir os casos que pesam mais no resultado.
+
+| Regra | MAE | RMSE |
+|---|---:|---:|
+| Média do treino | 0,599 | 0,695 |
+| Regressão linear múltipla | 0,382 | 0,462 |
+
+: Erros de regressão nos mesmos 30 municípios reservados. As duas métricas estão em equipamentos por 100 mil habitantes. {#tbl-u08-erros-numericos}
+
+Na @tbl-u08-casos-numericos, o erro assinado é observado menos previsto. A regressão subestimou o primeiro caso e superestimou o segundo. Se a equipe usasse a taxa estimada como apoio à distribuição de recursos, esses dois sentidos de erro teriam consequências diferentes. Em uma base real, verifique se os desvios se concentram em regiões, faixas de população ou tipos de cadastro e informe quantos casos sustentam a comparação.
+
+| Município | Taxa observada | Taxa prevista | Erro assinado |
+|---|---:|---:|---:|
+| [M055]{#registro-m055} | 4,73 | 3,597 | +1,133 |
+| [M131]{#registro-m131} | 2,90 | 3,848 | −0,948 |
+
+: Dois maiores erros absolutos da regressão no teste municipal. Os identificadores correspondem à base de municípios do Capítulo 7. {#tbl-u08-casos-numericos}
+
+### Ler os erros da classificação {#erros-de-classificacao}
+
+O caminho muda quando a decisão é uma classe. Na validação, os limiares 0,35, 0,50 e 0,65 produziram custos 15, 16 e 16. Fixamos 0,35 antes de abrir o teste. A @tbl-u08-erros-classes mostra que, no teste, as duas regras acertaram 20 dos 30 casos. A logística evitou um falso positivo, mas perdeu um município com biblioteca. Com os custos escolhidos, a regra da maioria custou 10 e a logística, 11. O desempenho desta divisão dá motivo para manter a linha de base como referência e reconsiderar o protótipo antes de qualquer uso.
+
+| Regra | Verdadeiro negativo | Falso positivo | Falso negativo | Verdadeiro positivo |
+|---|---:|---:|---:|---:|
+| Maioria do treino | 0 | 10 | 0 | 20 |
+| Logística com limiar 0,35 | 1 | 9 | 1 | 19 |
+
+: Matriz de erros por regra no mesmo teste municipal. A classe positiva é presença de biblioteca. {#tbl-u08-erros-classes}
+
+Na @tbl-u08-casos-classes, compare um falso positivo atribuído com alta probabilidade a um falso negativo. Em uma auditoria real, seria preciso conferir os registros, as definições e a cobertura dos preditores. A probabilidade do classificador descreve a saída do modelo e pede verificação, inclusive quando parece segura.
+
+| Município | Biblioteca observada | Probabilidade de *sim* | Classe atribuída |
+|---|---|---:|---|
+| [M016]{#registro-m016} | Não | 0,959 | Sim |
+| [M093]{#registro-m093} | Sim | 0,097 | Não |
+
+: Dois casos da avaliação de presença de biblioteca no teste. {#tbl-u08-casos-classes}
+
+## Do cadastro à classificação de documentos {#classificacao-avaliacao}
+
+No exemplo municipal, a classe veio de um campo simulado do cadastro. Em um acervo de jornais, alguém precisa decidir o que conta como *relevante*. Imagine uma triagem de textos sobre saúde e saneamento. Queremos incluir medidas sanitárias, prevenção e orientação de saúde. Em textos com temas misturados, definimos como relevante aquele em que a saúde motiva a ação principal. Um anúncio ou uma menção incidental em texto cultural pede uma regra explícita. A @fig-u08-percurso liga a definição da categoria à auditoria e a @fig-u08-anotacao mostra em que momento comparar decisões independentes.
+
+![Da definição da categoria à auditoria dos erros do classificador textual. Esquema do guia da Unidade 8.](imagens/00_percurso_classificacao.svg){#fig-u08-percurso fig-alt="A categoria orienta a anotação. Depois vêm a divisão dos dados, o modelo e a auditoria."}
+
+![Do guia de anotação à decisão após o desacordo. Esquema da Unidade 8.](imagens/01_anotacao.svg){#fig-u08-anotacao fig-alt="Duas pessoas aplicam o guia de forma independente. Os desacordos são examinados antes de registrar a decisão adjudicada."}
+
+### Apresentação do corpus e dos rótulos {#corpus-e-rotulos}
+
+O [corpus textual](dados/documentos_classificacao.csv) contém 160 excertos simulados, com 80 casos relevantes e 80 não relevantes. Cada linha corresponde a um trecho, com identificador, período fictício, origem (*Capital* ou *Interior*), texto e classe adjudicada. O [dicionário](dados/dicionario_dados.csv) explica esses campos. Conforme o [registro de proveniência](dados/proveniencia.json), a simulação associa expressões a determinados períodos para exercitar a auditoria de atalhos. Os excertos ensinam um procedimento e funcionam como casos fictícios.
+
+Na [amostra de anotação](dados/amostra_anotacao.csv), dois rótulos simulam decisões independentes, e o terceiro campo registra a decisão final. Na @tbl-u08-excertos, repare que o concerto de [D004](#registro-d004) recebeu rótulos divergentes, enquanto o anúncio de [D001](#registro-d001) recebeu *relevante* de ambos. A concordância ajuda a localizar divergências, e o acordo sobre um caso ainda pode ocultar uma regra imprecisa. Leia o texto completo no arquivo para conferir se o rótulo atende ao objetivo de pesquisa.
+
+| Documento | Trecho | Anotador A | Anotador B | Decisão final |
+|---|---|---|---|---|
+| [D001]{#registro-d001} | Anúncio de remédio ao lado de programação cultural | Relevante | Relevante | Relevante |
+| [D003]{#registro-d003} | Orientações de médicos sobre higiene e prevenção | Relevante | Relevante | Relevante |
+| [D004]{#registro-d004} | Concerto e exposição de pintura | Não relevante | Relevante | Não relevante |
+
+: Três exemplos abreviados da amostra simulada de anotação. {#tbl-u08-excertos}
+
+O @lst-u08-textos mede o acordo bruto e o **kappa de Cohen**, que desconta o acordo esperado pelas proporções marginais de rótulos. No piloto de 32 excertos, o acordo em 27 casos dá 84,4%, e o kappa é 0,690. Para revisar o guia, volte às divergências, diga que regra deveria resolver cada caso e teste a redação com novos exemplos. Confira também os acordos que parecem contrariar o guia, como um anúncio em que a saúde aparece apenas de passagem. Preserve as decisões independentes e a adjudicação para que o leitor saiba como a classe foi produzida.
+
+### Linha de base, modelos e custo dos erros {#metricas-e-modelos-textuais}
+
+Com os rótulos definidos, podemos comparar a regra da maioria e três modelos fixados antes de consultar o teste. A regressão logística e a **árvore de decisão** com metadados recebem período e origem. Uma árvore divide os casos por perguntas sucessivas sobre as entradas. Nas folhas, a classe depende dos exemplos de treino que chegaram a cada grupo. O terceiro modelo recebe o texto, representado por TF-IDF. A @fig-u08-representacoes mostra que outra possibilidade seria representar trechos por **embeddings**, vetores densos que podem aproximar paráfrases com palavras diferentes. Essa comparação exigiria documentar o corpus de treinamento do modelo, sua versão, licença e condições de acesso aos textos. O [Capítulo 12](../12-modelos-linguagem/capitulo.qmd) retoma o desenho dessa avaliação. Aqui o ajuste textual usa TF-IDF, calculado no treino, para que possamos examinar quais termos o modelo utilizou.
+
+![Representações textuais por TF-IDF e embeddings. Esquema da Unidade 8.](imagens/04_representacoes.svg){#fig-u08-representacoes fig-alt="TF-IDF pondera termos do vocabulário. Embeddings representam o texto por coordenadas densas que ajudam a comparar usos."}
+
+A @fig-u08-matriz-esquema separa os quatro tipos de resultado. Na triagem, a **acurácia** é a fração total de rótulos corretos. A **precisão** pergunta quantos dos textos encaminhados eram relevantes. A **revocação** pergunta quantos dos textos relevantes foram encontrados. O **F1** é a média harmônica de precisão e revocação. Com classes desbalanceadas, a acurácia pode ficar alta mesmo se a regra ignorar a classe rara. Se nenhuma previsão for positiva, a precisão fica indefinida. Na convenção usada no código, registramos zero nessa situação e informamos que nenhum texto foi encaminhado.
+
+![Os quatro resultados possíveis da classificação binária. Esquema da Unidade 8.](imagens/03_matriz_confusao.svg){#fig-u08-matriz-esquema fig-alt="A matriz separa verdadeiros e falsos positivos e negativos pela classe observada e pela classe atribuída."}
+
+O @lst-u08-textos usa a partição do laboratório, com 120 excertos para treino e 40 para teste. Os quatro procedimentos foram especificados para comparação didática. O código audita a árvore por período e examina os erros do modelo textual. Em uma pesquisa, escolhas feitas depois dessa inspeção exigiriam outro teste. Como o arquivo traz excertos construídos sobre moldes recorrentes, o código também verifica se esses moldes aparecem nos dois conjuntos.
+
+~~~{#lst-u08-textos .python lst-cap="Acordo de anotação, modelos textuais, auditoria por período e verificação de sobreposição entre partições."}
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score
+from sklearn.metrics import precision_score, recall_score
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+anotacoes = pd.read_csv("dados/amostra_anotacao.csv")
+a, b = anotacoes["anotador_a"], anotacoes["anotador_b"]
+print(f"Acordo: {a.eq(b).mean():.1%} | Kappa: {cohen_kappa_score(a, b):.3f}")
+
+docs = pd.read_csv("dados/documentos_classificacao.csv")
+treino_d, teste_d = train_test_split(
+    docs, test_size=40, random_state=42, stratify=docs["classe_alvo"]
+)
+metadados = ["periodo", "origem"]
+modelos = {
+    "maioria": DummyClassifier(strategy="most_frequent"),
+    "logística com metadados": make_pipeline(
+        OneHotEncoder(handle_unknown="ignore"), LogisticRegression(max_iter=1000)
+    ),
+    "árvore": make_pipeline(
+        ColumnTransformer([("metadados", OneHotEncoder(handle_unknown="ignore"), metadados)]),
+        DecisionTreeClassifier(max_depth=3, min_samples_leaf=8, random_state=42),
+    ),
+    "TF-IDF + logística": make_pipeline(
+        TfidfVectorizer(ngram_range=(1, 2), min_df=2), LogisticRegression(max_iter=1000)
+    ),
+}
+
+def medir_classes(real, previsto):
+    positivo = "relevante"
+    return {
+        "acurácia": accuracy_score(real, previsto),
+        "precisão": precision_score(real, previsto, pos_label=positivo, zero_division=0),
+        "revocação": recall_score(real, previsto, pos_label=positivo, zero_division=0),
+        "F1": f1_score(real, previsto, pos_label=positivo, zero_division=0),
+    }
+
+resultados, predicoes = {}, {}
+real = teste_d["classe_alvo"]
+for nome, modelo in modelos.items():
+    entrada = "texto" if nome == "TF-IDF + logística" else metadados
+    modelo.fit(treino_d[entrada], treino_d["classe_alvo"])
+    predicoes[nome] = modelo.predict(teste_d[entrada])
+    resultados[nome] = medir_classes(real, predicoes[nome])
+print(pd.DataFrame(resultados).T.round(3))
+print(confusion_matrix(real, predicoes["árvore"], labels=["não relevante", "relevante"]))
+
+for periodo, grupo in teste_d.assign(previsto=predicoes["árvore"]).groupby("periodo"):
+    medidas = medir_classes(grupo["classe_alvo"], grupo["previsto"])
+    print(periodo, len(grupo), {k: round(v, 3) for k, v in medidas.items()})
+
+avaliado = teste_d.assign(previsto=predicoes["TF-IDF + logística"])
+print(avaliado.loc[avaliado["previsto"].ne(real), ["id_documento", "classe_alvo", "previsto"]])
+modelo_texto = modelos["TF-IDF + logística"]
+termos = modelo_texto.named_steps["tfidfvectorizer"].get_feature_names_out()
+pesos = pd.Series(modelo_texto.named_steps["logisticregression"].coef_[0], index=termos)
+print(pesos.loc[["salubridade pública", "serviço sanitário"]].round(3))
+
+def molde(textos):
+    return textos.str.replace(r" registro \d+$", "", regex=True)
+
+print("Moldes compartilhados:", len(set(molde(treino_d["texto"])) & set(molde(teste_d["texto"]))))
+~~~
+
+Na @tbl-u08-resultados-texto, a árvore e a logística com metadados acertam pouco menos que a regra da maioria. A árvore encontra metade dos textos relevantes, ao custo dos falsos positivos visíveis na @fig-u08-confusao-arvore. Para a equipe, isso significa 11 textos encaminhados sem necessidade e 10 textos relevantes deixados de fora. A decisão de uso depende de quantos casos o time pode ler e de quais fontes não pode perder.
+
+| Procedimento | Acurácia | Precisão | Revocação | F1 |
+|---|---:|---:|---:|---:|
+| Maioria do treino | 0,500 | 0,000 | 0,000 | 0,000 |
+| Logística com metadados | 0,475 | 0,400 | 0,100 | 0,160 |
+| Árvore com metadados | 0,475 | 0,476 | 0,500 | 0,488 |
+| TF-IDF com logística | 0,950 | 1,000 | 0,900 | 0,947 |
+
+: Desempenho dos quatro procedimentos nos 40 excertos do teste estratificado. O empate entre classes no treino leva a linha de base a prever *não relevante*. {#tbl-u08-resultados-texto}
+
+![Matriz de confusão da árvore no teste textual. O gráfico reproduz a saída do terceiro laboratório da Unidade 8.](imagens/confusao-arvore.png){#fig-u08-confusao-arvore fig-alt="A árvore acerta 9 dos 20 textos não relevantes e 10 dos 20 relevantes. Erra por encaminhar 11 textos não relevantes e por deixar passar 10 relevantes."}
+
+### Quando a média esconde o caso e o grupo {#auditoria-textual}
+
+O valor de revocação global da árvore, 0,50, combina situações muito diferentes. Na @tbl-u08-periodos, ela encontra um dos dez relevantes de 1890–1899 e nove dos dez de 1900–1909. Para um projeto centrado no primeiro período, essa diferença pede atenção mesmo com desempenhos globais parecidos. Antes de atribuí-la a um viés do acervo ou do modelo, confira as regras de amostragem, as categorias, os casos e o tamanho dos grupos.
+
+| Período | N | Acurácia | Precisão | Revocação | F1 |
+|---|---:|---:|---:|---:|---:|
+| 1890–1899 | 20 | 0,450 | 0,333 | 0,100 | 0,154 |
+| 1900–1909 | 20 | 0,500 | 0,500 | 0,900 | 0,643 |
+
+: Auditoria da árvore nos dois períodos fictícios do teste, com dez casos relevantes em cada grupo. {#tbl-u08-periodos}
+
+O modelo textual obteve acurácia de 95% na divisão aleatória. Veja o que o @lst-u08-textos revela quando retiramos os números finais dos excertos. Há **16 moldes de frase compartilhados** entre treino e teste. O resultado avalia principalmente o reconhecimento de textos muito parecidos. Seria preciso agrupar versões do mesmo molde ou reservar um período inteiro para avaliar a transferência. A diferença entre essas divisões tem sentido na pesquisa. Um catálogo de fontes novas pode trazer textos e vocabulário diferentes daqueles que orientaram o ajuste.
+
+Na @tbl-u08-pistas, os pesos positivos de *salubridade pública* e *serviço sanitário* mostram duas pistas usadas para o rótulo *relevante*. Examine se as expressões dizem respeito ao conceito ou se funcionam como marcas do período da simulação. Entre os dois falsos negativos estão o anúncio de [D001](#registro-d001) e outro anúncio semelhante, mostrado na @tbl-u08-erros-texto. Voltar às fontes ajuda a perguntar se faltou um termo, se o modelo viu poucos exemplos desse tipo ou se é o próprio guia que precisa dizer como tratar anúncios. Se a regra mudar, a equipe deve reaplicá-la com um protocolo documentado e reservar uma nova avaliação.
+
+| Expressão | Peso no logito de *relevante* |
+|---|---:|
+| salubridade pública | +0,909 |
+| serviço sanitário | +0,901 |
+
+: Pesos de duas expressões no modelo TF-IDF com regressão logística ajustado apenas no treino. {#tbl-u08-pistas}
+
+| Documento | Trecho | Rótulo adjudicado | Previsão |
+|---|---|---|---|
+| [D001](#registro-d001) | Anúncio de remédio ao lado de programação cultural | Relevante | Não relevante |
+| [D133]{#registro-d133} | Anúncio de remédio ao lado de programação cultural | Relevante | Não relevante |
+
+: Os dois falsos negativos do modelo textual. Os trechos foram abreviados para facilitar a comparação. {#tbl-u08-erros-texto}
+
+## Prática e oficina {#oficina-modelos}
+
+A @fig-u08-oficina liga a escolha da tarefa, a partição, a comparação e a análise dos erros. No relatório do projeto, registre o identificador da unidade de análise, a resposta, a versão das fontes, quais casos integrarão cada partição, o critério de agrupamento ou de ordem temporal, o modelo e a linha de base. Defina o que contará como melhora antes de medir o teste.
+
+![Da especificação da triagem à decisão documentada de uso. Esquema da oficina da Unidade 8.](imagens/05_cadeia_entrega.svg){#fig-u08-oficina fig-alt="A regra de anotação leva ao teste, à comparação de desempenho, à análise de erros e à decisão."}
+
+1. **Investigue um erro numérico.** Um modelo prevê 3,60 equipamentos por 100 mil para um município que registra 4,73. Como relatar o erro?
+
+   **Resposta comentada.** Houve subestimação de cerca de 1,13 equipamento por 100 mil. Compare o caso com os erros dos outros municípios e com a linha de base. Um erro absoluto médio pode esconder subestimação sistemática em um grupo.
+2. **Mude o custo do erro.** Quem deseja selecionar textos para uma leitura única tem pouco tempo. Quem pretende formar um corpus abrangente teme deixar fontes relevantes de fora. O que cada equipe deve observar?
+
+   **Resposta comentada.** Na primeira tarefa, precisão e número de encaminhamentos ajudam a estimar carga de trabalho. Na segunda, revocação e exemplos de falsos negativos ajudam a avaliar a cobertura. Se mudar o limiar, use validação e mantenha a avaliação final separada.
+3. **Proteja a avaliação.** A base tem várias versões do mesmo editorial. Como dividir os casos se a aplicação será em novos editoriais?
+
+   **Resposta comentada.** Agrupe as versões pelo editorial de origem e mantenha o grupo inteiro na mesma partição. Se o objetivo é transferir para um período futuro, a data também precisa orientar o teste.
+
+No projeto, execute uma comparação adequada à resposta escolhida. Para regressão, reporte o erro na unidade da resposta, um caso superestimado e um subestimado. Para classificação, reporte a matriz de confusão e leia casos de erro no contexto da regra de anotação e do custo. Em ambos, declare de que população o teste se aproxima e mostre uma limitação. Se a evidência ainda for insuficiente, justifique o adiamento ou uma análise descritiva. Peça a uma colega que reconstrua a avaliação pelos arquivos e registre o ajuste que você fará.
+
+## Laboratórios das unidades 7 e 8
+
+Os laboratórios da Unidade 7 praticam ajuste e interpretação nos municípios. Os da Unidade 8 desenvolvem anotação, comparação de classificadores e auditoria textual.
+
+- [Regressão linear simples](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_regressao_linear_simples.ipynb)
+- [Regressão múltipla e categorias](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_regressao_multipla_e_categorias.ipynb)
+- [Interações, resíduos e ajuste](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/03_interacoes_residuos_e_qualidade.ipynb)
+- [Regressão logística](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/04_regressao_logistica.ipynb)
+- [Oficina de associação condicionada](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/05_oficina_modelo_associativo.ipynb)
+- [Guia de classificação de documentos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/00_guia_da_unidade.ipynb)
 - [Categorias, anotação e concordância](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/01_categorias_anotacao_e_concordancia.ipynb)
 - [Treinamento, teste e linha de base](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/02_treinamento_teste_e_linha_de_base.ipynb)
-- [Modelos, métricas e análise de erros](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/03_modelos_metricas_e_erros.ipynb)
-- [Classificação de textos: TF-IDF e embeddings](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/04_classificacao_textual_tfidf_e_embeddings.ipynb)
-- [Oficina — protótipo de classificação e análise de erros](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/05_oficina_classificacao.ipynb)
+- [Modelos, métricas e análise dos erros](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/03_modelos_metricas_e_erros.ipynb)
+- [Classificação de textos com TF-IDF e embeddings](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/04_classificacao_textual_tfidf_e_embeddings.ipynb)
+- [Oficina de classificação e análise dos erros](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/05_oficina_classificacao.ipynb)
 
 ## Continuidade
 
-A revisão dos erros pode revelar textos que cabem mal nas categorias disponíveis. Quando a tarefa é descobrir que grupos ou temas existem, precisamos partir dos documentos e da maneira de representá-los.
-
-[Continuar em Agrupamentos e modelagem de tópicos](../09-agrupamentos/capitulo.qmd)
+Alguns erros do modelo textual revelaram uma tarefa de classificação mal delimitada. Se a pergunta for quais grupos ou temas existem em um acervo que ainda está sendo conhecido, vamos partir da representação dos casos e procurar regularidades. Esse é o problema do [Capítulo 9 · Agrupamentos e modelagem de tópicos](../09-agrupamentos/capitulo.qmd).

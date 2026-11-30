@@ -1,73 +1,53 @@
-# Regressão linear e logística
+# Da pergunta ao problema de previsão
 
-Como interpretar associações quando consideramos outras características?
+No capítulo anterior, uma medida de associação resumiu a relação entre duas características. Agora vamos perguntar se relações como essa ajudam a estimar uma resposta a partir de informações que já conhecemos. Antes de escolher o modelo, pergunte o que o resultado deve entregar. Um número ajuda a planejar uma quantidade. Uma classe ajuda a decidir para qual grupo encaminhar um caso. Essa escolha muda o que precisamos registrar e como vamos conferir o resultado.
 
-Qual é a diferença esperada na disponibilidade de equipamentos culturais entre municípios com rendas distintas? Quando a resposta é uma taxa, uma regressão linear pode resumir essa comparação. Quando a pergunta é sobre ter ou não biblioteca, a resposta observada passa a ser binária e o alvo do modelo é uma probabilidade.
+## O que estamos tentando estimar? {#numero-ou-classe}
 
-## Exemplo de partida {#regressao-logistica}
+Imagine um acervo de jornais digitalizados. Uma equipe quer dimensionar a revisão das transcrições automáticas. A partir da extensão dos artigos e da qualidade das imagens, ela pode estimar **quantos minutos de revisão cada artigo exigirá**. A resposta é numérica. Em uma amostra de artigos já revisados, a equipe precisa ter registrado os minutos gastos de acordo com um protocolo comum. Uma estimativa de 12 minutos pode ser comparada a um tempo observado de 15 minutos. A diferença de três minutos tem a mesma unidade do problema.
 
-A presença de biblioteca exige uma probabilidade entre zero e um. A escala usada para representar a mudança nessa probabilidade condiciona a leitura do coeficiente.
+A mesma equipe também pode querer **encaminhar artigos sobre habitação para uma leitura especializada**. Agora a resposta é uma classe, por exemplo *sobre habitação* ou *outro assunto*. Para reunir exemplos anotados, a equipe precisa decidir se uma menção incidental já basta para atribuir o tema. O resultado do modelo pode ser uma probabilidade de pertencer à primeira classe. Para encaminhar cada artigo, ainda será preciso escolher uma regra de decisão. Dois procedimentos com o mesmo número de acertos podem produzir resultados bem diferentes se um deles deixar passar mais artigos que a equipe precisava ler.
 
-Na regressão logística, um coeficiente atua sobre o logito, o logaritmo da razão entre a probabilidade do evento e a do não evento. Suponha que, em dois perfis hipotéticos, uma mudança de covariável dobre essa razão. O efeito em pontos percentuais depende da probabilidade de partida. Partindo de 20%, a razão é 0,20 ÷ 0,80 = 0,25. Dobrá-la dá 0,50, que corresponde a cerca de 33,3%. Partindo de 60%, a razão é 1,50. Dobrá-la dá 3,00, que corresponde a 75%. A mesma razão multiplicativa produz aumentos de aproximadamente 13,3 e 15 pontos percentuais.
+Chamamos de **variável de resposta** o que queremos estimar. As informações usadas na estimativa são as **variáveis explicativas**, também chamadas de preditores ou covariáveis. O modelo aprende uma relação a partir de casos em que se conhecem os preditores e a resposta. Podemos usar essa relação para estimar uma resposta em um caso novo ou para comparar o que o modelo estima para dois perfis. Para a primeira finalidade, precisamos verificar o desempenho fora da amostra de ajuste. Para a segunda, precisamos declarar as condições da comparação e conferir se elas são plausíveis na base. Como a @fig-u07-percurso indica, a escolha da resposta prepara a especificação do modelo. Depois do ajuste, o diagnóstico ajuda a decidir até onde vai a interpretação.
 
-## Da resposta observada à probabilidade estimada {#probabilidade-estimada}
+![Da pergunta de pesquisa à afirmação sustentada pelo modelo. Esquema do guia da Unidade 7.](imagens/00_percurso_modelo.svg){#fig-u07-percurso fig-alt="Quatro caixas em sequência ligam pergunta, especificação, diagnóstico e interpretação."}
 
-Os contrastes do exemplo partiram de probabilidades hipotéticas. Para estimá-las com dados, precisamos primeiro definir o evento no nível do município. Uma sala de leitura cadastrada conta como biblioteca? Uma biblioteca fechada para reforma continua disponível? Respostas diferentes mudam as observações que o modelo recebe como 0 ou 1. Para um estudo sobre acesso, o cadastro da instalação e o funcionamento efetivo podem produzir dois indicadores complementares.
+## Duas perguntas na mesma base municipal {#base-municipal}
 
-Com $Y=1$ para presença e $Y=0$ para ausência, chamamos de $p$ a probabilidade de $Y=1$ para um perfil municipal. A regressão logística escreve a combinação das variáveis numa escala que pode assumir qualquer valor real e a transforma em probabilidade.
+A distinção que fizemos para os jornais também ajuda a formular perguntas sobre oferta cultural. Neste capítulo, usamos uma [base de 150 municípios fictícios](dados/municipios_culturais.csv) simulada para ensino, com uma linha por município. O [registro de proveniência](dados/proveniencia.json) informa a semente da simulação e a introdução deliberada de um valor atípico. A base cobre cinco categorias regionais, usadas apenas para o exercício. Os resultados dizem respeito à simulação. Uma pesquisa sobre políticas culturais reais teria de verificar a cobertura do cadastro, a definição de equipamento, as datas de referência e o que se sabe sobre municípios ausentes.
 
-$$
-\log\left(\frac{p}{1-p}\right)
-= \eta
-= \beta_0 + \beta_1 x_1 + \cdots + \beta_k x_k,
-\qquad
-p = \frac{1}{1+e^{-\eta}}.
-$$
+Para estimar **a oferta de equipamentos**, usamos a taxa registrada de equipamentos por 100 mil habitantes. Para **classificar a presença de biblioteca**, usamos o campo binário de presença cadastrada, com 99 registros *sim* e 51 *não*. Para reproduzir a leitura, o livro distribui os arquivos da Unidade 7. A simulação traz respostas preenchidas para todos os casos. Em um cadastro real, um campo vazio exigiria investigação antes de ser tratado como ausência. Definir o que conta como biblioteca em funcionamento também exige uma regra própria. Nem a taxa de equipamentos nem o rótulo de presença medem, por si sós, distância percorrida pelo público, horários de atendimento ou qualidade do acesso.
 
-À esquerda está o logito. Na combinação linear, $x_j$ é o valor de uma característica e $\beta_j$ é o coeficiente associado a ela. Por exemplo, $x_1$ pode ser a proporção de população urbana, e $x_2$, a escolaridade média. A escala de $x_1$ precisa estar explícita. Se for expressa de 0 a 1, passar de 0,50 para 0,70 equivale a aumentar 20 pontos percentuais, e o contraste no logito será $0{,}20\beta_1$ em um modelo sem interação relevante.
+O [dicionário de dados](dados/dicionario_dados.csv) descreve todos os campos. Para começar, compare os dois últimos valores de cada linha da @tbl-u07-dados. Um município pode ter uma taxa de equipamentos mais alta que a de outro e, ainda assim, ter *não* no campo de biblioteca. É o que ocorre quando comparamos as duas primeiras linhas. A taxa resume um conjunto de equipamentos. A classe registra um tipo específico.
 
-### Interpretar dois perfis
+| Município | Região | Renda per capita | Urbanização (%) | Escolaridade (anos) | Distância à capital (km) | Equipamentos por 100 mil | Biblioteca |
+|---|---|---:|---:|---:|---:|---:|---|
+| [M001]{#registro-m001} | Centro-Oeste | 1.673,64 | 65,3 | 9,8 | 172,8 | 3,46 | Sim |
+| [M007]{#registro-m007} | Nordeste | 2.037,88 | 74,7 | 9,8 | 182,7 | 4,00 | Não |
+| [M150]{#registro-m150} | Sul | 2.836,05 | 82,5 | 10,1 | 378,8 | 8,40 | Sim |
 
-A expressão no logito permite calcular o contraste associado a uma mudança de urbanização. Para interpretá-lo na escala de probabilidade, vamos comparar os resultados estimados para dois perfis.
+: Três registros da base simulada. A renda per capita é mensal e está em unidades monetárias fictícias. {#tbl-u07-dados}
 
-Defina dois perfis iguais em escolaridade, renda, região e demais covariáveis e altere apenas a urbanização. Estime a probabilidade de presença de biblioteca em cada perfil. Se os valores hipotéticos forem 0,30 e 0,45, o contraste é de 15 pontos percentuais. Isso descreve uma diferença prevista sob o modelo. Para tornar a comparação substantiva, informe os valores fixados e confira se os dois perfis são plausíveis na base.
+## Quando formular como regressão ou classificação {#escolher-a-tarefa}
 
-Se os municípios mais urbanizados também pertencem sobretudo a uma região, alguns perfis construídos podem ficar longe do que foi observado. Nessa situação, compare cenários com apoio nos dados ou mostre que o contraste depende de extrapolação. A escolha de controles também depende da pergunta. Fixar escolaridade muda o significado do contraste e não basta para atribuir a diferença a um efeito causal da urbanização.
+As duas respostas da @tbl-u07-dados ajudam a escolher o caminho. Chamamos de **regressão** a tarefa de estimar um número, como uma taxa de equipamentos, um tempo de revisão ou a extensão de um texto em palavras. O valor estimado continua na escala da pergunta. Se dois municípios têm taxas observadas de 4 e 6 equipamentos por 100 mil, estimar 5 para ambos produz erros de mesmo tamanho e sinais opostos. O capítulo seguinte mostra como usar essa diferença para avaliar o modelo.
 
-### Diagnóstico e passagem à classificação {#da-probabilidade-a-classificacao}
+Chamamos de **classificação** a tarefa de atribuir uma categoria. Podemos perguntar se há uma biblioteca, se um artigo é relevante para a pesquisa ou a que gênero pertence um documento. Alguns classificadores estimam primeiro probabilidades. Se o modelo estima 70% de probabilidade de um artigo ser relevante, encaminhá-lo depende da regra de triagem. A equipe precisa decidir quanto custa deixar de ler uma fonte relevante e quanto custa encaminhar material que pode ser descartado.
 
-Conferir se os perfis são plausíveis ajuda a delimitar a comparação. Uma pergunta diferente é se as probabilidades estimadas se aproximam das frequências observadas entre municípios com previsões semelhantes.
+Veja o que acontece se mudarmos a pergunta sobre equipamentos para “o município está abaixo de quatro equipamentos por 100 mil?”. Passamos de um número a duas classes porque o corte faz parte da decisão. Os valores 3,9 e 1,5 passam à mesma classe, embora indiquem situações distintas. Vale escolher a classe quando a ação depende desse corte e conservar o valor numérico quando importa saber a distância até ele.
 
-No laboratório, a primeira faixa de probabilidade reúne 30 municípios. A média prevista é 0,322 e a proporção observada de presença de biblioteca é 0,367. A diferença é de cerca de 4,5 pontos percentuais na faixa. Essa leitura se refere ao grupo e aos mesmos casos usados no ajuste. Para estudar desempenho em casos novos, reserve dados que ficaram fora do ajuste e das decisões de modelagem.
+## O que precisaremos explicar {#o-que-explicar}
 
-Uma tarefa institucional pode acrescentar uma decisão, por exemplo encaminhar para verificação municípios com baixa probabilidade estimada de ter biblioteca. Essa decisão exige escolher um limiar e considerar o custo de visitas a casos desnecessários e de deixar localidades sem atendimento. O [capítulo de classificação](../08-classificacao/capitulo.qmd) formaliza essa passagem em um acervo de documentos.
+Depois de escolher a tarefa, declare o uso da resposta. Se a equipe quer planejar a revisão de artigos que ainda não leu, precisamos saber se consegue estimar o tempo em documentos novos. Se quer entender por que o modelo prevê tempos diferentes, precisamos comparar perfis e conferir quais características entraram no cálculo. Para sustentar que uma mudança na qualidade da digitalização reduziria o tempo de revisão, a pesquisa precisa ainda de um desenho que permita atribuir a diferença a essa mudança. São perguntas distintas sobre desempenho, comportamento do modelo e causalidade.
 
-## Desenvolvimento previsto
+A escolha do uso também orienta a coleta. Antes de treinar um modelo, confira se a resposta pode ser observada com uma regra consistente, se os preditores estarão disponíveis quando for preciso estimá-la e se a base cobre casos como aqueles a que você pretende aplicar o resultado. O [Capítulo 8, sobre treino, validação e teste](../08-classificacao/capitulo.qmd#treino-validacao-teste), retoma esses critérios para decidir quais casos reservar.
 
-O exemplo logístico liga a escolha da resposta, a escala do coeficiente, a comparação de perfis e o diagnóstico. Essas decisões também organizam o percurso pela regressão linear, com a escala da resposta apropriada a cada modelo.
+## Da sua pergunta à especificação {#especificacao-da-tarefa}
 
-- Regressão simples e unidade do coeficiente
-- Ajuste múltiplo e categorias de referência
-- Interação, resíduos e sensibilidade
-- Probabilidade, chance e logito
-- Associação condicionada e limites causais
+A @fig-u07-oficina liga a escolha do modelo ao retorno aos casos e aos limites da análise. Nesta etapa, use o esquema para preparar o estudo. Registre no relatório do projeto qual é a decisão, o que cada linha da base representa, o que será previsto, quais informações poderão ser usadas e como reconhecer um erro relevante. Se ainda faltam rótulos confiáveis ou medidas comparáveis, diga quais registros precisam ser revistos antes do ajuste.
 
-## Aplicação ao projeto
+![Da pergunta ao limite da afirmação no relatório de pesquisa. Esquema da Unidade 7.](imagens/05_cadeia_argumento.svg){#fig-u07-oficina fig-alt="A pergunta leva à escolha do modelo, à inspeção dos casos e à declaração dos limites."}
 
-Ajuste um modelo para interpretar uma associação condicionada. Defina o contraste substantivo e use um diagnóstico para mostrar onde a leitura tem apoio e onde exige cautela.
+Experimente formular duas tarefas para um acervo de entrevistas. Para **prever minutos de revisão** de uma transcrição, registre o tempo com o mesmo protocolo e avalie a diferença em minutos. Para **encaminhar transcrições que precisam de revisão especializada**, defina o que conta como revisão especializada, anote exemplos e examine tanto os casos indevidamente encaminhados quanto os que ficaram de fora. Se a única informação sobre a necessidade de revisão surge depois de sua execução, ela pode servir de resposta observada, mas estará indisponível como preditor no momento da triagem.
 
-## Laboratórios da unidade
-
-Nos notebooks, acompanhe como a interpretação muda quando se incluem covariáveis ou interações. Na oficina, explicite a diferença entre o que o modelo estima e o que os dados permitem afirmar.
-
-- [Regressão linear simples](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_regressao_linear_simples.ipynb)
-- [Regressão múltipla, categorias e controle estatístico](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_regressao_multipla_e_categorias.ipynb)
-- [Interações, resíduos e qualidade do ajuste](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/03_interacoes_residuos_e_qualidade.ipynb)
-- [Introdução à regressão logística](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/04_regressao_logistica.ipynb)
-- [Oficina — modelo associativo e interpretação substantiva](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/05_oficina_modelo_associativo.ipynb)
-
-## Continuidade
-
-Para encaminhar um município à verificação, a equipe precisa converter a probabilidade estimada em uma regra e medir os erros que ela produz em casos reservados. Essa passagem da estimativa à decisão orienta o próximo capítulo.
-
-[Continuar em Classificação supervisionada e análise dos erros](../08-classificacao/capitulo.qmd)
+Com a tarefa formulada, podemos fazer a próxima escolha. O [Capítulo 8 · Regressão, classificação e análise dos erros](../08-classificacao/capitulo.qmd) mostra como ajustar os dois tipos de modelo e conferir as previsões em casos reservados. O [guia da Unidade 7](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/00_guia_da_unidade.ipynb) retoma o exemplo municipal. Os laboratórios de ajuste estão vinculados ao Capítulo 8.

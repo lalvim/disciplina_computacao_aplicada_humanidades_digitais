@@ -262,81 +262,61 @@ Análise de uma associação quantitativa ou de uma rede construída a partir da
 
 ---
 
-## Unidade 7 — Como explicar um resultado?
+## Unidade 7 — O que queremos prever? A escolha entre regressão e classificação
 
 ### Problema orientador
 
-Quais fatores estão associados a determinado resultado quando outras características são consideradas?
+Como transformar uma pergunta de Humanidades Digitais em uma tarefa de previsão com resposta observável e erro interpretável?
 
 ### Conteúdos
 
-1. Variável de resposta e variáveis explicativas.
-2. Regressão linear simples.
-3. Regressão linear múltipla.
-4. Interpretação de coeficientes.
-5. Variáveis categóricas.
-6. Categorias de referência.
-7. Controle estatístico.
-8. Interações.
-9. Resíduos e qualidade do ajuste.
-10. Introdução à regressão logística.
-11. Probabilidade e chance.
-12. Diferença entre explicação e causalidade.
-13. Limites da interpretação de dados observacionais.
+1. Uso pretendido da previsão, unidade de análise, variável de resposta e preditores disponíveis no momento de uso.
+2. Resposta numérica e resposta categórica. Escolha entre regressão e classificação a partir da questão e das consequências da decisão.
+3. Diferença entre valor observado, número estimado, probabilidade e classe atribuída. Papel de um limiar na passagem da probabilidade à classe.
+4. Definições, escalas, cobertura e construção dos rótulos. Consequências de converter uma medida numérica em categorias.
+5. Diferença entre prever casos novos, explicar a saída de um modelo e sustentar uma afirmação causal.
+6. Especificação da tarefa e identificação dos insumos e evidências que ainda faltam para modelar e avaliar.
 
 ### Aplicações possíveis
 
-* fatores associados à evasão;
-* diferenças de renda;
-* acesso a equipamentos culturais;
-* participação política;
-* desigualdade educacional;
-* ocorrência de determinado tipo de documento ou discurso.
+* estimar tempo de revisão de transcrições e encaminhar textos que exigem revisão especializada;
+* estimar a taxa de equipamentos culturais e classificar a presença de biblioteca;
+* estimar um resultado educacional numérico ou classificar permanência e evasão.
 
 ### Produto da unidade
 
-Modelo básico de associação condicionada, diagnóstico e interpretação substantiva
-de seus resultados, com limites causais explícitos.
+Ficha de especificação da tarefa, com pergunta, uso pretendido, unidade, resposta, preditores, justificativa da escolha e descrição do que constituiria um erro relevante.
 
 ---
 
-## Unidade 8 — Como atribuir categorias a documentos ou registros?
+## Unidade 8 — Como ajustar modelos e avaliar seus erros em casos novos?
 
 ### Problema orientador
 
-Como classificar textos, pessoas, instituições ou territórios segundo categorias de interesse?
+Como ajustar modelos de regressão ou classificação e descobrir o que eles acertam, onde erram e em que condições podem ser usados?
 
 ### Conteúdos
 
-1. Definição das categorias.
-2. Operacionalização e anotação.
-3. Guia de anotação.
-4. Concordância entre anotadores.
-5. Variáveis de entrada e variável-alvo.
-6. Separação entre treinamento e teste.
-7. Linha de base.
-8. Regressão logística como classificador.
-9. Árvores de decisão.
-10. Classificação de textos com TF-IDF.
-11. Introdução a embeddings.
-12. Acurácia, precisão, revocação e F1.
-13. Matriz de confusão.
-14. Desbalanceamento.
-15. Análise qualitativa dos erros.
-16. Viés entre grupos.
+1. Regressão linear simples e múltipla, mínimos quadrados, interpretação de coeficientes, variáveis categóricas, categoria de referência, controle estatístico e interações.
+2. Diagnóstico de regressão com resíduos, alavancagem, qualidade do ajuste e sensibilidade a casos atípicos. Associação condicionada e limites causais em dados observacionais.
+3. Probabilidade, chance e logito. Regressão logística como classificador binário e escolha da regra de decisão.
+4. Definição de categorias, operacionalização, guia de anotação, concordância e adjudicação.
+5. Separação entre treino, validação e teste para respostas numéricas e categóricas. Validação cruzada no conjunto de desenvolvimento, estratificação, divisão por grupo ou período e prevenção de vazamento.
+6. Linhas de base para as duas tarefas. Comparação de modelos com o mesmo conjunto reservado.
+7. Avaliação de regressão com erro assinado, MAE, RMSE e inspeção de casos superestimados e subestimados.
+8. Avaliação de classificação com matriz de confusão, acurácia, precisão, revocação, F1, calibração, desbalanceamento e custo de erros.
+9. Árvores de decisão, classificação textual com TF-IDF e introdução a embeddings.
+10. Análise qualitativa dos erros e auditoria por grupo. Explicabilidade global e local, alcance da evidência e decisão de uso.
 
 ### Aplicações possíveis
 
-* classificação temática;
-* identificação de posicionamento;
-* gênero documental;
-* relevância para uma pesquisa;
-* evasão ou permanência;
-* classificação de municípios ou instituições.
+* prever taxas de oferta cultural ou tempo de revisão;
+* classificar documentos por tema, gênero, posicionamento ou relevância;
+* classificar municípios, instituições ou registros educacionais e auditar falhas entre grupos.
 
 ### Produto da unidade
 
-Protótipo de classificação e análise dos principais erros.
+Protótipo de regressão ou classificação, com partições documentadas, linha de base, avaliação no teste, inspeção de casos, explicação do resultado e justificativa de uso ou revisão.
 
 ---
 
@@ -536,8 +516,8 @@ Versão reprodutível do projeto e preparação da apresentação final.
 |      5 | Como visualizar e interpretar padrões iniciais?                     | Visualização quantitativa e textual              |
 |      6 | Como comparar grupos e documentos?                                  | Comparação estatística e similaridade textual    |
 |      7 | Como investigar relações?                                           | Correlação, coocorrência e redes                 |
-|      8 | Como explicar um resultado?                                         | Regressão linear e logística introdutória        |
-|      9 | Como classificar documentos e registros?                            | Aprendizado supervisionado e avaliação           |
+|      8 | O que queremos prever?                                              | Resposta numérica ou categórica e especificação   |
+|      9 | Como ajustar modelos e avaliar seus erros?                          | Regressão, classificação, treino e teste         |
 |     10 | Como descobrir grupos e temas?                                      | Agrupamento e modelagem temática                 |
 |     11 | Como extrair informações de textos?                                 | Entidades, relações e dados estruturados         |
 |     12 | Como analisar mudanças no tempo e no espaço?                        | Séries, mapas e comparação temporal              |
@@ -624,7 +604,7 @@ Aplicação de pelo menos uma técnica, como:
 
 ### Etapa 5 — Avaliação
 
-1. métricas;
+1. partições e linhas de base quando houver previsão, com métricas adequadas à resposta;
 2. inspeção qualitativa;
 3. análise de erros;
 4. robustez;
@@ -721,6 +701,6 @@ Esses assuntos podem aparecer em seminários, projetos específicos ou disciplin
 
 A progressão da disciplina será:
 
-**formular a pergunta → construir os dados → explorar → comparar → relacionar → explicar → classificar ou agrupar → integrar evidências → avaliar → interpretar e comunicar.**
+**formular a pergunta → construir os dados → explorar → comparar → relacionar → especificar a tarefa de previsão → ajustar e avaliar regressão ou classificação → descobrir grupos quando a pergunta pedir → integrar evidências → interpretar e comunicar.**
 
 Essa organização permite que estudantes com projetos textuais, históricos, sociais, linguísticos ou baseados em dados públicos compartilhem um núcleo metodológico comum, sem que a disciplina se torne apenas uma introdução superficial a muitas ferramentas.

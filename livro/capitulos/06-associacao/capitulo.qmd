@@ -520,4 +520,4 @@ Para reproduzir o resultado auditado, execute os códigos em ordem com Python, p
 
 ## Continuidade
 
-A correlação global reuniu dois locais com intensidades de associação distintas. Em uma pesquisa, podemos querer examinar como a extensão se relaciona com as referências institucionais depois de considerar local, gênero e período, e se a relação varia entre esses recortes. O [Capítulo 7 · Regressão linear e logística](../07-regressao/capitulo.qmd) introduz modelos para formular essas perguntas com as variáveis e condições explícitas.
+A correlação global reuniu dois locais com intensidades de associação distintas. Em uma pesquisa, podemos querer examinar como a extensão se relaciona com as referências institucionais depois de considerar local, gênero e período, e se a relação varia entre esses recortes. O [Capítulo 7 · Da pergunta ao problema de previsão](../07-regressao/capitulo.qmd) parte da resposta que queremos estimar para formular essas perguntas com as variáveis e condições explícitas.

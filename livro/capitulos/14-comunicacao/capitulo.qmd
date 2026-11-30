@@ -1,37 +1,334 @@
 # Reprodutibilidade, comunicação e compartilhamento
 
-Como documentar e comunicar uma pesquisa computacional?
+Uma leitora abre seu relatório, encontra a estimativa 0,71 e quer reconstruir a figura em que o número aparece. Consegue localizar a tabela em poucos cliques. Então vêm as perguntas que a tabela, sozinha, deixa em aberto. O que foi medido? De onde vieram os valores? Que parte do procedimento ela pode repetir? Imagine agora que o estudo use entrevistas de história oral. Além de indicar como a análise foi feita, a equipe teria de dizer quais gravações ou transcrições podem circular, em que condições e quem tem autoridade para decidir.
 
-Uma leitora recebe um relatório e tenta reconstruir uma figura. Precisa encontrar a entrada, a versão da análise, o ambiente e a relação entre a tabela original e o gráfico. Uma assinatura identifica os bytes esperados; testes de conteúdo verificam propriedades necessárias à análise.
+## Da afirmação ao projeto verificável {#reproducao-compartilhamento}
 
-## Exemplo de partida {#reproducao-compartilhamento}
+Comece pelo resultado que você gostaria que outra pessoa pudesse conferir. Na @fig-u14-projeto, acompanhe como a seta sai da pergunta e passa por dados, código e ambiente antes de chegar a resultados e limites. Podemos percorrer a cadeia no outro sentido. Partimos do número publicado, encontramos a operação que o produziu e voltamos às fontes e às escolhas que deram sentido a essa operação.
 
-A leitora precisa saber quais materiais da trilha da figura pode consultar e quais exigem acesso controlado. Retirar nomes pode deixar combinações raras de idade, lugar e tema. Quando houver restrições, preserve uma forma de inspecionar a estrutura e executar a parte permitida, e documente o caminho para acesso autorizado.
+![Componentes de um projeto verificável, da pergunta aos limites do resultado. Esquema da Unidade 14.](imagens/00_projeto_reprodutivel.svg){#fig-u14-projeto fig-alt="O esquema liga pergunta, dados, código, ambiente, resultados e limites em um projeto reprodutível."}
 
-## Desenvolvimento previsto
+Neste livro, chamamos de **reprodução computacional** a reexecução com os mesmos dados e procedimentos, sob condições documentadas. Se outra equipe usar jornais de outras cidades para testar a mesma pergunta, estará tentando **replicar** o estudo com material novo. Se aproveitar apenas a rotina de deduplicação para montar um acervo diferente, estará **reutilizando** um componente. Uma mesma entrega pode facilitar os três usos. Cada um, porém, pede evidências próprias. Um exemplo sintético permite testar a rotina, enquanto conferir o resultado empírico original exige as entradas pertinentes ou uma verificação conduzida por quem tem acesso autorizado.
 
-A possibilidade de reproduzir a figura e as condições de acesso orientam a preparação da entrega. Reúna as informações sobre os arquivos, as verificações e as responsabilidades necessárias para que a leitora reconstrua a análise.
+### Os arquivos do exemplo {#arquivos-do-projeto}
 
-- Manifesto, documentação e versionamento
-- Ambiente, verificações e identidade dos arquivos
-- Figuras, incerteza e linguagem
-- Direitos, privacidade e acesso
-- Entrega e apresentação do projeto
+Para ensaiar o percurso, separamos cinco arquivos fictícios. A @tbl-u14-arquivos indica quais descrevem o projeto e quais servem às duas demonstrações. Abra a nota de proveniência antes de interpretar os valores. Os arquivos foram preparados para ensinar documentação, comunicação e decisões de acesso. Eles representam situações de pesquisa, sem conter pessoas, projetos ou medidas empíricas reais. Os caminhos internos do manifesto, como `relatorio.ipynb` e `dados/processados.csv`, são exemplos de um pacote hipotético.
 
-## Aplicação ao projeto
+| Arquivo | Conteúdo e unidade | O que permite conferir |
+|---|---|---|
+| [Manifesto do projeto](dados/manifesto_projeto.csv) | Sete entradas, uma por artefato hipotético, com caminho, papel, acesso e justificativa. | Se o inventário prevê documentação, ambiente e níveis de acesso. |
+| [Nota de proveniência](dados/proveniencia.json) | Objeto JSON com natureza, finalidade, risco didático e limite. | A finalidade da simulação e o que ela representa. |
+| [Resultados de comunicação](dados/resultados_comunicacao.csv) | Três linhas, uma por análise, com estimativa, limites e alcance. | Os valores usados na figura didática. |
+| [Resumo SHA-256 dos resultados](dados/resultados_comunicacao.sha256) | Um resumo hexadecimal associado ao CSV de resultados. | A identidade dos bytes comparados com a referência distribuída. |
+| [Registros de compartilhamento](dados/registros_compartilhamento.csv) | Oito linhas, uma por pesquisa fictícia, com ID, faixa etária, local, tema e contagem de documentos. | Com que frequência certas combinações aparecem no exemplo. |
 
-Use a figura que melhor sustenta uma conclusão do seu projeto para testar a entrega final. Confira se outra pessoa consegue localizar os dados de entrada, executar a transformação permitida e entender as condições de compartilhamento.
+: Inventário dos arquivos didáticos, todos fictícios, com links para as entradas usadas no capítulo. {#tbl-u14-arquivos}
+
+## Dê a cada arquivo uma função {#documentacao-versionamento}
+
+O manifesto da @tbl-u14-arquivos é um mapa. Para alguém conseguir usá-lo, cada item precisa responder a uma pergunta diferente. A @fig-u14-documentacao reúne quatro pontos de entrada. O **README** explica por onde começar e em que ordem executar. O **notebook computacional** intercala texto, código e saída. O **dicionário de dados** explica o significado das colunas. O arquivo de **dependências** registra o software necessário. Um leitor que queira interpretar `documentos` consulta o dicionário. Um leitor que queira recriar o ambiente começa pelas instruções de execução.
+
+![Papéis do README, do notebook, dos dados e do ambiente na documentação. Esquema da Unidade 14.](imagens/01_documentacao.svg){#fig-u14-documentacao fig-alt="O esquema distribui a documentação entre README, notebook, dados e ambiente."}
+
+Na @tbl-u14-dicionario, observe a diferença entre definir uma categoria e registrar como ela foi produzida. O dicionário explica como ler uma coluna. A proveniência liga a coluna à entrada, à transformação e à revisão que a geraram. A nota distribuída neste capítulo declara a natureza e a finalidade da simulação. Em um estudo real, acrescente as fontes, datas de acesso, critérios de seleção, identificadores das entradas e transformações, inclusive as feitas à mão.
+
+| Campo | Tipo e significado | Validação no exemplo |
+|---|---|---|
+| `id_pesquisa` | Texto, identificador da pesquisa simulada. | Um ID por linha, sem repetição. |
+| `faixa_etaria` | Categoria que agrupa idades em intervalos de anos. | Entre as categorias observadas estão 30–39, 40–49, 50–59 e 60–69. |
+| `local` | Categoria territorial simplificada. | Capital ou Interior. |
+| `tema` | Categoria que representa o assunto da pesquisa. | A, B, C ou o rótulo `tema raro`, conforme a planilha. |
+| `documentos` | Inteiro, contagem de documentos associados à pesquisa simulada. | Todos os valores observados são positivos. Nesta amostra nenhum campo está vazio. |
+
+: Dicionário dos cinco campos dos registros fictícios de compartilhamento. {#tbl-u14-dicionario}
+
+Veja o que acontece se auditarmos apenas o inventário. O @lst-u14-manifesto procura quatro itens de documentação, verifica se as entradas têm justificativa preenchida e conta quantos artefatos o manifesto marca como restritos. Execute os exemplos deste capítulo na pasta que contém o diretório de dados, com os arquivos da @tbl-u14-arquivos. Os exemplos de manifesto, integridade e compartilhamento usam a biblioteca padrão do Python. O exemplo que desenha o gráfico usa também Matplotlib.
+
+```{.python #lst-u14-manifesto lst-cap="Conferir a documentação declarada no manifesto fictício."}
+import csv
+from pathlib import Path
+
+with Path("dados/manifesto_projeto.csv").open(encoding="utf-8", newline="") as entrada:
+    manifesto = list(csv.DictReader(entrada))
+
+caminhos = {item["caminho"] for item in manifesto}
+verificacoes = {
+    "README listado": "README.md" in caminhos,
+    "Dicionário listado": "dados/dicionario.csv" in caminhos,
+    "Proveniência listada": "dados/proveniencia.json" in caminhos,
+    "Ambiente listado": "requirements.txt" in caminhos,
+    "Justificativas preenchidas": all(item["justificativa"].strip() for item in manifesto),
+}
+for criterio, passou in verificacoes.items():
+    print(criterio, "sim" if passou else "não")
+print("Artefatos restritos", sum(item["acesso"] == "restrito" for item in manifesto))
+```
+
+O @lst-u14-manifesto produziu a @tbl-u14-auditoria. Repare na palavra *listado*. Os quatro caminhos aparecem no inventário fictício e todas as justificativas têm texto. A próxima auditoria precisaria localizar os artefatos entregues, ler as justificativas e testar a execução. Um inventário bem preenchido torna esse trabalho mais fácil.
+
+| Verificação | Resultado |
+|---|---|
+| README, dicionário, proveniência e ambiente listados | Sim, os quatro |
+| Justificativas preenchidas | Sim, sete de sete |
+| Artefatos restritos | 1, a tabela derivada hipotética |
+
+: Saída resumida da auditoria de presença e acesso do Código 14.1. {#tbl-u14-auditoria}
+
+### Registre a decisão na versão em que ela mudou {#historico-de-decisoes}
+
+A auditoria mostrou que existe um lugar para documentar o projeto. Agora imagine que duas edições reproduzam contagens diferentes de notícias. Saber que ambas têm um notebook ajuda pouco se o leitor ignora que a segunda edição passou a excluir duplicatas exatas. Registre decisão, motivo, alternativa, impacto, data e versão. Em um exemplo hipotético, o registro diria que a versão 0.4 removeu 12 repetições com mesma fonte e identificador, que a equipe considerou mantê-las com pesos e que a mudança afeta o total publicado. Assim, a revisão se torna uma decisão que o leitor pode examinar.
+
+No Git, mantenha alterações pequenas e ligadas a uma decisão, com mensagens como “Excluir repetições de mesmo identificador”. Associe a edição entregue a um commit ou a uma tag para que o README, o notebook, o dicionário e as saídas apontem para a mesma revisão. Documente código com os motivos das operações, sobretudo unidades, critérios de exclusão e pressupostos. Escreva no notebook a pergunta antes da célula e interprete o resultado depois. Quando uma transformação é compartilhada por várias células, reúna-a numa função com nome que descreva sua ação. Essas práticas ajudam a ligar a narrativa do estudo ao histórico que permite reexecutá-lo. [Rule et al. (2019)](https://doi.org/10.1371/journal.pcbi.1007007) e [Wilson et al. (2017)](https://doi.org/10.1371/journal.pcbi.1005510).
+
+## Faça a reexecução produzir evidências {#execucao-limpa}
+
+A versão identifica o que a leitora deve recuperar. Falta descobrir se ela consegue obter a saída a partir dessa versão. Na @fig-u14-execucao, siga as entradas e o ambiente até o resultado. Faça o ensaio em uma cópia limpa, sem arquivos intermediários deixados pela sua sessão. Use o diretório de execução informado no README, instale as dependências registradas, reinicie o núcleo do notebook e execute as células em ordem. Uma variável definida fora dessa ordem ou um caminho absoluto para sua máquina pode passar despercebido quando você testa na sessão habitual.
+
+![Caminho das entradas e do ambiente até um resultado verificável. Esquema da Unidade 14.](imagens/02_reproducao.svg){#fig-u14-execucao fig-alt="O fluxo acompanha dados e ambiente, execução do código, resultados e verificações."}
+
+Registre o sistema, a versão do interpretador, as dependências, a revisão do código e a ordem das etapas. Se houver sorteio, registre a semente e o procedimento que a usa. A semente ajuda a repetir uma sequência sob condições compatíveis. Versões diferentes de bibliotecas, operações paralelas ou outras fontes de aleatoriedade podem mudar a saída. Neste exemplo a checagem é determinística. Fixar versões favorece a repetição da edição entregue. Se o projeto mantiver faixas de versões, registre quais combinações foram testadas.
+
+### Compare identidade e conteúdo {#integridade-e-testes}
+
+Com a cópia limpa em mãos, compare os bytes de entrada e depois teste propriedades analíticas. O @lst-u14-verificacao calcula SHA-256 para o CSV e compara o resultado com o resumo publicado para esta versão. Também simula, apenas em memória, a adição de um espaço. Por fim lê a planilha e verifica três propriedades. Pré-requisitos e resultados esperados pertencem ao registro de execução.
+
+```{.python #lst-u14-verificacao lst-cap="Comparar o SHA-256 e testar linhas, esquema e ordem dos limites."}
+import csv
+import hashlib
+import io
+from pathlib import Path
+
+arquivo = Path("dados/resultados_comunicacao.csv")
+bytes_originais = arquivo.read_bytes()
+esperado = arquivo.with_suffix(".sha256").read_text(encoding="ascii").strip()
+calculado = hashlib.sha256(bytes_originais).hexdigest()
+if calculado != esperado:
+    raise ValueError("A entrada diverge da versão de referência.")
+
+leitor = csv.DictReader(io.StringIO(bytes_originais.decode("utf-8")))
+linhas = list(leitor)
+colunas = ["analise", "estimativa", "limite_inferior", "limite_superior", "alcance"]
+testes = {
+    "Três linhas": len(linhas) == 3,
+    "Esquema esperado": leitor.fieldnames == colunas,
+}
+if testes["Esquema esperado"]:
+    testes["Limites ordenados"] = all(
+        0 <= float(linha["limite_inferior"]) <= float(linha["estimativa"])
+        <= float(linha["limite_superior"]) <= 1
+        for linha in linhas
+    )
+
+print("Resumo original confere", calculado == esperado)
+print("Resumo com espaço extra confere", hashlib.sha256(bytes_originais + b" ").hexdigest() == esperado)
+for nome, passou in testes.items():
+    print(nome, passou)
+if not all(testes.values()):
+    raise ValueError("O CSV falhou na checagem de conteúdo.")
+```
+
+Na @tbl-u14-verificacao, veja que um espaço acrescentado altera o resumo, mesmo que os valores leiam da mesma maneira. A comparação supõe que o resumo esperado venha da edição que você pretende verificar. Os testes de conteúdo respondem a outra pergunta. Eles detectariam, por exemplo, uma estimativa fora do intervalo, mesmo que o CSV e seu resumo houvessem sido publicados juntos. Para tabelas reais, acrescente verificações de IDs únicos, ausências ou unidades conforme os riscos da análise.
+
+| Verificação | Resultado observado |
+|---|---|
+| SHA-256 do original confere | Sim |
+| SHA-256 da cópia com um espaço acrescentado confere | Não |
+| Três linhas de resultados | Sim |
+| Cabeçalhos na ordem prevista | Sim |
+| Limites ordenados e entre 0 e 1 | Sim |
+
+: Saída do Código 14.2 para os bytes originais e a alteração simulada. {#tbl-u14-verificacao}
+
+Se uma checagem falhar, anote a etapa, o ambiente, o esperado, o obtido, a hipótese e a decisão tomada. Uma exportação que alterou quebras de linha pode explicar a diferença de bytes. Uma mudança de coluna exige investigar de onde veio e quais análises dependem dela. Atualize o resumo quando publicar deliberadamente uma nova versão validada. Registre também a primeira falha e o que permitiu resolvê-la. O relato ajuda a próxima pessoa a retomar a investigação.
+
+## Faça a figura dizer o que os dados sustentam {#visualizacao-e-incerteza}
+
+As verificações mostram que podemos recuperar os valores e examiná-los. Falta entender o que eles significam. A @fig-u14-comunicacao aproxima resultado, incerteza, casos e linguagem. Em uma pesquisa real, a leitora deveria poder voltar a um caso ou a um recorte que ajude a entender a medida. Aqui temos três linhas já resumidas. Veja na @tbl-u14-resultados quais valores existem e observe que ela traz uma coluna de alcance, mas carece de definição operacional da métrica, denominador, período, casos individuais e método dos intervalos. Essas ausências fazem parte da leitura do exemplo.
+
+![Componentes da comunicação responsável de uma análise. Esquema da Unidade 14.](imagens/03_comunicacao.svg){#fig-u14-comunicacao fig-alt="Resultado, incerteza e casos orientam a escolha da linguagem da afirmação."}
+
+| Análise | Estimativa | Limite inferior | Limite superior | Alcance indicado no arquivo |
+|---|---:|---:|---:|---|
+| Modelo principal | 0,71 | 0,64 | 0,77 | Associação condicionada |
+| Sensibilidade | 0,68 | 0,59 | 0,75 | Resultado parcialmente sensível |
+| Referência simples | 0,50 | 0,42 | 0,58 | Referência simples |
+
+: As três linhas do CSV de resultados fictícios, com limites fornecidos para a demonstração. {#tbl-u14-resultados}
+
+O @lst-u14-grafico calcula as distâncias entre a estimativa e cada limite para desenhar os segmentos da @fig-u14-intervalos. A linha tracejada marca a estimativa da referência simples. O eixo abrange toda a escala de 0 a 1, e a @tbl-u14-resultados permite recuperar números sem depender da imagem.
+
+```{.python #lst-u14-grafico lst-cap="Desenhar as estimativas, os intervalos e a referência simples."}
+import csv
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, MultipleLocator
+
+with Path("dados/resultados_comunicacao.csv").open(encoding="utf-8", newline="") as entrada:
+    resultados = {linha["analise"]: linha for linha in csv.DictReader(entrada)}
+
+nomes = ["modelo principal", "sensibilidade", "baseline"]
+estimativas = [float(resultados[nome]["estimativa"]) for nome in nomes]
+inferiores = [float(resultados[nome]["limite_inferior"]) for nome in nomes]
+superiores = [float(resultados[nome]["limite_superior"]) for nome in nomes]
+erros = [
+    [valor - limite for valor, limite in zip(estimativas, inferiores)],
+    [limite - valor for valor, limite in zip(estimativas, superiores)],
+]
+
+fig, eixo = plt.subplots(figsize=(7.8, 3.2), layout="constrained")
+eixo.errorbar(
+    estimativas, ["Modelo principal", "Sensibilidade", "Referência simples"],
+    xerr=erros, fmt="o", capsize=5, color="#1b4b63",
+)
+eixo.axvline(estimativas[2], color="#5a5a5a", linestyle="--", label="Referência em 0,50")
+eixo.set(xlim=(0, 1), ylim=(-0.55, 2.55), xlabel="Estimativa (escala de 0 a 1)")
+eixo.invert_yaxis()
+eixo.xaxis.set_major_locator(MultipleLocator(0.2))
+eixo.xaxis.set_major_formatter(FuncFormatter(lambda valor, posicao: f"{valor:.1f}".replace(".", ",")))
+eixo.legend(loc="lower right", frameon=False)
+plt.show()
+```
+
+![Estimativas fictícias do modelo principal, da sensibilidade e da referência simples em escala de 0 a 1. Os pontos indicam estimativas, os segmentos mostram os limites fornecidos e a linha tracejada marca 0,50. Saída do Código 14.3.](imagens/estimativas-e-intervalos.png){#fig-u14-intervalos fig-alt="O modelo principal tem estimativa 0,71 e limites 0,64 e 0,77. A sensibilidade tem 0,68 e limites 0,59 e 0,75. A referência tem 0,50 e limites 0,42 e 0,58."}
+
+Repare que o modelo principal passa de 0,71 para 0,68 na análise de sensibilidade. Podemos descrever a diferença de 0,03 entre as estimativas fictícias. Para decidir se dois métodos diferem em um estudo real, estime o próprio contraste, preservando o pareamento se os métodos foram avaliados nos mesmos casos. A sobreposição dos intervalos isolados deixa essa pergunta em aberto. Neste exemplo também seria incorreto atribuir nível de confiança aos segmentos. A planilha fornece apenas limites didáticos.
+
+Ao compor sua própria legenda, indique medida, unidade, população ou recorte, período, denominador e método usado para calcular a incerteza. Inclua a origem dos dados e diga o que cada símbolo representa. Compare uma versão com escala integral e outra ampliada. Uma ampliação explicitada pode mostrar valores próximos num gráfico de pontos. Num gráfico de barras, cortar a origem pode distorcer a leitura das alturas. Observe ainda como a ordenação muda a primeira comparação que o leitor faz. Use forma, linha e rótulos para que a cor seja apenas um recurso adicional. Quando puder publicar exemplos, vincule um caso típico e um caso em que o procedimento falha, indicando como foram escolhidos.
+
+### Calibre a força da frase {#linguagem-e-alcance}
+
+Com a figura e seus limites à vista, escreva a frase que ela deve acompanhar. A @tbl-u14-linguagem distingue cinco intenções usando a imprensa como exemplo. Uma análise pode prever bem usando a época de publicação, mesmo que a pergunta histórica seja por que o vocabulário mudou. Explicar pede evidência sobre o mecanismo, como mudanças documentadas na linha editorial. Para atribuir efeito causal, é preciso definir a intervenção ou exposição, o contraste e as hipóteses que permitem interpretá-lo. Uma narrativa de mecanismo pode orientar essa investigação.
+
+| O que se quer dizer | Exemplo de formulação | Evidência necessária |
+|---|---|---|
+| Descrever | “Entre os textos que entraram na coleção, esta foi a proporção.” | Contagem, critérios de inclusão e denominador. |
+| Associar | “No recorte estudado, o gênero esteve associado à ocorrência do termo.” | Medidas, recorte e análise da relação. |
+| Prever | “No teste reservado, o modelo classificou o gênero com este desempenho.” | Separação do teste, métrica, referência e análise de erros. |
+| Explicar | “A mudança editorial é uma explicação plausível para o padrão observado.” | Cronologia, fontes do mecanismo e exame de explicações rivais. |
+| Atribuir efeito causal | “Sob as hipóteses do desenho, a mudança editorial alterou a ocorrência do termo neste recorte.” | Contraste identificado, hipóteses explícitas e avaliação de alternativas. |
+
+: Formulações e evidências adequadas a diferentes finalidades de pesquisa. {#tbl-u14-linguagem}
+
+## Decida quem pode conferir cada evidência {#protecao-e-acesso}
+
+Se a frase ganha força ao apontar para um caso, vale perguntar o que pode circular com ela. Em história oral, por exemplo, uma transcrição sem nome ainda pode expor a pessoa por uma combinação de lugar, idade, episódio ou forma de falar. A @fig-u14-acesso começa pela avaliação do material e chega a uma modalidade de acesso. Classifique cada artefato separadamente. Os dados de origem, a tabela derivada, a imagem de um acervo e o código podem ter condições distintas.
+
+![Da avaliação de direitos e riscos à decisão de acesso. Esquema da Unidade 14.](imagens/04_compartilhamento.svg){#fig-u14-acesso fig-alt="A avaliação do artefato e de seu risco orienta a transformação, a modalidade de acesso e a documentação."}
+
+### Examine combinações, além de nomes {#combinacoes-raras}
+
+No arquivo [registros de compartilhamento](dados/registros_compartilhamento.csv), as colunas de idade, local e tema simulam **quase-identificadores**, atributos que podem distinguir um registro quando combinados. O @lst-u14-privacidade conta quantas linhas têm a mesma combinação. Chamamos essa frequência de $k$. Pergunte antes de executar. Se retirarmos o campo de faixa etária da análise, quantos registros ainda terão uma combinação única? O programa repete a contagem para que possamos comparar as duas decisões.
+
+```{.python #lst-u14-privacidade lst-cap="Contar combinações raras com idade, local e tema e repetir após retirar idade."}
+import csv
+from collections import Counter
+from pathlib import Path
+
+with Path("dados/registros_compartilhamento.csv").open(encoding="utf-8", newline="") as entrada:
+    registros = list(csv.DictReader(entrada))
+
+atributos = ("faixa_etaria", "local", "tema")
+chaves = [tuple(registro[campo] for campo in atributos) for registro in registros]
+sem_idade = [chave[1:] for chave in chaves]
+frequencia = Counter(chaves)
+frequencia_sem_idade = Counter(sem_idade)
+
+for registro, chave, chave_sem_idade in zip(registros, chaves, sem_idade):
+    print(registro["id_pesquisa"], frequencia[chave], frequencia_sem_idade[chave_sem_idade])
+
+print("Registros únicos com idade", sum(frequencia[chave] == 1 for chave in chaves))
+print("Registros únicos sem idade", sum(frequencia_sem_idade[chave] == 1 for chave in sem_idade))
+```
+
+Na @tbl-u14-combinacoes, acompanhe a coluna do meio ao comparar R001 e R003. Eles dividem a combinação 40–49, Capital e tema A. Com os três atributos há seis registros únicos em oito. Ao retirar a faixa etária restam quatro, pois R002 e R008 passam a compartilhar Interior e tema B. R004 continua singular pelo local e tema raro. Se o estudo dependesse de diferenças por idade, retirar a idade da base pública também retiraria uma possibilidade de análise. A decisão teria de pesar esse custo e a possibilidade de oferecer acesso controlado.
+
+| Registro fictício | $k$ com faixa etária, local e tema | $k$ com local e tema |
+|---|---:|---:|
+| R001 | 2 | 2 |
+| R002 | 1 | 2 |
+| R003 | 2 | 2 |
+| R004 | 1 | 1 |
+| R005 | 1 | 1 |
+| R006 | 1 | 1 |
+| R007 | 1 | 1 |
+| R008 | 1 | 2 |
+| Registros com $k = 1$ | 6 | 4 |
+
+: Saída do Código 14.4 para os oito registros fictícios. Cada frequência conta linhas do arquivo, sem multiplicar pela quantidade de documentos. {#tbl-u14-combinacoes}
+
+Uma combinação de tamanho 1 só indica unicidade no conjunto e nos campos escolhidos. Numa tabela em que todos os grupos tenham tamanho de pelo menos dois para os quase-identificadores definidos, ainda há riscos. Os membros do grupo podem compartilhar um atributo sensível, ou dados auxiliares podem distinguir pessoas. Se um código substitui o nome e uma chave permite recuperar a identidade, o tratamento é de pseudonimização. Para avaliar anonimização no contexto brasileiro, considere a possibilidade de reversão com meios razoáveis, como prevê a LGPD. Examine também documentos livres, metadados, saídas de células e versões anteriores antes de publicar. [Lei nº 13.709/2018, arts. 5º e 12](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
+
+### Escreva o plano de acesso {#governanca-da-entrega}
+
+A contagem identifica combinações que merecem exame. Para passar desse exame a uma decisão, registre finalidade, justificativa, riscos, direitos, transformação, modalidade de acesso, responsável e prazo de guarda ou descarte. Quando houver pessoas identificáveis, confira a base aplicável e as condições informadas a elas, além das obrigações éticas e institucionais do estudo. Para imagens, cartas ou transcrições de um acervo, verifique titularidade, autorização, licença, atribuição e condições de reprodução de cada material. A licença do seu código cobre aquilo que você tem autoridade para licenciar. Uma obra consultável em linha pode exigir condições próprias para reprodução. [Lei nº 9.610/1998, arts. 29 e 46](https://planalto.gov.br/ccivil_03/leis/l9610.htm).
+
+A @tbl-u14-acesso propõe três modalidades para uma pesquisa hipotética com fontes de história oral. Para cada material, leia a condição de verificação junto com a modalidade. Um substituto sintético de estrutura compatível permite demonstrar a execução, enquanto a reprodução do achado depende da fonte pertinente. Teste as transformações também em função da pergunta. Agregar faixas pode reduzir detalhes identificáveis e também eliminar um contraste que o estudo precisava medir.
+
+| Modalidade | Exemplo hipotético | Como o leitor pode conferir |
+|---|---|---|
+| Aberto | Código, instruções, dicionário e exemplo sintético, após revisar conteúdo e licença. | Executa as etapas permitidas e compara as saídas de demonstração. |
+| Restrito | Tabela derivada necessária à avaliação, com quase-identificadores. | Solicita acesso ao responsável, com critérios de elegibilidade, finalidade, condições de consulta e retenção documentados. |
+| Sem compartilhamento | Chave de identificação ou depoimento cuja divulgação contrarie a finalidade ou as condições pactuadas. | Consulta o procedimento, as limitações e as verificações que o projeto pode documentar sem expor o material. |
+
+: Modalidades de acesso e possibilidades de verificação num estudo hipotético. {#tbl-u14-acesso}
+
+Os princípios **FAIR** orientam a tornar materiais encontráveis, acessíveis sob condições claras, interoperáveis e reutilizáveis. Isso pode significar manter metadados públicos mesmo quando o acesso aos dados é controlado. Os princípios **CARE**, formulados para a governança de dados de povos indígenas, trazem benefício coletivo, autoridade para controlar, responsabilidade e ética. Em um projeto com dados indígenas, trate essas dimensões em diálogo com os povos e instâncias pertinentes, desde a formulação da pergunta até as condições de reuso. Retome o plano quando houver mudança de finalidade ou de público. [Wilkinson et al. (2016)](https://www.nature.com/articles/sdata201618) e [Carroll et al. (2020)](https://doi.org/10.5334/dsj-2020-043).
+
+## Feche o relatório e ensaie a apresentação {#oficina-comunicacao}
+
+Com os caminhos de verificação e acesso definidos, volte ao relatório-notebook que você vem desenvolvendo. Na @fig-u14-fechamento, acompanhe como a pergunta leva à evidência e como a avaliação sustenta a contribuição. O leitor pode seguir a narrativa no relatório e usar o README para repetir a parte executável. Junte a revisão indicada, os arquivos permitidos, o dicionário, a proveniência, a licença pertinente e o ambiente documentado. Abra a edição de entrega como se fosse a primeira visita e tente localizar um resultado usando apenas o que ela contém.
+
+![Encadeamento da oficina final, da pergunta à contribuição às Humanidades. Esquema da Unidade 14.](imagens/05_fechamento.svg){#fig-u14-fechamento fig-alt="A oficina relaciona pergunta, evidência, método, avaliação e contribuição na entrega final."}
+
+### Escreva para quem tentará conferir uma afirmação {#estrutura-relatorio}
+
+A cadeia da @fig-u14-fechamento dá ordem à leitura. Abra com a pergunta, seu contexto nas Humanidades e a contribuição pretendida. Em seguida, apresente fontes, recortes, direitos e proveniência. Documente a preparação, a exploração e o procedimento escolhido, indicando por que ele responde à pergunta. Mostre resultados com figuras ou tabelas e exemplos pertinentes. Na avaliação, combine verificações quantitativas e qualitativas, discuta escolhas alternativas, vieses e incerteza conforme o desenho. Feche com a conclusão, seu alcance e o próximo passo. Referências, ambiente e instruções de execução dão ao leitor o caminho de volta.
+
+Para uma apresentação de sete minutos, comece pelo problema e pela fonte. Mostre uma decisão de método que mudou o que pôde ser observado, um resultado e um caso que ajude a interpretá-lo. Diga como você avaliou a evidência e em que condições a contribuição se sustenta. Deixe no relatório os detalhes que a audiência poderá consultar depois. Na banca simulada, peça a seus pares duas perguntas sobre a relação entre uma conclusão, suas fontes e seus limites. Registre o que mudou no texto ou no pacote a partir das respostas.
+
+### Prática guiada e oficina de entrega {#pratica-comunicacao}
+
+Use o percurso da apresentação para escolher o que pôr à prova. As três situações a seguir treinam decisões que costumam aparecer quando outra pessoa tenta refazer uma etapa da pesquisa.
+
+1. **O manifesto passou. Já podemos anunciar que a análise foi reproduzida?**
+
+   **Resposta comentada.** A @tbl-u14-auditoria confirma o que está listado. Peça que alguém execute o procedimento a partir de uma cópia limpa e registre as entradas, a versão e as saídas. Se o esquema mudar, confira a origem da nova versão e o impacto na análise antes de atualizar os testes.
+
+2. **A figura do exemplo permite dizer que o modelo principal é superior à alternativa de sensibilidade?**
+
+   **Resposta comentada.** A @fig-u14-intervalos mostra duas estimativas e seus limites individuais. A superioridade exigiria uma métrica definida e uma comparação desenhada para estimar essa diferença. Em seu relatório, peça a alguém que leia só a figura e conte a que a conclusão se aplica. Complete a legenda onde a pessoa precisar adivinhar o recorte ou a unidade.
+
+3. **Um arquivo sintético executa a rotina. O achado com as entrevistas originais foi reproduzido?**
+
+   **Resposta comentada.** O ensaio mostra que a rotina funciona com entradas de estrutura compatível. A reprodução daquele achado pede a entrada original e o procedimento documentado. Se a entrada estiver restrita, informe o que foi efetivamente conferido e como uma verificação autorizada pode ser solicitada.
+
+Reserve 90 minutos para a versão final, seguindo a @tbl-u14-oficina. Preserve o histórico do projeto enquanto incorpora as correções. Ao receber o parecer, confira se a contribuição está coerente com a pergunta, as fontes, o método, a avaliação dos erros e as condições de acesso.
+
+| Minutos | Ação | Registro a guardar |
+|---|---|---|
+| 0–15 | Executar a partir de cópia limpa. | Ambiente, verificações e primeira divergência, se houver. |
+| 15–30 | Examinar manifesto, permissões e acesso. | Versão do pacote e caminhos para artefatos permitidos. |
+| 30–48 | Rastrear uma conclusão até a fonte. | Mapa da alegação, do resultado e do procedimento. |
+| 48–63 | Revisar figura, legenda e caso. | Versão que explicita medida, recorte e alcance. |
+| 63–75 | Ensaiar a fala de sete minutos. | Roteiro com contribuição e limite. |
+| 75–90 | Fazer banca simulada e incorporar o parecer. | Duas perguntas, respostas e ajustes na entrega. |
+
+: Roteiro da oficina final para preparar, testar e apresentar a mesma pesquisa construída ao longo do livro. {#tbl-u14-oficina}
 
 ## Laboratórios da unidade
 
-Os notebooks ajudam a testar esse percurso, da verificação dos arquivos à redação da legenda e à decisão sobre acesso. Na oficina final, faça o teste com o conjunto que será entregue.
+Depois do ensaio, escolha o laboratório correspondente à etapa em que a leitura ou a execução parou. O guia ajuda a localizar o problema. Os quatro laboratórios seguintes permitem experimentar documentação, reexecução, comunicação e decisões de acesso. Na oficina, use o relatório-notebook que vem sendo desenvolvido e entregue a revisão testada.
 
+- [Guia de estudo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/00_guia_da_unidade.ipynb)
 - [Notebooks, documentação e versionamento](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/01_documentacao_e_versionamento.ipynb)
 - [Ambiente, execução e verificações reprodutíveis](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/02_execucao_e_verificacoes.ipynb)
 - [Visualização responsável, incerteza e linguagem](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/03_visualizacao_incerteza_e_linguagem.ipynb)
 - [Proteção de dados, direitos e compartilhamento responsável](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/04_protecao_direitos_e_compartilhamento.ipynb)
-- [Oficina final — projeto reprodutível e apresentação](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/05_oficina_projeto_final.ipynb)
+- [Oficina final de projeto e apresentação](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/05_oficina_projeto_final.ipynb)
+- [Exercícios da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/exercicios_unidade_14_texto.md)
+- [Referências da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_14/referencias.md)
 
-## Continuidade
+## Retome a pergunta de partida
 
-Use a trilha da figura na apresentação final para explicar como o resultado foi obtido, qual contribuição ele sustenta e em que condições pode ser interpretado.
+Volte à leitora que encontrou a estimativa de 0,71. Agora ela consegue localizar as três estimativas e seus limites, reproduzir a figura e reconhecer que o arquivo fictício nada diz sobre um corpus empírico. Faça esse exercício com a afirmação mais importante do seu trabalho. Se a conferência levar você a restringir a frase ou a formular uma pergunta nova, retome o [Capítulo 1](../01-perguntas/capitulo.qmd) ou escolha uma nova [trilha de leitura](../../trilhas-de-leitura.qmd). A entrega final preserva o percurso de uma investigação e deixa material para que a próxima comece.

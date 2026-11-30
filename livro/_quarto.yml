@@ -27,6 +27,7 @@ project:
     - capitulos/11-tempo-espaco/dados/*
     - capitulos/12-modelos-linguagem/dados/*
     - capitulos/13-validade/dados/*
+    - capitulos/14-comunicacao/dados/*
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

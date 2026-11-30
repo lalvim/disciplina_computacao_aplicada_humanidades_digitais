@@ -10,45 +10,60 @@ A ordem do livro acompanha o trabalho de uma pesquisa. Os primeiros capítulos a
 
 Para chegar a uma evidência que outra pessoa possa conferir, pense na decisão que sua pesquisa pede agora. Se você ainda está delimitando a pergunta, comece pelo [Capítulo 1, sobre a formulação do problema](capitulos/01-perguntas/capitulo.qmd). Se já tem uma pergunta e um corpus, consulte o [Capítulo 2, sobre a seleção das fontes](capitulos/02-fontes/capitulo.qmd), para conferir o que o recorte permite observar. Quando precisar transformar as fontes em uma base que possa analisar e conferir, siga para o [Capítulo 3, sobre a preparação dos dados](capitulos/03-transformacao/capitulo.qmd).
 
-Na @fig-trilhas-leitura, parta do nó **Pergunta de pesquisa** e siga a seta para o problema mais próximo do seu. Cada ramo indica os capítulos sugeridos. Nos exemplos abaixo, você pode abrir cada capítulo, ver em que situação ele entra no percurso e escolher as seções que respondem à sua dúvida. Se uma leitura direta das fontes e uma comparação bem delimitada já sustentam a conclusão, você pode passar à conferência do resultado e à documentação da análise. Se encontrar uma lacuna nas fontes durante a análise, volte à seleção e revise o recorte.
+## Problemas e percursos por área {#trilhas-por-area}
+
+A @fig-trilhas-leitura organiza dez perguntas em cinco áreas. Cada ramo mostra dois problemas e os capítulos que ajudam a investigá-los. Use a área para encontrar um exemplo próximo do seu e a pergunta para escolher o percurso. A trilha de busca em decisões judiciais, por exemplo, também serve de ponto de partida para quem procura evidências em atas de conselhos escolares. Em cada capítulo, escolha as seções de que precisa. Se uma leitura direta e uma comparação bem delimitada já sustentam a conclusão, siga para a conferência do resultado. Se surgir uma lacuna nas fontes, volte ao recorte.
 
 ```{mermaid}
 %%| label: fig-trilhas-leitura
-%%| fig-cap: "Árvore de trilhas de leitura. As setas ligam a pergunta de pesquisa a cinco problemas. Os números em cada nó indicam os capítulos sugeridos."
-%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 18, "padding": 8}}}%%
+%%| fig-cap: "Árvore de trilhas por área. Cada ramo apresenta dois problemas e a ordem sugerida dos capítulos."
+%%{init: {"flowchart": {"rankSpacing": 20, "nodeSpacing": 12, "padding": 8}}}%%
 flowchart LR
-    accTitle: Árvore de trilhas de leitura
-    accDescr: A pergunta de pesquisa tem cinco ramos. Para comparar jornais, capítulos 2, 3, 4 e 5, e 11 se a pergunta for quando houve a mudança. Para mapear correspondências, capítulos 2, 3 e 6, com o 10 quando for preciso extrair nomes e papéis. Para comparar municípios, capítulos 2, 4 e 5, 7 para formular a tarefa e 8 para ajustar e avaliar. Para organizar entrevistas, capítulos 3 e 4, seguidos do 8 para categorias já definidas ou do 9 para explorar temas. Para buscar evidências em atas, capítulos 3 e 12.
+    accTitle: Árvore de trilhas por área
+    accDescr: O nó Pergunta de pesquisa se ramifica em Direito, Educação, Turismo, História e Economia. Cada área apresenta dois problemas com uma sequência de capítulos. A seção abaixo descreve os dez percursos com links.
     pergunta["Pergunta<br/>de pesquisa"]
-    pergunta --> jornais["Comparar jornais<br/>2, 3, 4 e 5<br/>11 para estudar<br/>quando mudou"]
-    pergunta --> cartas["Mapear correspondências<br/>2, 3 e 6<br/>10 se for preciso<br/>extrair nomes e papéis"]
-    pergunta --> bibliotecas["Comparar municípios<br/>2, 4 e 5<br/>7 para formular a tarefa<br/>8 para ajustar e avaliar"]
-    pergunta --> entrevistas["Organizar entrevistas<br/>3 e 4, depois 8 ou 9"]
-    pergunta --> atas["Buscar evidências em atas<br/>3 e 12"]
+    pergunta --> direito["<b>Direito</b><br/>Fundamentos · 2 → 3 → 12<br/>Tipos de pedido · 3 → 7 → 8"]
+    pergunta --> educacao["<b>Educação</b><br/>Entrevistas · 2 → 3 → 9<br/>Bibliotecas · 2 → 4 → 5"]
+    pergunta --> turismo["<b>Turismo</b><br/>Sazonalidade · 2 → 4 → 11<br/>Roteiros · 3 → 6"]
+    pergunta --> historia["<b>História</b><br/>Imprensa · 2 → 3 → 4 → 5<br/>Cartas · 2 → 3 → 6"]
+    pergunta --> economia["<b>Economia</b><br/>Contratações · 2 → 7 → 8<br/>Aluguéis · 3 → 5 → 11"]
+    classDef default fill:#edf4f8,stroke:#526775,color:#18354a
 ```
 
-## Cinco perguntas, cinco percursos
+Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo ajuda a tomar e até onde o percurso sustenta uma resposta.
 
-Para ver como a pergunta muda o percurso, acompanhe estas cinco pesquisas possíveis. Cada exemplo mostra o que os capítulos sugeridos ajudam a decidir e em que ponto pode valer a pena mudar de direção.
+[Direito](#direito) · [Educação](#educacao) · [Turismo](#turismo) · [História](#historia) · [Economia](#economia)
 
-### O vocabulário sobre moradia mudou na imprensa entre dois períodos?
+### Direito {#direito}
 
-Comece pelo [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), para conferir quais jornais e anos o acervo cobre. Se você trabalha com texto extraído de páginas digitalizadas, use o [Capítulo 3, sobre transformação das fontes](capitulos/03-transformacao/capitulo.qmd), para registrar a transcrição e tratar erros que afetem as palavras de interesse. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), observe como varia o volume de texto e leia ocorrências em contexto. Passe ao [Capítulo 5, sobre comparações](capitulos/05-comparacao/capitulo.qmd), para escolher uma medida que permita comparar os períodos e voltar a trechos que ajudem a interpretar a diferença. Se a pergunta passar a ser *quando* a mudança ocorreu, consulte o [Capítulo 11, sobre séries temporais e distribuição espacial](capitulos/11-tempo-espaco/capitulo.qmd).
+**Que trechos de decisões judiciais documentam os fundamentos empregados em pedidos de moradia?** Selecione o tribunal, o período e os tipos de decisão no [Capítulo 2](capitulos/02-fontes/capitulo.qmd). Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para que cada trecho continue ligado à decisão de origem. No [Capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca por palavras com a recuperação de trechos por significado. Confira se o trecho recuperado sustenta a resposta e inclua perguntas para as quais o corpus oferece evidência insuficiente.
 
-### Quem se corresponde com quem em um acervo de cartas?
+**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?** No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#classificacao-avaliacao), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
 
-No [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), examine de quem são as cartas preservadas e em que momentos há lacunas. Se remetentes e destinatários já constam nas fichas, use o [Capítulo 3, sobre preparação dos dados](capitulos/03-transformacao/capitulo.qmd), para unificar grafias com base em evidência e guardar os identificadores das cartas. Quando os nomes e papéis precisam ser extraídos do texto, consulte também o [Capítulo 10, sobre entidades e relações](capitulos/10-extracao/capitulo.qmd). Com esses vínculos documentados, o [Capítulo 6, sobre associação e redes](capitulos/06-associacao/capitulo.qmd), ajuda a montar uma rede dirigida e a interpretar as conexões à luz do que foi preservado.
+### Educação {#educacao}
 
-### Como a presença de bibliotecas públicas varia entre municípios?
+**Que temas aparecem nos relatos de docentes sobre o retorno às aulas presenciais?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para verificar quem foi ouvido e em que condições as entrevistas podem ser usadas. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), organize as transcrições com identificadores que permitam conferir citações conforme o acesso autorizado. Siga para o [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd) se ainda estiver explorando temas. Volte aos relatos para interpretar os grupos e examinar experiências que o padrão dominante deixa de fora.
 
-Use o [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), para definir o que conta como biblioteca em funcionamento e identificar municípios sem informação. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), examine a cobertura do cadastro. O [Capítulo 5, sobre comparações](capitulos/05-comparacao/capitulo.qmd), ajuda a comparar a proporção de municípios com biblioteca em grupos de interesse. Se quiser estimar como a probabilidade de ter biblioteca se associa à renda, considerando também a urbanização e outras características, formule a resposta no [Capítulo 7, sobre a escolha da tarefa](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa). Depois ajuste e avalie o modelo no [Capítulo 8, sobre classificação binária](capitulos/08-classificacao/capitulo.qmd#regressao-logistica).
+**A proporção de escolas com biblioteca em funcionamento difere entre áreas urbanas e rurais?** Defina no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) o que o cadastro permite chamar de biblioteca em funcionamento. Use o [Capítulo 4](capitulos/04-exploracao/capitulo.qmd) para inspecionar a cobertura e as respostas ausentes. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd), compare as proporções com denominadores explícitos e diga a quais escolas o resultado se aplica.
 
-### Como organizar um acervo de entrevistas com catalogação incompleta?
+### Turismo {#turismo}
 
-Use o [Capítulo 3, sobre preparação dos dados](capitulos/03-transformacao/capitulo.qmd), para estruturar as transcrições e conservar os identificadores das entrevistas. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), examine a extensão dos textos e as diferenças entre coleções. A partir daí, há duas possibilidades. Se você já tem categorias definidas e exemplos anotados, o [Capítulo 8, sobre classificação](capitulos/08-classificacao/capitulo.qmd), ajuda a testar a atribuição de rótulos e a examinar erros. Se a pergunta ainda é quais temas ou agrupamentos aparecem no acervo, o [Capítulo 9, sobre agrupamentos e tópicos](capitulos/09-agrupamentos/capitulo.qmd), ajuda a descobrir padrões que você pode interpretar voltando às entrevistas.
+**Em que meses as visitas a atrativos de uma região se concentram, e esse padrão se repete ao longo dos anos?** Confira no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) quais atrativos registram entradas e em que períodos. No [Capítulo 4](capitulos/04-exploracao/capitulo.qmd), separe mês sem registro de mês com zero visita e procure mudanças na forma de contagem. Use o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd) para comparar perfis mensais e verificar se a sazonalidade aparece em vários atrativos ou se o total reflete sobretudo os que recebem mais visitas.
 
-### Como localizar os trechos que sustentam uma resposta em atas?
+**Quais atrativos costumam aparecer juntos nos roteiros publicados de uma cidade?** Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para organizar uma lista de atrativos por roteiro, reunir variantes de nome e identificar duplicatas. No [Capítulo 6](capitulos/06-associacao/capitulo.qmd), construa uma rede de coocorrência e confira pares que aparecem juntos com frequência. A rede descreve os roteiros selecionados. Para investigar os deslocamentos de visitantes, seria preciso observar trajetos realizados.
 
-Use o [Capítulo 3, sobre preparação dos dados](capitulos/03-transformacao/capitulo.qmd), para organizar os textos de modo que cada trecho possa ser localizado na ata original. No [Capítulo 12, sobre modelos de linguagem e recuperação](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca simples com um sistema que recupera trechos para produzir respostas. Confira se o trecho certo foi encontrado e se ele sustenta a resposta. Inclua perguntas para as quais as atas consultadas oferecem evidência insuficiente e verifique como cada sistema lida com esses casos.
+### História {#historia}
 
-Ao reunir os resultados de qualquer trilha, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos 14 capítulos](sumario.qmd).
+**O vocabulário sobre moradia mudou na imprensa entre dois períodos?** Comece pelo [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para conferir quais jornais e anos o acervo cobre. Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para registrar a transcrição e tratar erros que afetam as palavras investigadas. No [Capítulo 4](capitulos/04-exploracao/capitulo.qmd), examine o volume de texto e leia ocorrências em contexto. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd), compare frequências em relação ao volume de texto e retome os trechos para entender o que mudou. Se a pergunta passar a ser *quando* ocorreu a mudança, consulte o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd).
+
+**Quem se correspondia com quem em um acervo de cartas?** Examine no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) de quem são as cartas preservadas e em que momentos há lacunas. Se as fichas já trazem remetentes e destinatários, use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para registrar variantes de grafia e as evidências de que dois nomes designam a mesma pessoa. Se precisar extrair nomes e papéis do texto, passe pelo [Capítulo 10](capitulos/10-extracao/capitulo.qmd). No [Capítulo 6](capitulos/06-associacao/capitulo.qmd), monte uma rede dirigida e interprete as conexões à luz do que restou do acervo.
+
+### Economia {#economia}
+
+**É possível prever quantas admissões em empregos formais serão registradas em um município no próximo mês?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para definir a cobertura da série e verificar quando os dados de cada mês ficam disponíveis. No [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa), defina a resposta numérica e o horizonte da previsão. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#regressao-linear), ajuste um modelo de regressão, reserve meses posteriores para o teste e compare seus erros com os de uma regra simples, como repetir o valor do mesmo mês do ano anterior.
+
+**Como o aluguel anunciado por metro quadrado varia entre bairros?** No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), padronize área e preço, trate anúncios duplicados e registre a janela de coleta. Use o [Capítulo 5](capitulos/05-comparacao/capitulo.qmd) para comparar as distribuições de imóveis semelhantes e o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd) para mostrar a variação entre bairros com a cobertura de cada área visível. Delimite a conclusão aos valores pedidos nos anúncios consultados.
+
+## Como concluir qualquer percurso {#concluir-a-trilha}
+
+Ao reunir os resultados, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos 14 capítulos](sumario.qmd).

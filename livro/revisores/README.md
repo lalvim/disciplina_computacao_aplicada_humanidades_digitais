@@ -40,3 +40,4 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Capítulo 3 · Revisão da primeira parte](pareceres/capitulo-03-rodada-01.md)
 - [Capítulo 3 · Revisão integral e matriz de cobertura](pareceres/capitulo-03-rodada-02.md)
 - [Capítulo 4 · Revisão integral e matriz de cobertura](pareceres/capitulo-04-rodada-01.md)
+- [Capítulo 5 · Revisão integral e matriz de cobertura](pareceres/capitulo-05-rodada-01.md)

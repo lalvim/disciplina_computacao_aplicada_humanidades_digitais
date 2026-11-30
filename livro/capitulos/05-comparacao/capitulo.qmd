@@ -1,41 +1,538 @@
+---
+html-math-method: mathml
+---
+
 # Comparações, incerteza e similaridade
 
-Como comparar grupos, períodos e documentos?
+No [Capítulo 4](../04-exploracao/capitulo.qmd), uma ficha de 2.100 palavras mudou o desenho da média anual. Agora vamos mudar o recorte. Quanto diferem as extensões registradas na Capital e no Interior? Se o resultado depender muito da mesma ficha, o relatório precisa dizer de que diferença está falando. E se a pergunta mudar para “quais documentos usam um vocabulário parecido?”, precisaremos escolher o que, no próprio texto, vai contar como evidência de proximidade.
 
-Comparar a extensão de documentos da Capital e do Interior exige declarar a ordem do contraste e a unidade da medida. Um texto extremo pode deslocar a diferença em palavras de modo substancial. Saber que o contraste diminui quando ele é removido torna a conclusão mais específica.
+Na @fig-u05-abertura, acompanhe os dois caminhos de volta aos documentos. No primeiro, começamos pela diferença observada e examinamos sua incerteza. No segundo, construímos uma representação de cada texto e comparamos os vizinhos que ela recupera. Em ambos, ler os casos ajuda a descobrir o que a medida reuniu e o que deixou de fora.
 
-## Exemplo de partida {#incerteza-similaridade}
+![Dois percursos de comparação que retornam aos documentos. Ilustração conceitual gerada com IA para a Unidade 5.](imagens/00_abertura_conceitual.png){#fig-u05-abertura fig-alt="Uma trilha liga grupos a distribuições e incerteza. A outra liga textos a conjuntos, vetores e sequências. Ambas retornam a documentos sob uma lupa."}
 
-Na comparação de extensões, mudar a inclusão de um documento altera o contraste. Ao comparar o conteúdo dos textos, outra escolha pode alterar o resultado, a própria medida de proximidade.
+## O que entra em cada comparação {#corpus-comparacao}
 
-Comparar documentos exige definir proximidade. Jaccard usa a presença de termos. O cosseno compara a direção de vetores e pode ponderar as palavras. Uma inversão de ordem entre as medidas pede leitura dos documentos para descobrir qual critério atende melhor à pergunta.
+A leitura dos casos depende de saber qual arquivo representa cada unidade. O [registro de proveniência](dados/proveniencia.json) explica como a equipe docente construiu os três conjuntos da @tbl-u05-fontes. São dados fictícios. As regularidades e as divergências foram preparadas para testar procedimentos, sem intenção de descrever a imprensa ou os lugares históricos.
 
-## Desenvolvimento previsto
+| Material | Composição e unidade | Uso |
+|---|---|---|
+| [Documentos](dados/documentos.csv) | Os mesmos 24 registros do Capítulo 4, de 1890 a 1901, com uma ficha por documento e 12 por localidade. | Usa as extensões documentais atribuídas, o local e o tema. |
+| [Documentos para comparação lexical](dados/documentos_comparacao.csv) | Os 12 primeiros registros do corpus, um por ano. A equipe acrescentou ao trecho frases por gênero e local e uma marca didática por ficha. | Compara o campo `texto_comparacao`. Conserva o trecho anterior em `texto` e preserva os IDs. |
+| [Versões de texto](dados/versoes_textuais.csv) | Seis versões simuladas, com duas transcrições, saídas de OCR ou edições para cada um de três IDs. Cada linha representa uma versão. | Compara pares de sequências pela distância de edição. |
 
-Os dois casos mostram formas de investigar a sensibilidade de uma comparação. Podemos examinar a variação do contraste quantitativo e testar o que acontece ao representar os mesmos textos de outra maneira.
+: Entradas dos percursos quantitativo, lexical e de comparação de versões. {#tbl-u05-fontes}
 
-- Estimativas e tamanho de efeito
-- Bootstrap, hipóteses e permutação
-- Contagens, TF-IDF e representação
-- Similaridade de documentos e distância de edição
-- Interpretação e sensibilidade
+Repare que o corpus quantitativo tem duas fichas por ano, enquanto o conjunto lexical tem uma. A contagem de palavras no primeiro foi atribuída ao documento e difere da contagem de tokens feita no trecho de comparação. Os pares de versões são exemplos controlados para observar o que muda num alinhamento. A @fig-u05-percurso mostra quando voltaremos a essas distinções ao justificar uma medida.
 
-## Aplicação ao projeto
+![Percurso da pergunta à estimativa, à representação e à interpretação.](imagens/00_percurso_comparacao.svg){#fig-u05-percurso fig-alt="Seis etapas ligam pergunta, estimativa, incerteza, representação textual, comparação e interpretação, com uma seta de retorno."}
 
-Justifique uma comparação quantitativa ou textual do seu projeto. Para avaliar a sensibilidade da interpretação, compare o resultado sob dois recortes plausíveis ou sob duas formas de representar os textos.
+Antes de calcular, tente responder a quatro perguntas. Qual diferença entre os grupos seria importante para sua pesquisa? Que procedimentos poderiam produzir diferenças em novas amostras? Em que sentido dois textos com o mesmo vocabulário seriam próximos? Que escolha poderia inverter sua conclusão? Vamos usar o corpus para experimentar cada uma.
+
+## Quanto os grupos diferem no corpus {#estimativas-e-efeito}
+
+Comecemos pela extensão. Cada ficha contribui com uma contagem de palavras. Formamos dois grupos pela localidade registrada e declaramos o contraste **Capital menos Interior** antes da conta. Se $\hat\theta_A$ e $\hat\theta_B$ são os resumos dos grupos, a diferença absoluta com sinal é $\Delta=\hat\theta_A-\hat\theta_B$. Aqui “absoluta” indica a escala original. O sinal indica a direção do contraste, e sua magnitude é $|\Delta|$.
+
+### Escolher o resumo e o denominador {#diferencas-entre-grupos}
+
+Na @fig-u05-quantidades, separe três perguntas. A magnitude da diferença descreve quanto os grupos se afastam na medida escolhida. A incerteza depende de como os dados poderiam ser obtidos novamente. A relevância exige dizer por que essa diferença importa para o problema. Podemos começar pela primeira e voltar às outras com a estimativa em mãos.
+
+![Diferença, incerteza e relevância como perguntas distintas.](imagens/01_diferenca_incerteza_relevancia.svg){#fig-u05-quantidades fig-alt="Três caixas separam diferença observada, incerteza do procedimento e relevância substantiva."}
+
+O @lst-u05-estimativas lê a [base de documentos](dados/documentos.csv) e o [registro de proveniência](dados/proveniencia.json). A média responde pela extensão total repartida igualmente entre as fichas. A mediana localiza o meio da distribuição. Para o tema educação, a proporção usa as fichas do grupo cujo tema foi observado. A @tbl-u05-estimativas guarda os resultados, e a @fig-u05-grupos permite conferir onde estão os casos que produzem as duas médias. Para repetir o exemplo, execute os blocos em ordem com os arquivos de entrada em `dados/` e o [módulo de gráficos](graficos.py) na mesma pasta de execução.
+
+~~~{#lst-u05-estimativas .python lst-cap="Inspeção da base e cálculo de médias, medianas e proporções por local."}
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from graficos import plotar_grupos
+
+pasta = Path("dados")
+imagens = Path("imagens")
+dados = pd.read_csv(pasta / "documentos.csv", dtype={"id_documento": "string"})
+proveniencia = json.loads((pasta / "proveniencia.json").read_text(encoding="utf-8"))
+grupos = dados.groupby("local")
+resumo = grupos["palavras"].agg(n="count", media="mean", mediana="median", dp="std")
+temas_observados = dados.dropna(subset=["tema"]).groupby("local")["tema"]
+resumo["temas_observados"] = temas_observados.size()
+resumo["educacao"] = temas_observados.agg(lambda grupo: grupo.eq("educação").sum())
+resumo["proporcao"] = resumo["educacao"] / resumo["temas_observados"]
+print(len(dados), "fichas —", proveniencia["natureza"])
+print(resumo.round(4).to_string())
+plotar_grupos(dados, resumo, imagens)
+~~~
+
+| Local | Fichas com extensão | Média | Mediana | Desvio-padrão | Fichas com tema | Educação |
+|---|---:|---:|---:|---:|---:|---|
+| Capital | 12 | 600,00 | 551 | 229,87 | 12 | 4 de 12 (33,33%) |
+| Interior | 12 | 803,17 | 692 | 463,50 | 12 | 2 de 12 (16,67%) |
+
+: Extensões em palavras por documento e proporção de fichas com tema educação. {#tbl-u05-estimativas}
+
+![Extensões observadas nos dois grupos e linhas que marcam as médias. Os pontos individuais estão no CSV de documentos.](imagens/extensoes-grupos.svg){#fig-u05-grupos fig-alt="Doze pontos da Capital e doze do Interior compartilham a escala em palavras. Os grupos se sobrepõem. D023 está isolado no Interior, e a média desse grupo fica à direita da média da Capital."}
+
+Na @fig-u05-grupos, os valores dos dois grupos se sobrepõem. Na @tbl-u05-estimativas, a fração de fichas com educação é maior na Capital. Essa proporção descreve o tema atribuído no catálogo. Como vimos nas concordâncias do capítulo anterior, um texto também pode discutir um assunto quando a ficha recebeu outro rótulo.
+
+### Medir na escala original, em relação à referência e à dispersão {#tamanho-do-efeito}
+
+Com as duas médias em mãos, podemos subtrair 803,17 de 600 e obter cerca de −203 palavras. Para dizer quanto isso representa **em relação ao Interior**, usamos $\Delta_\mathrm{rel}=\Delta/\hat\theta_B$, desde que a referência tenha uma escala que sustente a razão e esteja afastada de zero. Ao inverter o contraste, o sinal da diferença muda. O percentual muda também porque agora dividimos por 600. Já subtrair as proporções da tabela produz **16,67 pontos percentuais**, calculados antes de arredondar.
+
+Outra pergunta é quanto a diferença de médias representa em relação à dispersão nos grupos. Uma medida introdutória é a diferença padronizada $d$. Calculamos $s_p$ combinando as variâncias amostrais $s_A^2$ e $s_B^2$, ponderadas pelos respectivos graus de liberdade $n_A-1$ e $n_B-1$.
+
+$$
+s_p=\sqrt{\frac{(n_A-1)s_A^2+(n_B-1)s_B^2}{n_A+n_B-2}}.
+$$
+
+Em seguida, dividimos a diferença das médias nessa escala comum.
+
+$$
+d=\frac{\bar x_A-\bar x_B}{s_p}.
+$$
+
+O @lst-u05-efeito calcula essas medidas e refaz a diferença de médias em um segundo recorte. Na @tbl-u05-efeito, a diferença padronizada é de cerca de −0,56 desvio-padrão combinado. As dispersões dos dois grupos são diferentes e a maior contém um caso influente. O valor padronizado ajuda a comparar escalas, mas sua leitura deve manter as palavras por documento, os tamanhos dos grupos e a forma da distribuição.
+
+~~~{#lst-u05-efeito .python lst-cap="Diferenças Capital menos Interior e sensibilidade à presença de D023."}
+from math import sqrt
+
+a = dados.loc[dados["local"].eq("Capital"), "palavras"].dropna().to_numpy()
+b = dados.loc[dados["local"].eq("Interior"), "palavras"].dropna().to_numpy()
+contraste = a.mean() - b.mean()
+sp = sqrt(((len(a)-1) * a.var(ddof=1) + (len(b)-1) * b.var(ddof=1))
+          / (len(a) + len(b) - 2))
+alternativa = dados.loc[dados["id_documento"].ne("D023")]
+medias_alternativas = alternativa.groupby("local")["palavras"].mean()
+efeitos = {
+    "diferença de médias": contraste,
+    "diferença de medianas": resumo.at["Capital", "mediana"] - resumo.at["Interior", "mediana"],
+    "diferença de proporções em pontos percentuais":
+        100 * (resumo.at["Capital", "proporcao"] - resumo.at["Interior", "proporcao"]),
+    "diferença relativa ao Interior (%)": 100 * contraste / b.mean(),
+    "diferença padronizada": contraste / sp,
+    "diferença de médias sem D023": medias_alternativas["Capital"] - medias_alternativas["Interior"],
+}
+print(pd.Series(efeitos).round(4).to_string())
+~~~
+
+| Contraste Capital menos Interior | Resultado |
+|---|---:|
+| Diferença de médias em palavras | −203,17 |
+| Diferença de medianas em palavras | −141,00 |
+| Diferença da proporção de educação | 16,67 pontos percentuais |
+| Diferença de médias relativa ao Interior | −25,30% |
+| Diferença padronizada | −0,555 |
+| Diferença de médias sem D023 em palavras | −85,27 |
+
+: Diferenças em três escalas e comparação de médias sob um recorte alternativo. {#tbl-u05-efeito}
+
+### Voltar aos casos antes de interpretar a diferença {#sensibilidade-quantitativa}
+
+A magnitude diminui de 203,17 para 85,27 palavras quando retiramos [D023](#u05-d023). A diferença continua negativa, mas passa a descrever a Capital com 12 fichas e o Interior com 11. Essa é uma análise de **sensibilidade ao recorte**, com o corpus completo como especificação principal. A proveniência informa que o extremo foi introduzido no exercício.
+
+Olhe na @tbl-u05-sensibilidade para [D007](#u05-d007), perto da média da Capital, para o extremo [D023](#u05-d023) e para [D018](#u05-d018), um documento curto do Interior. A terceira ficha contraria a leitura “cada documento do Interior é mais extenso”. Ler os [trechos de origem](dados/documentos.csv) ajuda a separar as contagens atribuídas do conteúdo das fichas. Em um acervo real, também voltaríamos aos documentos mais longos e mais curtos para examinar gênero, completude e convenções de contagem.
+
+| Ficha | Local | Palavras | Papel na interpretação |
+|---|---|---:|---|
+| [D007]{#u05-d007 .registro-dado} | Capital | 602 | Próximo da média da Capital. |
+| [D023]{#u05-d023 .registro-dado} | Interior | 2.100 | Influente na média do Interior. |
+| [D018]{#u05-d018 .registro-dado} | Interior | 359 | Mostra que a diferença de médias convive com casos curtos no Interior. |
+
+: Ficha próxima do centro de um grupo, caso influente e caso que contraria uma generalização. {#tbl-u05-sensibilidade}
+
+Para avaliar relevância, imagine duas finalidades. Duzentas palavras a mais por documento podem mudar o tempo de anotação manual. Se o interesse for a intensidade com que aparecem argumentos sobre escola noturna, a extensão total é só uma informação auxiliar. O efeito, em palavras ou em desvios-padrão, precisa ser lido à luz da pergunta, da cobertura e da literatura.
+
+## Quanta incerteza o procedimento representa {#incerteza-similaridade}
+
+Comparar com e sem [D023](#u05-d023) revela dependência de uma decisão analítica. A **variabilidade amostral** responde a outra pergunta. Se repetíssemos a obtenção de dados pelo mesmo procedimento, quanto o estimador variaria? A lacuna de um acervo, um OCR enviesado ou diferenças de classificação podem alterar a comparação de outras maneiras. Reamostrar as fichas disponíveis carrega essas características para cada repetição.
+
+| Desenho | Interpretação defensável |
+|---|---|
+| Amostra probabilística com população e desenho definidos | O intervalo pode quantificar parte da incerteza, usando o desenho que sustenta a generalização. |
+| Corpus integral para a pergunta | O contraste do corpus é observado. Uma inferência adicional exige definir que processo ou população se quer estudar. |
+| Coleção de conveniência | Uma reamostragem descreve o comportamento sob a regra adotada e herda o mecanismo de seleção. |
+
+: O que um procedimento de incerteza pode representar em três desenhos. {#tbl-u05-desenhos}
+
+Na @tbl-u05-desenhos, a população-alvo faz parte da interpretação. Vamos tratar as fichas fictícias como se viessem de um procedimento repetível apenas para acompanhar os cálculos. Na pesquisa, o desenho decide se as simulações servem à inferência ou a uma demonstração de sensibilidade.
+
+### Reamostrar para examinar a variação da estimativa {#bootstrap-e-intervalo}
+
+O *bootstrap* começa pela amostra observada. Na @fig-u05-bootstrap, veja que o sorteio tem **reposição**. Uma ficha pode aparecer mais de uma vez ou ficar fora em uma repetição. Para manter os tamanhos de cada grupo, sorteamos 12 fichas da Capital e 12 do Interior, cada lista a partir do seu grupo, e recalculamos a diferença. Esse é um esquema para unidades tratadas como independentes em cada grupo. Com documentos agrupados por periódico, aplicaríamos reamostragem de unidades adequadas ao desenho, como periódicos inteiros.
+
+![Reamostragem com reposição dentro dos grupos e distribuição das estimativas.](imagens/02_fluxo_bootstrap.svg){#fig-u05-bootstrap fig-alt="Reamostras do mesmo tamanho, sorteadas com reposição, geram estimativas diferentes. O desenho de reamostragem herda estrutura e vieses da base."}
+
+O @lst-u05-bootstrap repete o procedimento 4.000 vezes com semente fixa. Ordenamos os resultados e tomamos os quantis 0,025 e 0,975 para formar um **intervalo percentil** com nível nominal de 95%. Na @fig-u05-bootstrap-dados, a linha marca a estimativa observada e a faixa indica os limites da @tbl-u05-bootstrap.
+
+~~~{#lst-u05-bootstrap .python lst-cap="Distribuição bootstrap e cálculo do intervalo percentil da diferença de médias."}
+import numpy as np
+
+from graficos import plotar_simulacao
+
+rng = np.random.default_rng(20260906)
+boot = np.array([
+    rng.choice(a, size=len(a), replace=True).mean()
+    - rng.choice(b, size=len(b), replace=True).mean()
+    for _ in range(4000)
+])
+limites = np.quantile(boot, [0.025, 0.975])
+print("Estimativa e limites:", contraste, *limites)
+print("Repetições:", boot.size)
+plotar_simulacao(
+    boot, contraste, imagens, pasta, "bootstrap", intervalo=limites,
+)
+~~~
+
+| Estimativa observada | Quantil 0,025 | Quantil 0,975 | Reamostras |
+|---:|---:|---:|---:|
+| −203,17 | −505,125 | 49,000 | 4.000 |
+
+: Estimativa e intervalo percentil em palavras por documento. {#tbl-u05-bootstrap}
+
+![Distribuição das diferenças bootstrap, com estimativa observada e intervalo percentil.](imagens/bootstrap.svg){#fig-u05-bootstrap-dados fig-alt="O histograma das reamostras tem maior massa em diferenças negativas. A linha observada está perto de menos 203 palavras. A faixa entre menos 505 e 49 palavras inclui zero."}
+
+O intervalo da @tbl-u05-bootstrap inclui zero e contrasta valores negativos bastante grandes com valores positivos menores. Na interpretação frequentista, 95% é a meta de cobertura do **procedimento** em repetições sob condições apropriadas. O parâmetro fica fixo e os intervalos mudam. A faixa indica incerteza da diferença estimada, em vez de uma parcela dos documentos. Como usamos um método aproximado, amostras pequenas, assimetria e valores influentes podem afastar a cobertura real da nominal. As frequências exatas representadas na @fig-u05-bootstrap-dados estão na [tabela de faixas bootstrap](dados/faixas-bootstrap.csv).
+
+### Permutar para avaliar uma referência nula {#teste-de-permutacao}
+
+O bootstrap preservou o rótulo das fichas ao reamostrar. Para um **teste de permutação**, perguntamos que diferenças seriam esperadas se os rótulos fossem intercambiáveis sob a hipótese nula do exercício. Reunimos os valores, embaralhamos a atribuição aos grupos, preservamos os tamanhos 12 e 12 e recalculamos a diferença. A intercambiabilidade é mais forte que a igualdade das médias. Se os grupos tiverem distribuições diferentes mesmo com médias iguais, a troca livre de rótulos pode produzir outra referência. Os desvios-padrão da @tbl-u05-estimativas e o desenho da coleta ajudam a avaliar essa hipótese.
+
+Suponha que cada periódico pertença a uma única localidade e compartilhe práticas editoriais entre seus documentos. Embaralhar fichas isoladas romperia essa estrutura. Seria preciso justificar trocas de periódicos inteiros ou outra regra compatível com o desenho. Se local e periódico estiverem inseparáveis, informe o limite e apresente o contraste descritivo.
+
+Na @fig-u05-nula, veja as duas caudas. Se $T_\mathrm{obs}$ é a diferença observada, contamos como tão extremos os resultados com $|T_m|\geq |T_\mathrm{obs}|$. Escolhemos aqui uma pergunta bilateral, que considera as duas direções. Em um teste por simulação com $M$ permutações aleatórias, a correção finita é
+
+$$
+p=\frac{1+\sum_{m=1}^{M}\mathbf{1}(|T_m|\geq|T_\mathrm{obs}|)}{M+1}.
+$$
+
+![Distribuição nula conceitual e condições de leitura das duas caudas.](imagens/02_distribuicao_nula.svg){#fig-u05-nula fig-alt="Uma distribuição hipotética mostra resultados esperados sob a hipótese nula e realça as duas caudas extremas em valor absoluto."}
+
+O @lst-u05-permutacao usa 5.000 embaralhamentos com semente declarada. Na @tbl-u05-permutacao, 990 diferenças simuladas atingem o critério. Logo, o valor de *p* é $(990+1)/(5.000+1)$, cerca de 0,1982. A @fig-u05-permutacao mostra a distribuição simulada. A [tabela de faixas da permutação](dados/faixas-permutacao.csv) permite conferir as alturas das barras.
+
+~~~{#lst-u05-permutacao .python lst-cap="Teste de permutação bilateral com tamanhos de grupo preservados."}
+rng = np.random.default_rng(20260906)
+combinados = np.concatenate([a, b])
+permutadas = []
+for _ in range(5000):
+    amostra = rng.permutation(combinados)
+    permutadas.append(amostra[:len(a)].mean() - amostra[len(a):].mean())
+
+nula = np.array(permutadas)
+extremas = int(np.sum(np.abs(nula) >= abs(contraste)))
+valor_p = (1 + extremas) / (1 + len(nula))
+print("Permutações:", len(nula), "| tão extremas:", extremas, "| p bilateral:", valor_p)
+plotar_simulacao(nula, contraste, imagens, pasta, "permutacao", bilateral=True)
+~~~
+
+| Diferença observada em palavras | Permutações | Tão extremas em valor absoluto | Valor de *p* |
+|---:|---:|---:|---:|
+| −203,17 | 5.000 | 990 | 0,1982 |
+
+: Diferença observada e resultado bilateral da permutação sob intercambiabilidade. {#tbl-u05-permutacao}
+
+![Distribuição das diferenças permutadas, com linha observada e marcação das duas caudas.](imagens/permutacao.svg){#fig-u05-permutacao fig-alt="O histograma das diferenças sob permutação se concentra próximo de zero. Duas linhas verticais localizam os limiares em menos e mais 203 palavras. As regiões mais afastadas das linhas são as caudas."}
+
+### Relatar magnitude, incerteza e relevância juntas {#significancia-e-relevancia}
+
+A @fig-u05-interpretacao reúne quatro componentes. A estimativa e o efeito descrevem tamanho e direção. O intervalo mostra a precisão segundo o procedimento de estimação. O valor de *p* resume quão extremos são os dados sob o modelo nulo e o teste especificado. O contexto indica quais efeitos teriam consequência para a pesquisa.
+
+![Estimativa, intervalo, valor de p e contexto na interpretação.](imagens/02_mapa_interpretacao.svg){#fig-u05-interpretacao fig-alt="Quatro caixas reúnem estimativa, intervalo, valor de p e contexto. Desenho, teoria, transparência e leitura dos casos sustentam a interpretação conjunta."}
+
+Neste exemplo, $p=0{,}1982$ indica que o contraste observado é relativamente comum na referência didática de troca de rótulos. Se adotássemos um limiar de 0,05 antes da análise, o teste ficaria acima dele. A conclusão descritiva continua sendo a diferença observada no corpus. O valor de *p* é calculado supondo a referência nula, portanto não fornece a probabilidade de a hipótese nula ser verdadeira. A replicação, a ausência de viés e a importância substantiva exigem evidências próprias. Uma diferença pequena pode ser precisa em uma amostra grande. Uma diferença importante pode ser estimada com pouca precisão em uma amostra pequena. [American Statistical Association, declaração sobre significância e valores de p](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf)
+
+Na ficha inferencial do seu projeto, declare população-alvo, procedimento de seleção, estimativa, intervalo e efeito. Se houver teste, escreva a hipótese nula junto da regra de comparação, indique duas fontes de incerteza que ficaram de fora e feche com uma frase sobre o que a evidência sustenta. Para uma coleção de conveniência, uma resposta defensável pode destacar o efeito de alterar um recorte e documentar a seleção.
+
+## Do texto à matriz que permite comparar {#representacao-vetorial}
+
+Para comparar a extensão, usamos um campo que já trazia uma quantidade por ficha. Para comparar vocabulário, precisamos construir essa quantidade. Considere “trabalho não é progresso” e “progresso não é trabalho”. Se guardarmos só as contagens de palavras, as duas frases produzirão a mesma representação. Chamamos esse modelo de **saco de palavras** (*bag of words*). Ele preserva identidades e repetições de termos. Como o vetor perde a ordem, também perde a posição de uma negação, parte da sintaxe, da voz e do contexto.
+
+### Ler a matriz documento–termo {#matriz-documento-termo}
+
+Siga na @fig-u05-matriz o caminho do trecho preservado à lista de termos. A **matriz documento–termo** tem uma linha para cada documento e uma coluna para cada forma no vocabulário. A célula $X_{d,t}=c(t,d)$ conta o termo $t$ no documento $d$. Zero indica que a forma ficou ausente nessa representação. Se um termo foi excluído pelo filtro em todos os documentos, sua coluna nem existe.
+
+![Da normalização e dos tokens à matriz documento–termo.](imagens/03_fluxo_matriz_documento_termo.svg){#fig-u05-matriz fig-alt="Textos preservados passam por normalização e tokenização. O vocabulário forma as colunas da matriz e os documentos formam as linhas. A ordem dos termos deixa de ser representada."}
+
+O @lst-u05-matriz usa o campo construído para comparação no [CSV de 12 documentos](dados/documentos_comparacao.csv). A regra converte para minúsculas, decompõe caracteres e retira marcas de acento. Em seguida, retém sequências de letras de a a z e aplica o filtro. Por isso “circulação” vira `circulacao` e os números das marcas didáticas ficam de fora. Aplicamos a mesma normalização à lista de palavras funcionais. Assim, “também” é retirado mesmo depois de virar `tambem`. Se reproduzir a versão do laboratório que compara o token normalizado com a lista original, essa forma permanece e a matriz tem uma coluna a mais. Para estudar variação ortográfica ou usos de diacríticos, preserve o acento e compare os resultados.
+
+~~~{#lst-u05-matriz .python lst-cap="Tokenização normalizada e construção da matriz documento–termo."}
+import re
+import unicodedata
+from collections import Counter
+
+from graficos import plotar_matriz
+
+
+def sem_acentos(texto):
+    letras = unicodedata.normalize("NFKD", texto.lower())
+    return "".join(letra for letra in letras if not unicodedata.combining(letra))
+
+
+stopwords = {
+    sem_acentos(termo)
+    for termo in {"a", "e", "o", "de", "do", "da", "em", "nas", "também"}
+}
+
+
+def tokenizar(texto):
+    return [t for t in re.findall(r"[a-z]+", sem_acentos(texto)) if t not in stopwords]
+
+
+textos = pd.read_csv(pasta / "documentos_comparacao.csv").set_index("id_documento")
+tokens = textos["texto_comparacao"].map(tokenizar)
+contagens = pd.DataFrame([Counter(t) for t in tokens], index=tokens.index)
+contagens = contagens.fillna(0).astype(int).sort_index(axis=1)
+recorte_matriz = contagens.loc[["D001", "D004", "D005", "D009"],
+                               ["escola", "trabalho", "direcao", "conselho"]]
+print("Documentos e termos:", contagens.shape)
+print(recorte_matriz.to_string())
+plotar_matriz(recorte_matriz, imagens)
+~~~
+
+O resultado completo reúne 12 documentos e 52 termos. Na @tbl-u05-matriz, veja o que muda ao passar do [D001](#u05-texto-d001) ao [D009](#u05-texto-d009). A contagem de “escola” sobe de 1 para 3. Já “direção” tem uma ocorrência em D001 e zero em D009. A @fig-u05-matriz-dados mostra o mesmo recorte em cores e com valores escritos em cada célula.
+
+| Documento | escola | trabalho | direcao | conselho |
+|---|---:|---:|---:|---:|
+| [D001]{#u05-texto-d001 .registro-dado} | 1 | 1 | 1 | 1 |
+| [D004]{#u05-texto-d004 .registro-dado} | 1 | 0 | 1 | 0 |
+| [D005]{#u05-texto-d005 .registro-dado} | 2 | 2 | 0 | 0 |
+| [D009]{#u05-texto-d009 .registro-dado} | 3 | 3 | 0 | 1 |
+
+: Quatro documentos e quatro colunas da matriz. Os rótulos das colunas mostram as formas após normalização. {#tbl-u05-matriz}
+
+![Mapa de calor do recorte da matriz documento–termo.](imagens/matriz-contagens.svg){#fig-u05-matriz-dados fig-alt="Quatro linhas de documentos e quatro colunas de termos. D009 tem três ocorrências de escola e trabalho. D004 tem zero em trabalho e conselho. Os números identificam todas as contagens."}
+
+### Ponderar pela frequência no documento e na coleção {#tf-idf}
+
+A matriz já compara repetições. Mas “marca” aparece em todos os trechos por construção e tem pouca capacidade de distinguir um documento do outro. Na @fig-u05-tfidf, compare **TF**, a frequência de um termo dentro da ficha, com **DF**, a quantidade de fichas em que ele aparece. A **frequência inversa de documentos**, ou IDF, aumenta o peso relativo dos termos menos espalhados no corpus de referência.
+
+![Frequência de termo, raridade documental e peso TF-IDF.](imagens/03_anatomia_tfidf.svg){#fig-u05-tfidf fig-alt="TF mede frequência dentro da ficha. IDF aumenta à medida que o termo aparece em menos fichas. O produto forma um peso dependente do corpus."}
+
+Neste exemplo, TF é a contagem bruta $X_{d,t}$. Para $N$ documentos, usamos logaritmo natural e uma convenção suavizada.
+
+$$
+df(t)=\sum_d\mathbf{1}(X_{d,t}>0).
+$$
+
+A suavização acrescenta um a cada contagem na razão e a convenção acrescenta um ao logaritmo. Isso dá peso 1 aos termos presentes em todos os documentos.
+
+$$
+idf(t)=\ln\left(\frac{N+1}{df(t)+1}\right)+1.
+$$
+
+Cada célula da matriz de contagens recebe o peso do termo correspondente.
+
+$$
+\operatorname{tfidf}(t,d)=X_{d,t}\,idf(t).
+$$
+
+O @lst-u05-tfidf usa uma única ponderação para os 12 documentos. Na @tbl-u05-pesos, “futuro” e “escola” têm a mesma contagem em [D001](#u05-texto-d001). “Futuro” aparece em quatro fichas e recebe $1+\ln(13/5)$, cerca de 1,956. “Escola” aparece em seis e recebe cerca de 1,619. A marca presente em todos recebe peso 1. A base de logaritmo, a suavização e a normalização por documento variam entre implementações. Aqui os vetores de pesos são guardados sem normalização adicional. O cosseno fará a divisão por suas normas quando compararmos pares. [Documentação do scikit-learn sobre TF-IDF](https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting)
+
+~~~{#lst-u05-tfidf .python lst-cap="Cálculo de TF-IDF e comparação dos pesos médios em dois períodos."}
+df = contagens.gt(0).sum(axis=0)
+idf = np.log((len(contagens) + 1) / (df + 1)) + 1
+tfidf = contagens.mul(idf, axis=1)
+pesos = pd.DataFrame({
+    "contagem": contagens.loc["D001"], "df": df, "idf": idf, "tfidf": tfidf.loc["D001"],
+})
+periodo = pd.cut(textos["ano"], bins=[1889, 1895, 1901],
+                 labels=["1890–1895", "1896–1901"])
+perfil_periodos = tfidf.groupby(periodo, observed=True).mean()
+contraste_lexical = perfil_periodos.loc["1890–1895"] - perfil_periodos.loc["1896–1901"]
+print(pesos.loc[["futuro", "escola", "marca"]].round(3).to_string())
+print(periodo.value_counts().to_string())
+print(contraste_lexical.loc[["trabalho", "oficinas", "escola", "noturna"]].round(3).to_string())
+~~~
+
+| Termo | Contagem em D001 | DF entre 12 fichas | IDF | TF-IDF em D001 |
+|---|---:|---:|---:|---:|
+| futuro | 1 | 4 | 1,956 | 1,956 |
+| escola | 1 | 6 | 1,619 | 1,619 |
+| marca | 1 | 12 | 1,000 | 1,000 |
+
+: Pesos de três termos com a mesma contagem em D001 e frequências documentais distintas. {#tbl-u05-pesos}
+
+### Comparar perfis médios em vez de textos concatenados {#perfis-de-grupos}
+
+Como os pesos foram calculados no mesmo vocabulário e corpus de referência, podemos comparar médias por período. O @lst-u05-tfidf calcula o contraste **1890–1895 menos 1896–1901** com seis fichas em cada grupo. Na @tbl-u05-periodos, “trabalho” e “oficinas” têm peso médio maior no primeiro período. “Escola” e “noturna” têm peso médio maior no segundo. Essas regularidades dependem das frases simuladas, do número de repetições e da composição dos períodos. Antes de propor uma interpretação, leia as fichas que mais contribuíram para cada diferença.
+
+| Termo | Diferença de peso médio |
+|---|---:|
+| trabalho | 1,079 |
+| oficinas | 1,079 |
+| escola | −1,079 |
+| noturna | −1,079 |
+
+: Quatro contrastes de TF-IDF entre médias de seis fichas por período. {#tbl-u05-periodos}
+
+Uma análise de **autores** ou **coleções** acrescentaria uma decisão sobre pertencimento e unidade. Com autoria disponível, poderíamos comparar a média dos vetores por autor, na qual cada documento contribui uma vez. Concatenar os textos cria um documento agregado. Nesse caso, os mais longos contribuem mais tokens e a comparação pode refletir tanto volume quanto composição. É possível dar um peso igual por autor antes de reunir um grupo, se essa for a unidade da pergunta. Declare também se os pesos são obtidos em um corpus comum. IDFs recalculados separadamente refletem raridades distintas. A base do exemplo não tem autoria. Para um estudo autoral, documente atribuição, gêneros, períodos, transcrição e cobertura antes de interpretar diferenças como estilo.
+
+## Em que sentido dois documentos são próximos {#similaridade-documental}
+
+As médias anteriores comparam grupos. Podemos usar a mesma matriz para buscar vizinhos de uma ficha. A @fig-u05-medidas ajuda a escolher o objeto que será comparado. Um conjunto de formas serve à pergunta sobre vocabulário compartilhado. Um vetor de contagens preserva repetições. Um vetor TF-IDF destaca termos distintivos no corpus. Uma sequência mantém a ordem necessária para confrontar versões.
+
+![Conjuntos, vetores e sequências respondem a perguntas de similaridade diferentes.](imagens/04_escolha_metrica.svg){#fig-u05-medidas fig-alt="Jaccard usa conjuntos, cosseno usa vetores, distância de edição usa sequências e a leitura próxima examina divergências."}
+
+### Comparar presença e direção dos vetores {#jaccard-e-cosseno}
+
+Para os conjuntos $A$ e $B$ de termos, a similaridade de **Jaccard** divide o tamanho da interseção pelo tamanho da união. Se repetirmos um termo que já aparecia, os conjuntos continuam iguais. Um documento com muito vocabulário adicional pode ter união grande e similaridade baixa.
+
+$$
+J(A,B)=\frac{|A\cap B|}{|A\cup B|}.
+$$
+
+Se a quantidade de repetições fizer parte da pergunta, passamos dos conjuntos aos vetores. O **cosseno** divide o produto escalar pelo produto dos comprimentos dos vetores.
+
+$$
+\cos(\mathbf x,\mathbf y)=\frac{\mathbf x\cdot\mathbf y}{\|\mathbf x\|_2\,\|\mathbf y\|_2}.
+$$
+
+Com vetores não negativos, o cosseno varia de zero a um quando os vetores têm norma positiva. Zero indica falta de componentes positivas compartilhadas. Um indica a mesma direção, por exemplo quando um vetor é o dobro do outro. A escala total diminui de importância, mas a distribuição das frequências e a ponderação continuam relevantes. Teste esse caso à mão com vetores $(2,1)$ e $(4,2)$ e compare com $(1,2)$. Os três têm o mesmo conjunto de termos e Jaccard igual a 1. O cosseno com $(1,2)$ é $4/5=0{,}8$, pois a proporção entre os termos se inverte.
+
+O @lst-u05-similaridade calcula as medidas para [D001](#u05-texto-d001) diante dos outros 11 documentos. Na falta de vocabulário nos dois textos, Jaccard fica indisponível neste capítulo. Se um vetor é zero, seu cosseno também fica indisponível. Essa regra permite distinguir ausência de evidência lexical de similaridade baixa. O [CSV do ranking completo](dados/ranking-d001.csv) guarda as três medidas; a @tbl-u05-ranking destaca quatro vizinhos.
+
+~~~{#lst-u05-similaridade .python lst-cap="Comparação de vizinhos por Jaccard e por cosseno com dois tipos de peso."}
+def jaccard(a, b):
+    a, b = set(a), set(b)
+    uniao = a | b
+    return len(a & b) / len(uniao) if uniao else np.nan
+
+
+def cosseno(x, y):
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    escala = np.linalg.norm(x) * np.linalg.norm(y)
+    return float(x @ y / escala) if escala else np.nan
+
+
+consulta = "D001"
+candidatos = contagens.index.drop(consulta)
+ranking = pd.DataFrame(index=candidatos)
+ranking["jaccard"] = tokens.loc[candidatos].map(lambda t: jaccard(tokens.at[consulta], t))
+ranking["cosseno_contagens"] = contagens.loc[candidatos].apply(
+    lambda linha: cosseno(contagens.loc[consulta], linha), axis=1,
+)
+ranking["cosseno_tfidf"] = tfidf.loc[candidatos].apply(
+    lambda linha: cosseno(tfidf.loc[consulta], linha), axis=1,
+)
+ranking.sort_values("cosseno_tfidf", ascending=False, kind="stable").to_csv(
+    pasta / "ranking-d001.csv", index_label="id_documento",
+)
+print(ranking.loc[["D009", "D004", "D005", "D010"]].round(3).to_string())
+~~~
+
+| Vizinho de D001 | Jaccard | Cosseno de contagens | Cosseno TF-IDF |
+|---|---:|---:|---:|
+| [D009](#u05-texto-d009) | 0,647 | 0,790 | 0,750 |
+| [D004](#u05-texto-d004) | 0,528 | 0,691 | 0,674 |
+| [D005](#u05-texto-d005) | 0,500 | 0,723 | 0,664 |
+| [D010](dados/documentos_comparacao.csv) | 0,472 | 0,643 | 0,622 |
+
+: Quatro candidatos a vizinho de D001 com contagens e pesos calculados no mesmo vocabulário. {#tbl-u05-ranking}
+
+### Ler a inversão em vez de escolher o maior número {#vizinhos-documentais}
+
+O topo da @tbl-u05-ranking coincide nas três medidas. O segundo vizinho depende da escolha. [D004](#u05-texto-d004) supera [D005](#u05-texto-d005) em Jaccard. Em cosseno de contagens, D005 fica acima de D004. Com TF-IDF, a ordem volta a mudar. A @fig-u05-vizinhos mostra como selecionar um par estável e um par que muda de posição. As três colunas não medem a mesma propriedade, mesmo quando os números ficam na escala de zero a um.
+
+![Seleção de vizinhos estáveis e divergentes para leitura próxima.](imagens/04_vizinhos_documentais.svg){#fig-u05-vizinhos fig-alt="Um documento-consulta liga-se a candidatos por Jaccard, cosseno de contagens e cosseno TF-IDF. Um par concordante e outro divergente orientam o retorno aos textos."}
+
+Volte ao [CSV de comparação](dados/documentos_comparacao.csv) e compare gênero, local e trechos. [D009](#u05-texto-d009) compartilha as frases sobre escola e oficinas de [D001](#u05-texto-d001) e parte da frase atribuída à Capital. Tem outro gênero e outro ano. [D004](#u05-texto-d004) compartilha a frase construída para editoriais, incluindo “a direção argumenta sobre prioridades e futuro coletivo”. [D005](#u05-texto-d005) repete o trecho sobre escola e oficinas, mas recebe a frase construída para notícia. Assim, repetição e vocabulário comum podem levar a critérios diferentes de vizinhança. Para localizar pares, defina uma consulta, leia um candidato estável e dois divergentes, e justifique qual medida responde à sua pergunta. Similaridade lexical pode orientar consulta; atribuir autoria ou influência histórica exige evidência documental própria.
+
+### Comparar versões preservando a ordem {#distancia-de-edicao}
+
+Para os vizinhos, as contagens eram suficientes para localizar casos. Para verificar o que mudou entre duas transcrições, precisamos preservar ordem, acentos e pontuação quando esses detalhes importam. A **distância de edição de Levenshtein** conta o menor número de inserções, exclusões e substituições que transforma uma sequência em outra. Na @fig-u05-edicao, observe como o alinhamento distingue operações. A distância é o custo total mínimo, e a mudança de sentido depende do que cada operação alterou.
+
+![Operações elementares num alinhamento de sequências.](imagens/04_distancia_edicao.svg){#fig-u05-edicao fig-alt="Duas sequências são alinhadas. O diagrama distingue manter, substituir, inserir ou excluir elementos."}
+
+Se $D_{i,j}$ é o custo para transformar os primeiros $i$ elementos de uma sequência nos primeiros $j$ da outra, zerar uma sequência exige excluir ou inserir todos os elementos da restante. Por isso $D_{i,0}=i$ e $D_{0,j}=j$. Para avançar, escolhemos o menor custo entre exclusão $D_{i-1,j}+1$, inserção $D_{i,j-1}+1$ e correspondência ou substituição $D_{i-1,j-1}+\mathbf{1}(a_i\ne b_j)$. É a mesma regra usada para avaliar a saída de OCR no Capítulo 3. Podemos dividir a distância pelo maior comprimento das duas sequências para comparar escalas, declarando a unidade.
+
+O @lst-u05-edicao compara os pares do [CSV de versões](dados/versoes_textuais.csv) de três maneiras. Contamos caracteres literais, unidades literais que separam pontuação e tokens normalizados pelo mesmo filtro da matriz. A @tbl-u05-edicao mostra o resultado. Quando o objetivo for corrigir OCR ou estudar grafia e pontuação, os valores literais ajudam a escolher os casos a ler. O texto integral das versões continua no arquivo.
+
+~~~{#lst-u05-edicao .python lst-cap="Distância de edição em caracteres, tokens literais e tokens normalizados."}
+def levenshtein(x, y):
+    anterior = list(range(len(y) + 1))
+    for i, a in enumerate(x, 1):
+        atual = [i]
+        for j, b in enumerate(y, 1):
+            atual.append(min(anterior[j] + 1, atual[-1] + 1,
+                             anterior[j - 1] + (a != b)))
+        anterior = atual
+    return anterior[-1]
+
+
+versoes = pd.read_csv(pasta / "versoes_textuais.csv")
+linhas_edicao = []
+for id_documento, grupo in versoes.groupby("id_documento"):
+    x, y = grupo["texto"].tolist()
+    literal_x, literal_y = [re.findall(r"\w+|[^\w\s]", texto) for texto in (x, y)]
+    simples_x, simples_y = tokenizar(x), tokenizar(y)
+    distancia = levenshtein(simples_x, simples_y)
+    comprimento = max(len(simples_x), len(simples_y))
+    linhas_edicao.append((
+        id_documento, levenshtein(x, y), levenshtein(literal_x, literal_y),
+        distancia, distancia / comprimento if comprimento else 0.0,
+    ))
+
+edicao = pd.DataFrame(
+    linhas_edicao, columns=["id", "caracteres", "tokens_literais", "tokens_filtrados", "normalizada"],
+)
+print(edicao.round(3).to_string(index=False))
+~~~
+
+| Documento e par de versões | Caracteres | Tokens literais | Tokens normalizados | Distância proporcional nos tokens normalizados |
+|---|---:|---:|---:|---:|
+| [D001 · V001 e V002](dados/versoes_textuais.csv) | 2 | 1 | 0 | 0,000 |
+| [D002 · V003 e V004](dados/versoes_textuais.csv) | 3 | 3 | 0 | 0,000 |
+| [D003 · V005 e V006](dados/versoes_textuais.csv) | 16 | 4 | 2 | 0,286 |
+
+: Distâncias de edição entre as duas versões de cada ficha, com convenções distintas de segmentação e normalização. {#tbl-u05-edicao}
+
+Abra as versões de [D001](dados/versoes_textuais.csv) e procure o artigo “a” antes de “instrução”. A filtragem apaga a diferença que o cotejo literal encontra. Em [D002](dados/versoes_textuais.csv), os acentos de “reúne” e “salário” e uma vírgula desaparecem da comparação normalizada. Em [D003](dados/versoes_textuais.csv), permanecem a inserção de “nova” e a inserção de “mas”, duas operações em relação aos sete tokens da versão normalizada mais longa. Alterar um nome, retirar uma negação ou introduzir uma ressalva pode ter custo pequeno e grande importância editorial. Confira as versões antes de decidir se elas podem ser tratadas como equivalentes.
+
+## Oficina de análise comparativa {#oficina-comparacao}
+
+As duas leituras de uma mesma diferença e a inversão de vizinhos dão o formato da entrega. Na @fig-u05-oficina, percorra a cadeia da pergunta até o argumento. Quando uma especificação alternativa ou um caso contraditório muda a conclusão, volte à medida e diga por que a primeira escolha continua pertinente ou precisa ser revista.
+
+![Cadeia do argumento comparativo com retorno aos casos e à especificação.](imagens/05_cadeia_argumento.svg){#fig-u05-oficina fig-alt="Pergunta, medida, resultado, casos e argumento formam uma sequência. A análise de sensibilidade pode levar a rever a especificação."}
+
+### Escrever um resultado que outra pessoa possa refazer {#entrega-comparativa}
+
+Escolha ao menos dois grupos, períodos ou subconjuntos. No percurso quantitativo, apresente a especificação principal e uma alternativa como trocar de média para mediana ou retirar um caso influente com justificativa. No percurso textual, compare a medida principal com outra representação, ponderação ou unidade. Um projeto pode combinar os dois percursos se as perguntas estiverem claras.
+
+1. Declare a pergunta, o contexto e a literatura. Defina unidade, critérios de inclusão, grupos, tamanhos, fonte e cobertura. Explique que diferenças de produção, acesso, preservação ou medição condicionam a comparabilidade.
+2. Declare medida, sentido, escala, convenção ou fórmula, parâmetros e pré-processamento. No percurso quantitativo, justifique a população-alvo e a inferência quando houver. No textual, registre o corpus de referência dos pesos.
+3. Apresente o resultado principal com tabela e, se houver figura, texto alternativo e dados equivalentes. Informe denominadores e unidades. Mostre o resultado da especificação alternativa e identifique o que mudou na leitura.
+4. Leia três casos, um próximo do padrão, um influente e um que contrarie uma generalização. Vincule os IDs às fontes e diga como cada caso sustenta ou restringe a conclusão.
+5. Escreva uma frase sustentada pela base, a relevância para a pergunta, uma hipótese alternativa e os limites de seleção, medição, representação e generalização. Registre entradas, versões, ambiente, ordem das operações, parâmetros e referências para reprodução.
+
+Um exemplo quantitativo é “No corpus simulado, a média da Capital fica 203,17 palavras abaixo da do Interior. A diferença passa a 85,27 palavras sem [D023](#u05-d023) e há sobreposição entre os grupos”. Um exemplo textual é “Para [D001](#u05-texto-d001), [D009](#u05-texto-d009) é o primeiro candidato nas três medidas. Jaccard e cosseno de contagens trocam a ordem de [D004](#u05-texto-d004) e [D005](#u05-texto-d005), e a leitura dos trechos ajuda a explicar o papel da repetição”. Cada frase mostra qual resultado permanece e onde uma decisão muda o sentido.
+
+### Usar a leitura em dupla para testar o argumento {#revisao-comparativa}
+
+Na @tbl-u05-rubrica, pontue cada critério de 0 a 3. Use 0 quando está ausente, 1 quando está parcial, 2 quando está adequado e 3 quando a escolha também é justificada criticamente. Na oficina, reserve 60 minutos para a primeira versão, 25 para revisão em dupla e 20 para a revisão final. Na rodada em dupla, dedique cinco minutos à apresentação, doze à leitura e oito à conversa, alternando os papéis no percurso da turma.
+
+| Critério | Evidência para conferência |
+|---|---|
+| Pergunta e contexto | Pergunta comparativa e literatura pertinente. |
+| Comparabilidade e cobertura | Unidades, tamanhos, inclusão e assimetrias. |
+| Medida e convenção | Escolha coerente, escala, direção e parâmetros declarados. |
+| Resultado, incerteza e sensibilidade | Saída principal e alternativa com interpretação. |
+| Retorno aos casos | Três casos com função e evidência identificáveis. |
+| Relevância e limites | Afirmação sustentada, alternativas e alcance. |
+| Reprodutibilidade | Fontes, ambiente, ordem, código e parâmetros acessíveis. |
+
+: Rubrica de autoavaliação e revisão da análise comparativa. {#tbl-u05-rubrica}
+
+Peça ao colega que localize uma escolha bem justificada, uma assimetria, uma medida alternativa, um caso que mereça releitura e uma frase que exceda a evidência ou confunda diferença, significância e importância. Registre o parecer, as alterações incorporadas e as razões das decisões. Para fechar, indique a próxima pergunta que os dados permitem levar ao estudo de relações entre características.
 
 ## Laboratórios da unidade
 
-Os notebooks permitem experimentar esses dois caminhos. Reproduza um contraste ou um ordenamento, mude uma escolha e anote o que aconteceu com a interpretação.
+Para testar o que apareceu na revisão em dupla, volte ao laboratório correspondente. Reproduza a estimativa ou o ordenamento inicial, modifique uma escolha de cada vez e registre a consequência. Os exemplos do capítulo podem ser executados em sequência com Python, pandas, NumPy e Matplotlib. Em uma cópia de trabalho, mantenha os arquivos do capítulo em `dados/` e o [módulo de gráficos](graficos.py) na pasta de execução. Os notebooks ampliam os exercícios e oferecem um espaço para adaptar as decisões ao seu projeto.
 
-- [Estimativas e tamanhos de efeito](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/01_estimativas_e_tamanhos_de_efeito.ipynb)
-- [Variabilidade, intervalos e testes de hipótese](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/02_incerteza_e_testes_de_hipotese.ipynb)
-- [Representação vetorial de textos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/03_representacao_vetorial_de_textos.ipynb)
-- [Similaridade entre documentos e versões](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/04_similaridade_documentos_e_versoes.ipynb)
-- [Oficina — análise comparativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/05_oficina_analise_comparativa.ipynb)
+- [Guia da unidade e diagnóstico inicial no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/00_guia_da_unidade.ipynb)
+- [Estimativas e tamanhos de efeito no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/01_estimativas_e_tamanhos_de_efeito.ipynb)
+- [Variabilidade, intervalos e testes de hipótese no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/02_incerteza_e_testes_de_hipotese.ipynb)
+- [Representação vetorial de textos no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/03_representacao_vetorial_de_textos.ipynb)
+- [Similaridade entre documentos e versões no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/04_similaridade_documentos_e_versoes.ipynb)
+- [Oficina de análise comparativa e revisão por pares no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_05/05_oficina_analise_comparativa.ipynb)
 
 ## Continuidade
 
-O contraste entre Capital e Interior colocou lado a lado dois grupos. Podemos agora perguntar se outras características dos documentos, como extensão e gênero, também variam juntas.
-
-[Continuar em Associação, coocorrência e redes](../06-associacao/capitulo.qmd)
+O contraste Capital–Interior examina uma diferença de extensão entre dois grupos. As similaridades mostram como medir proximidade quando o objeto é o texto. Podemos agora perguntar se extensão, gênero e temas variam juntos em vários grupos e como a presença conjunta de entidades em documentos pode ser representada. Essa é a passagem para o [Capítulo 6 · Associação, coocorrência e redes](../06-associacao/capitulo.qmd).

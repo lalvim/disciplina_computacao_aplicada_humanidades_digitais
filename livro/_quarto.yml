@@ -16,6 +16,8 @@ project:
     - capitulos/03-transformacao/dados/derivados/*
     - capitulos/04-exploracao/dados/*
     - capitulos/04-exploracao/graficos.py
+    - capitulos/05-comparacao/dados/*
+    - capitulos/05-comparacao/graficos.py
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

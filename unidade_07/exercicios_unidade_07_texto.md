@@ -1,4 +1,4 @@
-# U07-A08 — Exercícios de múltipla escolha
+# U07-A08 — Exercícios complementares de ajuste
 
 ## Questão 1
 Em regressão, “variável explicativa” significa:  

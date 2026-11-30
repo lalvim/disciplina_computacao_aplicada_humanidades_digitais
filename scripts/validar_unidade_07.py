@@ -15,6 +15,19 @@ from apoio_atividades import validar_identificadores_atividades
 
 RAIZ = Path(__file__).resolve().parents[1]
 UNIDADE = RAIZ / "unidade_07"
+TRILHA = (
+    "00_guia_da_unidade.ipynb",
+    "01_resposta_numerica.ipynb",
+    "02_resposta_categorica.ipynb",
+    "03_oficina_especificacao.ipynb",
+)
+COMPLEMENTOS = (
+    "01_regressao_linear_simples.ipynb",
+    "02_regressao_multipla_e_categorias.ipynb",
+    "03_interacoes_residuos_e_qualidade.ipynb",
+    "04_regressao_logistica.ipynb",
+    "05_oficina_modelo_associativo.ipynb",
+)
 
 
 def fonte(celula: dict) -> str:
@@ -45,14 +58,29 @@ def executar(caminho: Path) -> tuple[int, int, dict]:
     return markdown, codigo, ambiente
 
 
-def validar_conteudo(notebooks: list[Path]) -> None:
-    texto = "\n".join(
+def texto_dos_notebooks(notebooks: tuple[str, ...]) -> str:
+    return "\n".join(
         fonte(c).lower()
-        for p in notebooks
-        for c in json.loads(p.read_text(encoding="utf-8"))["cells"]
+        for nome in notebooks
+        for c in json.loads((UNIDADE / nome).read_text(encoding="utf-8"))["cells"]
     )
+
+
+def validar_conteudo() -> None:
+    principal = texto_dos_notebooks(TRILHA)
+    termos_principais = [
+        "unidade de análise", "variável de resposta", "variável explicativa",
+        "regressão", "classificação", "erro assinado", "classe observada",
+        "probabilidade", "limiar", "falso positivo", "falso negativo",
+        "interpretação causal", "ficha de especificação", "preditores disponíveis",
+        "mesmo relatório-notebook",
+    ]
+    ausentes = [termo for termo in termos_principais if termo not in principal]
+    assert not ausentes, f"conteúdos ausentes da trilha principal: {ausentes}"
+
+    texto = texto_dos_notebooks(COMPLEMENTOS)
     termos = [
-        "variável de resposta", "variável explicativa", "regressão linear simples",
+        "regressão linear simples",
         "regressão múltipla", "categoria de referência", "controle estatístico",
         "interação", "resíduo", "alavancagem", "qualidade do ajuste", "regressão logística",
         "probabilidade", "chance", "razão de chances", "associação condicionada",
@@ -60,10 +88,22 @@ def validar_conteudo(notebooks: list[Path]) -> None:
     ]
     ausentes = [termo for termo in termos if termo not in texto]
     assert not ausentes, f"conteúdos ausentes: {ausentes}"
-    assert "u07-a01" in texto and "u07-a07" in texto
 
 
 def validar_resultados(ambientes: dict[str, dict]) -> None:
+    assert len(ambientes[TRILHA[0]]["dados"]) == 150
+
+    numerico = ambientes[TRILHA[1]]
+    assert numerico["casos"]["erro assinado"].round(2).tolist() == [-0.27, 0.27]
+    assert numerico["comparacao"]["abaixo (observado)"].tolist() == [True, False]
+    assert numerico["comparacao"]["abaixo (estimado)"].tolist() == [True, True]
+
+    categorico = ambientes[TRILHA[2]]["casos"]
+    assert categorico["classe observada"].tolist() == ["sim", "não", "sim"]
+    assert categorico["classe com limiar 0.50"].tolist() == ["sim", "sim", "não"]
+    assert categorico["classe com limiar 0.70"].tolist() == ["sim", "não", "não"]
+    assert "Erro relevante" in ambientes[TRILHA[3]]["ficha"]
+
     simples_ambiente = ambientes["01_regressao_linear_simples.ipynb"]
     simples = simples_ambiente["simples"]
     assert len(simples["previstos"]) == 150
@@ -113,8 +153,8 @@ def validar_exercicios() -> None:
     texto = (UNIDADE / "exercicios_unidade_07_texto.md").read_text(encoding="utf-8")
     numeros = [int(x) for x in re.findall(r"^## Questão (\d+)", texto, re.MULTILINE)]
     assert numeros == list(range(1, 21))
-    validar_identificadores_atividades(UNIDADE, 8)
-    assert len(list((UNIDADE / "gabaritos").glob("gabarito_*.md"))) == 7
+    validar_identificadores_atividades(UNIDADE, 11)
+    assert len(list((UNIDADE / "gabaritos").glob("gabarito_*.md"))) == 8
 
 
 def validar_latex(notebooks: list[Path]) -> None:
@@ -129,15 +169,8 @@ def validar_latex(notebooks: list[Path]) -> None:
 
 def main() -> None:
     notebooks = sorted(UNIDADE.glob("*.ipynb"))
-    assert [p.name for p in notebooks] == [
-        "00_guia_da_unidade.ipynb",
-        "01_regressao_linear_simples.ipynb",
-        "02_regressao_multipla_e_categorias.ipynb",
-        "03_interacoes_residuos_e_qualidade.ipynb",
-        "04_regressao_logistica.ipynb",
-        "05_oficina_modelo_associativo.ipynb",
-    ]
-    validar_conteudo(notebooks)
+    assert {p.name for p in notebooks} == set(TRILHA + COMPLEMENTOS)
+    validar_conteudo()
     validar_latex(notebooks)
     validar_arquivos()
     validar_exercicios()

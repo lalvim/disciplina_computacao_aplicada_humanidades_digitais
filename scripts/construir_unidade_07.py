@@ -1,4 +1,4 @@
-"""Constrói a Unidade 7 — modelos de associação condicionada."""
+"""Constrói a trilha de previsão da Unidade 7 e os laboratórios complementares."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import math
 import random
 from pathlib import Path
 from textwrap import dedent
+from uuid import NAMESPACE_URL, uuid5
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
 from apoio_leitura import inserir_leitura
@@ -37,13 +38,6 @@ def code(valor: str) -> dict:
 
 
 LEITURAS = {
-    0: (
-        "De duas variáveis a um modelo",
-        "O interesse aplicado é entender a distribuição de equipamentos culturais entre municípios "
-        "fictícios. Um modelo simples resume a associação com renda. A inclusão de urbanização, "
-        "escolaridade ou região modifica a comparação. Use a sequência para decidir qual é a "
-        "resposta, quais condições são mantidas e o que uma previsão representa.",
-    ),
     1: (
         "Ler a inclinação na unidade da pergunta",
         "Ajustamos uma reta para resumir como a taxa de equipamentos varia com renda por pessoa. A "
@@ -103,12 +97,26 @@ LEITURAS = {
 }
 
 
-def salvar_notebook(nome: str, celulas: list[dict], requer_dados: bool = True) -> None:
+NOTA_COMPLEMENTO = (
+    "**Laboratório complementar da etapa de ajuste.** "
+    "Para formular a tarefa, comece pelo [guia da Unidade 7](00_guia_da_unidade.ipynb). "
+    "Use este laboratório junto ao [roteiro da Unidade 8](../unidade_08/README.md)."
+)
+
+
+def salvar_notebook(
+    nome: str, celulas: list[dict], requer_dados: bool = True, *, aprofundamento: bool = True
+) -> None:
     publicadas = [adicionar_link_na_abertura(celulas[0], UNIDADE.name, nome)]
     if requer_dados:
         publicadas.append(code(preparacao_colab(UNIDADE.name)))
     publicadas.extend(celulas[1:])
-    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
+    if aprofundamento:
+        fontes = publicadas[0]["source"]
+        fontes.extend(["\n\n", f"{NOTA_COMPLEMENTO}\n"])
+        inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
+    for indice, celula in enumerate(publicadas):
+        celula["id"] = uuid5(NAMESPACE_URL, f"{UNIDADE.name}/{nome}/{indice}").hex[:12]
     documento = {
         "cells": publicadas,
         "metadata": {
@@ -232,70 +240,193 @@ def funcoes_modelagem() -> str:
     '''
 
 
-def guia() -> list[dict]:
-    return [md('''
-    # Unidade 7 — Guia de estudo
-    ## Como explicar um resultado?
+def percurso_previsao() -> list[dict]:
+    return [
+        md("""
+        # Unidade 7 — O que queremos prever?
 
-    **Problema orientador:** quais fatores estão associados a um resultado quando
-    outras características observadas são consideradas?
+        Um acervo de jornais digitalizados precisa planejar o trabalho de revisão. Duas perguntas ajudam a separar as decisões. **Quantos minutos** uma transcrição levará para ser revisada? **Qual transcrição** deve ir para uma revisão especializada? A primeira tarefa pede um número, comparável ao tempo observado. A segunda pede uma classe, por exemplo *encaminhar* ou *revisão de rotina*. Uma classificação exige que a equipe defina os rótulos e as consequências de encaminhar ou deixar passar um caso.
 
-    Na Unidade 6 examinamos relações duas a duas e redes. Agora construiremos modelos
-    que reúnem variáveis numa mesma expressão. Em dados observacionais, “explicar”
-    significará principalmente **descrever associações condicionadas**. Um coeficiente
-    não transforma associação em causa.
+        ## Da pergunta à resposta
 
-    ![O percurso vai da pergunta ao modelo, passa pelo diagnóstico e termina numa interpretação limitada.](imagens/00_percurso_modelo.svg)
-    '''), md('''
-    ## Objetivos e percurso
+        A **unidade de análise** é o que cada observação representa. Nos jornais, pode ser o artigo ou a página. A **variável de resposta** é o resultado que você quer estimar. Uma **variável explicativa**, ou preditor, é uma informação que estará disponível no momento de estimar a resposta. A qualidade da imagem pode ser registrada antes de abrir a revisão. Já o número de correções realizadas durante a revisão passa a existir depois e serviria para descrever o trabalho concluído.
 
-    | Notebook | Etapa | Pergunta | Produto de aprendizagem |
-    |---|---|---|---|
-    | 00 | enquadrar | O que o modelo pode afirmar? | contrato interpretativo |
-    | 01 | estimar | Como uma resposta numérica varia com um fator? | regressão linear simples |
-    | 02 | condicionar | O que muda ao incluir fatores e categorias? | modelo múltiplo |
-    | 03 | tensionar | A associação muda por contexto e o ajuste é adequado? | interação e diagnóstico |
-    | 04 | modelar ocorrência | Como tratar uma resposta sim/não? | regressão logística |
-    | 05 | comunicar | Que modelo serve ao projeto? | incremento do relatório-notebook |
+        Nesta unidade, você vai especificar o problema, ler exemplos de erros e preparar uma ficha para o seu projeto. A [Unidade 8](../unidade_08/README.md) retoma a ficha para ajustar e avaliar modelos.
+        """),
+        md("""
+        ## Duas respostas na mesma base
 
-    A sequência não é uma escada para “provar” hipóteses. Cada etapa amplia a pergunta
-    e também cria novas exigências de documentação.
-    '''), code('''
-    import json
-    import pandas as pd
+        Aplicaremos a distinção a uma [base didática de municípios](dados/municipios_culturais.csv). Cada linha representa um município fictício. O [dicionário](dados/dicionario_dados.csv) descreve os campos e a [proveniência](dados/proveniencia.json) documenta a simulação. A taxa registra equipamentos por 100 mil habitantes. O campo de biblioteca registra *sim* ou *não* para um tipo específico de equipamento.
 
-    dados = pd.read_csv("dados/municipios_culturais.csv")
-    dicionario = pd.read_csv("dados/dicionario_dados.csv")
-    proveniencia = json.loads(open("dados/proveniencia.json", encoding="utf-8").read())
-    print("Natureza:", proveniencia["natureza"])
-    print("Unidades de análise:", len(dados))
-    display(dicionario)
-    dados.head(3)
-    '''), md('''
-    ## Vocabulário mínimo
+        A célula recupera dois registros para comparar essas respostas. Abra o CSV para conferir os outros campos e repare no que acontece quando passamos de M001 para M007.
+        """),
+        carregar_municipios("""
+        colunas = ["id_municipio", "regiao", "equipamentos_culturais_100mil", "biblioteca_publica"]
+        print(f"{len(dados)} municípios fictícios; uma linha por município.")
+        display(dados.loc[dados["id_municipio"].isin(["M001", "M007"]), colunas])
+        """),
+        md("""
+        A taxa passa de 3,46 para 4,00 equipamentos por 100 mil habitantes. O primeiro município tem biblioteca cadastrada e o segundo tem *não* no campo. Isso pode ocorrer porque a taxa reúne vários tipos de equipamento. Veja como a pergunta muda a leitura do mesmo registro. Se o assunto for acesso efetivo, ainda precisaríamos saber, por exemplo, se o espaço funciona e quem consegue chegar até ele.
 
-    - **variável de resposta:** resultado que o modelo procura descrever;
-    - **variável explicativa:** característica usada para modelar diferenças na resposta;
-    - **coeficiente:** mudança estimada na resposta associada a uma mudança na explicativa;
-    - **controle estatístico:** comparação matemática entre unidades semelhantes nas variáveis incluídas;
-    - **resíduo:** diferença entre valor observado e valor previsto.
+        ### U07-A01 — Reformule a pergunta antes de escolher o método
 
-    “Explicativa” nomeia seu papel na equação, não garante explicação causal.
+        Em dupla, formule uma pergunta numérica e uma categórica para o mesmo acervo de jornais. Em cada uma, declare a unidade, a resposta que registraria e um preditor disponível quando a estimativa for usada. Digam como reconheceriam um erro importante. Confiram a [resposta comentada](gabaritos/gabarito_00_guia.md).
 
-    ### U07-A01 — Discussão em duplas — graduar a afirmação
+        ## Percurso de estudo
 
-    **Dinâmica (15 minutos):** para “municípios com maior renda possuem mais
-    equipamentos culturais”, identifique resposta, explicativa, duas alternativas e
-    reescreva a frase em três níveis: descrição, associação condicionada e hipótese
-    causal. Marque qual nível os dados observacionais permitem sustentar.
+        1. [Resposta numérica](01_resposta_numerica.ipynb). Compare erros na unidade original e examine o que se perde ao aplicar um corte.
+        2. [Resposta categórica](02_resposta_categorica.ipynb). Separe classe observada, probabilidade e decisão.
+        3. [Oficina de especificação](03_oficina_especificacao.ipynb). Documente o uso pretendido, os preditores disponíveis e a evidência que precisará reunir.
+        """),
+    ]
 
-    **Resposta:** escreva aqui.
 
-    ## Passagem
+def resposta_numerica() -> list[dict]:
+    return [
+        md("""
+        # Resposta numérica — quando a pergunta pede uma quantidade
 
-    Com o contrato interpretativo estabelecido, começaremos pelo modelo mais simples.
-    Isso permite ver cada peça antes de acrescentar controles e categorias.
-    ''')]
+        No [guia](00_guia_da_unidade.ipynb), o tempo de revisão é medido em minutos. Na [base municipal simulada](dados/municipios_culturais.csv), a taxa é medida em equipamentos por 100 mil habitantes. Nos dois casos, podemos perguntar *quanto?* e expressar a distância entre o valor observado e o estimado na mesma unidade. Essa é uma tarefa de **regressão**.
+
+        ## Leia o erro com a unidade da pergunta
+
+        Suponha que uma regra proponha 3,73 equipamentos por 100 mil para dois municípios. Trata-se de uma estimativa hipotética para exercitar a leitura. A célula recupera as taxas observadas e calcula **observado menos estimado**. Antes de executar, diga em qual município a regra ficou abaixo do valor observado.
+        """),
+        carregar_municipios("""
+        casos = dados.set_index("id_municipio").loc[
+            ["M001", "M007"], ["equipamentos_culturais_100mil"]
+        ].rename(columns={"equipamentos_culturais_100mil": "observado"})
+        casos["estimado"] = 3.73
+        casos["erro assinado"] = casos["observado"] - casos["estimado"]
+        casos["erro absoluto"] = casos["erro assinado"].abs()
+        display(casos.round(2))
+        """),
+        md("""
+        Em M001 a regra ficou 0,27 acima do observado. Em M007 ficou 0,27 abaixo. Os erros têm a mesma magnitude e direções opostas. Se fizermos apenas a média assinada, eles se cancelam. Se o valor servir para sinalizar uma carência, superestimativas e subestimativas podem ter consequências diferentes.
+
+        ## Quando um corte altera o problema
+
+        Agora imagine uma equipe que precisa marcar quais municípios estão **abaixo de 4 equipamentos por 100 mil**. Compare os mesmos casos após aplicar esse corte. Como a regra usa *abaixo*, o valor exatamente igual a 4 já fica do outro lado.
+        """),
+        code("""
+        corte = 4.0
+        comparacao = casos[["observado", "estimado"]].copy()
+        comparacao["abaixo (observado)"] = comparacao["observado"].lt(corte)
+        comparacao["abaixo (estimado)"] = comparacao["estimado"].lt(corte)
+        display(comparacao)
+        """),
+        md("""
+        A estimativa é a mesma nos dois registros e os erros numéricos têm a mesma magnitude. Mesmo assim, a classe atribuída coincide com a observada apenas em M001. Se a ação depender do corte, avalie as classes. Se a distância até o corte também importar, preserve a medida numérica.
+
+        ### U07-A09 — Defenda a escala da resposta
+
+        Uma equipe de história oral precisa estimar a carga de revisão e separar entrevistas que demandam mais de uma hora. Proponha uma resposta para cada uso. Dê um exemplo em que um erro pequeno troque a classe e explique por que registrar o tempo original ajuda a equipe. [Resposta comentada](gabaritos/gabarito_trilha_previsao.md#resposta-numérica).
+
+        Na [resposta categórica](02_resposta_categorica.ipynb), a classe vem de um campo do cadastro e a regra atua sobre uma probabilidade.
+        """),
+    ]
+
+
+def resposta_categorica() -> list[dict]:
+    return [
+        md("""
+        # Resposta categórica — da probabilidade à decisão
+
+        No [notebook anterior](01_resposta_numerica.ipynb), uma taxa podia ser convertida em classe quando a ação dependia de um corte. Agora a resposta já é categórica. Na [base simulada](dados/municipios_culturais.csv), o campo *biblioteca pública* contém *sim* ou *não*. Em um acervo de jornais, uma equipe poderia definir *relevante* e *não relevante* para organizar a leitura. Em ambos os exemplos, atribuir uma categoria é uma tarefa de **classificação**.
+
+        ## Separe o registro, a estimativa e a decisão
+
+        A **classe observada** vem do cadastro ou da anotação. Uma **probabilidade estimada de sim** descreve a saída de um procedimento. O **limiar** define a regra para atribuir uma classe. Vamos supor que a equipe encaminhe para conferência os municípios atribuídos à classe *sim*. A célula reúne três classes observadas com probabilidades inteiramente hipotéticas e aplica dois limiares. Leia a classe em cada coluna antes de comparar com o cadastro.
+        """),
+        carregar_municipios("""
+        casos = dados.set_index("id_municipio").loc[
+            ["M001", "M007", "M004"], ["biblioteca_publica"]
+        ].rename(columns={"biblioteca_publica": "classe observada"})
+        casos["probabilidade hipotética de sim"] = [0.70, 0.65, 0.45]
+        for limiar in (0.50, 0.70):
+            encaminhar = casos["probabilidade hipotética de sim"].ge(limiar)
+            casos[f"classe com limiar {limiar:.2f}"] = encaminhar.map({True: "sim", False: "não"})
+        display(casos)
+        """),
+        md("""
+        Com 0,50, M007 é encaminhado apesar do *não* observado. É um **falso positivo**. M004 fica de fora apesar do *sim* observado. É um **falso negativo**. Com 0,70, M007 passa a ficar de fora e M004 continua fora. A probabilidade de cada caso permanece igual. Em M001, a regra inclui a igualdade ao limiar, por isso a classe continua *sim*.
+
+        ## O que está escrito no cadastro?
+
+        Em uma pesquisa real, um campo vazio pode significar que ninguém verificou o município. Incluir uma biblioteca fechada, uma sala de leitura escolar ou um serviço itinerante também depende da definição adotada. Para classificar textos, escreva uma regra de anotação. “O artigo trata de habitação” fica mais fácil de aplicar se a equipe disser como proceder quando moradia aparece apenas em um anúncio. Na Unidade 8, a equipe poderá comparar anotações e avaliar a regra em casos reservados.
+
+        ### U07-A10 — Que erro tem a maior consequência?
+
+        Uma pesquisadora quer reunir o maior número possível de artigos pertinentes ao tema. Uma equipe de arquivo tem tempo para ler apenas uma pequena lista de candidatos. Descreva o que um falso positivo e um falso negativo custam para cada grupo. Use um caso da saída acima para mostrar o que muda quando o limiar sobe. [Resposta comentada](gabaritos/gabarito_trilha_previsao.md#resposta-categórica).
+
+        Na [oficina](03_oficina_especificacao.ipynb), você vai escrever a própria regra e declarar o uso para o qual ela será avaliada.
+        """),
+    ]
+
+
+def oficina_especificacao() -> list[dict]:
+    return [
+        md("""
+        # Oficina — da pergunta à ficha de especificação
+
+        Você comparou [uma resposta numérica](01_resposta_numerica.ipynb) com [uma resposta categórica](02_resposta_categorica.ipynb). Agora escolha a forma que atende a uma decisão do seu projeto. Se você quer estimar minutos para organizar uma fila de revisão, a próxima pergunta é se a estimativa funciona em novas transcrições. Se você quer entender por que um procedimento prevê mais tempo para um artigo, a pergunta é que informação ele usou. Se você quer afirmar que mudar a qualidade da digitalização reduz o tempo de revisão, será preciso um desenho que sustente essa interpretação causal.
+
+        ## Monte uma ficha que outra pessoa possa conferir
+
+        Comece pela unidade de análise e pela regra da resposta. Para cada preditor, anote de onde vem e quando estará disponível. Imagine uma transcrição antes da revisão. A extensão do texto está disponível; a contagem de correções feitas pela equipe surge depois. Incluir a segunda medida como preditor de tempo colocaria na previsão informação que ainda não existiria no momento de uso.
+
+        O exemplo abaixo imprime a ficha de um acervo hipotético. Execute a célula, depois faça uma cópia e substitua seus valores pelos do projeto. Os textos descrevem um plano que será avaliado na etapa seguinte.
+        """),
+        code("""
+        ficha = {
+            "Pergunta": "Quantos minutos a equipe precisará para revisar cada transcrição?",
+            "Uso": "Estimar carga de trabalho antes de iniciar a revisão.",
+            "Unidade": "Uma transcrição por linha, com identificador do documento de origem.",
+            "Resposta": "Duração em minutos segundo um protocolo comum de revisão.",
+            "Tarefa": "Regressão.",
+            "Preditores disponíveis": "Número de palavras e qualidade da imagem antes da revisão.",
+            "Campo posterior à decisão": "Número de correções feitas durante a revisão.",
+            "Erro relevante": "Subestimar 30 minutos compromete a alocação de revisores.",
+            "Evidência a reunir": "Tempos registrados em exemplos comparáveis e casos de novas fontes.",
+        }
+        for campo, valor in ficha.items():
+            print(f"{campo}: {valor}")
+        """),
+        md("""
+        ## Revise a decisão antes de ajustar
+
+        Entregue a ficha no mesmo relatório-notebook do projeto. Se os registros forem insuficientes ou o alvo for ambíguo, indique quais dados ou critérios precisam ser obtidos primeiro. Peça a uma colega que localize a resposta, confira quando cada preditor estará disponível e indique um erro cuja consequência ficou vaga. Registre o que mudou na ficha após o parecer.
+
+        ### U07-A11 — Faça a passagem para o seu projeto
+
+        Escolha um uso concreto. Complete a ficha, dê um exemplo de erro com a unidade ou a classe adequada, identifique uma informação indisponível no uso e descreva que casos seriam uma boa prova futura. Compare o resultado com a [resposta comentada](gabaritos/gabarito_trilha_previsao.md#ficha-de-especificação). A [Unidade 8](../unidade_08/README.md) desenvolve o ajuste, a separação entre treino e teste e a análise dos erros.
+        """),
+    ]
+
+
+def carregar_municipios(exemplo: str) -> dict:
+    """Inclui a leitura explícita da base nas atividades que usam o CSV."""
+    leitura = """
+        from pathlib import Path
+        import pandas as pd
+
+        pasta_dados = Path("dados")
+        if not (pasta_dados / "municipios_culturais.csv").is_file():
+            pasta_dados = Path("unidade_07/dados")
+        dados = pd.read_csv(pasta_dados / "municipios_culturais.csv")
+    """
+    return code(dedent(leitura).strip() + "\n\n" + dedent(exemplo).strip())
+
+
+def criar_trilha_principal() -> None:
+    trilha = (
+        ("00_guia_da_unidade.ipynb", percurso_previsao(), True),
+        ("01_resposta_numerica.ipynb", resposta_numerica(), True),
+        ("02_resposta_categorica.ipynb", resposta_categorica(), True),
+        ("03_oficina_especificacao.ipynb", oficina_especificacao(), False),
+    )
+    for nome, celulas, requer_dados in trilha:
+        salvar_notebook(nome, celulas, requer_dados, aprofundamento=False)
 
 
 def linear_simples() -> list[dict]:
@@ -798,44 +929,53 @@ def oficina() -> list[dict]:
 
 
 def criar_materiais_textuais() -> None:
-    notebooks = (
-        ("Guia", "00_guia_da_unidade.ipynb"),
+    trilha = (
+        ("Guia — o que queremos prever?", "00_guia_da_unidade.ipynb"),
+        ("Resposta numérica", "01_resposta_numerica.ipynb"),
+        ("Resposta categórica", "02_resposta_categorica.ipynb"),
+        ("Oficina de especificação", "03_oficina_especificacao.ipynb"),
+    )
+    complementos = (
         ("Regressão linear simples", "01_regressao_linear_simples.ipynb"),
         ("Modelo múltiplo e categorias", "02_regressao_multipla_e_categorias.ipynb"),
         ("Interações e diagnóstico", "03_interacoes_residuos_e_qualidade.ipynb"),
         ("Regressão logística", "04_regressao_logistica.ipynb"),
-        ("Oficina", "05_oficina_modelo_associativo.ipynb"),
+        ("Oficina de associação condicionada", "05_oficina_modelo_associativo.ipynb"),
     )
-    readme = f'''# Unidade 7 — Modelos de associação condicionada
+    readme = f'''# Unidade 7 — O que queremos prever?
 
-## Ordem de estudo
+## Trilha principal
 
-Execute os notebooks 00 a 05. A unidade parte das associações da Unidade 6 e mostra
-como modelar uma resposta considerando simultaneamente características observadas.
+Comece pelo guia e escolha a forma da resposta a partir do uso pretendido. Nos dois
+exercícios centrais, a mesma base de municípios fictícios permite comparar estimativas
+numéricas, probabilidades e classes. A oficina termina com a ficha para o projeto.
 
-## Abrir no Google Colab
+{tabela_links_colab(UNIDADE.name, trilha)}
 
-{tabela_links_colab("unidade_07", notebooks)}
+No Colab, execute **Preparação do ambiente** nos três notebooks que consultam os
+dados. No Jupyter ou VS Code, abra a pasta desta unidade ou a raiz do repositório
+para executar a trilha. As saídas dos exemplos ficam registradas nos notebooks.
 
-Nos Notebooks 00 a 04, execute primeiro **Preparação do ambiente**. A oficina é
-discursiva e orienta a atualização do projeto.
+## Produto da unidade
 
-## Entrega incremental
+Acrescente a ficha de especificação ao relatório-notebook do projeto. Registre a
+pergunta, o uso pretendido, a unidade de análise, a resposta, os preditores disponíveis,
+o que conta como erro importante e quais registros ainda precisa obter. Use os
+[gabaritos](gabaritos/README.md) para conferir o raciocínio antes de passar à
+[Unidade 8](../unidade_08/README.md).
 
-A Unidade 7 não exige outro relatório. O estudante atualiza o mesmo notebook do
-projeto com um modelo pertinente ou uma não adoção fundamentada.
+## Laboratórios complementares de ajuste
 
-## Materiais
+Use os materiais abaixo ao estudar o ajuste e a avaliação na Unidade 8. Os
+[exercícios técnicos](exercicios_unidade_07_texto.md) acompanham esse aprofundamento.
 
-- `dados/`: base fictícia, dicionário e proveniência;
-- `exercicios_unidade_07_texto.md`: vinte questões;
-- `gabaritos/`: exemplos completos de resolução;
-- `referencias.md`: bibliografia por tema;
-- `imagens/`: diagramas SVG acessíveis;
-- `revisores/`: instrumentos para avaliação acadêmica e didática.
+{tabela_links_colab(UNIDADE.name, complementos)}
 
-Os dados são inteiramente fictícios e não sustentam afirmações sobre municípios ou
-políticas culturais reais.
+## Dados e referências
+
+A [base municipal](dados/municipios_culturais.csv) é fictícia. Consulte também o
+[dicionário](dados/dicionario_dados.csv), a [proveniência](dados/proveniencia.json)
+e as [referências](referencias.md).
 '''
     (UNIDADE / "README.md").write_text(readme, encoding="utf-8")
 
@@ -876,7 +1016,7 @@ didáticos e inteiramente fictícios.
 '''
     (UNIDADE / "referencias.md").write_text(referencias, encoding="utf-8")
 
-    exercicios = '''# U07-A08 — Exercícios de múltipla escolha
+    exercicios = '''# U07-A08 — Exercícios complementares de ajuste
 
 ## Questão 1
 Em regressão, “variável explicativa” significa:  
@@ -964,43 +1104,83 @@ A) fabricar dados. B) não adoção fundamentada e análise coerente. C) omitir 
 def criar_gabaritos() -> None:
     pasta = UNIDADE / "gabaritos"
     pasta.mkdir(parents=True, exist_ok=True)
-    indice = '''# Gabaritos da Unidade 7
+    indice = """# Gabaritos da Unidade 7
+
+## Trilha principal
 
 | Atividade | Gabarito |
 |---|---|
-| U07-A01 | `gabarito_00_guia.md` |
-| U07-A02 | `gabarito_01_linear.md` |
-| U07-A03 | `gabarito_02_multipla.md` |
-| U07-A04 | `gabarito_03_interacao_diagnostico.md` |
-| U07-A05 | `gabarito_04_logistica.md` |
-| U07-A06 | `gabarito_05_oficina.md` |
-| U07-A07 | `gabarito_05_oficina.md` |
-| U07-A08 | `gabarito_exercicios_multipla_escolha.md` |
+| U07-A01 | [Guia e pergunta orientadora](gabarito_00_guia.md) |
+| U07-A09 | [Resposta numérica](gabarito_trilha_previsao.md#resposta-numérica) |
+| U07-A10 | [Resposta categórica](gabarito_trilha_previsao.md#resposta-categórica) |
+| U07-A11 | [Ficha de especificação](gabarito_trilha_previsao.md#ficha-de-especificação) |
 
-Os valores numéricos podem variar se o estudante mudar a especificação. Avalie a
-coerência entre pergunta, código, resultados, casos e limites, não a reprodução cega.
-'''
+## Laboratórios complementares
+
+| Atividade | Gabarito |
+|---|---|
+| U07-A02 | [Regressão simples](gabarito_01_linear.md) |
+| U07-A03 | [Regressão múltipla](gabarito_02_multipla.md) |
+| U07-A04 | [Interação e diagnóstico](gabarito_03_interacao_diagnostico.md) |
+| U07-A05 | [Regressão logística](gabarito_04_logistica.md) |
+| U07-A06 | [Oficina de associação](gabarito_05_oficina.md) |
+| U07-A07 | [Revisão por pares](gabarito_05_oficina.md) |
+| U07-A08 | [Exercícios técnicos](gabarito_exercicios_multipla_escolha.md) |
+"""
     (pasta / "README.md").write_text(indice, encoding="utf-8")
     textos = {
-        "gabarito_00_guia.md": '''# Gabarito — graduar a afirmação
+        "gabarito_00_guia.md": """# Gabarito — reformule a pergunta
 
-**Atividade associada:** U07-A01 — Discussão em duplas — graduar a afirmação
+**Atividade associada:** U07-A01.
 
-## Exemplo de resolução
+Para planejar a revisão, use uma linha por artigo e registre quantos minutos a
+equipe gastou segundo um protocolo comum. O número de palavras da transcrição
+preliminar é um preditor disponível antes da revisão. Se estimarmos 10 minutos
+para um artigo que precisou de 30, a equipe pode ter reservado 20 minutos a menos.
 
-- Resposta: equipamentos culturais por 100 mil habitantes.
-- Explicativa: renda per capita.
-- Alternativas: urbanização pode estar ligada a ambas; políticas estaduais podem
-  distribuir equipamentos e também afetar oportunidades econômicas.
-- Descrição: “Nos dados fictícios, municípios de maior renda tendem a registrar mais equipamentos.”
-- Associação condicionada: “A renda permanece positivamente associada ao número
-  previsto de equipamentos após considerar urbanização, escolaridade e distância.”
-- Hipótese causal: “Aumentar renda produziria equipamentos.” Esta última não é
-  identificada pelo desenho observacional.
+Para decidir se o artigo precisa de revisão especializada, use a mesma unidade e
+crie um rótulo que possa ser aplicado por diferentes pessoas. A presença de
+tabelas na imagem, identificada antes da triagem, é um possível preditor. Um erro
+importante pode ser deixar fora um artigo que exige conhecimento específico da escrita.
+""",
+        "gabarito_trilha_previsao.md": """# Gabarito — escolha da resposta e ficha de especificação
 
-**Resposta-modelo:** o segundo nível é o mais forte que o exercício permite, desde
-que sejam citadas as variáveis condicionantes e as limitações da simulação.
-''',
+## Resposta numérica
+
+**Atividade associada:** U07-A09.
+
+Para planejar a jornada, registre o tempo original de revisão em minutos. Para
+aplicar a regra de atendimento, registre se o tempo passa de 60 minutos. Estimar
+61 minutos para uma entrevista que levou 59 altera a classe com um erro de apenas
+dois minutos. O tempo original permite conferir qual é a distância ao corte e
+comparar alternativas cuja carga de trabalho seja diferente.
+
+## Resposta categórica
+
+**Atividade associada:** U07-A10.
+
+Para quem quer formar um corpus amplo, o falso negativo pode retirar uma fonte
+relevante do levantamento. Para quem tem tempo restrito, falsos positivos ocupam
+lugares da fila. Em M007, subir de 0,50 para 0,70 evita um falso positivo. A escolha
+do limiar deve considerar também os casos relevantes que podem ficar de fora em
+outros registros.
+
+## Ficha de especificação
+
+**Atividade associada:** U07-A11.
+
+**Pergunta e uso.** Quais artigos devem ir a uma revisão especializada antes da
+publicação da transcrição? Uma linha por artigo e uma decisão por linha.
+
+**Resposta e entradas.** Use um guia para registrar se há necessidade de revisão
+especializada. Registre tamanho, qualidade da imagem e presença de tabelas antes
+da triagem. A quantidade de correções feitas durante a revisão só surge depois.
+
+**Erro e evidência.** Uma transcrição que pede revisão especializada mas recebe
+*rotina* pode ser publicada com trechos mal interpretados. Para avaliar a regra
+de uso futuro, reúna artigos de jornais que ficaram fora da preparação da regra,
+registre a versão do guia e esclareça como a equipe vai adjudicar desacordos.
+""",
         "gabarito_01_linear.md": '''# Gabarito — regressão linear simples
 
 **Atividade associada:** U07-A02 — Atividade — ler uma regressão simples
@@ -1217,7 +1397,7 @@ def main() -> None:
     ]
     for args in ilustracoes:
         criar_svg(*args)
-    salvar_notebook("00_guia_da_unidade.ipynb", guia())
+    criar_trilha_principal()
     salvar_notebook("01_regressao_linear_simples.ipynb", linear_simples())
     salvar_notebook("02_regressao_multipla_e_categorias.ipynb", multipla_categorias())
     salvar_notebook("03_interacoes_residuos_e_qualidade.ipynb", interacoes_diagnostico())
@@ -1230,29 +1410,21 @@ def main() -> None:
         "# Ilustrações da Unidade 7\n\nSVGs autorais, locais, com `title`, `desc` e texto alternativo nos notebooks.\n",
         encoding="utf-8",
     )
-    plano = '''# Plano de execução — Unidade 7
+    plano = """# Plano de execução — Unidade 7
 
-## Escopo
+## Escopo e sequência
 
-Construir uma unidade de nível de mestrado sobre regressão linear e logística como
-modelos de associação condicionada, com interpretação substantiva e limites causais.
+1. Formular duas perguntas para o mesmo acervo e identificar unidade, resposta e uso.
+2. Ler erros de uma estimativa numérica e examinar o efeito de converter uma taxa em classe.
+3. Distinguir classe observada, probabilidade estimada e regra de decisão.
+4. Montar uma ficha de especificação, com preditores disponíveis, erro relevante e evidência necessária.
 
-## Sequência
+## Entrega
 
-1. distinguir resposta, explicativas e níveis de afirmação;
-2. estimar e interpretar regressão linear simples;
-3. incluir controles, categorias e referências;
-4. explorar interação, resíduos, alavancagem e sensibilidade;
-5. introduzir probabilidade, chance, logito e regressão logística;
-6. incorporar análise pertinente ou não adoção ao relatório-notebook cumulativo;
-7. revisar atividades, gabaritos, referências, acessibilidade e execução.
-
-## Critérios de conclusão
-
-Notebooks executáveis e encadeados; dados fictícios identificados; atividades
-U07-A01–A08 ligadas a exemplos de resolução; figuras acessíveis; links Colab;
-referências acadêmicas; validação automatizada.
-'''
+Integre a ficha ao relatório-notebook cumulativo. Use a base municipal como ensaio
+para formular uma tarefa do próprio projeto. Questões sobre ajuste, treino, teste e
+diagnóstico têm continuidade na Unidade 8, com os laboratórios complementares.
+"""
     (RAIZ / "notes" / "plano_unidade_07.md").write_text(plano, encoding="utf-8")
 
 

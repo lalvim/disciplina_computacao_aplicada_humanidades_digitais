@@ -1,15 +1,22 @@
 # Gabaritos da Unidade 7
 
+## Trilha principal
+
 | Atividade | Gabarito |
 |---|---|
-| U07-A01 | `gabarito_00_guia.md` |
-| U07-A02 | `gabarito_01_linear.md` |
-| U07-A03 | `gabarito_02_multipla.md` |
-| U07-A04 | `gabarito_03_interacao_diagnostico.md` |
-| U07-A05 | `gabarito_04_logistica.md` |
-| U07-A06 | `gabarito_05_oficina.md` |
-| U07-A07 | `gabarito_05_oficina.md` |
-| U07-A08 | `gabarito_exercicios_multipla_escolha.md` |
+| U07-A01 | [Guia e pergunta orientadora](gabarito_00_guia.md) |
+| U07-A09 | [Resposta numérica](gabarito_trilha_previsao.md#resposta-numérica) |
+| U07-A10 | [Resposta categórica](gabarito_trilha_previsao.md#resposta-categórica) |
+| U07-A11 | [Ficha de especificação](gabarito_trilha_previsao.md#ficha-de-especificação) |
 
-Os valores numéricos podem variar se o estudante mudar a especificação. Avalie a
-coerência entre pergunta, código, resultados, casos e limites, não a reprodução cega.
+## Laboratórios complementares
+
+| Atividade | Gabarito |
+|---|---|
+| U07-A02 | [Regressão simples](gabarito_01_linear.md) |
+| U07-A03 | [Regressão múltipla](gabarito_02_multipla.md) |
+| U07-A04 | [Interação e diagnóstico](gabarito_03_interacao_diagnostico.md) |
+| U07-A05 | [Regressão logística](gabarito_04_logistica.md) |
+| U07-A06 | [Oficina de associação](gabarito_05_oficina.md) |
+| U07-A07 | [Revisão por pares](gabarito_05_oficina.md) |
+| U07-A08 | [Exercícios técnicos](gabarito_exercicios_multipla_escolha.md) |

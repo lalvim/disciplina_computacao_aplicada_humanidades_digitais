@@ -272,41 +272,30 @@ Análise de uma associação quantitativa ou de uma rede construída a partir da
 
 ---
 
-## Unidade 7 — Como explicar um resultado?
+## Unidade 7 — O que queremos prever? A escolha entre regressão e classificação
 
 ### Problema orientador
 
-Quais fatores estão associados a determinado resultado quando outras características são consideradas?
+Como transformar uma pergunta de Humanidades Digitais em uma tarefa de previsão com resposta observável e erro interpretável?
 
 ### Conteúdos
 
-1. Variável de resposta e variáveis explicativas.
-2. Regressão linear simples.
-3. Regressão linear múltipla.
-4. Interpretação de coeficientes.
-5. Variáveis categóricas.
-6. Categorias de referência.
-7. Controle estatístico.
-8. Interações.
-9. Resíduos e qualidade do ajuste.
-10. Introdução à regressão logística.
-11. Probabilidade e chance.
-12. Diferença entre explicação e causalidade.
-13. Limites da interpretação de dados observacionais.
+1. Uso pretendido da previsão, unidade de análise, variável de resposta e preditores disponíveis no momento de uso.
+2. Resposta numérica e resposta categórica. Escolha entre regressão e classificação a partir da questão e das consequências da decisão.
+3. Diferença entre valor observado, número estimado, probabilidade e classe atribuída. Papel de um limiar na passagem da probabilidade à classe.
+4. Definições, escalas, cobertura e construção dos rótulos. Consequências de converter uma medida numérica em categorias.
+5. Diferença entre prever casos novos, explicar a saída de um modelo e sustentar uma afirmação causal.
+6. Especificação da tarefa e identificação dos insumos e evidências que ainda faltam para modelar e avaliar.
 
 ### Aplicações possíveis
 
-* fatores associados à evasão;
-* diferenças de renda;
-* acesso a equipamentos culturais;
-* participação política;
-* desigualdade educacional;
-* ocorrência de determinado tipo de documento ou discurso.
+* estimar tempo de revisão de transcrições e encaminhar textos que exigem revisão especializada;
+* estimar a taxa de equipamentos culturais e classificar a presença de biblioteca;
+* estimar um resultado educacional numérico ou classificar permanência e evasão.
 
 ### Produto da unidade
 
-Modelo básico de associação condicionada, diagnóstico e interpretação substantiva
-de seus resultados, com limites causais explícitos.
+Ficha de especificação da tarefa, com pergunta, uso pretendido, unidade, resposta, preditores, justificativa da escolha e descrição do que constituiria um erro relevante.
 
 ---
 
@@ -546,7 +535,7 @@ Versão reprodutível do projeto e preparação da apresentação final.
 |      5 | Como visualizar e interpretar padrões iniciais?                     | Visualização quantitativa e textual              |
 |      6 | Como comparar grupos e documentos?                                  | Comparação estatística e similaridade textual    |
 |      7 | Como investigar relações?                                           | Correlação, coocorrência e redes                 |
-|      8 | Como explicar um resultado?                                         | Regressão linear e logística introdutória        |
+|      8 | O que queremos prever?                                              | Resposta numérica ou categórica e especificação   |
 |      9 | Como classificar documentos e registros?                            | Aprendizado supervisionado e avaliação           |
 |     10 | Como descobrir grupos e temas?                                      | Agrupamento e modelagem temática                 |
 |     11 | Como extrair informações de textos?                                 | Entidades, relações e dados estruturados         |
@@ -786,14 +775,24 @@ somente se necessário e posiciona a execução na unidade correta.
 
 ### Unidade 7
 
+**Trilha principal**
+
 | Notebook | Google Colab |
 |---|---|
-| 00 — Guia da unidade | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/00_guia_da_unidade.ipynb) |
-| 01 — Regressão linear simples | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_regressao_linear_simples.ipynb) |
-| 02 — Regressão múltipla e categorias | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_regressao_multipla_e_categorias.ipynb) |
-| 03 — Interações, resíduos e qualidade | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/03_interacoes_residuos_e_qualidade.ipynb) |
-| 04 — Regressão logística | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/04_regressao_logistica.ipynb) |
-| 05 — Oficina do modelo associativo | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/05_oficina_modelo_associativo.ipynb) |
+| Guia — o que queremos prever? | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/00_guia_da_unidade.ipynb) |
+| Resposta numérica | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_resposta_numerica.ipynb) |
+| Resposta categórica | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_resposta_categorica.ipynb) |
+| Oficina de especificação | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/03_oficina_especificacao.ipynb) |
+
+**Laboratórios complementares de ajuste, para a etapa da Unidade 8**
+
+| Notebook | Google Colab |
+|---|---|
+| Regressão linear simples | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/01_regressao_linear_simples.ipynb) |
+| Modelo múltiplo e categorias | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/02_regressao_multipla_e_categorias.ipynb) |
+| Interações e diagnóstico | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/03_interacoes_residuos_e_qualidade.ipynb) |
+| Regressão logística | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/04_regressao_logistica.ipynb) |
+| Oficina de associação condicionada | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_07/05_oficina_modelo_associativo.ipynb) |
 
 ### Unidade 8
 

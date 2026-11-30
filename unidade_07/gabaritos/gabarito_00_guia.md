@@ -1,18 +1,13 @@
-# Gabarito — graduar a afirmação
+# Gabarito — reformule a pergunta
 
-**Atividade associada:** U07-A01 — Discussão em duplas — graduar a afirmação
+**Atividade associada:** U07-A01.
 
-## Exemplo de resolução
+Para planejar a revisão, use uma linha por artigo e registre quantos minutos a
+equipe gastou segundo um protocolo comum. O número de palavras da transcrição
+preliminar é um preditor disponível antes da revisão. Se estimarmos 10 minutos
+para um artigo que precisou de 30, a equipe pode ter reservado 20 minutos a menos.
 
-- Resposta: equipamentos culturais por 100 mil habitantes.
-- Explicativa: renda per capita.
-- Alternativas: urbanização pode estar ligada a ambas; políticas estaduais podem
-  distribuir equipamentos e também afetar oportunidades econômicas.
-- Descrição: “Nos dados fictícios, municípios de maior renda tendem a registrar mais equipamentos.”
-- Associação condicionada: “A renda permanece positivamente associada ao número
-  previsto de equipamentos após considerar urbanização, escolaridade e distância.”
-- Hipótese causal: “Aumentar renda produziria equipamentos.” Esta última não é
-  identificada pelo desenho observacional.
-
-**Resposta-modelo:** o segundo nível é o mais forte que o exercício permite, desde
-que sejam citadas as variáveis condicionantes e as limitações da simulação.
+Para decidir se o artigo precisa de revisão especializada, use a mesma unidade e
+crie um rótulo que possa ser aplicado por diferentes pessoas. A presença de
+tabelas na imagem, identificada antes da triagem, é um possível preditor. Um erro
+importante pode ser deixar fora um artigo que exige conhecimento específico da escrita.

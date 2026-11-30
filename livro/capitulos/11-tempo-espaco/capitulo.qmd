@@ -1,41 +1,292 @@
+---
+html-math-method: mathml
+---
+
 # Séries temporais e distribuição espacial
 
-Como analisar mudanças no tempo e no espaço?
+No [Capítulo 10](../10-extracao/capitulo.qmd), vimos que o ano de um jornal e a data de uma ocorrência podem ocupar campos diferentes. Quando reunimos muitas linhas em uma série ou num mapa, essa escolha continua fazendo diferença. Imagine que um relatório mostre um salto no número de eventos culturais em 1990. Pode ter havido mais eventos, uma população maior ou uma mudança na forma de registrar o que conta como evento. Para distinguir essas possibilidades, comece pela unidade da medida e pela documentação de quem produziu o registro.
 
-Um aumento no número registrado de eventos pode decorrer do crescimento da população ou da adoção de uma definição mais abrangente. Uma taxa responde à primeira diferença. Para a segunda, é preciso conferir o registro antigo e o novo e identificar os períodos comparáveis.
+## Antes de contar, escolha o tempo e o denominador {#tempo-espaco-taxas}
 
-## Exemplo de partida {#tempo-espaco-taxas}
+Uma **série temporal** é um conjunto de observações ordenadas no tempo. Defina se cada ponto representa uma data, um intervalo ou um total acumulado. Em uma coleção de jornais, podemos agrupar pela data de publicação ou pela data do acontecimento descrito. Uma reportagem publicada em janeiro pode relatar um evento de dezembro. Em fontes com dia ou mês incerto, preserve a precisão conhecida e declare como essas linhas entram no agrupamento. A @fig-u11-percurso liga a escolha da unidade à interpretação final.
 
-Assim como a contagem ao longo do tempo depende da população e da definição de evento, comparar territórios exige examinar quem compõe o denominador em cada lugar.
+![Da definição do indicador à interpretação de padrões no tempo e no espaço. Esquema do guia da Unidade 11.](imagens/00_percurso_tempo_espaco.svg){#fig-u11-percurso fig-alt="O percurso passa pela medida, pelo tempo ou território, pela comparação e pela interpretação."}
 
-Na comparação de territórios, calcule a taxa bruta pela soma de ocorrências e populações. Calcule a taxa padronizada a partir das mesmas ocorrências e populações, primeiro por faixa etária e depois com pesos comuns. A diferença entre os resultados mostra quanto a leitura depende da composição.
+### A série simulada de eventos culturais {#serie-cultural}
 
-## Desenvolvimento previsto
+A [série cultural](dados/serie_cultural.csv) tem 61 linhas, uma por ano de 1960 a 2020. Para cada ano, registra a população, o número de eventos, a taxa por 100 mil habitantes já arredondada e a definição adotada. O [registro de proveniência](dados/proveniencia.json) informa que a simulação ampliou deliberadamente a definição de evento em 1990. O registro A vai até 1989. O registro B começa em 1990. Os valores servem para praticar o raciocínio. Em uma série histórica real, confira também quem estava coberto, como o cadastro tratava períodos sem coleta e se alguma revisão foi aplicada retroativamente.
 
-A comparação de taxas separa parte do efeito da composição. A mesma pergunta orienta a leitura de uma ruptura na série ou de uma mudança no vocabulário quando o corpus muda de composição.
+Na @fig-u11-taxas, acompanhe três perguntas. A **contagem** responde quantos eventos foram registrados. A **taxa** compara essa contagem com a população exposta à medida. A **taxa de crescimento** compara o valor observado com o anterior, em termos relativos. A taxa por 100 mil do ano é a contagem dividida pela população do mesmo ano e multiplicada por 100 mil. Já o crescimento em porcentagem é 100 multiplicado pela diferença entre o valor atual e o anterior, dividida pelo anterior. Uma contagem que passa de 35 para 41 aumenta em seis eventos, ou 17,14%. Um ano inicial, um intervalo com lacuna ou um valor anterior igual a zero precisa de tratamento próprio.
 
-- Contagem, taxa e crescimento
-- Tendência, médias móveis e rupturas
-- Mudança textual e composição do corpus
-- Mapas, padronização e instabilidade
-- Escala territorial e falácia ecológica
+![Contagem, denominador e taxa na construção de uma série. Esquema do primeiro laboratório.](imagens/01_taxas.svg){#fig-u11-taxas fig-alt="A contagem de ocorrências e o denominador da população dão origem à taxa comparável."}
 
-## Aplicação ao projeto
+O @lst-u11-serie ordena a série, explicita eventuais anos faltantes e calcula taxas e crescimentos. Um ano sem observação aparece como ausente. Se o cadastro realmente registrou zero eventos com população conhecida, a taxa vale zero. Se o denominador falta ou é zero, a taxa fica indefinida. Execute os quatro blocos em ordem com Python e pandas. Coloque na subpasta `dados` os arquivos usados nos exemplos. [Série cultural](dados/serie_cultural.csv) · [Termos por ano](dados/termos_por_ano.csv) · [Territórios](dados/territorios.csv) · [Faixas etárias](dados/territorios_faixas.csv).
 
-Produza uma série ou um mapa com os dados do seu projeto. Escolha uma mudança aparente e teste se ela persiste sob outro denominador, outro recorte ou outra definição de evento.
+~~~{#lst-u11-serie .python lst-cap="Construção da série anual, das taxas e das variações relativas."}
+import pandas as pd
+
+serie = pd.read_csv("dados/serie_cultural.csv").set_index("ano", verify_integrity=True).sort_index()
+serie = serie.reindex(range(int(serie.index.min()), int(serie.index.max()) + 1))
+populacao = serie["populacao"].where(serie["populacao"].gt(0))
+serie["taxa_calculada"] = 100_000 * serie["eventos"] / populacao
+
+def crescimento_percentual(valores):
+    anterior = valores.shift()
+    return 100 * (valores - anterior) / anterior.where(anterior.ne(0))
+
+serie["crescimento_eventos"] = crescimento_percentual(serie["eventos"])
+serie["crescimento_populacao"] = crescimento_percentual(serie["populacao"])
+serie["crescimento_taxa"] = crescimento_percentual(serie["taxa_calculada"])
+colunas = ["populacao", "eventos", "taxa_calculada", "crescimento_eventos",
+           "crescimento_populacao", "crescimento_taxa", "definicao"]
+print(serie.loc[[1960, 1989, 1990, 2020], colunas].round(2).to_string())
+~~~
+
+Na @tbl-u11-serie, compare [1989](#ano-1989) e [1990](#ano-1990). A contagem cresce 17,14%, a população cerca de 1,80% e a taxa aproximadamente 15,07%. A taxa leva o tamanho da população em conta. A troca de definição continua afetando o numerador. A comparação atravessa a troca de A para B e, por isso, inclui a mudança de definição. Veja nos painéis da @fig-u11-serie como a contagem e a taxa respondem a perguntas diferentes ao longo da série.
+
+| Ano | População | Eventos | Taxa por 100 mil | Crescimento dos eventos em relação ao ano anterior (%) | Registro |
+|---|---:|---:|---:|---:|---|
+| [1960]{#ano-1960} | 42.000 | 13 | 30,95 | — | A |
+| [1989]{#ano-1989} | 70.459 | 35 | 49,67 | 16,67 | A |
+| [1990]{#ano-1990} | 71.727 | 41 | 57,16 | 17,14 | B |
+| [2020]{#ano-2020} | 122.494 | 61 | 49,80 | 10,91 | B |
+
+: Anos selecionados da série cultural simulada, calculados pelo @lst-u11-serie. O travessão indica ausência de um ano anterior na série. {#tbl-u11-serie}
+
+![Contagem anual e taxa por 100 mil habitantes de 1960 a 2020. A linha de referência assinala a ampliação da definição em 1990. Adaptado do primeiro laboratório.](imagens/serie-cultural.png){#fig-u11-serie fig-alt="O painel superior mostra que a contagem tende a ser maior no fim da série. A taxa do painel inferior oscila e não acompanha esse crescimento na mesma proporção."}
+
+## Médias móveis, tendência e ruptura de comparabilidade {#tendencia-e-ruptura}
+
+O gráfico anual coloca lado a lado oscilações breves e mudanças que duram muitos anos. Uma **média móvel** resume os valores de uma janela que avança no tempo. Para uma média centrada de três anos, fazemos a média do ano anterior, do ano atual e do seguinte. Uma janela de nove anos incorpora quatro anos de cada lado e tende a suavizar mais as oscilações. Nas bordas não há observações suficientes para preencher a janela. Além disso, uma média centrada usa valores posteriores ao ano de referência. Ela ajuda a ler retrospectivamente a tendência e exige outra regra quando só podemos usar o passado. [Hyndman e Athanasopoulos, médias móveis](https://otexts.com/fpp3/decomposition.html#sec-moving-averages)
+
+A @fig-u11-janelas mostra por que a escolha da janela faz parte do argumento. O @lst-u11-janelas calcula três janelas e separa quatro períodos. Para examinar a ruptura, também repete a janela de três anos dentro de cada definição. Assim, uma média calculada perto de 1990 fica ausente se a janela exigir valores do outro regime.
+
+![Como a duração da janela muda a suavização e os valores nas bordas. Esquema do segundo laboratório.](imagens/02_janelas.svg){#fig-u11-janelas fig-alt="Janelas de diferentes tamanhos reúnem quantidades diferentes de observações para suavizar a série."}
+
+~~~{#lst-u11-janelas .python lst-cap="Médias móveis de três, cinco e nove anos e comparação entre períodos."}
+for janela in (3, 5, 9):
+    serie[f"media_{janela}"] = serie["taxa_100mil"].rolling(janela, center=True).mean()
+
+definicao = serie["definicao"]
+regimes = definicao.ne(definicao.shift()).cumsum()
+serie["media_3_regime"] = serie.groupby(regimes)["taxa_100mil"].transform(
+    lambda taxas: taxas.rolling(3, center=True).mean()
+)
+intervalos = pd.cut(
+    serie.index, [1959, 1979, 1989, 2004, 2020],
+    labels=["1960–1979", "1980–1989", "1990–2004", "2005–2020"],
+)
+resumo = serie.groupby(intervalos, observed=True)["taxa_100mil"].agg(["count", "mean", "median"])
+print(serie.loc[1988:1991, ["taxa_100mil", "media_3", "media_5",
+                           "media_9", "media_3_regime"]].round(2).to_string())
+print(resumo.round(2).to_string())
+~~~
+
+Na @tbl-u11-janelas, a média de nove anos em [1989](#ano-1989) vale 54,08, acima da taxa anual de 49,67. Parte da janela já contém dados do registro B. Quando exigimos a janela de três anos dentro do mesmo regime, o valor deixa de ser calculado em [1989](#ano-1989) e [1990](#ano-1990). Na @fig-u11-tendencia, a linha vertical ajuda a localizar a junção na série e a ver quanto a suavização passa por cima dela.
+
+| Ano | Taxa anual | Média de 3 anos | Média de 5 anos | Média de 9 anos | Média de 3 anos no mesmo registro |
+|---|---:|---:|---:|---:|---:|
+| [1988]{#ano-1988} | 43,34 | 45,71 | 47,24 | 49,92 | 45,71 |
+| [1989](#ano-1989) | 49,67 | 50,06 | 52,01 | 54,08 | — |
+| [1990](#ano-1990) | 57,16 | 57,52 | 56,37 | 55,87 | — |
+| [1991]{#ano-1991} | 65,74 | 62,94 | 61,71 | 58,44 | 62,94 |
+
+: Médias móveis centradas nas proximidades da alteração do cadastro. Todos os valores estão na escala de eventos por 100 mil habitantes. {#tbl-u11-janelas}
+
+![Taxas anuais e médias móveis de 3 e 9 anos. A linha vertical localiza a mudança de definição. Adaptado do segundo laboratório.](imagens/tendencia-janelas.png){#fig-u11-tendencia fig-alt="As médias de 3 e 9 anos suavizam a curva anual. A de 9 anos reage mais lentamente e atravessa a mudança de registro marcada em 1990."}
+
+A @tbl-u11-periodos compara a média e a mediana das taxas anuais. A média dá o mesmo peso a cada ano. Se a pergunta for quantos eventos ocorreram em relação ao total de população-ano, some contagens e populações antes de dividir. Para interpretar a diferença entre 1980–1989 e 1990–2004, documente a mudança do cadastro. Se existirem microdados, tente aplicar uma definição comum. Se houver dois registros em paralelo, use a sobreposição para avaliar a diferença. Se faltar evidência, mantenha os regimes separados e formule a conclusão para o intervalo que cada um cobre.
+
+| Período | Anos observados | Taxa anual média | Taxa anual mediana | Registro |
+|---|---:|---:|---:|---|
+| 1960–1979 | 20 | 52,58 | 54,42 | A |
+| 1980–1989 | 10 | 44,07 | 43,77 | A |
+| 1990–2004 | 15 | 64,93 | 65,14 | B |
+| 2005–2020 | 16 | 53,37 | 53,06 | B |
+
+: Resumo das taxas anuais do @lst-u11-janelas. As taxas estão expressas por 100 mil habitantes. {#tbl-u11-periodos}
+
+## Palavras e temas ao longo do tempo {#tempo-textual}
+
+A pergunta sobre cobertura volta quando a série vem de textos. Uma palavra pode aparecer mais vezes porque o tema ganhou espaço, porque a coleção cresceu ou porque novos gêneros entraram no acervo. A [base textual simulada](dados/termos_por_ano.csv) fornece uma linha por ano de 1960 a 2020, com número de documentos e contagens de *patrimônio* e *digital*. Cada linha já é um agregado e a simulação fornece contagens, sem os textos de origem. Não podemos calcular a proporção de documentos que contêm o termo, a frequência por mil palavras ou analisar seus usos no contexto apenas a partir desse arquivo. A [proveniência](dados/proveniencia.json) descreve o caráter fictício dos dados.
+
+Na @fig-u11-lexico, o denominador representa a oportunidade de ocorrência. Dividir menções pelo número de documentos e multiplicar por 100 produz **menções por 100 documentos**. A medida pode ultrapassar 100 se houver repetições suficientes em cada documento. Em um corpus real, escolha o denominador a partir da pergunta. Número de documentos com menção, total de palavras e extensão das edições respondem a questões diferentes. Para comparar temas como no [Capítulo 9](../09-agrupamentos/capitulo.qmd#topicos-ao-longo-do-tempo), mantenha também uma representação comparável entre períodos.
+
+![Do volume do corpus às taxas lexicais e à releitura dos trechos. Esquema do terceiro laboratório.](imagens/03_tempo_textual.svg){#fig-u11-lexico fig-alt="O corpus dá o denominador, a contagem é normalizada e os resultados orientam a volta aos textos."}
+
+O @lst-u11-termos calcula as taxas anuais e aplica uma média centrada de cinco anos. Na @tbl-u11-termos, [2000](#lexico-2000) tem zero menções de *digital*, mas média móvel de 0,94. Ela incorpora duas menções em 2001 e duas em 2002. Na @fig-u11-termos, a curva começa a subir antes de alguns valores anuais que a compõem. Para datar a primeira ocorrência, volte à contagem anual e ao documento que sustenta a data.
+
+~~~{#lst-u11-termos .python lst-cap="Menções por 100 documentos, com média móvel centrada de cinco anos."}
+termos = pd.read_csv("dados/termos_por_ano.csv").set_index("ano", verify_integrity=True).sort_index()
+termos = termos.reindex(range(int(termos.index.min()), int(termos.index.max()) + 1))
+denominador = termos["documentos"].where(termos["documentos"].gt(0))
+for termo in ("patrimonio", "digital"):
+    termos[f"taxa_{termo}"] = 100 * termos[f"mencoes_{termo}"] / denominador
+    termos[f"media_{termo}"] = termos[f"taxa_{termo}"].rolling(5, center=True).mean()
+colunas = ["documentos", "mencoes_patrimonio", "taxa_patrimonio",
+           "mencoes_digital", "taxa_digital", "media_digital"]
+print(termos.loc[[1960, 1990, 2000, 2001, 2002, 2020], colunas].round(2).to_string())
+~~~
+
+| Ano | Documentos | Menções de patrimônio | Patrimônio por 100 documentos | Menções de digital | Digital por 100 documentos | Média móvel de digital |
+|---|---:|---:|---:|---:|---:|---:|
+| [1960]{#lexico-1960} | 80 | 12 | 15,00 | 0 | 0,00 | — |
+| [1990]{#lexico-1990} | 86 | 25 | 29,07 | 0 | 0,00 | 0,00 |
+| [2000]{#lexico-2000} | 84 | 24 | 28,57 | 0 | 0,00 | 0,94 |
+| [2001]{#lexico-2001} | 85 | 26 | 30,59 | 2 | 2,35 | 0,94 |
+| [2002]{#lexico-2002} | 86 | 27 | 31,40 | 2 | 2,33 | 0,94 |
+| [2020]{#lexico-2020} | 80 | 34 | 42,50 | 7 | 8,75 | — |
+
+: Contagens, taxas anuais e média centrada para anos selecionados do catálogo lexical simulado. {#tbl-u11-termos}
+
+![Médias móveis de cinco anos das taxas de patrimônio e digital. Adaptado do terceiro laboratório.](imagens/termos-tempo.png){#fig-u11-termos fig-alt="A média móvel de patrimônio aumenta gradualmente na série. Digital aparece bem mais tarde e permanece abaixo de patrimônio. As pontas ficam sem média por falta de uma janela completa."}
+
+Para discutir mudança de vocabulário, confira se as mesmas fontes e gêneros estão presentes nos dois recortes e se a qualidade da transcrição mudou. Abra trechos para distinguir novos sentidos de um crescimento nas ocorrências do mesmo uso. Se a conclusão só aparece em uma coleção que entrou mais tarde, formule-a para essa coleção antes de atribuí-la ao período inteiro.
+
+## Dos códigos aos mapas {#mapas-e-unidades}
+
+Assim como o ano define as observações que entram num ponto da série, o território define o que entra numa célula do mapa. Uma **unidade geográfica** pode ser um bairro, município, setor censitário ou outro recorte. Registre a versão dos limites e a unidade para a qual numerador e denominador foram calculados. Um município que se divide no meio da série exige uma regra de correspondência antes de comparar os anos.
+
+Usaremos [16 territórios fictícios](dados/territorios.csv) em uma grade abstrata de quatro por quatro posições. Cada linha traz código, nome, coordenadas de coluna e linha, população e ocorrências simuladas, além de campos como número de equipamentos. A [base por faixa etária](dados/territorios_faixas.csv) traz duas linhas por território, com população e número de ocorrências em *menos de 60* e *60 ou mais*. As faixas são exaustivas. A simulação atribui taxas mais altas às pessoas da faixa mais velha e preserva os totais territoriais. As coordenadas indicam posição na grade e a base carece de correspondência territorial real. [Registro de proveniência](dados/proveniencia.json)
+
+A @fig-u11-mapa liga o indicador ao desenho das áreas. Para construir um **mapa coroplético**, associe cada valor a uma área e use uma escala de cor para codificá-lo. Neste exercício, as áreas são quadrados de mesmo tamanho e a ligação usa o campo `codigo`. Em um mapa real, o código precisa corresponder à versão dos polígonos. Verifique duplicidades, divergências após a junção e áreas sem dados. Coloque uma legenda distinta para informação ausente. Preencher uma ausência como zero faria o mapa sugerir que houve observação.
+
+![Da junção por código à interpretação de um mapa. Esquema do quarto laboratório.](imagens/04_mapa_critico.svg){#fig-u11-mapa fig-alt="Uma tabela é ligada por código a áreas no mapa, e as escolhas de escala e unidade são examinadas."}
+
+### Compare taxas brutas e padronizadas {#padronizacao-direta}
+
+Para comparar territórios, podemos começar pela **taxa bruta**. Some todas as ocorrências e divida pela população total de cada código. A taxa pode mudar porque as taxas por faixa são diferentes ou porque as proporções de pessoas em cada faixa variam. Na **padronização direta**, calculamos uma taxa para cada faixa e usamos os mesmos pesos em todos os territórios. O exercício usa 70% para *menos de 60* e 30% para *60 ou mais*. Esses pesos formam uma referência didática comum. Trocar a referência pode mudar os valores e, em alguns casos, a ordenação. [Método de padronização direta do NCHS](https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm)
+
+Veja na @tbl-u11-faixas que [T01](#territorio-t01) tem seis ocorrências entre 663 pessoas de 60 anos ou mais. A taxa desse grupo é $100,000$ vezes 6 dividido por 663, ou cerca de 905,0 por 100 mil. Ponderar as duas taxas com os pesos comuns dá cerca de 418,5. A taxa bruta de T01 usa 22 ocorrências e 8.283 habitantes e vale cerca de 265,6. A padronizada resume como ficaria a comparação se as taxas por faixa recebessem a composição de referência. A interpretação permanece na escala territorial.
+
+| Território | Faixa | População | Ocorrências | Taxa por 100 mil |
+|---|---|---:|---:|---:|
+| [T01](#territorio-t01) | Menos de 60 | 7.620 | 16 | 210,0 |
+| [T01](#territorio-t01) | 60 ou mais | 663 | 6 | 905,0 |
+| [T10](#territorio-t10) | Menos de 60 | 15.053 | 33 | 219,2 |
+| [T10](#territorio-t10) | 60 ou mais | 2.656 | 23 | 866,0 |
+
+: Contagens, populações e taxas de duas faixas para T01 e T10. {#tbl-u11-faixas}
+
+O @lst-u11-mapa calcula as taxas a partir das faixas, verifica se os totais reproduzem os do cadastro e junta os valores às posições da grade. Ele também agrega as células de duas maneiras para mostrar o efeito de trocar a unidade territorial.
+
+~~~{#lst-u11-mapa .python lst-cap="Taxas brutas, padronização direta, junção territorial e agregações alternativas."}
+t = pd.read_csv("dados/territorios.csv")
+faixas = pd.read_csv("dados/territorios_faixas.csv")
+pesos = pd.Series({"menos de 60": 0.70, "60 ou mais": 0.30})
+assert faixas["populacao"].gt(0).all()
+assert not faixas.duplicated(["codigo", "faixa"]).any()
+peso_faixa = faixas["faixa"].map(pesos)
+assert peso_faixa.notna().all()
+
+faixas["taxa"] = 100_000 * faixas["ocorrencias"] / faixas["populacao"]
+faixas["taxa_ponderada"] = faixas["taxa"] * peso_faixa
+assert (peso_faixa.groupby(faixas["codigo"]).sum().round(10) == 1).all()
+
+totais = faixas.groupby("codigo", as_index=False).agg(
+    pop_faixas=("populacao", "sum"),
+    ocorr_faixas=("ocorrencias", "sum"),
+    padronizada=("taxa_ponderada", "sum"),
+)
+mapa = t.merge(totais, on="codigo", how="outer", validate="one_to_one", indicator=True)
+assert mapa["_merge"].eq("both").all()
+assert mapa["populacao"].eq(mapa["pop_faixas"]).all()
+assert mapa["ocorrencias"].eq(mapa["ocorr_faixas"]).all()
+mapa["bruta"] = 100_000 * mapa["ocorrencias"] / mapa["populacao"]
+mapa["por_uma_ocorrencia"] = 100_000 / mapa["populacao"]
+
+print(faixas.loc[faixas["codigo"].isin(["T01", "T10"]),
+                 ["codigo", "faixa", "populacao", "ocorrencias", "taxa"]].round(1).to_string(index=False))
+res = ["codigo", "populacao", "ocorrencias", "bruta", "padronizada", "por_uma_ocorrencia"]
+print(mapa[res].round(2).to_string(index=False))
+
+for eixo in ("x", "y"):
+    agregados = mapa.groupby(mapa[eixo].ge(2))[["ocorrencias", "populacao"]].sum()
+    agregados["bruta"] = 100_000 * agregados["ocorrencias"] / agregados["populacao"]
+    print(eixo)
+    print(agregados.round(2).to_string())
+~~~
+
+Na @fig-u11-mapas, a contagem tem escala própria, e os dois mapas de taxa usam o mesmo intervalo de cores. Abra os valores da @tbl-u11-territorios para conferir o contraste. Em [T01](#territorio-t01), a taxa bruta é menor que em [T10](#territorio-t10), aproximadamente 265,6 contra 316,2. Com pesos comuns, a ordem se inverte, 418,47 contra 413,25. A diferença entre as taxas padronizadas é pequena. Use-a para discutir composição, além de conferir o número de ocorrências, a estabilidade e a justificativa dos pesos.
+
+![Contagem, taxa bruta e taxa padronizada nos 16 territórios simulados. Os dois mapas de taxa usam a mesma escala. Adaptado do quarto laboratório.](imagens/mapas-taxas.png){#fig-u11-mapas fig-alt="Três grades identificam os territórios de T01 a T16. As contagens tendem a aumentar nas células de maior população. A padronização aproxima as taxas de vários territórios e inverte a ordem de T01 e T10."}
+
+| Código | População | Ocorrências | Taxa bruta | Taxa padronizada |
+|---|---:|---:|---:|---:|
+| [T01]{#territorio-t01} | 8.283 | 22 | 265,60 | 418,47 |
+| [T02]{#territorio-t02} | 12.882 | 29 | 225,12 | 333,63 |
+| [T03]{#territorio-t03} | 15.282 | 38 | 248,66 | 384,71 |
+| [T04]{#territorio-t04} | 20.284 | 50 | 246,50 | 379,09 |
+| [T05]{#territorio-t05} | 11.032 | 28 | 253,81 | 365,47 |
+| [T06]{#territorio-t06} | 15.396 | 42 | 272,80 | 381,01 |
+| [T07]{#territorio-t07} | 17.516 | 48 | 274,04 | 382,83 |
+| [T08]{#territorio-t08} | 21.016 | 59 | 280,74 | 395,02 |
+| [T09]{#territorio-t09} | 13.750 | 39 | 283,64 | 370,43 |
+| [T10]{#territorio-t10} | 17.709 | 56 | 316,22 | 413,25 |
+| [T11]{#territorio-t11} | 20.567 | 61 | 296,59 | 387,26 |
+| [T12]{#territorio-t12} | 24.876 | 77 | 309,54 | 406,28 |
+| [T13]{#territorio-t13} | 15.980 | 55 | 344,18 | 419,74 |
+| [T14]{#territorio-t14} | 19.624 | 62 | 315,94 | 387,99 |
+| [T15]{#territorio-t15} | 21.914 | 67 | 305,74 | 373,98 |
+| [T16]{#territorio-t16} | 26.404 | 86 | 325,71 | 398,17 |
+
+: Resultados territoriais do @lst-u11-mapa. As taxas são por 100 mil habitantes. {#tbl-u11-territorios}
+
+### Instabilidade, escala e falácia ecológica {#escala-territorial}
+
+Uma ocorrência a mais muda a taxa bruta de [T01](#territorio-t01) em cerca de 12,07 por 100 mil. Em [T16](#territorio-t16), a mesma alteração muda a taxa em 3,79. A diferença vem dos denominadores. A faixa etária de 60 ou mais de T01 tem só seis ocorrências. Uma a mais move a taxa da faixa em cerca de 151 por 100 mil e move a taxa padronizada em cerca de 45 por 100 mil. Por isso, acompanhe a cor com contagens e populações e examine se a conclusão depende de poucas ocorrências.
+
+Também podemos mudar as fronteiras do agrupamento. Na @tbl-u11-agregacao, as duas divisões usam as mesmas 16 células. Separamos primeiro pela coluna e depois pela linha. As zonas formadas por colunas têm taxas muito próximas. As zonas pelas linhas mostram um contraste maior. Esse resultado ilustra o **problema das unidades geográficas modificáveis**. O resumo pode depender tanto do tamanho das unidades quanto do modo de desenhar seus limites. Refaça a comparação em recortes plausíveis para a pergunta e some contagens e populações dentro de cada zona. [Stan Openshaw, The Modifiable Areal Unit Problem](https://www.uio.no/studier/emner/sv/iss/SGO9010/openshaw1983.pdf)
+
+| Divisão da grade | Zona | População | Ocorrências | Taxa bruta |
+|---|---|---:|---:|---:|
+| Colunas | 0 e 1 | 114.656 | 333 | 290,43 |
+| Colunas | 2 e 3 | 167.859 | 486 | 289,53 |
+| Linhas | 0 e 1 | 121.691 | 316 | 259,67 |
+| Linhas | 2 e 3 | 160.824 | 503 | 312,76 |
+
+: Duas agregações de oito células por zona, calculadas pelo @lst-u11-mapa. As taxas são por 100 mil habitantes. {#tbl-u11-agregacao}
+
+A **falácia ecológica** surge quando atribuímos a indivíduos um padrão encontrado em áreas. Uma taxa mais alta em territórios com maior proporção de pessoas idosas descreve uma relação na escala territorial. Para investigar quem participou e em que condições, precisaríamos de dados no nível correspondente e de um desenho adequado. Mesmo uma taxa padronizada continua sendo uma medida agregada. [W. S. Robinson, correlações ecológicas e individuais](https://fisher.stats.uwo.ca/faculty/aim/2015/9938/articles/Robinson1950AmericanSociologicalReview.pdf)
+
+### Localize o lugar a partir do papel no documento {#entidades-no-mapa}
+
+A escala geográfica também importa quando o mapa começa num texto. Volte ao [registro D008 do Capítulo 10](../10-extracao/capitulo.qmd#registro-d008). *Santa Rita* designa o vapor. Porto Claro é o destino da chegada. Se a pergunta for para onde chegaram as embarcações mencionadas, Porto Claro entra como ponto de destino. Se estivermos contando topônimos mencionados, precisamos ainda definir como tratar o nome do vapor e que registros contam como referência a uma cidade. O mesmo documento pode alimentar mapas diferentes conforme a unidade e o papel escolhido.
+
+Guarde documento, menção, identificador de autoridade, papel do lugar, versão da geometria e estado de confirmação. Para lugares históricos, registre a época do nome e do limite usado. Quando a localização estiver em dúvida, preserve a menção na base e conte os casos sem vínculo. Um mapa de menções localizadas pode revelar a geografia do acervo e das fontes consultadas. Para interpretar presença, circulação ou concentração do fenômeno, confira como o corpus foi produzido.
+
+## Prática e oficina {#oficina-tempo-espaco}
+
+Antes de concluir que algo mudou, escolha uma hipótese alternativa e mostre o que faria para compará-la. A @fig-u11-oficina liga as decisões, o gráfico, os casos e a interpretação. Use o esquema para acrescentar uma seção ao relatório-notebook do projeto.
+
+![Decisões, visualização, retorno aos casos e limites na oficina. Esquema do último laboratório.](imagens/05_entrega.svg){#fig-u11-oficina fig-alt="A entrega reúne as escolhas da medida, uma visualização, a inspeção de casos e a interpretação com limites."}
+
+1. **Compare três medidas.** Pela @tbl-u11-serie, o registro aumentou de 1989 para 1990. Que evidências separam crescimento da população e mudança na definição?
+
+   **Resposta comentada.** A população e a taxa ajudam a separar parte da mudança no denominador. O registro B inclui uma definição ampliada. Para comparar a mesma medida, reconstrua os eventos dos dois anos com uma regra comum ou procure um intervalo com os dois registros em paralelo.
+
+2. **Volte aos anos da janela.** A @tbl-u11-termos mostra zero menções de *digital* em [2000](#lexico-2000) e uma média centrada positiva. Como escrever a interpretação?
+
+   **Resposta comentada.** A janela inclui [2001](#lexico-2001) e [2002](#lexico-2002), anos que tiveram menções. Para afirmar que houve ocorrência em 2000, seria preciso voltar ao valor anual e ao documento datado.
+
+3. **Teste o mapa.** Compare [T01](#territorio-t01) e [T10](#territorio-t10) na @tbl-u11-territorios. Que escolha muda a ordenação e o que ainda precisa ser conferido?
+
+   **Resposta comentada.** Os pesos comuns mudam a ordem em relação à taxa bruta. Confira as faixas, os totais, a justificativa da referência e a sensibilidade em áreas com poucas ocorrências. Use a @tbl-u11-agregacao para planejar uma segunda comparação por território.
+
+Reserve 75 minutos para propor uma série ou um mapa. Declare unidade temporal ou geográfica, recorte, numerador, denominador, fonte e cobertura. Apresente duas escolhas de janela, denominador, classificação do mapa ou agregação. Compare como mudam os casos centrais e os limites da conclusão. Na revisão por pares, peça a outra pessoa que refaça uma taxa ou encontre o documento que sustenta uma localização. Registre o ajuste feito a partir da revisão.
 
 ## Laboratórios da unidade
 
-Nos notebooks, acompanhe como o resultado reage à escolha de período, tema ou população de referência. Use essa comparação para justificar o recorte na oficina.
+No primeiro laboratório, refaça as taxas e examine o salto do registro. No segundo, compare janelas diante da ruptura. No terceiro e no quarto, escolha um denominador alternativo e confira o efeito na curva lexical ou no mapa.
 
+- [Guia de estudo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/00_guia_da_unidade.ipynb)
 - [Datas, taxas de crescimento e séries](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/01_datas_taxas_e_series.ipynb)
 - [Tendência, médias móveis e rupturas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/02_tendencias_medias_moveis_e_rupturas.ipynb)
 - [Temas e palavras ao longo do tempo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/03_temas_e_palavras_no_tempo.ipynb)
 - [Distribuição espacial, taxas e unidades geográficas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/04_distribuicao_espacial_e_taxas.ipynb)
-- [Oficina — transformação temporal ou distribuição espacial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/05_oficina_tempo_ou_espaco.ipynb)
+- [Oficina de transformação temporal ou distribuição espacial](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/05_oficina_tempo_ou_espaco.ipynb)
+- [Referências da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_11/referencias.md)
 
 ## Continuidade
 
-Para conferir a definição de um indicador, precisamos localizar os registros que lhe deram origem. A mesma exigência vale quando uma comparação entre documentos aparece numa resposta gerada.
-
-[Continuar em Modelos de linguagem, recuperação e avaliação](../12-modelos-linguagem/capitulo.qmd)
+Uma mudança aparente passa por escolhas de escala, cobertura e comparação. Quando alguém pede uma síntese dessas mudanças a um sistema de linguagem, fica ainda mais importante recuperar os trechos e os números que a resposta usa. O [Capítulo 12 · Modelos de linguagem, recuperação e avaliação](../12-modelos-linguagem/capitulo.qmd) começa por essa exigência de evidência.

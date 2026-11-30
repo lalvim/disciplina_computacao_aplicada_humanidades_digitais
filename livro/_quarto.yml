@@ -24,6 +24,7 @@ project:
     - capitulos/08-classificacao/dados/*
     - capitulos/09-agrupamentos/dados/*
     - capitulos/10-extracao/dados/*
+    - capitulos/11-tempo-espaco/dados/*
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

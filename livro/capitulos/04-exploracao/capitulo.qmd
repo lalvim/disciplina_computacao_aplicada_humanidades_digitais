@@ -1,40 +1,481 @@
+---
+html-math-method: mathml
+---
+
 # Exploração quantitativa, textual e visual
 
-Como conhecer uma base antes de aplicar modelos?
+Em 1900, dois registros da base indicam 790 e 2.100 palavras. Podemos resumir o ano pela média de 1.445 palavras, mas nenhum dos dois documentos tem essa extensão. Se olharmos apenas a linha da média anual, 1900 parece marcar uma mudança. Que parte do desenho vem de um único documento? Que informação precisaríamos conferir antes de propor uma explicação?
 
-Uma coleção de 24 documentos contém um texto muito mais longo que os outros. Uma média, uma mediana e um gráfico de distribuição ajudam a perceber aspectos diferentes desse corpus. Ler o documento extremo pode revelar uma diferença de gênero ou um erro de registro.
+No [Capítulo 3](../03-transformacao/capitulo.qmd), acompanhamos cada ficha até seus dados de origem. Vamos usar esse caminho no sentido inverso. Partimos de um padrão numérico ou textual, voltamos aos registros que o compõem e decidimos se a primeira leitura se sustenta. Na @fig-u04-abertura, acompanhe esse retorno da visão de conjunto aos documentos. É nesse movimento que a exploração ajuda a formular perguntas que a base consegue investigar.
 
-## Exemplo de partida {#distribuicao-exploracao}
+![Dos padrões agregados aos documentos e às interpretações possíveis. Ilustração conceitual gerada com IA para a Unidade 4.](imagens/00_abertura_conceitual.png){#fig-u04-abertura fig-alt="Registros e trechos à esquerda dão origem a formas gráficas. À direita, uma lupa retoma documentos e os caminhos se abrem em interpretações alternativas."}
 
-O texto excepcional mostra o que uma medida de centro deixa de contar. Um histograma ajuda a situá-lo na distribuição, desde que saibamos ler as faixas e suas escalas.
+## Conhecer a base antes de resumir {#corpus-exploracao}
 
-Quando as faixas de um histograma têm larguras diferentes, a área corresponde à contagem e a altura à densidade. Para o vocabulário, também é necessário declarar a base da comparação: dividir pelo total de tokens e dividir pelos tokens de conteúdo respondem a perguntas distintas.
+Depois de ver o efeito que um registro pode ter, vale saber quais registros estamos comparando. A equipe docente criou um [corpus fictício de 24 documentos](dados/documentos.csv), com dois por ano de 1890 a 1901. Ele permite estudar a passagem entre contagens, gráficos e leitura de trechos. As datas, os lugares e as categorias foram atribuídos para o exercício. Os identificadores pertencem a este conjunto e podem coincidir com os de outros capítulos.
 
-## Desenvolvimento previsto
+Cada linha representa um documento simulado. O arquivo traz nove campos. O identificador permite voltar à linha. Ano, gênero, local e tema situam o caso dentro da base. Palavras, pessoas e páginas são contagens documentais simuladas. A coluna de texto contém **trechos construídos para a exploração textual**. A contagem de palavras atribuída a cada documento e o número de tokens obtidos a partir de seu trecho têm origens diferentes. A @tbl-u04-casos mostra três registros que retomaremos na oficina.
 
-O tamanho dos documentos pode afetar tanto a distribuição observada quanto as comparações de vocabulário. O percurso combina resumos, gráficos e leitura de casos para investigar esses efeitos.
+| Documento | Ano | Gênero | Local | Tema atribuído | Palavras | Páginas |
+|---|---:|---|---|---|---:|---:|
+| [D001]{#u04-d001 .registro-dado} | 1890 | editorial | Capital | educação | 320 | 1 |
+| [D011]{#u04-d011 .registro-dado} | 1900 | notícia | Interior | progresso | 790 | 5 |
+| [D023]{#u04-d023 .registro-dado} | 1900 | notícia | Interior | progresso | 2.100 | 5 |
 
-- Variáveis, frequências e denominadores
-- Centro, dispersão e distribuição
-- Tokenização, concordâncias e diversidade
-- Visualização e inspeção de casos
-- Relatório e hipóteses exploratórias
+: Três fichas da base didática. As contagens documentais foram atribuídas independentemente do tamanho dos trechos em texto. {#tbl-u04-casos}
 
-## Aplicação ao projeto
+O @lst-u04-base abre a [tabela de documentos](dados/documentos.csv) e o [registro de proveniência](dados/proveniencia.json). A @tbl-u04-base mostra a conferência. O valor de D023 foi introduzido de propósito para exercitar o diagnóstico de um extremo. Em uma base histórica, precisaríamos conferir a contagem na fonte. Aqui podemos comparar os resultados com e sem o caso, declarando a finalidade de cada recorte.
 
-Escolha um padrão que apareça no gráfico e um documento que permita examiná-lo. No relatório exploratório, relacione resumos, figuras e casos para justificar uma hipótese que mereça investigação.
+~~~{#lst-u04-base .python lst-cap="Inspeção da unidade, da completude e da proveniência do corpus didático."}
+import json
+from pathlib import Path
+
+import pandas as pd
+
+pasta = Path("dados")
+dados = pd.read_csv(pasta / "documentos.csv", dtype={"id_documento": "string"})
+proveniencia = json.loads((pasta / "proveniencia.json").read_text(encoding="utf-8"))
+print("Dimensões:", dados.shape)
+print("IDs distintos:", dados["id_documento"].nunique())
+print("Células ausentes:", int(dados.isna().sum().sum()))
+print(proveniencia["natureza"], "—", proveniencia["nota"])
+~~~
+
+| Verificação | Resultado |
+|---|---|
+| Dimensões | 24 documentos e 9 campos |
+| Identificadores distintos | 24 |
+| Células ausentes | 0 |
+| Natureza e decisão de produção | Dados fictícios, com D023 introduzido como extremo deliberado |
+
+: Inspeção da tabela e de seu registro de proveniência. {#tbl-u04-base}
+
+Na @fig-u04-percurso, note que a leitura de um documento pode levar de volta à descrição ou ao gráfico. Antes de seguir, formule três perguntas sobre o seu projeto. Que distribuição você espera encontrar? Que palavra valeria a pena buscar em contexto? Que figura ou saída faria você desconfiar de uma regra de preparação?
+
+![Percurso da exploração e retorno às decisões anteriores.](imagens/00_percurso_exploracao.svg){#fig-u04-percurso fig-alt="Cinco etapas ligam base documentada, descrição, visualização, leitura próxima e hipóteses. Uma seta retorna às etapas anteriores."}
+
+## O que resumir depende do tipo de variável {#perfil-quantitativo}
+
+Para transformar essas perguntas em descrições, precisamos saber que operações cada campo permite. A @fig-u04-tipos organiza um primeiro diagnóstico. Gênero, local e tema são categorias **nominais**, sem ordem intrínseca. Um estado de conservação de baixo a alto seria **ordinal**, com ordem conhecida e distâncias indefinidas. Um escore padronizado é um exemplo **intervalar**, com diferenças comparáveis e zero convencional. Palavras, pessoas e páginas são contagens **discretas** em escala de **razão**, em que zero significa ausência da quantidade. Uma duração medida com precisão é um exemplo de quantidade contínua. [Stevens, *On the Theory of Scales of Measurement*](https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Stevens%201946.pdf)
+
+![Tipos de variável e operações que eles permitem.](imagens/01_tipos_variaveis.svg){#fig-u04-tipos fig-alt="Dados categóricos incluem nominais e ordinais. Numéricos incluem escalas intervalar e de razão. Datas e horários formam uma família operacional temporal."}
+
+O ano situa os documentos no calendário. Uma distância de dez anos tem interpretação, mas o número de um ano no calendário tem origem convencional. Horários do dia, que não estão neste corpus, são cíclicos. Entre 23h e 0h pode passar só uma hora. O identificador serve para localizar uma observação. Mesmo que apareça como inteiro num arquivo, somá-lo ou calcular sua média não produz uma medida da coleção. Aqui a distinção entre escala e armazenamento é importante. O campo `ano` pode ser inteiro na importação e continua sendo uma referência temporal.
+
+### Frequências e proporções {#frequencias-categoricas}
+
+Como tema é nominal, podemos começar perguntando quantos documentos receberam cada categoria. Se $x_i$ é o tema do documento $i$, a função indicadora $\mathbf{1}(x_i=k)$ vale um quando o tema é $k$. A frequência $f_k$ soma esses uns, e a proporção divide a soma pelo número $n$ de documentos incluídos.
+
+$$
+f_k=\sum_{i=1}^{n}\mathbf{1}(x_i=k),\qquad p_k=\frac{f_k}{n}.
+$$
+
+No @lst-u04-frequencias, o denominador contém as fichas com tema observado. Se aparecer um tema ausente, registre quantos ficaram de fora ou apresente uma categoria de ausência com denominador total, de acordo com a pergunta. A @tbl-u04-frequencias mostra a composição observada. Cada categoria tem seis fichas entre 24, ou 25%. O equilíbrio foi introduzido na base de ensino. A contagem resume a categoria **atribuída ao documento**, mesmo que o trecho mencione outros assuntos.
+
+~~~{#lst-u04-frequencias .python lst-cap="Contagem e proporção dos temas entre as fichas com tema observado."}
+frequencias = dados["tema"].value_counts().sort_index()
+n_temas = int(dados["tema"].count())
+perfil_temas = frequencias.to_frame("documentos")
+perfil_temas["proporcao"] = perfil_temas["documentos"] / n_temas
+print("Documentos com tema:", n_temas)
+print(perfil_temas.to_string())
+~~~
+
+| Tema | Documentos | Proporção entre 24 documentos |
+|---|---:|---:|
+| educação | 6 | 25% |
+| progresso | 6 | 25% |
+| saúde | 6 | 25% |
+| trabalho | 6 | 25% |
+
+: Frequências e proporções dos temas atribuídos. {#tbl-u04-frequencias}
+
+### Centro, dispersão e casos a conferir {#distribuicao-exploracao}
+
+As frequências dizem como a coleção se divide entre rótulos. Para saber onde se concentram as extensões, precisamos levar em conta a ordem e a distância entre observações. A **média** $\bar{x}=\sum_i x_i/n$ é a parcela de palavras por documento se o total fosse repartido igualmente. Para encontrar a **mediana**, ordenamos os valores. Com quantidade ímpar, tomamos o valor central. Com 24 observações, fazemos a média das posições 12 e 13. A **moda** indica as categorias ou valores mais frequentes. Se houver empate, preserve-o quando for relevante. Quando nenhuma extensão se repete, escolher a primeira resposta de `mode()` fabricaria uma moda única.
+
+Duas distribuições com a mesma média podem ter afastamentos muito diferentes. A **amplitude** é máximo menos mínimo. Os quartis $Q_1$ e $Q_3$ marcam as posições de 25% e 75% na ordenação, aqui por interpolação linear. Quando a posição cai entre dois valores, usamos a distância proporcional entre eles. O **intervalo interquartil**, $IQR=Q_3-Q_1$, mede a largura da metade central. A variância amostral abaixo usa $n-1$, convenção adotada pelo capítulo, e fica em palavras ao quadrado. O desvio-padrão retorna à unidade de palavras. Se a finalidade for resumir a população integral usando denominador $n$, declare `ddof=0`.
+
+$$
+s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1},\qquad s=\sqrt{s^2}.
+$$
+
+O @lst-u04-centro reúne as medidas e calcula os limites convencionais de inspeção, $Q_1-1{,}5\,IQR$ e $Q_3+1{,}5\,IQR$. Compare a média e a mediana na @tbl-u04-centro. Depois localize ambas na @fig-u04-centro, em que cada marca representa um documento. O caso isolado entra com todo seu valor na soma usada pela média. Para localizar a mediana, basta saber quais valores ocupam as duas posições centrais.
+
+~~~{#lst-u04-centro .python lst-cap="Resumo da extensão e sinalização de valores fora dos limites de inspeção."}
+x = dados["palavras"].dropna()
+q1, q3 = x.quantile([0.25, 0.75], interpolation="linear")
+iqr = q3 - q1
+limite_inferior = q1 - 1.5 * iqr
+limite_superior = q3 + 1.5 * iqr
+extremos = dados.loc[
+    dados["palavras"].lt(limite_inferior) | dados["palavras"].gt(limite_superior)
+]
+resumo = {
+    "n": x.size,
+    "media": x.mean(),
+    "mediana": x.median(),
+    "frequencia_modal": int(x.value_counts().max()),
+    "minimo": x.min(),
+    "maximo": x.max(),
+    "amplitude": x.max() - x.min(),
+    "q1": q1,
+    "q3": q3,
+    "iqr": iqr,
+    "variancia": x.var(ddof=1),
+    "desvio_padrao": x.std(ddof=1),
+    "limite_inferior": limite_inferior,
+    "limite_superior": limite_superior,
+    "media_sem_d023": dados.loc[dados["id_documento"].ne("D023"), "palavras"].mean(),
+}
+print(pd.Series(resumo).to_string())
+print(extremos[["id_documento", "palavras"]].to_string(index=False))
+~~~
+
+| Medida | Resultado |
+|---|---:|
+| Documentos com extensão | 24 |
+| Média | 701,58 |
+| Mediana | 621,50 |
+| Frequência modal | 1 |
+| Mínimo | 320 |
+| Máximo | 2.100 |
+| Amplitude | 1.780 |
+| Primeiro quartil | 459 |
+| Terceiro quartil | 848,75 |
+| Intervalo interquartil | 389,75 |
+| Variância amostral | 138.786,95 |
+| Desvio-padrão amostral | 372,54 |
+| Limites de inspeção | −125,625 e 1.433,375 |
+| Caso fora dos limites | [D023](#u04-d023), com 2.100 palavras |
+| Média sem D023 | 640,78 |
+
+: Resumo da extensão por documento, com quartis lineares e convenção amostral para variância e desvio-padrão. {#tbl-u04-centro}
+
+![Extensão dos 24 documentos, média, mediana e posição de D023. Valores individuais no CSV do corpus e resumo na tabela de extensão.](imagens/centro.svg){#fig-u04-centro fig-alt="O eixo horizontal mede palavras por documento. A maioria dos pontos está abaixo de 1.100. A mediana fica perto de 622, a média perto de 702 e D023 aparece isolado em 2.100."}
+
+Repare que o limite superior é 1.433,375 palavras e [D023](#u04-d023) está além dele. A regra indica um caso para leitura. O limite inferior negativo é um resultado aritmético, embora a contagem real de palavras só possa ser não negativa. Sem D023, a média de 23 fichas cai para 640,78. Podemos relatar as duas médias para medir a sensibilidade do resumo sem decidir de antemão que o registro deva sair.
+
+### Cruzar gênero e tema {#tabela-contingencia}
+
+Depois de observar como um caso muda uma média, podemos perguntar se uma regularidade do corpus inteiro se mantém dentro de cada gênero. Uma **tabela de contingência** conta com que frequência duas categorias aparecem juntas. Se $n_{ij}$ conta fichas do gênero $i$ no tema $j$, a proporção por linha é $n_{ij}/\sum_j n_{ij}$. Dividir por 24 responderia que parcela do corpus inteiro está naquela célula. Dividir pelo total da coluna responderia outra pergunta, sobre os gêneros dentro de um tema.
+
+O @lst-u04-contingencia calcula contagens e proporções entre fichas com as duas categorias observadas. Na @tbl-u04-contingencia, leia a célula de cartas sobre trabalho. São duas em oito cartas, ou 25% das cartas. A repetição dessa proporção nas demais células é uma regularidade descritiva do material construído. Em uma pesquisa, ainda seria preciso verificar cobertura, critérios de atribuição e a incerteza da comparação.
+
+~~~{#lst-u04-contingencia .python lst-cap="Cruzamento de gêneros e temas com proporções condicionadas ao gênero."}
+contingencia = pd.crosstab(dados["genero"], dados["tema"])
+por_genero = contingencia.div(contingencia.sum(axis=1), axis="index")
+print(contingencia.to_string())
+print(por_genero.to_string())
+~~~
+
+| Gênero | Educação | Progresso | Saúde | Trabalho | Total da linha |
+|---|---:|---:|---:|---:|---:|
+| Carta | 2 (25%) | 2 (25%) | 2 (25%) | 2 (25%) | 8 |
+| Editorial | 2 (25%) | 2 (25%) | 2 (25%) | 2 (25%) | 8 |
+| Notícia | 2 (25%) | 2 (25%) | 2 (25%) | 2 (25%) | 8 |
+
+: Contagens acompanhadas da proporção dentro do gênero de cada linha. {#tbl-u04-contingencia}
+
+## Do tema atribuído às palavras em uso {#exploracao-textual}
+
+A tabela anterior diz quais fichas receberam o tema trabalho. Para saber como “trabalho” aparece nos trechos, precisamos contar outra unidade. Um **token** é uma ocorrência reconhecida por uma regra de segmentação. A forma lexical é a sequência que registramos depois da normalização. Se “trabalho” ocorre três vezes, temos três tokens e uma forma distinta para essas ocorrências.
+
+### Segmentar, normalizar e declarar o denominador {#tokenizacao-e-frequencias}
+
+Na @fig-u04-tokenizacao, siga o texto preservado até a lista de tokens. O exercício converte as letras para minúsculas e reconhece sequências de letras, com acentos previstos para o exemplo em português. Pontuação, algarismos e hífen quebram sequências. Os acentos são preservados, mas “Escola” e “escola” contam como a mesma forma. Uma pesquisa sobre grafias históricas, números ou abreviaturas precisaria de outra regra. O texto de origem fica guardado e as operações são feitas separadamente em cada documento.
+
+![Etapas de normalização, tokenização, filtragem e contagem.](imagens/02_fluxo_tokenizacao.svg){#fig-u04-tokenizacao fig-alt="O texto preservado passa por normalização, segmentação, filtro de palavras funcionais e contagem. Cada transformação pode retirar distinções úteis para alguma pergunta."}
+
+O @lst-u04-tokens usa os [trechos do corpus](dados/documentos.csv). Para exibir termos de conteúdo, retiramos uma lista curta de palavras funcionais, ou *stopwords*. Essa lista é uma decisão da análise. Uma pesquisa sobre negação ou formas de tratamento precisaria ter cuidado com filtros parecidos. Se $f(w)$ conta as ocorrências de um termo, a frequência relativa é $f(w)/N$ entre todos os tokens, ou $f(w)/N_c$ entre os tokens retidos. Na @tbl-u04-tokens, as 24 ocorrências de “trabalho” são divididas primeiro por 936 e depois por 600. A contagem permanece e o denominador muda.
+
+~~~{#lst-u04-tokens .python lst-cap="Tokenização por documento e frequências com dois denominadores."}
+import re
+from collections import Counter
+
+
+def tokenizar(texto):
+    return re.findall(r"[a-záàâãéêíóôõúç]+", texto.lower())
+
+
+dados["tokens"] = dados["texto"].map(tokenizar)
+stopwords = {"a", "o", "e", "de", "do", "da", "como", "em", "nas", "um", "uma", "também"}
+todos = Counter(token for trecho in dados["tokens"] for token in trecho)
+conteudo = Counter({termo: n for termo, n in todos.items() if termo not in stopwords})
+n_tokens = todos.total()
+n_conteudo = conteudo.total()
+top_termos = pd.DataFrame(conteudo.most_common(10), columns=["termo", "contagem"])
+top_termos["proporcao_total"] = top_termos["contagem"] / n_tokens
+top_termos["proporcao_conteudo"] = top_termos["contagem"] / n_conteudo
+print("Primeiros tokens de D001:", " ".join(dados["tokens"].iloc[0][:6]))
+print("Tokens antes e depois do filtro:", n_tokens, n_conteudo)
+print(top_termos.to_string(index=False))
+~~~
+
+O primeiro trecho começa pelos tokens `a escola noturna amplia a instrução`. Repare que “a” está entre os 936 tokens, embora não apareça na lista de termos de conteúdo. Os dez termos da @tbl-u04-tokens são um recorte. Empates conservam a ordem de primeira ocorrência no corpus. Essa ordem serve à apresentação, pois há outros termos com 24 ocorrências.
+
+| Termo | Ocorrências | Entre 936 tokens | Entre 600 tokens retidos |
+|---|---:|---:|---:|
+| escola | 24 | 2,56% | 4,00% |
+| noturna | 24 | 2,56% | 4,00% |
+| amplia | 24 | 2,56% | 4,00% |
+| instrução | 24 | 2,56% | 4,00% |
+| pública | 24 | 2,56% | 4,00% |
+| ensino | 24 | 2,56% | 4,00% |
+| social | 24 | 2,56% | 4,00% |
+| trabalho | 24 | 2,56% | 4,00% |
+| oficinas | 24 | 2,56% | 4,00% |
+| reúne | 24 | 2,56% | 4,00% |
+
+: Dez termos exibidos após o filtro, com frequências relativas calculadas nos dois universos de tokens. {#tbl-u04-tokens}
+
+### Ler concordâncias antes de interpretar a frequência {#concordancias}
+
+O total de “trabalho” indica que vale a pena recuperar os usos. Uma **concordância** apresenta a palavra-alvo junto de uma janela de contexto à esquerda e à direita, mantendo o identificador. O @lst-u04-concordancias usa até quatro tokens de cada lado e respeita a fronteira do documento. Ele trabalha sobre o texto tokenizado antes do filtro. Assim, palavras como “nas” continuam visíveis.
+
+~~~{#lst-u04-concordancias .python lst-cap="Concordâncias de trabalho com quatro tokens de contexto de cada lado."}
+alvo = "trabalho"
+janela = 4
+linhas = []
+for documento in dados.itertuples(index=False):
+    tokens = documento.tokens
+    for i, token in enumerate(tokens):
+        if token == alvo:
+            esquerda = " ".join(tokens[max(0, i - janela):i])
+            direita = " ".join(tokens[i + 1:i + janela + 1])
+            linhas.append((documento.id_documento, esquerda, token, direita))
+
+concordancias = pd.DataFrame(linhas, columns=["id", "esquerda", "alvo", "direita"])
+print(concordancias.head(3).to_string(index=False))
+~~~
+
+Na @tbl-u04-concordancias, “nas oficinas” aparece logo depois de “trabalho”. Em [D002](dados/documentos.csv), duas janelas registram o mesmo uso e pertencem à mesma ficha. Para investigar se esse entorno é recorrente **entre documentos**, precisaríamos contar em quantas fichas distintas ele aparece e abrir os trechos. Uma janela que começa no meio de um período pode exigir a leitura da frase inteira.
+
+| Documento | Antes do alvo | Alvo | Depois do alvo |
+|---|---|---|---|
+| [D001](#u04-d001) | o ensino social o | trabalho | nas oficinas reúne jornada |
+| [D002](dados/documentos.csv) | o | trabalho | nas oficinas reúne jornada |
+| [D002](dados/documentos.csv) | e também conflito o | trabalho | nas oficinas reúne jornada |
+
+: As primeiras três concordâncias de trabalho na ordem do corpus. {#tbl-u04-concordancias}
+
+### De vizinhança a colocação {#bigramas-e-pmi}
+
+As concordâncias deixam ver uma companhia recorrente. Um **n-grama** é uma sequência de $n$ tokens consecutivos. Com dois, temos um bigrama. Podemos procurar **colocações**, ou combinações com associação acima da esperada por uma referência de independência, comparando a frequência conjunta com as frequências marginais das duas posições.
+
+Na @fig-u04-pmi, acompanhe o bigrama até a **informação mútua pontual** (PMI). Se $c(a,b)$ conta o par, $N_b$ conta todos os bigramas do corpus, $c_L(a)$ conta $a$ na posição esquerda e $c_R(b)$ conta $b$ na direita, a medida em bits é
+
+$$
+\operatorname{PMI}(a,b)=\log_2\left(\frac{c(a,b)N_b}{c_L(a)c_R(b)}\right).
+$$
+
+![Frequência conjunta, marginais por posição e interpretação da PMI.](imagens/02_anatomia_pmi.svg){#fig-u04-pmi fig-alt="Um bigrama fornece a frequência conjunta. As contagens por posição e o total de bigramas permitem calcular PMI. A interpretação volta à frequência mínima e às concordâncias."}
+
+O @lst-u04-pmi calcula bigramas por documento, mantendo as palavras funcionais. Retirá-las antes de formar pares criaria adjacências artificiais. Neste exercício, a pontuação descartada pode deixar um par cruzar uma fronteira de frase dentro de um trecho. Se isso for relevante, segmente as frases antes de contar. Usamos frequência mínima três para reduzir a influência de pares raros. A @tbl-u04-pmi mostra três pares escolhidos entre os empates no topo. Para “escola noturna”, o cálculo é $\log_2[(24\times912)/(24\times24)]$, cerca de 5,25 bits.
+
+~~~{#lst-u04-pmi .python lst-cap="Cálculo de PMI para bigramas dentro de documentos com corte de frequência."}
+from math import log2
+
+bigramas = Counter(
+    (a, b) for tokens in dados["tokens"] for a, b in zip(tokens, tokens[1:])
+)
+esquerda, direita = Counter(), Counter()
+for (a, b), n in bigramas.items():
+    esquerda[a] += n
+    direita[b] += n
+
+n_bigramas = bigramas.total()
+pmi = pd.DataFrame(
+    [(f"{a} {b}", n, esquerda[a], direita[b],
+      log2(n * n_bigramas / (esquerda[a] * direita[b])))
+     for (a, b), n in bigramas.items() if n >= 3],
+    columns=["bigrama", "contagem", "marginal_esquerda", "marginal_direita", "pmi"],
+)
+pmi = pmi.sort_values("pmi", ascending=False, kind="stable")
+print("Total de bigramas:", n_bigramas)
+print(pmi.loc[pmi["bigrama"].isin(["escola noturna", "instrução pública", "trabalho nas"])]
+      .to_string(index=False))
+~~~
+
+| Bigrama | Frequência | Marginal esquerda | Marginal direita | PMI (bits) |
+|---|---:|---:|---:|---:|
+| escola noturna | 24 | 24 | 24 | 5,25 |
+| instrução pública | 24 | 24 | 24 | 5,25 |
+| trabalho nas | 24 | 24 | 24 | 5,25 |
+
+: Três pares entre os mais bem classificados, com 912 bigramas e frequência mínima de três. {#tbl-u04-pmi}
+
+PMI zero corresponde à frequência esperada pelas marginais. Um valor positivo indica associação acima dessa referência. Aqui a repetição de frases é parte da construção didática. “Trabalho nas” pontua tão alto quanto “escola noturna”, mas para ler a primeira combinação como uma expressão de interesse precisamos voltar ao contexto. A PMI pode destacar pares raros quando as marginais são pequenas. Frequência mínima, número de documentos e leitura próxima ajudam a decidir o que vale investigar. [Church e Hanks, estudo sobre associação de palavras](https://aclanthology.org/J90-1003/)
+
+### Comparar diversidade em trechos de mesmo tamanho {#diversidade-lexical}
+
+Contar pares mostra recorrência local. Para perguntar quão variado é o vocabulário de um trecho, podemos dividir o número $V$ de formas distintas pelo número $N$ de tokens. Essa **razão forma–token**, ou TTR, é $V/N$. Em um trecho maior, cresce a chance de repetir formas. No @lst-u04-diversidade, comparamos a TTR bruta com a calculada nos primeiros 19 tokens de cada trecho, o menor comprimento observado. Um novo corpus pode ter trechos vazios ou muito curtos. Declare como eles entram no recorte e use um comprimento comum defensável.
+
+~~~{#lst-u04-diversidade .python lst-cap="Diversidade lexical nos trechos completos e nos primeiros 19 tokens."}
+tamanho_comum = int(dados["tokens"].map(len).min())
+assert tamanho_comum > 0, "Defina como tratar os trechos vazios antes de comparar."
+diversidade = pd.DataFrame({"id": dados["id_documento"]})
+diversidade["tokens"] = dados["tokens"].map(len)
+diversidade["formas"] = dados["tokens"].map(lambda trecho: len(set(trecho)))
+diversidade["ttr"] = diversidade["formas"] / diversidade["tokens"]
+diversidade["ttr_padronizada"] = dados["tokens"].map(
+    lambda trecho: len(set(trecho[:tamanho_comum])) / tamanho_comum
+)
+diversidade.to_csv(pasta / "diversidade.csv", index=False)
+print("Tamanho comum:", tamanho_comum)
+print(diversidade.head(3).to_string(index=False))
+~~~
+
+| Documento | Tokens | Formas distintas | TTR bruta | TTR em 19 tokens |
+|---|---:|---:|---:|---:|
+| [D001](#u04-d001) | 20 | 17 | 0,850 | 0,842 |
+| [D002](dados/documentos.csv) | 38 | 16 | 0,421 | 0,842 |
+| [D003](dados/documentos.csv) | 57 | 15 | 0,263 | 0,789 |
+
+: Três trechos do cálculo de diversidade. O arquivo de diversidade contém os 24 registros. {#tbl-u04-ttr}
+
+A @tbl-u04-ttr mostra que [D001](#u04-d001) e [D002](dados/documentos.csv) têm TTR bruta bastante diferente, mas empatam no segmento de 19 tokens. Veja a mesma mudança na @fig-u04-ttr, cujos painéis usam a mesma escala. Os pontos sobrepostos representam trechos com valores iguais. Padronizar o tamanho ajuda a comparar as medidas. Os primeiros 19 tokens também podem privilegiar fórmulas de abertura, e outros segmentos do mesmo comprimento podem levar a outra leitura. [Dados completos de diversidade](dados/diversidade.csv)
+
+![TTR bruta e TTR em segmentos de 19 tokens, em eixos com a mesma escala vertical.](imagens/ttr.svg){#fig-u04-ttr fig-alt="Dois painéis mostram tokens no eixo horizontal e razão forma–token no vertical. A razão bruta tende a cair com o tamanho. No segmento fixo, os pontos se concentram numa faixa mais estreita."}
+
+## Escolher a figura pela pergunta {#visualizacao-exploratoria}
+
+O par de gráficos de diversidade permite comparar duas medidas porque preserva a escala. Outros resultados pedem outros desenhos. Na @fig-u04-escolha, comece pela pergunta. Barras comparam categorias e termos. Histograma e boxplot situam valores numa distribuição. Dispersão mantém duas medidas de uma mesma ficha. Uma série por ano acrescenta ordem, com o risco de parecer mais contínua do que a cobertura permite. Toda escolha gráfica orienta aquilo que o leitor consegue ver e aquilo para que precisará voltar à tabela. [Drucker, *Humanities Approaches to Graphical Display*](https://dhq.digitalhumanities.org/vol/5/1/000091/000091.html)
+
+![Famílias de gráficos escolhidas a partir da pergunta e das variáveis.](imagens/03_escolha_grafico.svg){#fig-u04-escolha fig-alt="Cinco perguntas levam a barras de categorias, histograma ou boxplot, dispersão, pontos e linha no tempo, ou barras de termos."}
+
+O @lst-u04-visual prepara os intervalos e as médias anuais. A chamada ao [módulo de gráficos](graficos.py) grava as sete imagens calculadas, incluindo as figuras de centro e diversidade que já lemos. Para reproduzir as saídas, execute os códigos em ordem, na pasta do capítulo ou numa cópia de trabalho com os arquivos de entrada em `dados/` e o módulo ao lado. Use Python com pandas e Matplotlib. O código mostra os intervalos na @tbl-u04-histograma e as médias na @tbl-u04-anos.
+
+~~~{#lst-u04-visual .python lst-cap="Preparação das distribuições e médias anuais e geração das sete figuras calculadas."}
+from graficos import gerar_figuras
+
+faixas = [0, 400, 600, 800, 1000, 2200]
+rotulos = [f"({a}, {b}]" for a, b in zip(faixas, faixas[1:])]
+rotulos[0] = f"[{faixas[0]}, {faixas[1]}]"
+intervalos = pd.cut(dados["palavras"], bins=faixas, labels=rotulos, include_lowest=True)
+contagens = intervalos.value_counts(sort=False)
+larguras = [b - a for a, b in zip(faixas, faixas[1:])]
+densidades = [100 * n / largura for n, largura in zip(contagens, larguras)]
+anual = dados.groupby("ano")["palavras"].agg(n="count", media="mean")
+
+print(pd.DataFrame({"documentos": contagens, "por_100_palavras": densidades}))
+print(anual.to_string())
+gerar_figuras(
+    Path("imagens"), dados, perfil_temas, resumo, faixas, densidades,
+    anual, top_termos, diversidade, tamanho_comum,
+)
+~~~
+
+### Categorias e distribuição de extensão {#barras-histograma-boxplot}
+
+Para enxergar o equilíbrio entre os temas, podemos voltar à @tbl-u04-frequencias e passar às barras da @fig-u04-barras. As quatro barras começam em zero, têm a mesma altura e representam seis documentos cada. Há espaço entre as barras porque podemos reordenar categorias sem alterar o sentido de uma distância no eixo.
+
+![Documentos por tema atribuído. Valores na tabela de frequências de temas.](imagens/barras-temas.svg){#fig-u04-barras fig-alt="Quatro barras partem de zero e terminam em seis documentos. Cada uma representa educação, progresso, saúde ou trabalho."}
+
+No histograma da @fig-u04-histograma, a ordem e a largura dos intervalos correspondem à escala quantitativa. Se uma faixa tem $n_j$ documentos e largura $w_j$, usamos altura $100n_j/w_j$, em documentos por 100 palavras de largura. Com larguras diferentes, **a área** é proporcional à contagem. Na @tbl-u04-histograma, a faixa entre 400 e 600 contém oito fichas em uma largura de 200. A altura é $8/(200/100)=4$. A faixa entre 1.000 e 2.200 contém três fichas numa largura de 1.200 e tem altura 0,25. Usar as contagens como alturas daria visualmente peso excessivo à faixa mais larga.
+
+| Intervalo em palavras | Largura | Documentos | Documentos por 100 palavras de largura |
+|---|---:|---:|---:|
+| 0 a 400 | 400 | 3 | 0,75 |
+| Acima de 400 até 600 | 200 | 8 | 4,00 |
+| Acima de 600 até 800 | 200 | 6 | 3,00 |
+| Acima de 800 até 1.000 | 200 | 4 | 2,00 |
+| Acima de 1.000 até 2.200 | 1.200 | 3 | 0,25 |
+
+: Contagens e alturas do histograma. Cada limite superior pertence à sua faixa. {#tbl-u04-histograma}
+
+![Histograma por densidade de contagem e boxplot da extensão na mesma escala horizontal.](imagens/histograma-boxplot.svg){#fig-u04-histograma fig-alt="O histograma tem maior altura na faixa de 400 a 600 palavras. O boxplot abaixo mostra a metade central, a mediana e o ponto de D023 em 2.100 palavras."}
+
+No painel inferior, a caixa vai de $Q_1$ a $Q_3$, com um traço na mediana. Os bigodes terminam nos menores e maiores valores observados ainda dentro dos limites de 1,5 IQR. Aqui vão de 320 a 1.072, e [D023](#u04-d023) aparece em separado. Use a @tbl-u04-centro para conferir quartis e limites. Alterar os intervalos muda a aparência do histograma. Registrar a convenção de quartis e os limites das faixas permite repetir a leitura.
+
+### Pares de medidas e resumos por ano {#dispersao-e-tempo}
+
+O histograma separa um documento muito extenso dos demais. A @fig-u04-dispersao permite perguntar se ele também se destaca pelo número de páginas. Cada ponto combina as duas medidas da mesma ficha. Forma e cor distinguem os gêneros, e a [tabela do corpus](dados/documentos.csv) permite localizar todos os valores. [D023](#u04-d023) tem cinco páginas, como [D011](#u04-d011), mas as extensões atribuídas são 2.100 e 790 palavras. Além disso, neste material simulado as cartas estão sempre em três ou seis páginas. Observe como a composição por gênero pode produzir faixas aparentes sem que possamos dar uma explicação causal.
+
+![Dispersão de páginas e palavras, com símbolos distintos para cada gênero.](imagens/dispersao.svg){#fig-u04-dispersao fig-alt="Páginas no eixo horizontal e palavras no vertical. Círculos representam editoriais, quadrados representam notícias e triângulos representam cartas. D023 está marcado em cinco páginas e 2.100 palavras."}
+
+Como [D011](#u04-d011) e [D023](#u04-d023) também estão no mesmo ano, podemos retomar a pergunta da abertura. A média $\bar{x}_t$ divide a soma das extensões no ano $t$ pelo número $n_t$ de fichas com medida naquele ano. Na @fig-u04-tempo, as cruzes representam documentos e a linha liga médias anuais. Em 1900, a média de $(790+2.100)/2$ chega a 1.445 palavras. A @tbl-u04-anos deixa visível que todas as médias têm apenas duas fichas. Sem D023, o valor anual passa a ser a única ficha restante. A linha organiza as datas e deixa o contraste visível. Para alegar uma mudança histórica contínua, precisaríamos examinar cobertura e composição, inclusive gêneros e procedência.
+
+| Ano | Documentos | Média em palavras |
+|---|---:|---:|
+| 1890 | 2 | 602 |
+| 1891 | 2 | 649 |
+| 1892 | 2 | 696 |
+| 1893 | 2 | 743 |
+| 1894 | 2 | 790 |
+| 1895 | 2 | 457 |
+| 1896 | 2 | 504 |
+| 1897 | 2 | 551 |
+| 1898 | 2 | 598 |
+| 1899 | 2 | 645 |
+| 1900 | 2 | 1.445 |
+| 1901 | 2 | 739 |
+
+: Médias anuais da extensão com as contagens que servem de denominador. {#tbl-u04-anos}
+
+![Documentos individuais e médias anuais das extensões atribuídas.](imagens/serie-temporal.svg){#fig-u04-tempo fig-alt="Duas cruzes representam as extensões individuais em cada ano e uma linha liga as médias. Em 1900, as cruzes estão em 790 e 2.100 palavras, com média de 1.445."}
+
+### Barras para deixar as frequências textuais comparáveis {#visualizacao-de-termos}
+
+Nos gráficos de extensão, um rótulo identifica o caso que mais muda o resumo. Na @fig-u04-termos, o rótulo de cada barra identifica o termo. As dez barras empatam em 24 ocorrências, como na @tbl-u04-tokens. Barras com escala comum deixam o empate visível e permitem recuperar o valor. Em uma nuvem de palavras, tamanho e posição podem chamar atenção sem permitir a mesma comparação. Para dar sentido às barras, preserve a regra de normalização, o filtro, a quantidade de termos exibidos e o caminho de volta às concordâncias.
+
+![Frequências absolutas de dez termos após a retirada de palavras funcionais.](imagens/barras-termos.svg){#fig-u04-termos fig-alt="Dez barras horizontais da mesma extensão terminam em 24 ocorrências, incluindo escola e trabalho. São um recorte de termos empatados após o filtro."}
+
+## Oficina do relatório exploratório {#relatorio-exploratorio}
+
+As barras mostram o que se repete. As concordâncias mostram onde e como se repete. No relatório, podemos promover um desses resultados a ponto de partida, desde que o leitor consiga seguir o caminho de volta aos dados. Na @fig-u04-cadeia, acompanhe o caminho da pergunta à interpretação e ao limite. Se uma figura contradisser uma tabela, confira recorte, denominador e transformação antes de escrever o resultado.
+
+![Cadeia entre pergunta, tabela, visualização, leitura e limite.](imagens/04_cadeia_argumento.svg){#fig-u04-cadeia fig-alt="Pergunta, tabela, figura, leitura e limite aparecem em sequência. Quando as evidências divergem, o percurso volta às etapas anteriores."}
+
+### Do agregado a três casos {#volta-aos-documentos}
+
+Um relatório poderia começar perguntando por que a média de extensão de 1900 se destaca. Na @fig-u04-ciclo, o agregado orienta a escolha de um caso, e a leitura próxima devolve uma questão à medida inicial. Acompanhe [D023](#u04-d023), o extremo, e [D011](#u04-d011), a outra notícia de cinco páginas atribuída ao mesmo ano. Os trechos fornecidos para as duas fichas são iguais, apesar da diferença nas extensões atribuídas. Ler um único trecho como se fosse toda a notícia teria levado a uma explicação enganosa. Compare também [D001](#u04-d001). Seu trecho fala de “escola noturna” e “trabalho nas oficinas”, mesmo com tema atribuído educação. Isso ajuda a explicar a diferença entre tema de catálogo e presença de palavras.
+
+![Ciclo entre agregados, seleção de casos, leitura próxima e revisão da interpretação.](imagens/04_ciclo_agregados_casos.svg){#fig-u04-ciclo fig-alt="Os agregados ajudam a escolher casos típicos, extremos e contrastantes. A leitura próxima devolve perguntas às categorias, às contagens e aos limites."}
+
+A @fig-u04-escrita mostra como escrever a interpretação em etapas. **Procedimento.** Calculamos a média de extensão para cada ano. **Descrição.** Em 1900, a média das duas fichas é 1.445. **Interpretação.** O valor anual depende fortemente de D023. **Limite.** O corpus é fictício, usa trechos e tem duas observações por ano. **Próximo passo.** Em um acervo real, comparar fichas equivalentes por gênero, conferir as páginas e refazer a contagem direta dos textos completos.
+
+![Etapas para escrever uma afirmação exploratória.](imagens/00_camadas_escrita.svg){#fig-u04-escrita fig-alt="O relato separa procedimento, descrição, interpretação, limite e próximo passo."}
+
+### Preparar a entrega e a revisão por pares {#entrega-relatorio}
+
+A leitura dos três casos ajuda a formular hipóteses alternativas. Em um acervo real, uma extensão maior poderia refletir um gênero com textos mais longos ou uma regra diferente de transcrição e contagem. Para distinguir as duas possibilidades, precisaríamos de documentos completos, parâmetros de contagem e amostras comparáveis. A hipótese pode orientar o desenho seguinte. A descrição feita aqui ainda depende do recorte.
+
+Escolha um contraste da sua base e organize a entrega na ordem do argumento.
+
+1. Declare pergunta, corpus, período, unidade, cobertura, ausências, qualidade e escalas. Documente a fonte e a versão.
+2. Apresente o perfil quantitativo com frequência, proporção, centro, dispersão, distribuição, extremos e uma contingência. Delimite os denominadores e as convenções.
+3. Apresente o perfil textual com regras, frequências, concordâncias, bigramas e PMI e diversidade em comprimento comum. Em cada etapa, retome o texto quando a contagem for substantivamente importante.
+4. Escolha quatro figuras complementares, por exemplo barras de categorias, histograma ou boxplot, dispersão ou série temporal e barras de termos. Para cada uma, inclua título, unidades, descrição alternativa, tabela equivalente, caso e limite.
+5. Leia três casos, com um extremo ou inesperado e pelo menos um trecho. Formule até três hipóteses, com explicação alternativa, evidência adicional e método futuro. Registre limites de cobertura, transformação e interpretação.
+6. Indique ambiente, dependências, versão dos arquivos, ordem de execução, parâmetros e referências. Peça ao colega que reproduza um resultado e localize a ficha que sustenta ou contraria a leitura. Registre o parecer e o que mudou.
+
+Na autoavaliação, atribua de zero a dois pontos a cada critério da @tbl-u04-rubrica. Use zero para ausência ou inadequação, um quando faltam elementos para conferência e dois para uma entrega verificável. A referência da oficina é 11 de 14, com pontuação em correção quantitativa e em hipóteses e limites.
+
+| Critério | Evidência para dois pontos |
+|---|---|
+| Escopo e qualidade | Pergunta, unidade, cobertura e limites coerentes |
+| Correção quantitativa | Medidas, convenções, denominadores e extremos verificados |
+| Exploração textual | Regras, métricas e concordâncias documentadas |
+| Visualização e acessibilidade | Quatro figuras adequadas com tabela e descrição |
+| Retorno aos casos | Três casos que ajudam a interpretar ou questionar o agregado |
+| Hipóteses e limites | Explicações alternativas e limites específicos do recorte |
+| Reprodutibilidade | Entradas, parâmetros, ambiente e ordem permitem repetir o percurso |
+
+: Rubrica da oficina de relatório exploratório. {#tbl-u04-rubrica}
+
+Numa oficina de quatro horas, chegue com os cálculos básicos prontos. Uma divisão do tempo é usar 20 minutos para delimitar a pergunta, 40 para selecionar os resultados quantitativos, 40 para os textuais, 40 para escolher e conferir as figuras e 30 para discutir casos e hipóteses. Reserve duas pausas de 15 minutos, 20 minutos para um colega ler o relatório e 20 para incorporar as correções. Na troca, peça que ele diga em voz alta qual unidade, denominador e caso encontrou antes de ler sua interpretação.
 
 ## Laboratórios da unidade
 
-Para construir esse relatório, compare os resumos quantitativos, os trechos recuperados na exploração textual e as formas de mostrar o mesmo padrão em um gráfico.
+Para testar o resultado que seu colega escolheu, comece pelo guia e reproduza os perfis com os parâmetros usados no capítulo. Depois faça uma alteração reversível, como mudar a janela de concordância, os limites do histograma ou a inclusão de um extremo. Registre o resultado que mudou e o que essa mudança faz à interpretação.
 
+- [Guia da unidade e diagnóstico](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/00_guia_da_unidade.ipynb)
 - [Exploração quantitativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/01_exploracao_quantitativa.ipynb)
 - [Exploração textual](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/02_exploracao_textual.ipynb)
 - [Visualização exploratória](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/03_visualizacao_exploratoria.ipynb)
-- [Oficina — Relatório exploratório](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/04_oficina_relatorio_exploratorio.ipynb)
+- [Oficina do relatório exploratório e revisão por pares](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_04/04_oficina_relatorio_exploratorio.ipynb)
 
 ## Continuidade
 
-Os casos lidos no laboratório ajudam a interpretar os contrastes que aparecem nos resumos. Se um deles merecer investigação, resta estimar sua magnitude e examinar a incerteza.
-
-[Continuar em Comparações, incerteza e similaridade](../05-comparacao/capitulo.qmd)
+Voltamos à pergunta sobre 1900 com um contraste descrito e um caso que pode ser conferido. Se quisermos comparar recortes em uma base real, precisaremos dizer qual diferença interessa, medir sua magnitude e examinar como ela varia com a amostragem e as escolhas de representação. Esse é o ponto de partida do [Capítulo 5 · Comparações, incerteza e similaridade](../05-comparacao/capitulo.qmd).

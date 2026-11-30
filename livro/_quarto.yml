@@ -14,6 +14,8 @@ project:
     - capitulos/03-transformacao/dados/brutos/*
     - capitulos/03-transformacao/dados/intermediarios/*
     - capitulos/03-transformacao/dados/derivados/*
+    - capitulos/04-exploracao/dados/*
+    - capitulos/04-exploracao/graficos.py
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

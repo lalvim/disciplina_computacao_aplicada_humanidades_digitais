@@ -1,41 +1,341 @@
 # Entidades, relações e eventos
 
-Como transformar textos em informações estruturadas?
+No [Capítulo 9](../09-agrupamentos/capitulo.qmd), voltamos aos documentos para entender por que o modelo aproximou certos trechos. Desta vez, vamos fazer uma pergunta sobre o que cada trecho permite registrar. Imagine que você queira mapear ações de uma associação cultural na imprensa. Uma notícia menciona a Liga Aurora, a Escola Livre e Bento Reis. A simples presença dos três nomes já renderia uma coocorrência. Para saber quem inaugurou a escola e a quem o texto atribui a direção, precisamos ler o que liga esses nomes.
 
-Em um periódico fictício, Santa Rita pode designar tanto uma localidade quanto uma embarcação. Um dicionário ajuda a localizar a forma, mas o entorno da ocorrência orienta a decisão sobre identidade.
+## Da menção à alegação que podemos conferir {#extracao-vinculacao}
 
-## Exemplo de partida {#extracao-vinculacao}
+Leia as duas frases com *Santa Rita* na @tbl-u10-documentos. Em uma, o nome aparece depois de um hospital. Em outra, o texto diz que um vapor chegou a Porto Claro. Podemos reconhecer a mesma forma escrita nos dois trechos. Só a leitura do contexto indica o que ela designa em cada um. E, no segundo trecho, ainda falta registrar o papel do vapor na chegada e a fonte que fez a afirmação.
 
-Distinguir a localidade da embarcação resolve a identidade de Santa Rita em uma ocorrência. Para registrar o que aconteceu, precisamos ainda saber o papel desse referente e o que o texto efetivamente afirma.
+A @fig-u10-percurso organiza as decisões. Uma **menção** é um trecho do texto, como as duas palavras *Santa Rita*. Uma **entidade** é o referente proposto para aquela menção, como um lugar ou uma embarcação. Uma **relação** liga participantes. Um **evento** representa uma ocorrência com uma ação e papéis, podendo trazer tempo e lugar. Ao estruturar qualquer um deles, guardamos a passagem que sustenta a leitura.
 
-Mesmo com o referente certo, extrair um evento exige atribuir papéis e situar a alegação. Uma negação pode conter as mesmas palavras que a regra busca. Guarde trecho, proveniência e estatuto da alegação antes de agregar eventos numa rede.
+![Da extração no texto à validação dos registros. Esquema do guia da Unidade 10.](imagens/00_percurso_extracao.svg){#fig-u10-percurso fig-alt="O texto dá origem a menções localizadas, entidades vinculadas e registros que voltam à fonte para validação."}
 
-## Desenvolvimento previsto
+### Os documentos e os arquivos de apoio {#corpus-extracao}
 
-Da forma encontrada no texto à linha na tabela, há decisões sobre identidade, papéis e contexto. Um erro no primeiro passo pode mudar a relação ou o evento registrado ao final.
+O exercício usa [12 excertos de jornais fictícios](dados/documentos.csv). Cada linha é um documento de uma frase, com identificador, ano atribuído ao documento e nome do periódico. Os anos vão de 1901 a 1912. O [registro de proveniência](dados/proveniencia.json) declara a simulação e descreve a ambiguidade de Santa Rita. São fontes didáticas. Uma pesquisa com jornais digitalizados também precisaria identificar edição, página, imagem e versão da transcrição antes de extrair menções.
 
-- Reconhecimento de entidades
-- Normalização, vinculação e desambiguação
-- Relações, eventos e papéis
-- Validação e propagação de erros
-- Tabela de evidências rastreáveis
+O [catálogo de autoridades](dados/autoridades.csv) tem 12 entradas, com identificador, forma canônica, tipo e variantes. Há cinco pessoas, cinco organizações e dois lugares. Os identificadores são locais ao exercício. A embarcação de Santa Rita fica fora do catálogo, o que permite discutir quando preservar uma menção sem vincular. O terceiro arquivo, a [anotação de referência](dados/anotacao_ouro.csv), traz 12 registros de quatro documentos. Ele guarda identificador do documento, forma mencionada, identificador atribuído quando existe e tipo. Usaremos essa amostra para avaliar menções e vínculos. A @tbl-u10-documentos apresenta o texto integral das 12 frases.
 
-## Aplicação ao projeto
+| Documento | Ano | Fonte simulada | Texto |
+|---|---:|---|---|
+| [D001]{#registro-d001} | 1901 | Gazeta Aurora | Em 12 de março de 1901, Ana Ferreira fundou a Liga Aurora em Porto Claro. |
+| [D002]{#registro-d002} | 1902 | Gazeta Aurora | A Liga Aurora inaugurou a Escola Livre em Porto Claro, dirigida por Bento Reis. |
+| [D003]{#registro-d003} | 1903 | Correio do Norte | Bento Reis escreveu a Ana Ferreira sobre a Escola Livre em 4 de maio de 1903. |
+| [D004]{#registro-d004} | 1904 | Jornal Horizonte | A médica Ana Ferreira visitou o Hospital Central de Santa Rita. |
+| [D005]{#registro-d005} | 1905 | Jornal Horizonte | A Associação Aurora promoveu conferência no Teatro União em Santa Rita. |
+| [D006]{#registro-d006} | 1906 | Correio do Norte | O professor Caio Martins assumiu a Escola Livre de Porto Claro. |
+| [D007]{#registro-d007} | 1907 | Gazeta Aurora | Ana F. participou da reunião da Liga Aurora no Teatro União. |
+| [D008]{#registro-d008} | 1908 | Jornal Horizonte | O vapor Santa Rita chegou a Porto Claro; não se trata da cidade homônima. |
+| [D009]{#registro-d009} | 1909 | Correio do Norte | Dora Silva deixou a Biblioteca Popular e ingressou na Liga Aurora. |
+| [D010]{#registro-d010} | 1910 | Gazeta Aurora | A Liga Aurora realizou campanha com o Hospital Central em Porto Claro. |
+| [D011]{#registro-d011} | 1911 | Jornal Horizonte | Caio Martins falou com Dora Silva na Biblioteca Popular. |
+| [D012]{#registro-d012} | 1912 | Correio do Norte | Em 7 de julho de 1912, a Escola Livre contratou Eva Lima. |
 
-Escolha um caso em que a vinculação ou a atribuição de um papel exija conferência. Na tabela derivada da sua análise, conserve a referência do trecho que permite a outra pessoa revisar a decisão.
+: Documentos fictícios da Unidade 10. O identificador vale para esta coleção. {#tbl-u10-documentos}
+
+## Reconhecer e localizar pessoas, organizações, lugares e datas {#reconhecimento-de-entidades}
+
+Para voltar a *Ana Ferreira* em [D001](#registro-d001), precisamos de um endereço dentro da frase. O **reconhecimento de entidades nomeadas**, ou **NER**, localiza as menções e atribui tipos. O esquema pode incluir pessoas, organizações, lugares e expressões temporais. O tipo depende do contexto e das categorias disponíveis. Quando todo *Santa Rita* recebe o tipo *lugar*, o reconhecimento acertou a extensão da menção do vapor, mas errou sua categoria.
+
+Na @fig-u10-metodos, compare três formas de localizar essas menções. **Regras** podem detectar um padrão como dia, mês por extenso e ano. **Dicionários** recuperam nomes e variantes conhecidos. **Modelos treinados** podem usar o contexto para encontrar nomes ausentes do catálogo, mas dependem da língua, do gênero e do material em que foram avaliados. Em jornais históricos, mudanças ortográficas e erros de OCR podem fragmentar nomes e reduzir a cobertura de qualquer uma dessas abordagens. [Estudo HIPE sobre reconhecimento e vinculação em jornais históricos](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148064/)
+
+![Cobertura e limites de regras, dicionários e modelos para reconhecimento de menções. Esquema do primeiro laboratório.](imagens/01_metodos_ner.svg){#fig-u10-metodos fig-alt="Três abordagens localizam menções por padrões, nomes conhecidos ou contexto aprendido e levam à conferência dos resultados."}
+
+No @lst-u10-mencoes, usamos a grafia do catálogo para localizar nomes inteiros e uma expressão regular para três datas por extenso. Um padrão pode localizar até “31 de fevereiro”, uma forma com aparência de data. Conferir se ela é válida, convertê-la e decidir a que ocorrência ela se refere são passos adicionais. A posição inicial conta a partir de zero, e a final fica logo depois do último caractere. Com isso, `texto[inicio:fim]` reconstrói a menção na versão do texto usada para extração.
+
+Execute os quatro blocos em sequência com Python e pandas. Coloque os [documentos](dados/documentos.csv), o [catálogo](dados/autoridades.csv) e a [anotação de referência](dados/anotacao_ouro.csv) na subpasta `dados` da pasta de trabalho.
+
+~~~{#lst-u10-mencoes .python lst-cap="Reconhecimento por dicionário e expressão regular, com posições verificáveis."}
+import re
+from collections import defaultdict
+import pandas as pd
+
+docs = pd.read_csv("dados/documentos.csv").set_index("id_documento")
+autoridades = pd.read_csv("dados/autoridades.csv", keep_default_na=False).set_index("id_entidade")
+
+def formas(nome, variantes):
+    return [nome, *(forma.strip() for forma in variantes.split(";") if forma.strip())]
+
+dicionario = defaultdict(set)
+for _, entrada in autoridades.iterrows():
+    for forma in formas(entrada.nome_canonico, entrada.variantes):
+        dicionario[forma].add(entrada.tipo)
+
+alternativas = "|".join(re.escape(f) for f in sorted(dicionario, key=len, reverse=True))
+padrao_nome = re.compile(rf"(?<!\w)(?:{alternativas})(?!\w)")
+padrao_data = re.compile(r"\b\d{1,2} de [a-zç]+ de \d{4}\b", re.IGNORECASE)
+linhas = []
+for identificador, doc in docs.iterrows():
+    for padrao, metodo in [(padrao_nome, "dicionário"), (padrao_data, "regex")]:
+        for m in padrao.finditer(doc.texto):
+            tipos = dicionario[m.group()] if metodo == "dicionário" else {"DATA"}
+            tipo = next(iter(tipos)) if len(tipos) == 1 else "A_REVER"
+            linhas.append([identificador, m.group(), m.start(), m.end(), tipo, metodo])
+
+mencoes = pd.DataFrame(
+    linhas, columns=["id_documento", "mencao", "inicio", "fim", "tipo", "metodo"]
+).sort_values(["id_documento", "inicio"], ignore_index=True)
+print(mencoes.loc[mencoes["id_documento"].eq("D001")].to_string(index=False))
+print(mencoes["tipo"].value_counts().to_string())
+~~~
+
+Na @tbl-u10-mencoes, [D001](#registro-d001) tem uma data, uma pessoa, uma organização e um lugar. Por exemplo, a fatia de 24 até 36 recupera *Ana Ferreira*. No conjunto completo, o código propôs 16 organizações, 11 pessoas, oito lugares e três datas. Essas são contagens de **menções propostas**, incluindo a classificação equivocada do vapor. Uma entidade pode aparecer em vários documentos, e o dicionário pode deixar de localizar formas ausentes.
+
+| Menção em D001 | Início | Fim exclusivo | Tipo proposto | Método |
+|---|---:|---:|---|---|
+| 12 de março de 1901 | 3 | 22 | Data | Regra |
+| Ana Ferreira | 24 | 36 | Pessoa | Dicionário |
+| Liga Aurora | 46 | 57 | Organização | Dicionário |
+| Porto Claro | 61 | 72 | Lugar | Dicionário |
+
+: Trechos localizados em D001 pelo @lst-u10-mencoes. {#tbl-u10-mencoes}
+
+## Da grafia à identidade {#vinculacao-e-desambiguacao}
+
+Depois de localizar *Ana F.* em [D007](#registro-d007), podemos perguntar a quem a abreviatura se refere. A **normalização** cria uma chave de busca, retirando acentos, diferenças de caixa e pontuação. A grafia original permanece com o endereço da menção. A **vinculação** atribui um identificador de um catálogo ao referente. A **desambiguação** usa a evidência em torno da menção para escolher entre candidatos, recusar um vínculo ou adiar a decisão. Na @fig-u10-vinculacao, formas diferentes podem apontar para uma entidade, e uma forma igual pode exigir decisões distintas.
+
+![Normalização, candidatos e contexto na vinculação de entidades. Esquema do segundo laboratório.](imagens/02_vinculacao.svg){#fig-u10-vinculacao fig-alt="Formas diferentes podem levar ao mesmo identificador. Nomes ambíguos exigem contexto antes de vincular."}
+
+O @lst-u10-vinculos guarda todos os candidatos da chave e compara duas decisões. A primeira aplica o candidato único. A segunda reconhece a menção *Santa Rita* após *vapor*, preserva o intervalo da menção, muda seu tipo para *outro* no esquema da anotação e deixa o identificador vazio. A regra contextual lê o prefixo adjacente nesta simulação. Em acervos maiores, expressões descritivas podem vir separadas da menção, e catálogos podem deixar de registrar referentes. Nesses casos, a abstenção conserva o que se sabe até reunir evidência.
+
+~~~{#lst-u10-vinculos .python lst-cap="Normalização, proposta de vínculo e decisão contextual sobre Santa Rita."}
+import unicodedata
+
+def normalizar(forma):
+    decomposta = unicodedata.normalize("NFKD", forma.casefold())
+    sem_acentos = "".join(c for c in decomposta if not unicodedata.combining(c))
+    return " ".join(re.findall(r"[^\W_]+", sem_acentos))
+
+indice = defaultdict(set)
+for ident, entrada in autoridades.iterrows():
+    for forma in formas(entrada.nome_canonico, entrada.variantes):
+        indice[normalizar(forma)].add(ident)
+
+def candidato_unico(forma):
+    candidatos = indice.get(normalizar(forma), set())
+    return next(iter(candidatos)) if len(candidatos) == 1 else ""
+
+linha_base = mencoes.assign(id_entidade=mencoes["mencao"].map(candidato_unico))
+revisadas = linha_base.copy()
+for pos, proposta in revisadas.loc[revisadas["id_entidade"].eq("L002")].iterrows():
+    prefixo = docs.at[proposta.id_documento, "texto"][:proposta.inicio]
+    if re.search(r"\bvapor\s*$", prefixo, flags=re.IGNORECASE):
+        revisadas.loc[pos, ["id_entidade", "tipo", "metodo"]] = ["", "OUTRO", "contexto"]
+
+teste = ["Ana F.", "Dra. Ana Ferreira", "Associação Aurora", "Santa Rita"]
+print(pd.DataFrame({"forma": teste, "chave": list(map(normalizar, teste)),
+                    "candidato": list(map(candidato_unico, teste))}).to_string(index=False))
+print(revisadas.loc[revisadas["mencao"].eq("Santa Rita"),
+                    ["id_documento", "mencao", "tipo", "id_entidade", "metodo"]].to_string(index=False))
+~~~
+
+A @tbl-u10-vinculos mostra os candidatos nos casos que exigem interpretação. O catálogo reúne *Liga Aurora* e *Associação Aurora* sob O001. Em uma pesquisa real, uma forma semelhante ainda pode designar outra instituição. Datas de atividade, localização e outros documentos ajudam a decidir. Registre o identificador de autoridade, a versão do catálogo, a evidência da decisão e, quando necessário, a dúvida. Um campo vazio por abstenção deve continuar distinguível de um campo vazio por falha de importação.
+
+| Menção | Candidato de catálogo | Decisão do exercício |
+|---|---|---|
+| Ana F., em [D007](#registro-d007) | P001 · Ana Ferreira | Vincular pela variante do catálogo simulado |
+| Dra. Ana Ferreira, exemplo de consulta | P001 · Ana Ferreira | Consultar a entrada com a variante e conferir o contexto quando houver ocorrência |
+| Associação Aurora, em [D005](#registro-d005) | O001 · Liga Aurora | Usar o mesmo identificador no exercício |
+| Santa Rita, em [D004](#registro-d004) e [D005](#registro-d005) | L002 · Santa Rita | Vincular ao lugar, conforme o contexto e a proveniência |
+| Santa Rita, em [D008](#registro-d008) | L002 · Santa Rita | Preservar a menção e o tipo *outro*, sem vínculo |
+
+: Exemplos de proposta e decisão de vinculação. O candidato é a saída da consulta antes da interpretação do trecho. {#tbl-u10-vinculos}
+
+## Extrair relações, eventos e papéis {#relacoes-eventos}
+
+Agora que podemos voltar de um identificador à menção, precisamos dizer o que o documento atribui a cada participante. Em [D002](#registro-d002), Bento Reis está no trecho que descreve a direção da Escola Livre. A Liga Aurora é o agente da inauguração. Uma relação de direção e um evento de inauguração respondem a perguntas diferentes, ainda que venham da mesma frase. A @fig-u10-evento mostra o que uma linha de evento pode preservar.
+
+![Participantes, ação, tempo e evidência na estrutura de um evento. Esquema do terceiro laboratório.](imagens/03_evento.svg){#fig-u10-evento fig-alt="Uma frase fornece uma ação, participantes com papéis, referência temporal e trecho de evidência."}
+
+Uma **relação** pode descrever um vínculo que persiste, como dirigir uma escola. Um **evento** registra uma ocorrência, como ingressar numa associação. Em [D009](#registro-d009), Dora Silva sai de uma instituição e entra em outra. Uma regra que procura apenas *ingressou* gera uma proposta útil e deixa a saída em aberto. Se a pesquisa perguntar por trajetórias, convém estruturar as duas ocorrências. Da mesma forma, um ingresso documentado abre uma pista sobre participação, que merece outras fontes se o interesse for saber por quanto tempo o vínculo durou.
+
+Na @tbl-u10-leituras, três trechos mostram por que a modelagem precisa registrar papéis e granularidade. Em [D003](#registro-d003), a Escola Livre é assunto da carta. Em [D010](#registro-d010), Liga Aurora e Hospital Central aparecem associados a uma campanha. A frase permite registrar colaboração naquela ocorrência. Para inferir uma parceria duradoura, precisaríamos de outra evidência.
+
+| Fonte | Ocorrência ou vínculo | Papéis e informação contextual |
+|---|---|---|
+| [D003](#registro-d003) | Escrita de uma carta | Bento Reis escreve a Ana Ferreira, tendo a Escola Livre como assunto. Há uma data por extenso. |
+| [D009](#registro-d009) | Saída e ingresso | Dora Silva é a participante, Biblioteca Popular é a instituição de origem e Liga Aurora é a de destino. O ano disponível pertence ao documento. |
+| [D010](#registro-d010) | Campanha realizada em conjunto | Liga Aurora e Hospital Central são participantes, e Porto Claro é lugar. A frase deixa em aberto a divisão exata de responsabilidades. |
+
+: Leituras possíveis de três excertos antes de escolher o que a regra deve extrair. {#tbl-u10-leituras}
+
+### Faça uma tabela que permita voltar ao texto {#tabela-de-evidencias}
+
+O @lst-u10-eventos implementa as quatro regras do laboratório. Para cada ocorrência, guarda o documento, a fonte, o intervalo de caracteres, o recorte, os papéis e os vínculos das duas menções. No exercício, [D001](#registro-d001) e [D012](#registro-d012) têm uma data explicitada no início da frase. A revisão associa essa data à ação e usa a convenção ano-mês-dia. Em outros casos, o ano do documento continua no seu próprio campo. Antes de preencher a data do evento, verifique se o texto traz uma data da ocorrência ou apenas uma data de publicação, de referência ou de relato posterior.
+
+~~~{#lst-u10-eventos .python lst-cap="Geração de propostas de eventos, com papéis e intervalos de evidência."}
+regras = [
+    ("fundação", r"(?P<origem>Ana Ferreira) fundou a (?P<destino>Liga Aurora)",
+     "fundadora", "organização fundada"),
+    ("inauguração", r"(?P<origem>Liga Aurora) inaugurou a (?P<destino>Escola Livre)",
+     "agente", "instituição inaugurada"),
+    ("ingresso", r"(?P<origem>Dora Silva)[^.]*? ingressou na (?P<destino>Liga Aurora)",
+     "ingressante", "instituição de destino"),
+    ("contratação", r"(?P<origem>Escola Livre) contratou (?P<destino>Eva Lima)",
+     "contratante", "contratada"),
+]
+vinculos = revisadas.set_index(["id_documento", "inicio", "fim"])["id_entidade"]
+
+linhas = []
+for ident, doc in docs.iterrows():
+    for tipo, padrao, papel_origem, papel_destino in regras:
+        for m in re.finditer(padrao, doc.texto):
+            linhas.append({
+                "id_documento": ident, "fonte": doc.fonte, "ano_documento": doc.ano,
+                "tipo": tipo, "inicio": m.start(), "fim": m.end(),
+                "id_origem": vinculos.get((ident, *m.span("origem")), ""),
+                "id_destino": vinculos.get((ident, *m.span("destino")), ""),
+                "papel_origem": papel_origem, "papel_destino": papel_destino,
+                "trecho": m.group(), "metodo": "regra lexical",
+            })
+
+propostas = pd.DataFrame(linhas)
+print(propostas[["id_documento", "tipo", "id_origem", "id_destino", "inicio", "fim"]].to_string(index=False))
+print(propostas[["id_documento", "trecho"]].to_string(index=False))
+
+negacao = "O jornal negou que Ana Ferreira fundou a Liga Aurora."
+print("Sinal de fundação dentro da negação:", bool(re.search(regras[0][1], negacao)))
+~~~
+
+Na @tbl-u10-eventos, os intervalos, o identificador do documento e os papéis tornam cada proposta conferível. A tabela acrescenta a data do evento quando a leitura a associa à ocorrência. O lugar também poderia ser um campo. Em [D001](#registro-d001) há evidência para *Porto Claro*, mas o recorte da regra encerra antes dessa expressão. Por isso, volte à frase completa sempre que o esquema pedir mais do que o padrão capturou.
+
+| Documento | Evento | Origem e papel | Destino e papel | Intervalo | Evidência no texto | Data do evento |
+|---|---|---|---|---|---|---|
+| [D001](#registro-d001) | Fundação | P001 · fundadora | O001 · fundada | [24, 57) | Ana Ferreira fundou a Liga Aurora | 1901-03-12 |
+| [D002](#registro-d002) | Inauguração | O001 · agente | O002 · inaugurada | [2, 38) | Liga Aurora inaugurou a Escola Livre | Sem data explícita |
+| [D009](#registro-d009) | Ingresso | P004 · ingressante | O001 · destino | [0, 65) | Dora Silva deixou a Biblioteca Popular e ingressou na Liga Aurora | Sem data explícita |
+| [D012](#registro-d012) | Contratação | O002 · contratante | P005 · contratada | [25, 56) | Escola Livre contratou Eva Lima | 1912-07-07 |
+
+: Quatro propostas do @lst-u10-eventos após leitura da fonte. O intervalo inclui o limite inicial e exclui o final. As datas foram conferidas manualmente. {#tbl-u10-eventos}
+
+### Preserve o estatuto da alegação {#alegacao-e-negacao}
+
+O mesmo padrão de fundação também casa com a frase hipotética *O jornal negou que Ana Ferreira fundou a Liga Aurora*. A regra encontrou as palavras dentro de uma negação. Para que a tabela conserve o sentido, inclua o evento referido, o enunciador, o estatuto da alegação e o trecho que contém a negação. O estatuto pode indicar afirmação, negação, hipótese, contestação ou dúvida, conforme o esquema e o que a fonte permite. Em [D001](#registro-d001), a frase relata a fundação afirmativamente. Esse é um registro sobre o que a fonte diz. Para passar daí a uma afirmação histórica, examine outras evidências e possíveis contradições.
+
+## Avaliar a extração e voltar aos erros {#avaliacao-da-extracao}
+
+A leitura de uma proposta explica um acerto ou um erro em particular. Para avaliar as saídas sistematicamente, definimos o que conta como acerto e comparamos a extração a um conjunto anotado. A @fig-u10-avaliacao orienta o processo. Em um projeto, escreva o guia, separe uma amostra que cubra gêneros e períodos, recolha anotações independentes quando possível e documente como os desacordos foram adjudicados. Preserve exemplos difíceis. São eles que esclarecem a diferença entre uma regra precisa e uma regra apenas adequada aos casos fáceis.
+
+![Comparação com uma anotação de referência e retorno aos erros. Esquema do quarto laboratório.](imagens/04_avaliacao.svg){#fig-u10-avaliacao fig-alt="Compare as saídas com o conjunto anotado, calcule as métricas e volte aos documentos que explicam os erros."}
+
+### Conte acertos de acordo com a pergunta
+
+A [anotação de referência](dados/anotacao_ouro.csv) desta unidade cobre [D001](#registro-d001), [D002](#registro-d002), [D007](#registro-d007) e [D008](#registro-d008). As datas ficam fora da avaliação porque o arquivo não as anota. O @lst-u10-auditoria aplica dois critérios. O primeiro compara documento e forma textual da menção. O segundo também exige coincidência de tipo e de identificador. Esta versão compara conjuntos, portanto ocorrências repetidas da mesma forma no mesmo documento ficam reunidas. Para avaliar cada ocorrência individualmente, anote início e fim e use correspondência por posição, além do tipo e do vínculo conforme a tarefa. [Jurafsky e Martin, avaliação do reconhecimento de entidades](https://www.web.stanford.edu/~jurafsky/slp3/10.pdf#page=18)
+
+A **precisão** divide os acertos pelas propostas. A **revocação** divide os acertos pelos registros de referência. O **F1** é a média harmônica dessas medidas. Na @tbl-u10-metricas, todas as 12 formas foram encontradas. Ao exigir tipo e vínculo, a linha de base acerta 11. [D008](#registro-d008) produz um falso positivo para *L002/lugar* e um falso negativo para *outro/sem vínculo*. São dois efeitos do mesmo engano. O ajuste contextual corrige esse caso, mas foi construído depois de examiná-lo. Para estimar a qualidade em material novo, reserve outra amostra antes de fazer novas correções.
+
+~~~{#lst-u10-auditoria .python lst-cap="Métricas da extração, inspeção do erro de vínculo e agregação das propostas verificadas."}
+ouro = pd.read_csv("dados/anotacao_ouro.csv", keep_default_na=False)
+avaliados = set(ouro["id_documento"])
+
+def conjunto(tabela, colunas):
+    amostra = tabela.loc[tabela["id_documento"].isin(avaliados), colunas]
+    return set(amostra.itertuples(index=False, name=None))
+
+def medir(predito, referencia):
+    acertos = len(predito & referencia)
+    precisao = acertos / len(predito) if predito else 0
+    revocacao = acertos / len(referencia) if referencia else 0
+    soma = precisao + revocacao
+    f1 = 2 * precisao * revocacao / soma if soma else 0
+    return acertos, len(predito), len(referencia), precisao, revocacao, f1
+
+forma = ["id_documento", "mencao"]
+completo = [*forma, "id_entidade", "tipo"]
+base_sem_datas = linha_base.loc[linha_base["tipo"].ne("DATA")]
+revistas_sem_datas = revisadas.loc[revisadas["tipo"].ne("DATA")]
+ref = conjunto(ouro, completo)
+base = conjunto(base_sem_datas, completo)
+revisao = conjunto(revistas_sem_datas, completo)
+resultados = {
+    "forma localizada": medir(conjunto(base_sem_datas, forma), conjunto(ouro, forma)),
+    "tipo e vínculo da linha de base": medir(base, ref),
+    "regra contextual na mesma amostra": medir(revisao, ref),
+}
+colunas = ["acertos", "propostas", "referência", "precisão", "revocação", "F1"]
+print(pd.DataFrame.from_dict(resultados, orient="index", columns=colunas).round(3).to_string())
+print("Falsos positivos:", sorted(base - ref))
+print("Falsos negativos:", sorted(ref - base))
+
+# Decisões manuais sobre os trechos da tabela de eventos.
+revisao_eventos = pd.DataFrame([
+    ["D001", 24, 57, "afirmação", "1901-03-12"],
+    ["D002", 2, 38, "afirmação", ""],
+    ["D009", 0, 65, "afirmação", ""],
+    ["D012", 25, 56, "afirmação", "1912-07-07"],
+], columns=["id_documento", "inicio", "fim", "estatuto", "data_evento"])
+eventos_conferidos = propostas.merge(
+    revisao_eventos, on=["id_documento", "inicio", "fim"], validate="one_to_one"
+)
+arestas = (
+    eventos_conferidos.groupby(["id_origem", "id_destino", "tipo"], as_index=False)
+    .agg(peso=("id_documento", "size"),
+         fontes=("id_documento", lambda x: ", ".join(sorted(set(x)))))
+)
+print(arestas.to_string(index=False))
+eventos_conferidos.to_csv("dados/eventos_conferidos.csv", index=False)
+arestas.to_csv("dados/arestas_verificadas.csv", index=False)
+~~~
+
+| Critério | Acertos | Propostas | Referência | Precisão | Revocação | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Documento e forma da menção | 12 | 12 | 12 | 1,000 | 1,000 | 1,000 |
+| Com tipo e vínculo da linha de base | 11 | 12 | 12 | 0,917 | 0,917 | 0,917 |
+| Com tipo e vínculo ajustados ao contexto | 12 | 12 | 12 | 1,000 | 1,000 | 1,000 |
+
+: Resultados do @lst-u10-auditoria nos mesmos quatro documentos, sem as datas. O último ajuste foi feito depois de examinar esses casos. {#tbl-u10-metricas}
+
+Para avaliar **relações**, compare o tipo, o par de entidades e a direção. Para avaliar **eventos**, considere também ação, papéis e, se o projeto os usar, tempo e lugar. Um reconhecimento correto de pessoa pode coexistir com um erro na direção do vínculo. Uma revisão humana precisa inspecionar casos propostos e trechos sem proposta. Examinar apenas o que a regra encontrou ajuda a estimar a precisão, mas deixa invisíveis omissões como a saída da Biblioteca Popular em [D009](#registro-d009).
+
+## Da tabela verificada à rede {#rede-derivada}
+
+Só depois de conferir os papéis faz sentido agregar as arestas. Como no [Capítulo 6](../06-associacao/capitulo.qmd#grafos-e-centralidades), precisamos definir nós, direção e peso. Na @tbl-u10-arestas, os nós representam entidades do catálogo e cada aresta vai do agente ou participante para a entidade de destino. O peso conta registros de evento para o mesmo par dirigido e tipo. A lista de fontes permite recuperar os registros. A @fig-u10-rede apresenta as quatro arestas verificadas. Consulte as saídas do @lst-u10-auditoria. [Eventos conferidos](dados/eventos_conferidos.csv) · [Arestas verificadas](dados/arestas_verificadas.csv).
+
+| Origem | Destino | Relação derivada do evento | Peso | Evidência |
+|---|---|---|---:|---|
+| O001 · Liga Aurora | O002 · Escola Livre | Inauguração | 1 | [D002](#registro-d002) |
+| O002 · Escola Livre | P005 · Eva Lima | Contratação | 1 | [D012](#registro-d012) |
+| P001 · Ana Ferreira | O001 · Liga Aurora | Fundação | 1 | [D001](#registro-d001) |
+| P004 · Dora Silva | O001 · Liga Aurora | Ingresso | 1 | [D009](#registro-d009) |
+
+: Arestas dirigidas da simulação agregadas com o @lst-u10-auditoria. {#tbl-u10-arestas}
+
+![Rede dirigida das quatro ocorrências conferidas. As etiquetas indicam o tipo de evento e o documento associado. Ilustração calculada a partir da tabela de arestas.](imagens/rede-verificada.png){#fig-u10-rede fig-alt="Ana Ferreira e Dora Silva têm setas para Liga Aurora. Liga Aurora aponta para Escola Livre, que aponta para Eva Lima. Cada seta indica um tipo de evento."}
+
+Na @fig-u10-rede, a Liga Aurora recebe setas de uma fundadora e de uma ingressante. Somar esses vínculos pode ser útil para contar ocorrências envolvendo a organização. Se a pergunta for sobre ingresso, filtre o tipo antes de agregar. Em [D008](#registro-d008), uma vinculação indevida criaria uma aresta hipotética de uma cidade para outra, como se a cidade tivesse chegado a Porto Claro. Ela ficou fora da rede verificada. Se a pergunta exigir documentar a chegada, preserve o vapor pelo trecho mesmo sem um identificador de autoridade e explicite como vai tratar referentes sem vínculo.
+
+## Prática e oficina {#oficina-extracao}
+
+À medida que a extração cresce, precisamos manter o caminho de volta até cada trecho. A @fig-u10-oficina liga a tabela, a validação e a interpretação. Use a sequência para acrescentar uma seção ao relatório-notebook do projeto.
+
+![Trilha de evidência da oficina, do texto à interpretação. Esquema do último laboratório.](imagens/05_entrega.svg){#fig-u10-oficina fig-alt="Texto, tabela, avaliação e interpretação formam uma trilha em que cada registro volta à evidência."}
+
+1. **Conserve a ambiguidade.** Como registraria *Santa Rita* em [D008](#registro-d008) se o catálogo não inclui embarcações?
+
+   **Resposta comentada.** Preserve a menção, sua posição e o tipo disponível no esquema. Deixe o identificador vazio com motivo explícito. A @tbl-u10-vinculos mostra por que a forma escrita, sozinha, daria um vínculo indevido.
+
+2. **Separe papéis e datas.** Para [D009](#registro-d009), você faria uma ou duas linhas? Que data usaria?
+
+   **Resposta comentada.** Para estudar mudanças de instituição, duas linhas conservam saída e ingresso. Use o ano como metadado do documento e deixe a data exata das ocorrências em aberto até obter evidência. A @tbl-u10-leituras explicita papéis que uma única proposta perderia.
+
+3. **Conserte o resultado e defina o próximo teste.** Após a correção contextual, como decidir se a extração funciona em outros jornais?
+
+   **Resposta comentada.** Fixe o guia e as regras, escolha nova amostra por fonte e período, confira os casos fáceis e ambíguos e compute métricas sob o mesmo critério. A @tbl-u10-metricas descreve o ajuste nos casos que motivaram a correção. O teste reservado deve trazer novas ocorrências.
+
+Reserve 75 minutos para preparar o esquema, produzir uma extração inicial, verificar uma amostra e revisar a interpretação. Declare a unidade de cada linha, preserve documento, versão e posição, anote evidências para acertos e desacordos e escreva uma decisão de uso ou adiamento. Na revisão por pares, peça a outra pessoa que siga três linhas até a fonte, confira um caso sem proposta e indique que mudança faria no esquema. Registre a resposta e a nova versão da tabela.
 
 ## Laboratórios da unidade
 
-Os exemplos nos notebooks permitem seguir cada passagem, da menção à tabela. Leve para a oficina um trecho cuja interpretação mude quando a identidade ou o papel for corrigido.
+No primeiro laboratório, teste uma expansão do catálogo e conte que menções novas aparecem. No segundo, guarde a evidência de um vínculo aceito e de um caso em dúvida. No terceiro e no quarto, altere uma regra de evento e confira como a alteração muda as métricas e a rede.
 
+- [Guia de estudo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/00_guia_da_unidade.ipynb)
 - [Reconhecimento de entidades nomeadas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/01_reconhecimento_de_entidades.ipynb)
 - [Desambiguação e vinculação de entidades](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/02_desambiguacao_e_vinculacao.ipynb)
 - [Relações, eventos e tabelas derivadas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/03_relacoes_eventos_e_tabelas.ipynb)
 - [Avaliação, validação humana e rede derivada](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/04_avaliacao_validacao_e_rede.ipynb)
-- [Oficina — base estruturada derivada de textos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/05_oficina_base_derivada_de_textos.ipynb)
+- [Oficina de base estruturada derivada de textos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/05_oficina_base_derivada_de_textos.ipynb)
+- [Referências da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_10/referencias.md)
 
 ## Continuidade
 
-A tabela que conserva o vínculo com os trechos permite conferir a origem, a granularidade e a cobertura das datas e dos lugares antes de agregá-los em uma série ou num mapa.
-
-[Continuar em Séries temporais e distribuição espacial](../11-tempo-espaco/capitulo.qmd)
+Já podemos voltar de uma ocorrência à frase que fornece lugar, data ou ano do documento. Antes de contar eventos por ano ou ponto no mapa, precisamos decidir quais ocorrências são comparáveis e como tratar informações incompletas. O [Capítulo 11 · Séries temporais e distribuição espacial](../11-tempo-espaco/capitulo.qmd) começa nessa passagem da fonte para uma contagem situada.

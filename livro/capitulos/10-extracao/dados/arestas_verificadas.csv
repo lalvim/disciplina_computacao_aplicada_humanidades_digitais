@@ -1,0 +1,5 @@
+id_origem,id_destino,tipo,peso,fontes
+O001,O002,inauguração,1,D002
+O002,P005,contratação,1,D012
+P001,O001,fundação,1,D001
+P004,O001,ingresso,1,D009

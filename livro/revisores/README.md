@@ -44,3 +44,4 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Capítulo 6 · Revisão integral e matriz de cobertura](pareceres/capitulo-06-rodada-01.md)
 - [Capítulos 7 e 8 · Revisão da divisão e matriz de cobertura](pareceres/capitulo-07-rodada-01.md)
 - [Capítulo 9 · Revisão integral e matriz de cobertura](pareceres/capitulo-09-rodada-01.md)
+- [Capítulo 10 · Revisão integral e matriz de cobertura](pareceres/capitulo-10-rodada-01.md)

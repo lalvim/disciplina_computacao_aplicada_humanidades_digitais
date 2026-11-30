@@ -1,0 +1,5 @@
+id_documento,fonte,ano_documento,tipo,inicio,fim,id_origem,id_destino,papel_origem,papel_destino,trecho,metodo,estatuto,data_evento
+D001,Gazeta Aurora,1901,fundação,24,57,P001,O001,fundadora,organização fundada,Ana Ferreira fundou a Liga Aurora,regra lexical,afirmação,1901-03-12
+D002,Gazeta Aurora,1902,inauguração,2,38,O001,O002,agente,instituição inaugurada,Liga Aurora inaugurou a Escola Livre,regra lexical,afirmação,
+D009,Correio do Norte,1909,ingresso,0,65,P004,O001,ingressante,instituição de destino,Dora Silva deixou a Biblioteca Popular e ingressou na Liga Aurora,regra lexical,afirmação,
+D012,Correio do Norte,1912,contratação,25,56,O002,P005,contratante,contratada,Escola Livre contratou Eva Lima,regra lexical,afirmação,1912-07-07

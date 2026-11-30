@@ -7,6 +7,7 @@ Use o [guia de leitura](trilhas-de-leitura.qmd) para escolher os capítulos que 
 Esta é uma edição em elaboração. Os capítulos [1, sobre a pergunta de pesquisa](capitulos/01-perguntas/capitulo.qmd), [2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), [3, sobre a transformação das fontes](capitulos/03-transformacao/capitulo.qmd), [4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), [5, sobre comparações](capitulos/05-comparacao/capitulo.qmd) e [6, sobre associação e redes](capitulos/06-associacao/capitulo.qmd) já reúnem exposição, exemplos trabalhados e atividades comentadas. Os capítulos 7 a 14 apresentam os casos iniciais e a estrutura que será desenvolvida no manuscrito.
 
 - [Prefácio dos autores](prefacio.qmd)
+- [Como produzimos o livro e usamos IA generativa](prefacio.qmd#como-produzimos-o-livro)
 - [Sobre os autores](sobre-os-autores.qmd)
 - [Como usar este livro e escolher uma trilha de leitura](trilhas-de-leitura.qmd)
 - [Sumário dos 14 capítulos](sumario.qmd)

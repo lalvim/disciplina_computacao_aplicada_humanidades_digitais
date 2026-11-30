@@ -10,6 +10,14 @@ O livro acompanha o percurso da disciplina, da formulação da pergunta à comun
 
 Se você já está elaborando uma dissertação, sugerimos que traga sua própria pergunta para a leitura, mesmo que ela ainda mude de uma semana para outra. Ao acompanhar um exemplo, vale perguntar de que evidência você precisaria para dar o mesmo passo em sua pesquisa. Às vezes, o momento mais produtivo de uma orientação é justamente esse, quando olhar de novo para uma fonte nos permite formular uma pergunta que ainda não sabíamos fazer.
 
+## Como produzimos o livro e usamos IA generativa {#como-produzimos-o-livro}
+
+Foram as dificuldades que vimos nas pesquisas dos estudantes que nos levaram a conceber o livro. A partir delas, elaboramos a ementa e o conteúdo programático da disciplina com apoio de inteligência artificial (IA) generativa. Usamos essa ementa para produzir, também com apoio de IA, as versões iniciais dos notebooks e dos slides, que sintetizavam os temas das aulas. Depois de revisar esses materiais, nós os usamos como base para desenvolver os capítulos do livro, novamente com apoio de IA generativa.
+
+Ao longo desse trabalho, nós dois formulamos e discutimos as ideias que dão forma aos capítulos. Nas leituras de revisão, observamos se uma ideia prepara a seguinte, se o texto flui entre as seções e se as explicações oferecem ao público de Humanidades o contexto de que precisa para acompanhar os exemplos.
+
+Depois da nossa revisão, estudantes de Humanidades leem o manuscrito e nos indicam os trechos em que tiveram dificuldade de entender uma explicação ou de acompanhar o raciocínio. Voltamos a essas passagens e ajustamos o texto a partir do que eles apontam.
+
 **Leandro Guimarães Marques Alvim**\
 **Ricardo Cordeiro Corrêa**\
 PPGIHD da UFRRJ

@@ -6,6 +6,7 @@ Os capítulos 1 a 6 têm redação integral, com atividades comentadas e percurs
 
 - [Prefácio dos autores](prefacio.qmd)
 - [Sobre os autores](sobre-os-autores.qmd)
+- [Guia de leitura com trilhas por pergunta de pesquisa](trilhas-de-leitura.qmd)
 - [Sumário clicável](sumario.qmd)
 - [Índice remissivo por assunto](indice-remissivo.qmd)
 - [Referências e fontes](referencias.qmd)

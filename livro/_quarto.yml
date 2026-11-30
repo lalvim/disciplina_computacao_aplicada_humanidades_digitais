@@ -32,6 +32,7 @@ book:
     - index.qmd
     - prefacio.qmd
     - sobre-os-autores.qmd
+    - trilhas-de-leitura.qmd
     - sumario.qmd
     - part: "Da pergunta à base"
       chapters:

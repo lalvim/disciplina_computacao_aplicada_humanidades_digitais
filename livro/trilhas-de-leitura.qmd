@@ -1,0 +1,41 @@
+# Como usar este livro {.unnumbered}
+
+## Como escolhemos os capítulos
+
+Nas orientações de mestrado em Humanidades Digitais e nas aulas do PPGIHD da UFRRJ, vimos perguntas muito diferentes esbarrarem em dificuldades parecidas. Para comparar dois períodos, por exemplo, precisamos lidar com a possibilidade de que um deles tenha deixado mais fontes. Para reconstruir uma rede de correspondência, talvez seja preciso decidir se duas grafias nas cartas se referem à mesma pessoa. Dificuldades como essas orientaram a escolha dos temas da disciplina e, a partir de suas 14 unidades, dos capítulos deste livro. Reunimos em cada capítulo os procedimentos que ajudam a tomar uma decisão de pesquisa e a examinar suas consequências.
+
+A ordem do livro acompanha o trabalho de uma pesquisa. Os primeiros capítulos ajudam a formular a pergunta, delimitar as fontes e preparar uma base. A partir daí, o que você quer saber orienta a escolha entre explorar os dados, comparar grupos ou documentos, examinar relações, estimar associações, organizar um acervo ou acompanhar um fenômeno no tempo e no espaço. Ao final, voltamos a duas perguntas que valem para qualquer percurso. Até onde vai a evidência? Como outra pessoa poderá conferi-la?
+
+## Como montar sua trilha
+
+Para chegar a uma evidência que outra pessoa possa conferir, pense na decisão que sua pesquisa pede agora. Se você ainda está delimitando a pergunta, comece pelo [Capítulo 1, sobre a formulação do problema](capitulos/01-perguntas/capitulo.qmd). Se já tem uma pergunta e um corpus, consulte o [Capítulo 2, sobre a seleção das fontes](capitulos/02-fontes/capitulo.qmd), para conferir o que o recorte permite observar. Quando precisar transformar as fontes em uma base que possa analisar e conferir, siga para o [Capítulo 3, sobre a preparação dos dados](capitulos/03-transformacao/capitulo.qmd).
+
+Na @fig-trilhas-leitura, veja como a árvore se abre em vários ramos a partir do mesmo tronco. Delimitar a pergunta, escolher as fontes e preparar os dados dão sustentação a diferentes percursos. Escolha os capítulos e, dentro deles, as seções que ajudam a responder à sua pergunta. Se uma leitura direta das fontes e uma comparação bem delimitada já sustentam a conclusão, você pode dedicar o tempo restante a conferir o resultado e documentar a análise. Se encontrar uma lacuna nas fontes durante a análise, volte à seleção e revise o recorte. Uma trilha pode mudar quando a pesquisa avança.
+
+![Árvore dos percursos de pesquisa. As raízes e o tronco representam a pergunta, as fontes e a preparação dos dados. Os ramos representam escolhas de análise que dependem da pergunta. Ilustração gerada com IA para esta edição.](imagens/arvore-trilhas-de-leitura.webp){#fig-trilhas-leitura fig-alt="Árvore com raízes visíveis ligadas a um tronco comum que se divide em vários ramos."}
+
+## Cinco perguntas, cinco percursos
+
+Para ver como a pergunta muda o percurso, acompanhe estas cinco pesquisas possíveis. Cada exemplo mostra o que os capítulos sugeridos ajudam a decidir e em que ponto pode valer a pena mudar de direção. Nesta edição, os capítulos 1 a 6 têm redação integral. Os capítulos 7 a 14 já podem ser consultados como esboços, com casos iniciais e o desenvolvimento previsto.
+
+### O vocabulário sobre moradia mudou na imprensa entre dois períodos?
+
+Comece pelo [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), para conferir quais jornais e anos o acervo cobre. Se você trabalha com texto extraído de páginas digitalizadas, use o [Capítulo 3, sobre transformação das fontes](capitulos/03-transformacao/capitulo.qmd), para registrar a transcrição e tratar erros que afetem as palavras de interesse. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), observe como varia o volume de texto e leia ocorrências em contexto. Passe ao [Capítulo 5, sobre comparações](capitulos/05-comparacao/capitulo.qmd), para escolher uma medida que permita comparar os períodos e voltar a trechos que ajudem a interpretar a diferença. Se a pergunta passar a ser *quando* a mudança ocorreu, consulte o [Capítulo 11, sobre séries temporais e distribuição espacial](capitulos/11-tempo-espaco/capitulo.qmd).
+
+### Quem se corresponde com quem em um acervo de cartas?
+
+No [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), examine de quem são as cartas preservadas e em que momentos há lacunas. Se remetentes e destinatários já constam nas fichas, use o [Capítulo 3, sobre preparação dos dados](capitulos/03-transformacao/capitulo.qmd), para unificar grafias com base em evidência e guardar os identificadores das cartas. Quando os nomes e papéis precisam ser extraídos do texto, consulte também o [Capítulo 10, sobre entidades e relações](capitulos/10-extracao/capitulo.qmd). Com esses vínculos documentados, o [Capítulo 6, sobre associação e redes](capitulos/06-associacao/capitulo.qmd), ajuda a montar uma rede dirigida e a interpretar as conexões à luz do que foi preservado.
+
+### Como a presença de bibliotecas públicas varia entre municípios?
+
+Use o [Capítulo 2, sobre fontes e seleção](capitulos/02-fontes/capitulo.qmd), para definir o que conta como biblioteca em funcionamento e identificar municípios sem informação. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), examine a cobertura do cadastro. O [Capítulo 5, sobre comparações](capitulos/05-comparacao/capitulo.qmd), ajuda a comparar a proporção de municípios com biblioteca em grupos de interesse. Se você quiser estimar como a probabilidade de ter biblioteca se associa à renda, considerando também o porte populacional, avance para o [Capítulo 7, sobre regressão](capitulos/07-regressao/capitulo.qmd).
+
+### Como organizar um acervo de entrevistas com catalogação incompleta?
+
+Use o [Capítulo 3, sobre preparação dos dados](capitulos/03-transformacao/capitulo.qmd), para estruturar as transcrições e conservar os identificadores das entrevistas. No [Capítulo 4, sobre exploração](capitulos/04-exploracao/capitulo.qmd), examine a extensão dos textos e as diferenças entre coleções. A partir daí, há duas possibilidades. Se você já tem categorias definidas e exemplos anotados, o [Capítulo 8, sobre classificação](capitulos/08-classificacao/capitulo.qmd), ajuda a testar a atribuição de rótulos e a examinar erros. Se a pergunta ainda é quais temas ou agrupamentos aparecem no acervo, o [Capítulo 9, sobre agrupamentos e tópicos](capitulos/09-agrupamentos/capitulo.qmd), ajuda a descobrir padrões que você pode interpretar voltando às entrevistas.
+
+### Como localizar os trechos que sustentam uma resposta em atas?
+
+Use o [Capítulo 3, sobre preparação dos dados](capitulos/03-transformacao/capitulo.qmd), para organizar os textos de modo que cada trecho possa ser localizado na ata original. No [Capítulo 12, sobre modelos de linguagem e recuperação](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca simples com um sistema que recupera trechos para produzir respostas. Confira se o trecho certo foi encontrado e se ele sustenta a resposta. Inclua perguntas para as quais as atas consultadas oferecem evidência insuficiente e verifique como cada sistema lida com esses casos.
+
+Ao reunir os resultados de qualquer trilha, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos 14 capítulos](sumario.qmd).

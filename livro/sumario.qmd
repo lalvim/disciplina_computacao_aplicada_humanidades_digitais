@@ -1,11 +1,12 @@
 # Sumário {.unnumbered}
 
-O percurso segue as 14 unidades da disciplina. Cada capítulo inclui links para os laboratórios associados.
+O sumário segue a ordem das 14 unidades da disciplina. Cada capítulo inclui links para os laboratórios associados. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
 
 ## Abertura
 
 - [Prefácio](prefacio.qmd)
 - [Sobre os autores](sobre-os-autores.qmd)
+- [Como usar este livro](trilhas-de-leitura.qmd)
 
 ## Da pergunta à base
 

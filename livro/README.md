@@ -2,7 +2,7 @@
 
 O livro é a leitura de referência da disciplina. Os notebooks são os laboratórios onde o estudante pode executar o código, conferir resultados e alterar escolhas. Os 14 capítulos seguem o [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas).
 
-Os capítulos 1 a 12 têm redação integral, com atividades comentadas e percurso de laboratório. Os capítulos 13 e 14 têm um caso inicial, um plano de desenvolvimento e as ligações com a unidade correspondente.
+Os capítulos 1 a 13 têm redação integral, com atividades comentadas e percurso de laboratório. O Capítulo 14 tem um caso inicial, um plano de desenvolvimento e as ligações com a unidade correspondente.
 
 Nos capítulos 7 e 8, o percurso vai da escolha da resposta à avaliação em casos novos. O [Capítulo 7](capitulos/07-regressao/capitulo.qmd) apresenta a formulação de uma tarefa de regressão ou classificação. O [Capítulo 8](capitulos/08-classificacao/capitulo.qmd) reúne o ajuste dos dois tipos de modelo, a separação entre treino, validação e teste e a análise dos erros. Os laboratórios da Unidade 7 que ensinam ajuste estão referenciados no Capítulo 8, junto aos da Unidade 8.
 

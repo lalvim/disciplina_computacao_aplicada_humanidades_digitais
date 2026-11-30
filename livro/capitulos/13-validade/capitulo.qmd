@@ -1,41 +1,264 @@
 # Validade, robustez, incerteza e vieses
 
-Como saber se os resultados são válidos?
+No [Capítulo 12](../12-modelos-linguagem/capitulo.qmd), vimos uma resposta citar a fonte certa e ainda assim inverter o que ela dizia. Agora imagine que uma equipe use um classificador para selecionar notícias sobre saúde pública. O sistema acerta cerca de sete em cada dez casos. A equipe pode usar a mesma estimativa para prometer boa cobertura das notícias do período antigo? Para responder, precisamos voltar ao que a categoria representa, à composição da avaliação e aos erros que a média reuniu.
 
-Um classificador de cobertura sanitária pode acertar em média e falhar no período mais relevante para a pesquisa. Para interpretar a diferença, pergunte se o rótulo representa o conceito, se a avaliação sustenta a comparação e em que contexto a conclusão pode ser usada.
+## Que afirmação o resultado sustenta? {#validade-robustez}
 
-## Exemplo de partida {#validade-robustez}
+Um resultado útil vem acompanhado de uma afirmação que outra pessoa possa discutir. Escreva primeiro o que você quer afirmar e em que condições a afirmação valeria. “O classificador acertou 167 dos 240 casos anotados” descreve esta avaliação. “O classificador recupera bem notícias de saúde de outros jornais” amplia o alcance. “Uma política sanitária causou aumento da cobertura” exigiria um desenho capaz de distinguir a política de outras mudanças. Na @fig-u13-cadeia, acompanhe a passagem da pergunta à conclusão. Cada passagem pede uma forma de evidência.
 
-A média de acertos encobre o que ocorreu no período de interesse. Abrir a avaliação por período permite investigar se a conclusão depende de quem entrou na avaliação ou de como a tarefa foi definida.
+![Da pergunta à conclusão, passando por medida, análise e contexto. Esquema do guia da Unidade 13.](imagens/00_cadeia_validade.svg){#fig-u13-cadeia fig-alt="Pergunta, medida, análise, contexto e conclusão formam uma cadeia que pode ser conferida."}
 
-Uma estimativa com intervalo trata da variação sob um procedimento. Uma análise de sensibilidade investiga escolhas, como representação ou recorte. Abrir os erros por período ajuda a formular hipóteses sobre vocabulário e cobertura, mas identificar o mecanismo requer evidência adicional.
+### Três perguntas de validade {#tipos-de-validade}
 
-## Desenvolvimento previsto
+A **validade de construto** pergunta se a medida representa o conceito no uso pretendido. Contar ocorrências de *hospital* pode ajudar a localizar candidatos, enquanto “cobertura de saúde pública” pode exigir distinguir uma notícia sobre prevenção de um anúncio com menção incidental. Confira o guia de anotação, os trechos de fronteira e o que mudou quando duas pessoas aplicaram a regra. Um rótulo reproduzível pode representar bem uma regra simples e ainda deixar de fora parte do conceito. [Messick, validade das interpretações e dos usos](https://onlinelibrary.wiley.com/doi/10.1002/j.2333-8504.1994.tb01618.x)
 
-Os erros por período ajudam a localizar a ameaça, mas ainda é preciso saber qual afirmação ela compromete. O percurso distingue problemas na medida, na inferência e no uso da conclusão em outro contexto.
+A **validade interna** pergunta o que o desenho permite atribuir ao mecanismo estudado. Se a equipe compara dois classificadores, deve avaliar ambos nos mesmos casos, com o mesmo guia e sem usar o teste para escolher parâmetros. Se a afirmação for causal, pergunte se o desenho permite distinguir a intervenção de explicações rivais. Uma diferença entre períodos pode acompanhar mudanças de OCR, de gêneros ou de regras do acervo. Identificar sua causa depende de evidência adicional.
 
-- Validades de construto, interna e externa
-- Métricas e leitura qualitativa
-- Sensibilidade, robustez e incerteza
-- Vieses e transporte
-- Conclusões inconclusivas e limites
+A **validade externa** pergunta para quais outros casos, fontes ou contextos a conclusão pode se estender. Um teste aleatório do mesmo corpus informa algo diferente de reservar jornais ou um período inteiro. Se o uso envolve jornais com outra ortografia, circulação ou política de seleção, o teste precisa representar essa novidade. A @fig-u13-validade reúne as três perguntas, e a @tbl-u13-ameacas mostra como traduzi-las em verificações. [Grimmer e Stewart, validação de métodos de análise textual](https://doi.org/10.1093/pan/mps028)
 
-## Aplicação ao projeto
+![Construto, validade interna e validade externa ao redor de uma afirmação. Esquema do primeiro laboratório.](imagens/01_tipos_validade.svg){#fig-u13-validade fig-alt="Três verificações examinam o significado da medida, explicações alternativas e o alcance em outros contextos."}
 
-Parta de uma conclusão do seu projeto. Identifique a ameaça mais relevante, escolha uma verificação e use o resultado para revisar a afirmação e documentar o que ainda precisa ser conferido.
+| Verificação | Pergunta para a triagem | Evidência e consequência |
+|---|---|---|
+| Construto | A regra distingue cobertura de saúde de menção incidental? | Releia trechos e compare anotações. Se a regra só detectar a palavra, reformule a medida ou limite a afirmação a ocorrências lexicais. |
+| Interna | A diferença decorre da representação ou da divisão dos casos? | Use a mesma avaliação para as duas representações. Se a partição mudar junto, relate os efeitos como explicações ainda misturadas. |
+| Externa | A estimativa vale para outros jornais ou períodos? | Reserve fontes ou um período que represente o uso desejado. Se o desempenho cair, restrinja o alcance da conclusão. |
+
+: Matriz para relacionar a ameaça, a verificação e seu efeito na afirmação. {#tbl-u13-ameacas}
+
+### O que há nos arquivos da auditoria {#base-auditoria}
+
+O [arquivo de predições](dados/predicoes_auditoria.csv) contém 240 registros fictícios, com uma linha por caso. Cada linha traz período (*antigo* ou *recente*), origem (*Capital* ou *Interior*), classe de referência (*ouro*), classe prevista, indicação de caso claro ou ambíguo e um escore de confiança simulado. Usamos 1 como classe de interesse e 0 para os demais casos. Há 120 casos de cada classe. Como o exercício não traz textos completos ou um protocolo real de anotação, a coluna de referência serve para comparar predições dentro da simulação.
+
+O arquivo de [notas qualitativas](dados/casos_qualitativos.csv) contém quatro descrições, com um tipo de erro sugerido e uma hipótese de mecanismo. Vamos verificar se esses rótulos coincidem com as predições para o mesmo identificador. O terceiro arquivo, de [análises de sensibilidade](dados/analises_sensibilidade.csv), contém cinco resultados estipulados para discutir mudanças de especificação. Ele não registra cinco reajustes do classificador das 240 predições. O [registro de proveniência](dados/proveniencia.json) declara a simulação e a introdução deliberada de diferenças por período e origem. As bases sustentam o exercício de auditoria.
+
+## Combine a métrica com a leitura dos casos {#avaliacao-mista}
+
+Agora podemos voltar à afirmação inicial. Na @fig-u13-avaliacao, a linha de base dá uma referência, as métricas resumem e os casos mostram que tipo de falha exige revisão. O @lst-u13-metricas compara as predições com uma regra fixa que sempre atribui 0 aos mesmos 240 casos. A comparação ilustra o que a triagem acrescenta sobre uma regra que deixa todo caso de interesse fora. Em um teste real, escolha a linha de base antes de olhar o teste e use um procedimento que faça sentido para o projeto, como uma busca lexical ou uma avaliação humana amostrada.
+
+![Como combinar linha de base, métricas e inspeção dos casos. Esquema do segundo laboratório.](imagens/02_avaliacao_mista.svg){#fig-u13-avaliacao fig-alt="A linha de base dá referência às métricas, e a inspeção dos casos orienta a interpretação."}
+
+Execute os quatro blocos em ordem com Python, pandas, NumPy e scikit-learn. Os três CSVs devem estar na subpasta `dados` da pasta de trabalho. [Predições](dados/predicoes_auditoria.csv) · [Notas qualitativas](dados/casos_qualitativos.csv) · [Análises de sensibilidade](dados/analises_sensibilidade.csv).
+
+~~~{#lst-u13-metricas .python lst-cap="Métricas agregadas e matriz de confusão com a linha de base fixa."}
+import pandas as pd
+from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score, f1_score
+
+dados = pd.read_csv("dados/predicoes_auditoria.csv").set_index("id_caso", verify_integrity=True)
+ouro = dados["classe_ouro"]
+previsto = dados["classe_prevista"]
+base = pd.Series(0, index=dados.index)
+
+def medir(referencia, predicao):
+    return {
+        "acurácia": accuracy_score(referencia, predicao),
+        "precisão": precision_score(referencia, predicao, zero_division=0),
+        "revocação": recall_score(referencia, predicao, zero_division=0),
+        "F1": f1_score(referencia, predicao, zero_division=0),
+    }
+
+comparacao = pd.DataFrame.from_dict(
+    {"regra fixa": medir(ouro, base), "classificador": medir(ouro, previsto)}, orient="index"
+)
+print(comparacao.round(3).to_string())
+matriz = pd.DataFrame(
+    confusion_matrix(ouro, previsto, labels=[0, 1]),
+    index=["ouro 0", "ouro 1"], columns=["previsto 0", "previsto 1"],
+)
+print(matriz.to_string())
+~~~
+
+Na @tbl-u13-metricas, o classificador melhora a acurácia de 0,500 para 0,696. A regra fixa não atribui nenhum 1, por isso sua precisão para a classe de interesse é indefinida e foi registrada como zero por convenção no código. Já a revocação do classificador é 0,692. Veja o denominador na @tbl-u13-matriz. Dos 120 casos da classe de interesse, o modelo recuperou 83 e deixou 37 de fora. Se o objetivo for montar um corpus abrangente, ler apenas os acertos pode ocultar justamente os textos que mais fariam falta.
+
+| Procedimento | Acurácia | Precisão | Revocação | F1 |
+|---|---:|---:|---:|---:|
+| Regra fixa que atribui 0 | 0,500 | 0,000 | 0,000 | 0,000 |
+| Classificador simulado | 0,696 | 0,697 | 0,692 | 0,695 |
+
+: Métricas agregadas das duas regras nos mesmos 240 casos, calculadas pelo @lst-u13-metricas. A classe positiva é 1. {#tbl-u13-metricas}
+
+| Classe de referência | Previsto 0 | Previsto 1 |
+|---|---:|---:|
+| 0 | 84 | 36 |
+| 1 | 37 | 83 |
+
+: Matriz de confusão do classificador simulado. Linhas mostram a classe de referência e colunas mostram a prevista. {#tbl-u13-matriz}
+
+### Confira a trilha antes de explicar um erro {#inspecao-dos-casos}
+
+Uma nota qualitativa só ajuda se estiver ligada ao caso que descreve. O @lst-u13-casos junta as quatro notas às predições por identificador e calcula o tipo de resultado a partir das duas classes. Para ver que o escore também pede conferência, o bloco localiza o erro de escore mais alto na simulação.
+
+~~~{#lst-u13-casos .python lst-cap="Conferência das notas qualitativas e abertura de um erro de escore alto."}
+notas = pd.read_csv("dados/casos_qualitativos.csv").set_index("id_caso", verify_integrity=True)
+resultado = pd.Series("acerto", index=dados.index)
+resultado.loc[ouro.eq(0) & previsto.eq(1)] = "falso positivo"
+resultado.loc[ouro.eq(1) & previsto.eq(0)] = "falso negativo"
+dados["resultado"] = resultado
+
+assert notas.index.isin(dados.index).all()
+auditados = notas.join(dados[["classe_ouro", "classe_prevista", "resultado"]], validate="one_to_one")
+auditados["coincide"] = auditados["erro"].eq(auditados["resultado"])
+print(auditados[["erro", "classe_ouro", "classe_prevista", "resultado", "coincide"]].to_string())
+
+erros = dados.loc[dados["resultado"].ne("acerto")]
+print(erros.nlargest(1, "confianca")[["periodo", "origem", "resultado", "confianca"]].to_string())
+~~~
+
+A @tbl-u13-casos mostra uma surpresa. Só a nota de [C121](#caso-c121) coincide com o tipo de erro calculado. A de [C008](#caso-c008) chama o registro de falso negativo, mas a referência é 0 e a previsão é 1. Em [C001](#caso-c001) e [C180](#caso-c180), as duas classes coincidem. Preserve a nota original e registre a inconsistência. Seria preciso voltar ao trecho, ao guia e à versão das predições para investigar se a nota está desatualizada, se o identificador foi trocado ou se a classe precisa ser revista. A coincidência em C121 permite confirmar o tipo de erro na planilha. Sua causa ainda é uma hipótese.
+
+| Caso | Hipótese sugerida na nota | Tipo indicado na nota | Classe de referência | Classe prevista | Resultado calculado |
+|---|---|---|---:|---:|---|
+| [C001]{#caso-c001} | Operacionalização lexical | Falso positivo | 1 | 1 | Acerto |
+| [C008]{#caso-c008} | Mudança linguística | Falso negativo | 0 | 1 | Falso positivo |
+| [C121]{#caso-c121} | Mudança temporal | Falso negativo | 1 | 0 | Falso negativo |
+| [C180]{#caso-c180} | Qualidade da base | Falso positivo | 0 | 0 | Acerto |
+| [C107]{#caso-c107} | Sem nota qualitativa | — | 1 | 0 | Falso negativo, escore 0,978 |
+
+: Auditoria dos quatro registros com notas e de um erro de escore alto. Os resultados foram reconstruídos pelo @lst-u13-casos. {#tbl-u13-casos}
+
+Para estudar mecanismos em um corpus real, monte uma amostra de leitura que inclua acertos, falsos positivos, falsos negativos, escores altos e baixos e casos de diferentes períodos e origens. Por exemplo, distribua 12 leituras iniciais entre essas situações e declare que a seleção foi feita para investigar hipóteses. Para estimar a frequência de um tipo de erro no conjunto, planeje uma amostragem compatível com essa finalidade e documente estratos e pesos. O escore em [C107](#caso-c107) é alto, mas o caso é negativo segundo a previsão e positivo segundo o ouro. Para interpretá-lo como probabilidade em outra aplicação, seria necessário avaliar calibração e documentar o que o escore representa.
+
+## Separe incerteza de sensibilidade {#robustez-e-incerteza}
+
+Depois de conferir os casos, podemos perguntar se a conclusão mudaria diante de outra amostra ou de outra maneira de analisar os dados. A @fig-u13-robustez localiza as escolhas de especificação. Uma **análise de sensibilidade** varia escolhas plausíveis, como o recorte, a representação e os parâmetros. **Robustez** descreve o quanto a afirmação resiste a essas mudanças. Já a incerteza amostral trata da variação que esperaríamos ao examinar outros casos sob um procedimento. Uma estimativa estável entre duas sementes pode continuar incerta. Uma estimativa precisa pode mudar quando redefinimos o que queremos medir.
+
+![Comparação de resultados sob decisões analíticas alternativas. Esquema do terceiro laboratório.](imagens/03_robustez.svg){#fig-u13-robustez fig-alt="Uma especificação de referência é comparada a alternativas para discutir a dependência da conclusão."}
+
+O @lst-u13-robustez lê os cinco cenários hipotéticos da @tbl-u13-sensibilidade. Em seguida, usa os 240 pares de referência e previsão do outro arquivo para fazer um **bootstrap**. A cada repetição, sorteia 240 linhas com reposição e recalcula a acurácia. Como a unidade é a linha, a referência e a previsão continuam juntas. Ao fim, usamos os percentis de 2,5% e 97,5% das 1.000 repetições. O intervalo descreve a variação sob esse procedimento e com o classificador fixo. Para dados dependentes, por exemplo várias notícias da mesma edição, a unidade de reamostragem deve acompanhar a dependência e o desenho. [Efron, artigo original sobre bootstrap](https://doi.org/10.1214/aos/1176344552)
+
+~~~{#lst-u13-robustez .python lst-cap="Leitura das especificações hipotéticas e bootstrap da acurácia na base de predições."}
+import numpy as np
+
+cenarios = pd.read_csv("dados/analises_sensibilidade.csv")
+print(cenarios.sort_values("f1").to_string(index=False))
+
+rng = np.random.default_rng(42)
+replicacoes = []
+for _ in range(1_000):
+    amostra = dados.sample(
+        len(dados), replace=True, random_state=int(rng.integers(1_000_000))
+    )
+    replicacoes.append(amostra["classe_ouro"].eq(amostra["classe_prevista"]).mean())
+
+limites = np.quantile(replicacoes, [.025, .975])
+print("Acurácia observada:", round(ouro.eq(previsto).mean(), 3))
+print("Limites percentis do bootstrap:", limites.round(3).tolist())
+~~~
+
+Pelo @lst-u13-robustez, a acurácia observada é 0,696 e os limites percentis são 0,633 e 0,750. Isso ajuda a ler o tamanho da incerteza sob a reamostragem dos casos disponíveis. O procedimento mantém fixos a representação, o classificador e o guia de referência. Também mantém a cobertura do conjunto observado. Um período ausente ou um viés de seleção exigiria outra verificação. Se a decisão pedisse acurácia acima de 0,70, o intervalo atravessaria esse patamar e a evidência seria insuficiente para garantir o requisito.
+
+Na @tbl-u13-sensibilidade e na @fig-u13-sensibilidade, a unidade da avaliação volta a importar. Retirar bigramas ou trocar a semente altera uma escolha dentro do procedimento. Retirar casos ambíguos muda a pergunta para um recorte potencialmente mais fácil. Reservar um período posterior muda o contexto avaliado. Use os números para exercitar a leitura dessas diferenças. O F1 de 0,742 vem da tabela hipotética, enquanto o F1 de 0,695 da @tbl-u13-metricas foi calculado sobre as predições. O intervalo de bootstrap, por sua vez, é de acurácia.
+
+| Cenário | Representação ou recorte | Semente | F1 hipotético |
+|---|---|---:|---:|
+| Especificação principal | TF-IDF com unigramas e bigramas | 42 | 0,742 |
+| Sem bigramas | TF-IDF com unigramas | 42 | 0,721 |
+| Outra semente | TF-IDF com unigramas e bigramas | 17 | 0,713 |
+| Sem casos ambíguos | TF-IDF com unigramas e bigramas, em outro recorte de casos | 42 | 0,781 |
+| Teste temporal | Treino antigo e teste recente | 42 | 0,648 |
+
+: Cinco resultados estipulados no arquivo de sensibilidade e lidos pelo @lst-u13-robustez. {#tbl-u13-sensibilidade}
+
+![F1 hipotético nas cinco especificações da avaliação. A linha vertical marca um patamar didático de 0,75. Adaptado do terceiro laboratório.](imagens/sensibilidade-f1.png){#fig-u13-sensibilidade fig-alt="O F1 hipotético vai de 0,648 no teste temporal a 0,781 sem casos ambíguos. Apenas a retirada dos casos ambíguos supera o patamar de 0,75."}
+
+### Quando um resultado é negativo ou inconclusivo {#resultados-negativos}
+
+Suponha que a equipe tenha definido F1 de 0,75 como patamar para uma triagem sem revisão de todos os registros. A @fig-u13-sensibilidade mostra que o único cenário que o supera retira casos ambíguos. A conclusão defensável seria que o conjunto de verificações não sustenta aprovar o uso para a tarefa completa. Um **resultado negativo** também merece registro, por exemplo quando um procedimento adequadamente avaliado fica consistentemente abaixo do ganho mínimo que justificaria adotá-lo. Um **resultado inconclusivo** ocorre quando as evidências disponíveis ainda deixam abertas decisões ou interpretações opostas. Nesses casos, diga qual comparação falta, qual ganho era relevante e em que condições a equipe reconsideraria a decisão. Ausência de evidência para um ganho, por si só, não demonstra equivalência entre métodos.
+
+## Investigue vieses e mudanças de contexto {#vieses-e-transporte}
+
+As médias gerais também podem esconder mudanças importantes entre grupos. A @fig-u13-vieses acompanha a origem de possíveis problemas. Um **viés de amostra** pode surgir de como os casos entraram na avaliação. Um **viés de corpus** pode vir do que foi publicado, preservado, digitalizado ou incluído. Um problema pode também surgir na medição ou na anotação. Chamamos atenção para **viés algorítmico** quando escolhas de representação, ajuste ou regra de decisão produzem ou reforçam disparidades no uso. Antes de atribuir uma diferença ao algoritmo, teste explicações de cobertura, anotação e mudança de contexto. [Suresh e Guttag, fontes de dano no ciclo de aprendizado de máquina](https://dspace.mit.edu/entities/publication/38022fcb-6f13-47a7-a0da-00703079af57)
+
+![Seleção, corpus, algoritmo e contexto de uso na auditoria de vieses. Esquema do quarto laboratório.](imagens/04_vieses.svg){#fig-u13-vieses fig-alt="A auditoria segue do corpus e da seleção de casos à modelagem e ao contexto em que o resultado será usado."}
+
+O @lst-u13-grupos começa pelas comparações do laboratório e acrescenta o cruzamento entre período e origem. Usamos os mesmos 240 registros. Para cada recorte, informamos quantos casos sustentam a estimativa e calculamos acurácia e F1. O código também conta quantos casos pertencem à classe de interesse. Esse denominador ajuda a verificar se a diferença acompanha a composição dos rótulos.
+
+~~~{#lst-u13-grupos .python lst-cap="Desempenho por período, origem e cruzamento dos dois recortes."}
+def medir_recortes(campos):
+    linhas = []
+    for grupo, casos in dados.groupby(campos):
+        chaves = grupo if isinstance(grupo, tuple) else (grupo,)
+        medidas = medir(casos["classe_ouro"], casos["classe_prevista"])
+        linhas.append({
+            **dict(zip(campos, chaves)),
+            "n": len(casos),
+            "positivos de referência": int(casos["classe_ouro"].sum()),
+            "acurácia": medidas["acurácia"],
+            "F1": medidas["F1"],
+        })
+    return pd.DataFrame(linhas)
+
+for campos in (["periodo"], ["origem"], ["periodo", "origem"]):
+    print(medir_recortes(campos).round(3).to_string(index=False))
+~~~
+
+A @tbl-u13-grupos mostra que a acurácia no período antigo é 0,642, contra 0,750 no recente. Comparando origens, o Interior fica abaixo da Capital no agregado. Agora veja o cruzamento da @tbl-u13-cruzamento. No período antigo o Interior tem acurácia de 0,525, contra 0,700 na Capital. No recente, o Interior fica acima da Capital nesta simulação. Essa inversão mostra por que uma descrição única da origem deixaria de fora uma diferença importante. Os grupos menores têm 40 casos cada. Leia esses valores junto da incerteza e volte aos documentos antes de propor uma explicação.
+
+| Recorte | Casos | Positivos de referência | Acurácia | F1 |
+|---|---:|---:|---:|---:|
+| Período antigo | 120 | 60 | 0,642 | 0,650 |
+| Período recente | 120 | 60 | 0,750 | 0,741 |
+| Capital | 160 | 80 | 0,719 | 0,713 |
+| Interior | 80 | 40 | 0,650 | 0,659 |
+
+: Acurácia e F1 por período ou por origem, calculados pelo @lst-u13-grupos. Cada comparação usa os mesmos 240 registros repartidos de uma forma. {#tbl-u13-grupos}
+
+| Período | Origem | Casos | Positivos de referência | Acurácia | F1 |
+|---|---|---:|---:|---:|---:|
+| Antigo | Capital | 80 | 40 | 0,700 | 0,714 |
+| Antigo | Interior | 40 | 20 | 0,525 | 0,513 |
+| Recente | Capital | 80 | 40 | 0,738 | 0,712 |
+| Recente | Interior | 40 | 20 | 0,775 | 0,791 |
+
+: Acurácia e F1 nos quatro grupos formados pelo cruzamento de período e origem. {#tbl-u13-cruzamento}
+
+### Da diferença à verificação
+
+Peça uma evidência que distinga cada mecanismo rival. A @tbl-u13-vieses mostra como a ação pode mudar conforme a verificação. Se a grafia antiga ou o OCR estiverem relacionados aos erros, compare transcrições e textos equivalentes antes de ajustar o vocabulário. Se houver gêneros diferentes por origem, compare os gêneros presentes nos dois recortes. Se houver ambiguidade no rótulo, faça dupla anotação e registre os desacordos. Igualar uma métrica entre grupos pode ser enganoso se a equipe ainda não sabe de onde veio a diferença.
+
+| Hipótese | O que verificar | Ação se a hipótese receber apoio |
+|---|---|---|
+| Cobertura insuficiente da amostra | Quantos jornais, anos e gêneros entraram na avaliação por origem? | Ampliar a amostra ou restringir a conclusão aos grupos cobertos. |
+| Mudança de grafia, OCR ou vocabulário | Há mais falhas na transcrição de textos comparáveis ou mais palavras novas nos erros? | Corrigir a transcrição ou adaptar a representação e reavaliar casos reservados. |
+| Regra de anotação instável | As pessoas divergem mais em certos gêneros ou períodos? | Revisar o guia e adjudicar nova amostra. |
+| Regra de classificação inadequada ao uso | Os tipos de erro mudam quando se usa outra representação ou outro limiar nos mesmos casos? | Comparar alternativas na validação e medir a escolhida num teste novo. |
+
+: Hipóteses, verificações e ações possíveis diante das diferenças por período e origem. {#tbl-u13-vieses}
+
+Para investigar **generalização**, declare o alvo. Treinar em textos antigos e testar em recentes verifica uma direção de transporte. Aplicar o sistema a jornais ausentes do treino ou a outra língua faz outra pergunta. Quando fonte, período e origem mudam juntos, uma queda pode sinalizar limitação de transporte, mas o desenho precisa de evidência adicional para atribuí-la a um único fator. Em nosso exemplo, a conclusão pode dizer que o classificador simulado superou a regra fixa no conjunto avaliado e que a menor acurácia apareceu no recorte *antigo, Interior*. Uma conclusão sobre jornais reais exigiria dados e avaliação no contexto desejado.
+
+## Prática e oficina {#oficina-validade}
+
+Volte à afirmação que abriu o capítulo e pergunte o que pode permanecer depois das verificações. A @fig-u13-oficina liga alegação, ameaça, evidência, impacto e ação. Uma boa seção de limitações explica o que o leitor deve mudar na interpretação quando uma ameaça se confirma.
+
+![Trilha da oficina, da alegação à ação de verificação. Esquema do último laboratório.](imagens/05_entrega.svg){#fig-u13-oficina fig-alt="O exercício associa a alegação a uma ameaça, examina evidências e propõe uma ação conforme o impacto."}
+
+1. **Confira uma nota de erro.** Você usaria [C008](#caso-c008) para explicar falsos negativos por grafia histórica?
+
+   **Resposta comentada.** Pela @tbl-u13-casos, a referência é 0 e a previsão é 1. Esse é um falso positivo na planilha. Registre a divergência e volte à fonte e à versão da anotação antes de atribuir um mecanismo.
+
+2. **Interprete um intervalo.** A equipe quer acurácia mínima de 0,70. O intervalo de 0,633 a 0,750 resolve a decisão?
+
+   **Resposta comentada.** Ele inclui valores dos dois lados do patamar. Relate o resultado como inconclusivo sob esse procedimento e indique quais casos e contextos precisam de nova avaliação. A diferença entre os cenários da @tbl-u13-sensibilidade responde a outra pergunta, sobre escolhas de análise.
+
+3. **Abra a média por contexto.** O desempenho agregado do Interior justifica afirmar que o modelo sempre funciona pior fora da Capital?
+
+   **Resposta comentada.** A @tbl-u13-cruzamento mostra ordenações diferentes nos dois períodos. Restrinja a afirmação ao recorte observado e investigue cobertura, vocabulário e anotação antes de atribuir uma causa.
+
+Reserve 75 minutos para selecionar até três alegações do seu relatório-notebook. Para cada uma, escreva o conceito, a medida, o corpus e a conclusão. Identifique uma ameaça prioritária, diga que evidência a testaria e compare pelo menos duas decisões de análise plausíveis. Registre o impacto de manter, restringir ou adiar a afirmação. Na revisão por pares, peça a outra pessoa que encontre um elo frágil e proponha um recorte ou caso que possa mudar sua leitura. Documente a revisão feita a partir do parecer.
 
 ## Laboratórios da unidade
 
-Nos notebooks, compare o resultado agregado com a avaliação por grupo e confronte a sensibilidade a decisões do estudo. Use a oficina para registrar quanta evidência sua afirmação ainda exige.
+Use o primeiro laboratório para decompor uma afirmação. No segundo, reconstrua um falso positivo ou negativo com a matriz e compare com a nota qualitativa. No terceiro e no quarto, separe o que muda com a especificação do que muda com a amostra ou o contexto. Leve as verificações para a oficina.
 
+- [Guia de estudo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/00_guia_da_unidade.ipynb)
 - [Validade de construto, interna e externa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/01_validade_de_construto_interna_e_externa.ipynb)
 - [Avaliação quantitativa e qualitativa](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/02_avaliacao_quantitativa_e_qualitativa.ipynb)
 - [Robustez, incerteza e resultados inconclusivos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/03_robustez_incerteza_e_sensibilidade.ipynb)
-- [Viés de amostra, corpus, algoritmo e contexto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/04_vieses_e_mudanca_de_contexto.ipynb)
-- [Oficina — validade, limitações e ameaças](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/05_oficina_validade_e_limitacoes.ipynb)
+- [Vieses e mudança de contexto](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/04_vieses_e_mudanca_de_contexto.ipynb)
+- [Oficina de validade e limitações](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/05_oficina_validade_e_limitacoes.ipynb)
+- [Referências da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_13/referencias.md)
 
 ## Continuidade
 
-Uma conclusão revista depende das evidências e condições que delimitam seu alcance. O passo final é comunicar a afirmação com esses limites e tornar as verificações localizáveis na entrega.
-
-[Continuar em Reprodutibilidade, comunicação e compartilhamento](../14-comunicacao/capitulo.qmd)
+Uma conclusão que passou pela auditoria ainda precisa chegar ao leitor com o caminho de volta às evidências. No [Capítulo 14 · Reprodutibilidade, comunicação e compartilhamento](../14-comunicacao/capitulo.qmd), vamos organizar os dados, o código e as decisões para que outra pessoa possa refazer a análise e saber onde a interpretação termina.

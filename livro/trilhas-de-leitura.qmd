@@ -29,7 +29,7 @@ flowchart LR
 
 ## Cinco perguntas, cinco percursos
 
-Para ver como a pergunta muda o percurso, acompanhe estas cinco pesquisas possíveis. Cada exemplo mostra o que os capítulos sugeridos ajudam a decidir e em que ponto pode valer a pena mudar de direção. Nesta edição, os capítulos 1 a 12 têm redação integral. Os capítulos 13 e 14 já podem ser consultados como esboços, com casos iniciais e o desenvolvimento previsto.
+Para ver como a pergunta muda o percurso, acompanhe estas cinco pesquisas possíveis. Cada exemplo mostra o que os capítulos sugeridos ajudam a decidir e em que ponto pode valer a pena mudar de direção. Nesta edição, os capítulos 1 a 13 têm redação integral. O Capítulo 14 já pode ser consultado em esboço, com o caso inicial e o desenvolvimento previsto.
 
 ### O vocabulário sobre moradia mudou na imprensa entre dois períodos?
 

@@ -299,43 +299,34 @@ Ficha de especificação da tarefa, com pergunta, uso pretendido, unidade, respo
 
 ---
 
-## Unidade 8 — Como atribuir categorias a documentos ou registros?
+## Unidade 8 — Como ajustar modelos e avaliar seus erros em casos novos?
 
 ### Problema orientador
 
-Como classificar textos, pessoas, instituições ou territórios segundo categorias de interesse?
+Como ajustar modelos de regressão ou classificação e descobrir o que eles acertam, onde erram e em que condições podem ser usados?
 
 ### Conteúdos
 
-1. Definição das categorias.
-2. Operacionalização e anotação.
-3. Guia de anotação.
-4. Concordância entre anotadores.
-5. Variáveis de entrada e variável-alvo.
-6. Separação entre treinamento e teste.
-7. Linha de base.
-8. Regressão logística como classificador.
-9. Árvores de decisão.
-10. Classificação de textos com TF-IDF.
-11. Introdução a embeddings.
-12. Acurácia, precisão, revocação e F1.
-13. Matriz de confusão.
-14. Desbalanceamento.
-15. Análise qualitativa dos erros.
-16. Viés entre grupos.
+1. Regressão linear simples e múltipla, mínimos quadrados, interpretação de coeficientes, variáveis categóricas, categoria de referência, controle estatístico e interações.
+2. Diagnóstico de regressão com resíduos, alavancagem, qualidade do ajuste e sensibilidade a casos atípicos. Associação condicionada e limites causais em dados observacionais.
+3. Probabilidade, chance e logito. Regressão logística como classificador binário e escolha da regra de decisão.
+4. Definição de categorias, operacionalização, guia de anotação, concordância e adjudicação.
+5. Separação entre treino, validação e teste para respostas numéricas e categóricas. Validação cruzada no conjunto de desenvolvimento, estratificação, divisão por grupo ou período e prevenção de vazamento.
+6. Linhas de base para as duas tarefas. Comparação de modelos com o mesmo conjunto reservado.
+7. Avaliação de regressão com erro assinado, MAE, RMSE e inspeção de casos superestimados e subestimados.
+8. Avaliação de classificação com matriz de confusão, acurácia, precisão, revocação, F1, calibração, desbalanceamento e custo de erros.
+9. Árvores de decisão, classificação textual com TF-IDF e introdução a embeddings.
+10. Análise qualitativa dos erros e auditoria por grupo. Explicabilidade global e local, alcance da evidência e decisão de uso.
 
 ### Aplicações possíveis
 
-* classificação temática;
-* identificação de posicionamento;
-* gênero documental;
-* relevância para uma pesquisa;
-* evasão ou permanência;
-* classificação de municípios ou instituições.
+* prever taxas de oferta cultural ou tempo de revisão;
+* classificar documentos por tema, gênero, posicionamento ou relevância;
+* classificar municípios, instituições ou registros educacionais e auditar falhas entre grupos.
 
 ### Produto da unidade
 
-Protótipo de classificação e análise dos principais erros.
+Protótipo de regressão ou classificação, com partições documentadas, linha de base, avaliação no teste, inspeção de casos, explicação do resultado e justificativa de uso ou revisão.
 
 ---
 
@@ -536,7 +527,7 @@ Versão reprodutível do projeto e preparação da apresentação final.
 |      6 | Como comparar grupos e documentos?                                  | Comparação estatística e similaridade textual    |
 |      7 | Como investigar relações?                                           | Correlação, coocorrência e redes                 |
 |      8 | O que queremos prever?                                              | Resposta numérica ou categórica e especificação   |
-|      9 | Como classificar documentos e registros?                            | Aprendizado supervisionado e avaliação           |
+|      9 | Como ajustar modelos e avaliar seus erros?                          | Regressão, classificação, treino e teste         |
 |     10 | Como descobrir grupos e temas?                                      | Agrupamento e modelagem temática                 |
 |     11 | Como extrair informações de textos?                                 | Entidades, relações e dados estruturados         |
 |     12 | Como analisar mudanças no tempo e no espaço?                        | Séries, mapas e comparação temporal              |
@@ -798,12 +789,14 @@ somente se necessário e posiciona a execução na unidade correta.
 
 | Notebook | Google Colab |
 |---|---|
-| 00 — Guia da unidade | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/00_guia_da_unidade.ipynb) |
-| 01 — Categorias, anotação e concordância | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/01_categorias_anotacao_e_concordancia.ipynb) |
-| 02 — Treinamento, teste e linha de base | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/02_treinamento_teste_e_linha_de_base.ipynb) |
-| 03 — Modelos, métricas e erros | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/03_modelos_metricas_e_erros.ipynb) |
-| 04 — Classificação textual | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/04_classificacao_textual_tfidf_e_embeddings.ipynb) |
-| 05 — Oficina de classificação | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/05_oficina_classificacao.ipynb) |
+| Guia | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/00_guia_da_unidade.ipynb) |
+| Regressão linear e diagnóstico | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/01_regressao_linear_e_diagnostico.ipynb) |
+| Teste municipal de regressão e classificação | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/02_avaliacao_municipal.ipynb) |
+| Categorias, anotação e concordância | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/01_categorias_anotacao_e_concordancia.ipynb) |
+| Partição e linha de base para textos | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/02_treinamento_teste_e_linha_de_base.ipynb) |
+| Modelos e erros de classificação | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/03_modelos_metricas_e_erros.ipynb) |
+| Classificação textual | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/04_classificacao_textual_tfidf_e_embeddings.ipynb) |
+| Oficina de modelagem e avaliação | [Abrir no Colab](https://colab.research.google.com/github/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_08/05_oficina_classificacao.ipynb) |
 
 ### Unidade 9
 

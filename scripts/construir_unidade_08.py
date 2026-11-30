@@ -1,4 +1,4 @@
-"""Constrói a Unidade 8 — classificação supervisionada e análise de erros."""
+"""Constrói a Unidade 8 — regressão, classificação e análise dos erros."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 import random
 from pathlib import Path
 from textwrap import dedent
+from uuid import NAMESPACE_URL, uuid5
 
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
 from apoio_leitura import inserir_leitura
@@ -27,11 +28,10 @@ def code(texto: str) -> dict:
 
 LEITURAS = {
     0: (
-        "Quem define a categoria que será prevista?",
-        "Antes de treinar um classificador para triagem de documentos, é preciso dizer o que torna "
-        "um caso relevante para a pesquisa. O percurso segue da anotação à separação de casos, à "
-        "comparação de modelos e à leitura de erros. Mantenha a regra de anotação à mão ao "
-        "interpretar qualquer métrica.",
+        "O que queremos medir em casos novos?",
+        "Recupere a ficha da Unidade 7. Para uma taxa, prepare-se para ler a distância "
+        "entre o número observado e a estimativa. Para a classe, defina quem recebe "
+        "cada rótulo e que falhas importam. Os dois percursos reservam casos antes das escolhas.",
     ),
     1: (
         "O desacordo conta algo sobre a tarefa",
@@ -82,11 +82,9 @@ LEITURAS = {
         "de base.",
     ),
     5: (
-        "Escolha um ganho que faça sentido para a triagem",
-        "Entregue uma regra de anotação, a divisão dos dados, a referência simples e um caso em "
-        "que o modelo falhou. Explique qual erro é tolerável e por quê. Se o desempenho ou o custo "
-        "de revisão inviabilizar o uso, documente a decisão. Na Unidade 9, examinaremos o que pode "
-        "ser feito quando as categorias ainda estão em aberto.",
+        "Escolha uma linha de base compatível com a pergunta",
+        "Uma taxa pode ser comparada com a média do treino. Uma classe pode ser comparada "
+        "com a regra da maioria. Mostre os casos que explicam o que a métrica resume.",
     ),
 }
 
@@ -96,7 +94,10 @@ def salvar(nome: str, celulas: list[dict], dados: bool = True) -> None:
     if dados:
         publicadas.append(code(preparacao_colab(UNIDADE.name, (("sklearn", "scikit-learn>=1.5,<2"),))))
     publicadas.extend(celulas[1:])
-    inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
+    if nome not in {"01_regressao_linear_e_diagnostico.ipynb", "02_avaliacao_municipal.ipynb"}:
+        inserir_leitura(publicadas, *LEITURAS[int(nome[:2])])
+    for indice, celula in enumerate(publicadas):
+        celula["id"] = uuid5(NAMESPACE_URL, f"{UNIDADE.name}/{nome}/{indice}").hex[:12]
     doc = {"cells": publicadas, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python", "version": "3"}}, "nbformat": 4, "nbformat_minor": 5}
     (UNIDADE / nome).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -176,24 +177,20 @@ def svg(nome: str, titulo: str, desc: str, etapas: list[str], rodape: str) -> No
 def guia() -> list[dict]:
     return [md('''
     # Unidade 8 — Guia de estudo
-    ## Como atribuir categorias a documentos ou registros?
+    ## Como ajustar modelos e avaliar seus erros em casos novos?
 
-    Classificar é aplicar uma regra a novos casos com base em exemplos anotados. A
-    tarefa exige categorias defensáveis, separação entre aprendizagem e avaliação e
-    análise qualitativa dos erros. Uma boa métrica não torna a categoria natural.
+    Na [Unidade 7](../unidade_07/README.md), você definiu a resposta, as entradas e os erros relevantes. Vamos aplicar essa ficha a duas perguntas na [base de municípios fictícios](../unidade_07/dados/municipios_culturais.csv): estimar a taxa de equipamentos e classificar a presença de biblioteca. Em seguida, vamos aplicar o protocolo a excertos de um acervo, onde a produção dos rótulos também faz parte do trabalho.
 
-    ![O percurso liga categoria, anotação, separação dos dados, modelo e auditoria.](imagens/00_percurso_classificacao.svg)
+    ![Na trilha textual, o percurso liga categoria, anotação, separação dos dados, modelo e auditoria.](imagens/00_percurso_classificacao.svg)
     '''), md('''
     ## Percurso e produtos
 
-    | Notebook | Decisão central | Produto de aprendizagem |
-    |---|---|---|
-    | 00 | O que significa a categoria? | contrato classificatório |
-    | 01 | Humanos aplicam a regra do mesmo modo? | guia e concordância |
-    | 02 | Como avaliar sem reutilizar o gabarito? | treino, teste e linha de base |
-    | 03 | Que modelo erra, onde e para quem? | métricas, matriz e auditoria |
-    | 04 | Como representar textos? | TF-IDF e comparação conceitual com embeddings |
-    | 05 | A classificação serve ao projeto? | incremento ou não adoção fundamentada |
+    1. [Regressão linear e diagnóstico](01_regressao_linear_e_diagnostico.ipynb). Leia a reta, as comparações condicionadas, a interação e os resíduos.
+    2. [Teste municipal](02_avaliacao_municipal.ipynb). Separe treino, validação e teste e compare regressão e classificação com linhas de base.
+    3. [Anotação](01_categorias_anotacao_e_concordancia.ipynb), [teste textual](02_treinamento_teste_e_linha_de_base.ipynb), [modelos e erros](03_modelos_metricas_e_erros.ipynb) e [classificação textual](04_classificacao_textual_tfidf_e_embeddings.ipynb). Veja como a definição da relevância, a representação e a partição mudam o que as métricas podem dizer.
+    4. [Oficina](05_oficina_classificacao.ipynb). Documente um protótipo de regressão ou de classificação no projeto.
+
+    Os documentos que vamos consultar na terceira etapa são simulados. Cada linha representa um excerto. Consulte os [dados](dados/documentos_classificacao.csv), o [dicionário](dados/dicionario_dados.csv) e a [proveniência](dados/proveniencia.json).
     '''), code('''
     import json
     import pandas as pd
@@ -215,9 +212,256 @@ def guia() -> list[dict]:
 
     ## Passagem
 
-    Antes de treinar um modelo, precisamos saber se a própria regra pode ser aplicada
-    de modo consistente. O próximo notebook transforma uma definição em guia testável.
+    Comece pelo [ajuste municipal de regressão linear](01_regressao_linear_e_diagnostico.ipynb). O caso de relevância será retomado quando chegarmos à anotação de documentos.
     ''')]
+
+
+def ler_municipios() -> dict:
+    return code("""
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    pasta = Path("../unidade_07/dados")
+    if not pasta.is_dir():
+        pasta = Path("unidade_07/dados")
+    dados = pd.read_csv(pasta / "municipios_culturais.csv")
+    campos = ["renda_pc", "urbanizacao_pct", "escolaridade_media_anos", "distancia_capital_km"]
+    """)
+
+
+def regressao_diagnostico() -> list[dict]:
+    return [
+        md("""
+        # Regressão linear — estimar uma taxa e examinar o ajuste
+
+        Na [Unidade 7](../unidade_07/README.md), uma taxa pedia uma resposta numérica. Vamos retomar a [base municipal fictícia](../unidade_07/dados/municipios_culturais.csv). Cada linha é um dos 150 municípios simulados. Queremos estimar os equipamentos culturais por 100 mil habitantes usando renda mensal per capita. A [proveniência](../unidade_07/dados/proveniencia.json) explica a simulação e o caso atípico construído para o diagnóstico. Os valores servem para praticar a análise.
+
+        ## Uma reta para duas variáveis
+
+        A regressão linear simples ajusta uma reta. O intercepto é a estimativa para renda zero, fora da faixa observada aqui. A inclinação diz quanto a taxa prevista varia por unidade monetária. Os mínimos quadrados escolhem os coeficientes pela menor soma dos quadrados das diferenças entre valores observados e previstos. Chamamos cada diferença de **resíduo**, com sinal positivo quando o valor observado supera o previsto.
+
+        Ajustaremos os modelos desta atividade aos 150 casos para interpretar coeficientes e diagnosticar o ajuste. No notebook seguinte, outros ajustes serão feitos em dados de treino e examinados em municípios reservados.
+        """),
+        ler_municipios(),
+        code("""
+        y = dados["equipamentos_culturais_100mil"].to_numpy()
+
+        def ajustar_linear(preditores, resposta):
+            matriz = np.column_stack([np.ones(len(resposta)), preditores])
+            beta = np.linalg.lstsq(matriz, resposta, rcond=None)[0]
+            previsto = matriz @ beta
+            return beta, previsto
+
+        def diagnosticar(observado, previsto):
+            residuos = observado - previsto
+            sse = np.sum(residuos ** 2)
+            sst = np.sum((observado - observado.mean()) ** 2)
+            return {
+                "r2": 1 - sse / sst,
+                "rmse": np.sqrt(np.mean(residuos ** 2)),
+                "mae": np.mean(np.abs(residuos)),
+            }
+
+        beta, previstos = ajustar_linear(dados[["renda_pc"]], y)
+        print(f"Intercepto: {beta[0]:.4f} | Inclinação: {beta[1]:.6f}")
+        print(f"Contraste para +500 de renda: {500 * beta[1]:.2f}")
+        print({nome: round(float(valor), 3) for nome, valor in diagnosticar(y, previstos).items()})
+
+        i = dados.index[dados["id_municipio"].eq("M150")][0]
+        print(f"M150: observado = {y[i]:.2f}; previsto = {previstos[i]:.3f}; "
+              f"resíduo = {y[i] - previstos[i]:.3f}")
+        """),
+        md("""
+        Para comparar rendas separadas por 500 unidades monetárias, a reta estima uma diferença de 0,70 equipamento por 100 mil habitantes. O R² de 0,412 mede a redução do erro quadrático em relação a prever a média, nestes mesmos casos. O RMSE fica na unidade da resposta e dá maior peso aos resíduos grandes. M150 ficou cerca de 3,18 equipamentos por 100 mil acima do previsto.
+
+        ## Acrescente outras condições e volte aos perfis
+
+        Num modelo múltiplo, cada coeficiente numérico descreve a comparação mantendo os demais termos fixos. Chamamos isso de **controle estatístico**. Para representar cinco regiões, criamos quatro indicadores. O Centro-Oeste fica como **categoria de referência**. Todas as regiões continuam presentes na base, e o coeficiente de Sul compara Sul com Centro-Oeste quando os valores numéricos são iguais.
+
+        A célula seguinte compara os modelos e cria um modelo separado para investigar interação entre urbanização e escolaridade. Subtraímos a média de cada variável e incluímos o produto das duas. Assim a inclinação associada à urbanização depende da escolaridade. Confira se os perfis escolhidos são plausíveis antes de interpretar comparações condicionadas.
+        """),
+        code("""
+        campos = ["renda_pc", "urbanizacao_pct", "escolaridade_media_anos",
+                  "distancia_capital_km"]
+        X = dados[campos]
+
+        beta_num, previsto_num = ajustar_linear(X, y)
+        regioes = pd.get_dummies(dados["regiao"], dtype=float).drop(columns="Centro-Oeste")
+        X_reg = pd.concat([X, regioes], axis=1)
+        beta_reg, previsto_reg = ajustar_linear(X_reg, y)
+
+        for nome, coef, ajuste in (
+            ("simples", beta, previstos),
+            ("múltiplo", beta_num, previsto_num),
+            ("com região", beta_reg, previsto_reg),
+        ):
+            medidas = diagnosticar(y, ajuste)
+            print(nome, f"+500: {500 * coef[1]:.2f}", f"R²: {medidas['r2']:.3f}",
+                  f"RMSE: {medidas['rmse']:.3f}")
+        print(f"Sul em relação ao Centro-Oeste: {beta_reg[X_reg.columns.get_loc('Sul') + 1]:.3f}")
+
+        perfis = pd.DataFrame([[1500, 60, 9, 250], [2200, 85, 11, 250]], columns=campos)
+        perfis = perfis.reindex(columns=X_reg.columns, fill_value=0)
+        print("Perfis do Centro-Oeste:", (beta_reg[0] + perfis @ beta_reg[1:]).round(2).tolist())
+
+        media_esc = X["escolaridade_media_anos"].mean()
+        u = X["urbanizacao_pct"] - X["urbanizacao_pct"].mean()
+        s = X["escolaridade_media_anos"] - media_esc
+        fatores = pd.DataFrame({"urbanização": u, "escolaridade": s, "interação": u * s})
+        b_inter, prev_inter = ajustar_linear(fatores, y)
+        for anos in (8, 12):
+            contraste = 10 * (b_inter[1] + b_inter[3] * (anos - media_esc))
+            print(f"+10 pontos de urbanização, com {anos} anos de escolaridade: {contraste:.3f}")
+        print(f"M150 no modelo com interação: {prev_inter[i]:.3f}; resíduo: {y[i] - prev_inter[i]:.3f}")
+        matriz_inter = np.column_stack([np.ones(len(y)), fatores])
+        q, _ = np.linalg.qr(matriz_inter)
+        print(f"Alavancagem de M150: {np.sum(q[i] ** 2):.3f}")
+
+        sem_m150 = dados["id_municipio"].ne("M150")
+        b_sem, prev_sem = ajustar_linear(fatores.loc[sem_m150], y[sem_m150])
+        for observado, ajuste in ((y, prev_inter), (y[sem_m150], prev_inter[sem_m150]),
+                                   (y[sem_m150], prev_sem)):
+            print({nome: round(float(valor), 4) for nome, valor in diagnosticar(observado, ajuste).items()})
+        print("Mudança média absoluta:", round(np.mean(np.abs(prev_inter[sem_m150] - prev_sem)), 4))
+        """),
+        md("""
+        A comparação por 500 unidades de renda passa de 0,70 na reta simples a 0,57 no múltiplo numérico e a 0,43 com região. Essas estimativas comparam perfis sob condições diferentes. No modelo com interação, acrescentar 10 pontos percentuais de urbanização está associado a aproximadamente 0,13 equipamento por 100 mil quando a escolaridade é de 8 anos e 0,26 quando é de 12.
+
+        ## Relacione alavancagem, resíduo e influência
+
+        A **alavancagem** descreve quão incomum é o perfil de preditores para este ajuste. Um resíduo grande descreve discrepância na resposta. M150 tem resíduo de 4,043 no modelo com interação e alavancagem de 0,012, abaixo da média de 4/150. Para avaliar sua influência, compare os ajustes com e sem o caso **nos mesmos 149 municípios**. O RMSE passa de 0,5487 para 0,5475. A diferença pequena ajuda a entender o efeito da exclusão na base compartilhada.
+
+        ### U08-A09 — Interprete sem atribuir uma causa
+
+        Por que o coeficiente de renda mudou ao incluir outras características? Qual comparação sustenta a leitura da sensibilidade a M150? Escreva uma afirmação para a taxa estimada e uma frase dizendo que evidência seria necessária para estimar um efeito de política cultural. [Resposta comentada](gabaritos/gabarito_avaliacao_municipal.md#regressão-e-diagnóstico).
+
+        O [teste municipal](02_avaliacao_municipal.ipynb) retoma a taxa, acrescenta a classe de biblioteca e mede erros em casos reservados.
+        """),
+    ]
+
+
+def avaliacao_municipal() -> list[dict]:
+    return [
+        md("""
+        # Teste municipal — comparar os erros de regressão e classificação
+
+        O [notebook de regressão](01_regressao_linear_e_diagnostico.ipynb) diagnosticou um ajuste na própria base. Agora queremos saber como os procedimentos se saem em casos novos. Vamos usar os mesmos municípios em cada partição para as duas tarefas. A regressão prevê a taxa de equipamentos por 100 mil habitantes. A classificação prevê se o cadastro registra biblioteca.
+
+        ## Defina o que cada partição pode ensinar
+
+        Use **treino** para aprender parâmetros do modelo e das transformações, **validação** para escolher uma configuração ou um limiar e **teste** para avaliar o procedimento fixado. Na validação cruzada, repetimos as divisões dentro do conjunto de desenvolvimento. Se a aplicação for em uma região ou período novo, uma divisão por grupo ou período pode fazer mais sentido que uma divisão aleatória. Registros da mesma fonte devem ficar juntos quando se quer avaliar a transferência para fontes novas.
+
+        Neste exercício, os municípios são distintos e simulados. Estratificamos pela classe de biblioteca para manter as duas classes representadas, com 90 casos para treino, 30 para validação e 30 para teste. O teste fica reservado durante as escolhas. Como linha de base, comparamos a regressão com a média do treino e a classificação com a classe mais frequente do treino.
+        """),
+        ler_municipios(),
+        code("""
+        from sklearn.dummy import DummyClassifier, DummyRegressor
+        from sklearn.linear_model import LinearRegression, LogisticRegression
+        from sklearn.metrics import confusion_matrix, mean_absolute_error, mean_squared_error
+        from sklearn.model_selection import train_test_split
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+
+        desenvolvimento, teste_m = train_test_split(
+            dados, test_size=30, random_state=42, stratify=dados["biblioteca_publica"]
+        )
+        treino_m, validacao_m = train_test_split(
+            desenvolvimento, test_size=30, random_state=43,
+            stratify=desenvolvimento["biblioteca_publica"],
+        )
+        alvo_taxa = "equipamentos_culturais_100mil"
+        alvo_classe = "biblioteca_publica"
+        """),
+        md("""
+        ## Olhe primeiro os erros da resposta numérica
+
+        A regressão múltipla foi especificada antes de consultar o teste. Calcule o **MAE**, a média dos erros absolutos, e o **RMSE**, que dá maior peso aos desvios grandes. As duas medidas ficam em equipamentos por 100 mil habitantes. Para examinar o sentido do erro, volte à diferença entre observado e previsto.
+        """),
+        code("""
+        regressores = {"média do treino": DummyRegressor(), "linear múltipla": LinearRegression()}
+        for nome, modelo in regressores.items():
+            modelo.fit(treino_m[campos], treino_m[alvo_taxa])
+            estimado = modelo.predict(teste_m[campos])
+            real = teste_m[alvo_taxa]
+            print(nome, f"MAE: {mean_absolute_error(real, estimado):.3f}",
+                  f"RMSE: {np.sqrt(mean_squared_error(real, estimado)):.3f}")
+
+        estimado = regressores["linear múltipla"].predict(teste_m[campos])
+        erros_taxa = teste_m.assign(estimado=estimado, erro=real - estimado)
+        print(erros_taxa.loc[erros_taxa["erro"].abs().nlargest(2).index,
+                             ["id_municipio", alvo_taxa, "estimado", "erro"]].round(3))
+        """),
+        md("""
+        No teste, a regressão tem MAE de 0,382 e a média do treino, 0,599. O modelo subestima M055 em 1,133 e superestima M131 em 0,948 equipamento por 100 mil. Uma aplicação real precisaria verificar se discrepâncias desse tipo se concentram em certos grupos ou tipos de cadastro.
+
+        ## Ajuste probabilidades e escolha uma decisão
+
+        Para a presença de biblioteca, a **regressão logística** estima a probabilidade de *sim*. A chance é a razão entre a probabilidade de *sim* e a de *não*. O **logito** é o logaritmo dessa razão. O modelo combina os preditores no logito e transforma o resultado em probabilidade. Por exemplo, uma probabilidade de 0,75 corresponde a uma chance de 3 para 1. A classe atribuída depende do limiar.
+
+        A padronização aprende as médias e os desvios no treino, dentro do pipeline. Incluir a própria presença de biblioteca ou calcular a padronização a partir de todos os municípios causaria vazamento. Para ilustrar uma decisão de triagem, perder um *sim* custa duas unidades e encaminhar um *não*, uma. Escolha o limiar pela validação. Depois compare os erros no teste.
+        """),
+        code("""
+        classificador = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+        classificador.fit(treino_m[campos], treino_m[alvo_classe])
+        posicao_sim = list(classificador.classes_).index("sim")
+
+        def probabilidade_sim(base):
+            return classificador.predict_proba(base[campos])[:, posicao_sim]
+
+        def contagens(observado, decidido):
+            matriz = confusion_matrix(observado, decidido, labels=[False, True])
+            return tuple(int(valor) for valor in matriz.ravel())
+
+        prob_val = probabilidade_sim(validacao_m)
+        custos = {}
+        for corte in (0.35, 0.50, 0.65):
+            _, fp, fn, _ = contagens(validacao_m[alvo_classe].eq("sim"), prob_val >= corte)
+            custos[corte] = fp + 2 * fn
+        limiar = min(custos, key=custos.get)
+        print("Custos na validação:", custos, "| Limiar:", limiar)
+
+        padrao = DummyClassifier(strategy="most_frequent").fit(treino_m[campos], treino_m[alvo_classe])
+        real_classe = teste_m[alvo_classe].eq("sim")
+        prob_teste = probabilidade_sim(teste_m)
+        print("Maioria no teste:", contagens(real_classe, padrao.predict(teste_m[campos]) == "sim"))
+        print("Logística no teste:", contagens(real_classe, prob_teste >= limiar))
+        erros_classe = teste_m.assign(probabilidade=prob_teste, classe=(prob_teste >= limiar))
+        print(erros_classe.loc[erros_classe["classe"].ne(real_classe),
+                               ["id_municipio", alvo_classe, "probabilidade"]].round(3))
+        """),
+        md("""
+        O limiar escolhido na validação é 0,35. No teste, a linha de base e a logística acertam 20 de 30. A logística evita um falso positivo e perde um município com biblioteca. Pelos custos escolhidos, a linha de base custa 10 e a logística, 11. Um empate em acurácia pode esconder uma mudança importante na prática.
+
+        ## Confira as probabilidades e a explicação de um caso
+
+        A **calibração** compara a média das probabilidades estimadas com a frequência observada em grupos de casos semelhantes. Com apenas 30 registros, a tabela por faixas serve para levantar dúvidas. Para examinar uma decisão específica, podemos reconstruir a previsão de M093. O modelo somou o intercepto às contribuições de cada entrada padronizada. A soma explica a saída do modelo. A presença efetiva de biblioteca depende de evidência sobre o município e sobre seu registro.
+        """),
+        code("""
+        avaliacao = pd.DataFrame({"observado": real_classe.astype(int), "probabilidade": prob_teste})
+        avaliacao["faixa"] = pd.qcut(avaliacao["probabilidade"], 3)
+        display(avaliacao.groupby("faixa", observed=True).agg(
+            n=("observado", "size"),
+            proporcao_sim=("observado", "mean"),
+            probabilidade_media=("probabilidade", "mean"),
+        ).round(3))
+
+        caso = teste_m.loc[teste_m["id_municipio"].eq("M093"), campos]
+        valores = classificador.named_steps["standardscaler"].transform(caso)[0]
+        modelo = classificador.named_steps["logisticregression"]
+        parcelas = pd.Series(valores * modelo.coef_[0], index=campos)
+        display(parcelas.rename("contribuição ao logito").to_frame().round(3))
+        print(f"Logito: {modelo.intercept_[0] + parcelas.sum():.3f}")
+        print(f"Probabilidade de sim: {probabilidade_sim(caso)[0]:.3f}")
+        """),
+        md("""
+        ### U08-A10 — Explique a decisão com as duas tabelas de erro
+
+        Compare o ganho numérico e a classificação com suas linhas de base. Se a equipe quiser mudar o custo do falso negativo, em que conjunto deve escolher o limiar? Explique por que o caso M093, com probabilidade perto de 0,097, pede uma inspeção do registro. [Resposta comentada](gabaritos/gabarito_avaliacao_municipal.md#teste-e-decisão).
+
+        Para transferir o protocolo a textos, examine primeiro [como a classe é anotada](01_categorias_anotacao_e_concordancia.ipynb).
+        """),
+    ]
 
 
 def anotacao() -> list[dict]:
@@ -480,6 +724,41 @@ def textos() -> list[dict]:
     erros_texto = avaliacao_texto[avaliacao_texto["classe_alvo"] != avaliacao_texto["previsto"]]
     display(erros_texto[["id_documento", "texto", "classe_alvo", "previsto"]].head(10))
     '''), md('''
+    ## O que o teste aleatório representa?
+
+    Os excertos simulados repetem moldes de frase com números diferentes. Se as cópias ficam em treino e teste, uma métrica alta pode refletir o reconhecimento desses moldes. A célula remove o sufixo numérico somente para identificar o grupo de origem, conta a sobreposição e aplica duas divisões alternativas ao mesmo procedimento fixado. A divisão por molde preserva versões juntas. A temporal ajusta em 1890–1899 e avalia em 1900–1909.
+    '''), code(r'''
+    from sklearn.base import clone
+    from sklearn.model_selection import GroupShuffleSplit
+
+    molde = dados["texto"].str.replace(r" registro [0-9]+$", "", regex=True)
+    compartilhados = set(molde[treino.index]) & set(molde[teste.index])
+    print("Moldes compartilhados na divisão aleatória:", len(compartilhados))
+
+    i_treino, i_teste = next(GroupShuffleSplit(n_splits=1, test_size=.25, random_state=42).split(dados, groups=molde))
+    anterior = dados["periodo"].eq("1890–1899")
+
+    def comparar_particao(treino_alternativo, teste_alternativo):
+        procedimento = clone(classificador_textual)
+        procedimento.fit(treino_alternativo["texto"], treino_alternativo["classe_alvo"])
+        real = teste_alternativo["classe_alvo"]
+        previsto = procedimento.predict(teste_alternativo["texto"])
+        return {
+            "n_teste": len(real),
+            "relevantes": int(real.eq("relevante").sum()),
+            "acurácia": accuracy_score(real, previsto),
+            "revocação": recall_score(real, previsto, pos_label="relevante", zero_division=0),
+        }
+
+    assert not (set(molde.iloc[i_treino]) & set(molde.iloc[i_teste]))
+    comparacao_particoes = pd.DataFrame({
+        "grupo de moldes": comparar_particao(dados.iloc[i_treino], dados.iloc[i_teste]),
+        "período posterior": comparar_particao(dados.loc[anterior], dados.loc[~anterior]),
+    }).T
+    display(comparacao_particoes.round(3))
+    '''), md('''
+    A divisão aleatória compartilha 16 moldes. Ao reservar moldes inteiros, o teste contém 35 excertos e a acurácia é 65,7%. No teste temporal, com 80 excertos, a acurácia é 95%. O resultado temporal pode se apoiar em moldes parecidos nos dois períodos. As partições mudam também a composição e o tamanho do teste, então a diferença serve para investigar transferência, não para atribuir toda a queda a um único fator. Escolha a partição com base no uso e reserve uma nova avaliação se esta auditoria orientar alterações no modelo.
+
     ## 3. Onde entram embeddings?
 
     Um embedding troca milhares de contagens esparsas por vetores densos aprendidos em
@@ -508,11 +787,9 @@ def textos() -> list[dict]:
 
 def oficina() -> list[dict]:
     return [md('''
-    # Oficina — protótipo de classificação e análise de erros
+    # Oficina — protótipo e análise dos erros
 
-    **Produto:** uma nova seção no mesmo relatório-notebook cumulativo. Não entregue
-    outro arquivo. Se classificação não responde à pergunta, produza uma não adoção
-    fundamentada em vez de inventar uma categoria.
+    **Produto.** Uma nova seção no mesmo relatório-notebook cumulativo, a partir da ficha da Unidade 7. Escolha regressão para uma resposta numérica ou classificação para uma resposta categórica. Se a base ainda for insuficiente, registre a não adoção e diga qual evidência ajudaria a retomar a tarefa.
 
     ![A entrega conecta regra, teste, comparação, erros e decisão.](imagens/05_cadeia_entrega.svg)
     '''), md('''
@@ -521,17 +798,15 @@ def oficina() -> list[dict]:
     | Tempo | Ação | Evidência no notebook |
     |---:|---|---|
     | 0–12 | definir uso e custo dos erros | pergunta decisória |
-    | 12–25 | escrever/testar guia | exemplos e caso limítrofe |
+    | 12–25 | conferir medida ou guia de anotação | unidade, regra e caso limítrofe |
     | 25–38 | reservar teste e criar base | divisão documentada |
-    | 38–55 | comparar ao menos um método à base | métricas e matriz |
+    | 38–55 | comparar ao menos um modelo à linha de base | métricas e casos de erro |
     | 55–65 | ler erros e grupos | tabela comentada |
     | 65–75 | revisar decisão | limite e próximo teste |
 
     ### U08-A06 — Oficina — incremento do relatório-notebook
 
-    **Dinâmica:** trabalhe no próprio projeto. A pessoa docente verifica o guia aos 25
-    minutos e a separação do teste aos 38. Inclua categoria-alvo, guia, divisão,
-    baseline, modelo, métricas escolhidas, matriz, casos errados, grupos e limites.
+    **Dinâmica.** Trabalhe no próprio projeto. Mostre a definição da resposta, as partições, a linha de base, o modelo, a interpretação de casos e o alcance do teste. Em regressão, informe MAE e RMSE na unidade da resposta e mostre uma subestimação e uma superestimação. Em classificação, mostre a matriz de confusão, explique o custo dos erros e justifique o limiar. Nos dois percursos, retome um caso para dizer como o modelo chegou à estimativa e examine o que acontece por grupo quando houver casos suficientes.
 
     **Resposta:** inclua no mesmo relatório-notebook.
 
@@ -546,7 +821,7 @@ def oficina() -> list[dict]:
 
     ## Critérios de avaliação
 
-    Coerência da categoria; ausência de vazamento; comparação à linha de base; escolha
+    Coerência da resposta; prevenção de vazamento; comparação à linha de base; escolha
     justificada de métricas; inspeção qualitativa; auditoria entre grupos; integração ao
     problema humanístico; reprodutibilidade e prudência na generalização.
 
@@ -559,24 +834,36 @@ def oficina() -> list[dict]:
 
 
 def materiais() -> None:
-    notebooks = (("Guia", "00_guia_da_unidade.ipynb"), ("Anotação", "01_categorias_anotacao_e_concordancia.ipynb"), ("Treino, teste e baseline", "02_treinamento_teste_e_linha_de_base.ipynb"), ("Modelos e erros", "03_modelos_metricas_e_erros.ipynb"), ("Classificação textual", "04_classificacao_textual_tfidf_e_embeddings.ipynb"), ("Oficina", "05_oficina_classificacao.ipynb"))
-    (UNIDADE / "README.md").write_text(f'''# Unidade 8 — Classificação supervisionada
+    notebooks = (
+        ("Guia", "00_guia_da_unidade.ipynb"),
+        ("Regressão linear e diagnóstico", "01_regressao_linear_e_diagnostico.ipynb"),
+        ("Teste municipal de regressão e classificação", "02_avaliacao_municipal.ipynb"),
+        ("Categorias, anotação e concordância", "01_categorias_anotacao_e_concordancia.ipynb"),
+        ("Partição e linha de base para textos", "02_treinamento_teste_e_linha_de_base.ipynb"),
+        ("Modelos e erros de classificação", "03_modelos_metricas_e_erros.ipynb"),
+        ("Classificação textual", "04_classificacao_textual_tfidf_e_embeddings.ipynb"),
+        ("Oficina de modelagem e avaliação", "05_oficina_classificacao.ipynb"),
+    )
+    (UNIDADE / "README.md").write_text(f'''# Unidade 8 — Regressão, classificação e análise dos erros
 
 ## Ordem de estudo
 
-Execute os notebooks 00 a 05. A unidade transforma categorias documentadas em um
-protótipo avaliado fora do treino e retorna dos resumos aos documentos.
+Siga a ordem da tabela. Comece com a regressão linear e depois compare os dois
+tipos de modelo nos mesmos municípios reservados. A trilha textual retoma o
+protocolo e introduz anotação, representação e auditoria. Na oficina, escolha a
+resposta que corresponde à ficha do seu projeto.
 
 ## Abrir no Google Colab
 
 {tabela_links_colab("unidade_08", notebooks)}
 
-Nos Notebooks 00 a 04, execute primeiro **Preparação do ambiente**. A oficina é
+No Colab, execute **Preparação do ambiente** nos notebooks com código. A oficina é
 discursiva e atualiza o mesmo projeto cumulativo.
 
 ## Materiais
 
-- `dados/`: documentos sintéticos, amostra anotada, dicionário e proveniência;
+- [Base municipal](../unidade_07/dados/municipios_culturais.csv): 150 municípios simulados da Unidade 7.
+- [Dados textuais](dados/): documentos sintéticos, amostra anotada, dicionário e proveniência.
 - `exercicios_unidade_08_texto.md`: vinte questões;
 - `gabaritos/`: exemplos completos de resolução;
 - `referencias.md`, `imagens/` e `revisores/`: sustentação acadêmica e editorial.
@@ -643,8 +930,33 @@ def gabaritos() -> None:
 | U08-A06 | 05 — oficina | `gabarito_05_oficina.md` |
 | U08-A07 | 05 — revisão por pares | `gabarito_05_oficina.md` |
 | U08-A08 | exercícios | `gabarito_exercicios_multipla_escolha.md` |
+| U08-A09 | regressão e diagnóstico | [Gabarito](gabarito_avaliacao_municipal.md#regressão-e-diagnóstico) |
+| U08-A10 | teste e decisão | [Gabarito](gabarito_avaliacao_municipal.md#teste-e-decisão) |
 ''', encoding="utf-8")
     respostas = {
+        "gabarito_avaliacao_municipal.md": """# Gabarito — modelos municipais
+
+## Regressão e diagnóstico
+
+**Atividade associada:** U08-A09.
+
+Na reta simples, a associação com renda reúne diferenças que também podem acompanhar
+urbanização, escolaridade, distância e região. Ao incluir esses termos, muda a
+comparação. A sensibilidade a M150 deve comparar os dois ajustes nos mesmos 149
+municípios, com RMSE de 0,5487 e 0,5475. Um efeito de política cultural exigiria definir
+a intervenção, o momento em que ocorre e como obter casos ou períodos comparáveis.
+
+## Teste e decisão
+
+**Atividade associada:** U08-A10.
+
+A regressão reduziu o MAE de 0,599 para 0,382 no teste. Na classificação, as duas
+regras acertaram 20 dos 30 municípios. Com os custos escolhidos, a logística custou
+11 e a regra da maioria, 10. O limiar deve ser escolhido pela validação. Se a mudança
+de custo surgir da inspeção do teste, prepare outro conjunto independente para
+estimar o desempenho da nova decisão. M093 foi classificado como não e está
+registrado como sim. Confira a definição de presença e a proveniência do campo.
+""",
         "gabarito_00_guia.md": '''# Gabarito — contrato classificatório
 
 **Atividade associada:** U08-A01 — Discussão em duplas — categoria ou descoberta?
@@ -706,12 +1018,21 @@ vocabulário do período, não simples falha técnica.
 - U08-A06 — Oficina — incremento do relatório-notebook
 - U08-A07 — Revisão por pares — reconstruir a decisão
 
-## Exemplo de entrega
+## Exemplo de classificação
 
 Pergunta: quais cartas devem ser priorizadas para leitura sobre migração? Categoria:
 relevante quando deslocamento territorial é assunto, não simples topônimo. O notebook
 preserva 25% para teste, compara maioria e TF-IDF, justifica revocação, apresenta matriz
 e lê cinco falsos negativos. A métrica por década mostra onde falta anotação.
+
+## Exemplo de regressão
+
+Pergunta: quantos minutos cada transcrição exigirá para revisão? As páginas do
+mesmo jornal ficam juntas na partição. O teste reserva jornais que não participaram
+do desenvolvimento. Compare a regressão com a média do treino em MAE e RMSE,
+sempre em minutos. Abra uma subestimação grande e confira se as digitalizações
+mais antigas ficaram desproporcionalmente mal descritas. Indique se a melhora
+sustenta usar a estimativa para planejar revisões, registrando o alcance do teste.
 
 ## Exemplo de parecer
 
@@ -751,6 +1072,8 @@ def main() -> None:
     ]
     for item in imagens: svg(*item)
     salvar("00_guia_da_unidade.ipynb", guia())
+    salvar("01_regressao_linear_e_diagnostico.ipynb", regressao_diagnostico())
+    salvar("02_avaliacao_municipal.ipynb", avaliacao_municipal())
     salvar("01_categorias_anotacao_e_concordancia.ipynb", anotacao())
     salvar("02_treinamento_teste_e_linha_de_base.ipynb", treino_teste())
     salvar("03_modelos_metricas_e_erros.ipynb", modelos_erros())
@@ -760,25 +1083,14 @@ def main() -> None:
     (UNIDADE/"imagens"/"README.md").write_text("# Ilustrações da Unidade 8\n\nSVGs autorais, locais, acessíveis e licenciados com o restante do repositório.\n", encoding="utf-8")
     (RAIZ/"notes"/"plano_unidade_08.md").write_text('''# Plano de execução — Unidade 8
 
-## Escopo
+1. Recuperar a ficha da Unidade 7 e ajustar regressão linear simples, múltipla e com interação.
+2. Separar treino, validação e teste. Comparar regressão e classificação nos mesmos municípios reservados.
+3. Definir e anotar categorias em documentos. Comparar linhas de base, logística, árvore e TF-IDF.
+4. Auditar casos, grupos, partição e pistas do modelo. Documentar a decisão de uso ou revisão.
+5. Incorporar ao relatório-notebook um protótipo de regressão ou classificação, ou justificar o adiamento.
 
-Construir classificação supervisionada como decisão documentada: categoria, anotação,
-teste reservado, baseline, modelo, métricas, erros, grupos e limites.
-
-## Sequência
-
-1. definir categoria e custo dos erros;
-2. testar guia e concordância;
-3. separar treino/teste e estabelecer baseline;
-4. comparar logística e árvore com metadados;
-5. classificar textos com TF-IDF e situar embeddings;
-6. incorporar protótipo ou não adoção ao projeto cumulativo;
-7. validar execução, atividades, gabaritos, referências e acessibilidade.
-
-## Conclusão esperada
-
-Seis notebooks executáveis; oito atividades; exemplos de resolução; dados fictícios
-documentados; figuras acessíveis; links Colab e validador automatizado.
+A prova de execução inclui os sete notebooks com código, a oficina discursiva,
+os arquivos de dados, as atividades e os links para o Colab.
 ''', encoding="utf-8")
 
 

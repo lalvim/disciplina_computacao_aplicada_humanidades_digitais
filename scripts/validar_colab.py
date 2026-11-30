@@ -56,6 +56,8 @@ DEPENDENTES_DO_REPOSITORIO = {
     "unidade_08": {
         "00_guia_da_unidade.ipynb",
         "01_categorias_anotacao_e_concordancia.ipynb",
+        "01_regressao_linear_e_diagnostico.ipynb",
+        "02_avaliacao_municipal.ipynb",
         "02_treinamento_teste_e_linha_de_base.ipynb",
         "03_modelos_metricas_e_erros.ipynb",
         "04_classificacao_textual_tfidf_e_embeddings.ipynb",
@@ -106,9 +108,11 @@ def main() -> None:
     for unidade, dependentes in DEPENDENTES_DO_REPOSITORIO.items():
         pasta = RAIZ / unidade
         notebooks = sorted(pasta.glob("*.ipynb"))
-        esperados = 6 if unidade in {"unidade_02", "unidade_05", "unidade_06", "unidade_08", "unidade_09", "unidade_10", "unidade_11", "unidade_12", "unidade_13", "unidade_14"} else 5
+        esperados = 6 if unidade in {"unidade_02", "unidade_05", "unidade_06", "unidade_09", "unidade_10", "unidade_11", "unidade_12", "unidade_13", "unidade_14"} else 5
         if unidade == "unidade_07":
             esperados = 9
+        elif unidade == "unidade_08":
+            esperados = 8
         assert len(notebooks) == esperados, (
             f"{unidade}: esperados {esperados} notebooks"
         )
@@ -143,8 +147,8 @@ def main() -> None:
                 assert f"PASTA_UNIDADE = REPOSITORIO / {unidade!r}" in codigo
                 compile(codigo, str(caminho), "exec")
 
-    assert total == 84
-    assert preparacoes == 65
+    assert total == 86
+    assert preparacoes == 67
     print(f"OK Colab: {total} links e {preparacoes} preparações seletivas")
 
 

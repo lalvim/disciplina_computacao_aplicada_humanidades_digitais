@@ -10,3 +10,5 @@
 | U08-A06 | 05 — oficina | `gabarito_05_oficina.md` |
 | U08-A07 | 05 — revisão por pares | `gabarito_05_oficina.md` |
 | U08-A08 | exercícios | `gabarito_exercicios_multipla_escolha.md` |
+| U08-A09 | regressão e diagnóstico | [Gabarito](gabarito_avaliacao_municipal.md#regressão-e-diagnóstico) |
+| U08-A10 | teste e decisão | [Gabarito](gabarito_avaliacao_municipal.md#teste-e-decisão) |

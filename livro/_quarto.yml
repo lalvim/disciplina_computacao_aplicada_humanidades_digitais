@@ -22,6 +22,7 @@ project:
     - capitulos/06-associacao/graficos.py
     - capitulos/07-regressao/dados/*
     - capitulos/08-classificacao/dados/*
+    - capitulos/09-agrupamentos/dados/*
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"

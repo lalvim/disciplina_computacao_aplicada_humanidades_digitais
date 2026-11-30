@@ -1,41 +1,391 @@
+---
+html-math-method: mathml
+---
+
 # Agrupamentos e modelagem de tópicos
 
-Como descobrir grupos e temas sem categorias prévias?
+No [Capítulo 8](../08-classificacao/capitulo.qmd), a equipe já sabia o que queria chamar de *relevante* e precisava avaliar uma regra para atribuir esse rótulo. Imagine agora que o acervo chegou sem um catálogo temático. Ao ler os primeiros documentos, você reconhece assuntos recorrentes, mas ainda hesita em definir as categorias. Pode começar procurando textos que se pareçam e voltando aos casos que resistem a uma descrição comum. A tarefa é propor uma organização que o leitor possa examinar, revisar e, se necessário, abandonar.
 
-Uma tipologia de instituições pode mudar quando o orçamento entra na distância em sua escala original ou em uma escala padronizada. O agrupamento responde à proximidade construída pelas variáveis escolhidas.
+## Quando as categorias ainda estão em aberto {#agrupamentos-topicos}
 
-## Exemplo de partida {#agrupamentos-topicos}
+Pense em uma pesquisadora que compara instituições culturais. Algumas abrigam acervos extensos e outras realizam muitos eventos. Antes de sugerir uma tipologia, ela precisa decidir o que aproxima dois casos. Instituições do mesmo porte podem ter programas diferentes, e instituições com orçamentos distintos podem atender a públicos semelhantes. Portanto, escolha primeiro quais aspectos devem orientar a comparação. A @fig-u09-percurso liga essa decisão à interpretação que será escrita no final.
 
-Alterar a escala do orçamento muda quais instituições parecem próximas. O teste seguinte é observar se os grupos reaparecem quando o conjunto de instituições também muda.
+![Da representação dos casos à interpretação dos agrupamentos. Esquema do guia da Unidade 9.](imagens/00_percurso_descoberta.svg){#fig-u09-percurso fig-alt="A representação define o que entra na distância. A distância orienta o agrupamento, que volta à interpretação dos casos."}
 
-Perfis claramente separados podem reaparecer em quase todas as subamostras. Com grupos sobrepostos, a partição pode oscilar e os casos fronteiriços exigem leitura. Em textos, um tópico probabilístico admite misturas, enquanto um agrupamento comum atribui um rótulo ao documento.
+No **aprendizado não supervisionado**, o ajuste parte dos atributos de cada registro sem uma coluna de categorias-alvo. No **agrupamento**, procuramos conjuntos de casos próximos segundo uma representação. Na **modelagem de tópicos**, podemos estimar quais padrões de palavras reaparecem e em que proporções se combinam em cada documento. A diferença fica mais clara quando um texto reúne saúde e leitura. Um agrupamento por K-means o coloca em um grupo. Um modelo de tópicos pode descrever uma mistura. Nos dois caminhos, o sentido da saída depende de voltar às fontes.
 
-## Desenvolvimento previsto
+### A base de instituições culturais {#base-instituicoes}
 
-A estabilidade depende da representação e dos casos incluídos. Para entender o resultado, precisamos examinar como se constrói a distância, como se forma a partição e como ficam os casos fronteiriços.
+O primeiro percurso usa [120 instituições culturais fictícias](dados/instituicoes_culturais.csv), com uma linha por instituição. O [registro de proveniência](dados/proveniencia.json) explica que a simulação inseriu três perfis, com variação dentro de cada um. A região serve para descrever os grupos depois. A distância usa os itens catalogados, os eventos e o público anuais e o orçamento anual em unidades monetárias simuladas. O arquivo usa valores numéricos fracionários por construção didática. Em um cadastro real, documente, por exemplo, se público é contagem de visitas ou de pessoas distintas, se um festival entra como um evento ou vários e em que moeda e ano estão os valores. Consulte também o [dicionário de campos](dados/dicionario_dados.csv).
 
-- Escala, distância e K-means
-- Hierarquia, perfis e estabilidade
-- Agrupamento de documentos
-- Modelagem de tópicos e composição temporal
-- Leitura de casos típicos e limítrofes
+Na @tbl-u09-instituicoes, compare [I002](#registro-i002) com [I003](#registro-i003). A primeira tem mais itens e maior orçamento. A segunda realiza mais eventos. Essa diferença ajuda a entender por que o agrupamento depende de como traduzimos cada coluna para uma escala de comparação.
 
-## Aplicação ao projeto
+| Instituição | Região | Itens catalogados | Eventos anuais | Público anual | Orçamento anual |
+|---|---|---:|---:|---:|---:|
+| [I001]{#registro-i001} | Norte | 3.167,7 | 15,2 | 8.887,1 | 393.818,5 |
+| [I002]{#registro-i002} | Nordeste | 10.098,4 | 52,2 | 27.687,7 | 930.626,5 |
+| [I003]{#registro-i003} | Centro-Oeste | 6.911,7 | 112,4 | 20.273,9 | 737.299,7 |
 
-Produza perfis ou temas e teste se resistem a outra escolha. Compare, por exemplo, os perfis com e sem padronização ou examine como os temas de cada documento mudam quando a configuração do modelo é alterada.
+: Três registros da simulação de instituições culturais. {#tbl-u09-instituicoes}
+
+## Como a escala muda a vizinhança {#padronizacao-e-distancia}
+
+Para decidir quem está mais perto de [I001](#registro-i001), podemos usar a **distância euclidiana**. Calculamos as diferenças coluna a coluna, elevamos cada diferença ao quadrado, somamos e tiramos a raiz. Na escala original, a diferença orçamentária entre [I001](#registro-i001) e [I002](#registro-i002) é de 536.808 unidades monetárias, enquanto a diferença de eventos é de 37. O orçamento tem um peso enorme nessa conta porque seus números são maiores. Basta expressá-lo em milhares de unidades para mudar o peso da coluna. A @fig-u09-escala mostra por que vale decidir a escala antes de interpretar os vizinhos.
+
+![Efeito das unidades e da padronização na comparação entre instituições. Esquema do primeiro laboratório.](imagens/01_escala_distancia.svg){#fig-u09-escala fig-alt="O tamanho numérico das variáveis afeta as distâncias e pode mudar a vizinhança após a padronização."}
+
+Uma opção é **padronizar** cada coluna. Subtraímos a média e dividimos pelo desvio-padrão. Um valor uma unidade acima de zero nessa escala está um desvio-padrão acima da média da própria coluna. Na @tbl-u09-vizinhos, [I003](#registro-i003) parece mais perto de [I001](#registro-i001) na escala original. Depois da padronização, [I002](#registro-i002) passa a ser a mais próxima das duas. Veja o que aconteceu com os eventos. A diferença de 97,2 entre [I001](#registro-i001) e [I003](#registro-i003) vale cerca de 3,07 desvios-padrão, enquanto a diferença de orçamento vale cerca de 0,86. A comparação passou a refletir variações relativas.
+
+| Par comparado | Distância na escala original | Distância padronizada |
+|---|---:|---:|
+| [I001](#registro-i001) e [I002](#registro-i002) | 537.181,84 | 3,21 |
+| [I001](#registro-i001) e [I003](#registro-i003) | 343.690,30 | 3,56 |
+
+: Distâncias euclidianas calculadas nas duas representações das instituições. Leia as distâncias dentro de cada coluna. {#tbl-u09-vizinhos}
+
+Padronizar torna a dispersão de cada variável comparável e deixa em aberto quais dimensões merecem maior peso. Se orçamento, público e acervo captarem repetidamente o porte, eles ainda podem fazer o porte contar várias vezes. Se a pergunta for sobre atividades e públicos, teste uma representação sem orçamento ou com pesos discutidos no projeto. A **distância Manhattan**, por exemplo, soma as diferenças absolutas, e a **distância cosseno** compara a direção dos vetores, útil quando o perfil relativo importa. Sempre diga que diferença concreta a medida trata como proximidade.
+
+### Da vizinhança ao K-means {#kmeans-e-silhueta}
+
+Com as variáveis padronizadas, podemos aplicar **K-means**. Escolhemos o número de grupos, $k$. O algoritmo atribui cada observação ao centro mais próximo e atualiza cada centro pela média dos casos do grupo. Ele repete essas etapas para reduzir a **inércia**, a soma dos quadrados das distâncias dos casos a seus centros. Como a solução depende da inicialização, o código usa várias inicializações e fixa a semente para reprodução.
+
+O @lst-u09-kmeans calcula as distâncias da @tbl-u09-vizinhos e ajusta K-means antes e depois da padronização. Execute os quatro blocos em ordem com Python, NumPy, pandas, SciPy e scikit-learn. Coloque os dois CSVs da unidade na subpasta `dados` da pasta de trabalho. [Instituições culturais](dados/instituicoes_culturais.csv) · [Coleção de excertos](dados/documentos_temas.csv).
+
+~~~{#lst-u09-kmeans .python lst-cap="Distâncias em duas escalas, comparação de partições e avaliação de k."}
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+
+instituicoes = pd.read_csv("dados/instituicoes_culturais.csv").set_index("id_instituicao")
+campos = ["itens_acervo", "eventos_ano", "publico_ano", "orcamento_anual"]
+X = instituicoes[campos]
+escala = StandardScaler().fit(X)
+Xz = escala.transform(X)
+
+diferencas = X.loc[["I002", "I003"]] - X.loc["I001"]
+print(pd.DataFrame({
+    "distância original": np.linalg.norm(diferencas, axis=1),
+    "distância padronizada": np.linalg.norm(diferencas / escala.scale_, axis=1),
+}, index=diferencas.index).round(2))
+
+def ajustar_kmeans(matriz, k=3, semente=42):
+    return KMeans(n_clusters=k, random_state=semente, n_init=20).fit(matriz)
+
+original = ajustar_kmeans(X)
+padronizado = ajustar_kmeans(Xz)
+print(pd.crosstab(original.labels_, padronizado.labels_,
+                  rownames=["original"], colnames=["padronizado"]))
+
+avaliacoes = []
+for k in range(2, 7):
+    modelo = ajustar_kmeans(Xz, k=k)
+    avaliacoes.append({
+        "k": k,
+        "inércia": modelo.inertia_,
+        "silhueta": silhouette_score(Xz, modelo.labels_),
+    })
+print(pd.DataFrame(avaliacoes).round(3).to_string(index=False))
+~~~
+
+Na @tbl-u09-particoes, o grupo 0 na escala original reuniu 33 casos do grupo padronizado 0 e 11 do grupo padronizado 2. Os números são identificadores da saída e podem trocar entre execuções. Para verificar se uma partição mudou, observe como os casos se redistribuem, mesmo que dois grupos tenham o mesmo número nas duas versões.
+
+| Grupo na escala original | Padronizado 0 | Padronizado 1 | Padronizado 2 |
+|---|---:|---:|---:|
+| 0 | 33 | 0 | 11 |
+| 1 | 0 | 0 | 29 |
+| 2 | 7 | 40 | 0 |
+
+: Cruzamento das duas partições com três grupos, calculadas pelo @lst-u09-kmeans. {#tbl-u09-particoes}
+
+Para investigar $k$, compare a @tbl-u09-k com a @fig-u09-k. A inércia cai quando colocamos mais centros. O cotovelo é o ponto a partir do qual o ganho diminui e pode ser difícil de distinguir. A **silhueta** compara a distância média de cada caso aos demais do seu grupo com a menor distância média a outro grupo. Fica entre −1 e 1. Valores próximos de 1 indicam que o caso está mais perto do próprio grupo. Valores perto de zero pedem atenção à fronteira, e valores negativos indicam maior proximidade média de outro grupo. A média das silhuetas favorece três grupos aqui. Leia esse valor como evidência na representação escolhida. [Artigo de Rousseeuw sobre a silhueta](https://wis.kuleuven.be/statdatascience/robust/papers/publications-1987/rousseeuw-silhouettes-jcam-sciencedirectopenarchiv.pdf)
+
+| Grupos | Inércia | Silhueta média |
+|---:|---:|---:|
+| 2 | 209,793 | 0,554 |
+| 3 | 71,099 | 0,653 |
+| 4 | 60,509 | 0,552 |
+| 5 | 52,304 | 0,451 |
+| 6 | 45,184 | 0,459 |
+
+: Comparação de cinco valores de k para K-means nas 120 instituições padronizadas. {#tbl-u09-k}
+
+![Inércia e silhueta média para partições de dois a seis grupos. Gráficos do primeiro laboratório.](imagens/01-resultado.png){#fig-u09-k fig-alt="A inércia cai de 209,8 em dois grupos para 71,1 em três e depois diminui aos poucos. A silhueta média tem pico de 0,653 em três grupos."}
+
+## Da hierarquia aos perfis {#hierarquia-e-perfis}
+
+Três grupos dão uma primeira solução. Vale perguntar se eles reaparecem com outra maneira de construí-los. No **agrupamento hierárquico aglomerativo**, começamos com um grupo por caso e fundimos grupos sucessivamente. O critério de **Ward** escolhe a fusão que produz o menor aumento da soma de quadrados dentro dos grupos. Como o K-means, usa a geometria euclidiana. A @fig-u09-hierarquia resume as fusões e a @fig-u09-dendrograma mostra o resultado. Leia de baixo para cima. A altura de uma junção informa a distância de fusão calculada pelo método, e um corte horizontal define quais ramos permanecem separados.
+
+![Construção de uma hierarquia por fusões sucessivas. Esquema do segundo laboratório.](imagens/02_hierarquia.svg){#fig-u09-hierarquia fig-alt="Casos são reunidos sucessivamente. Cortar a hierarquia produz uma partição."}
+
+![Dendrograma de Ward das 120 instituições padronizadas. Gráfico do segundo laboratório.](imagens/02-resultado.png){#fig-u09-dendrograma fig-alt="As últimas fusões aparecem bem acima das junções dentro dos três ramos principais. A altura do corte define quais ramos entram juntos."}
+
+O @lst-u09-hierarquia mostra as últimas três alturas de fusão, aproximadamente 4,16, 16,65 e 23,25. Imagine uma linha horizontal na altura 10 na @fig-u09-dendrograma. Ela cruza três ramos, pois as duas fusões mais altas ficam acima do corte. O código extrai esses três grupos, calcula seus tamanhos e medianas na escala original e examina um caso perto do perfil médio e outro distante. O **índice de Rand ajustado** (ARI) compara partições pelos pares que elas mantêm juntos ou separados, com ajuste pelo acordo esperado ao acaso. O valor 1 indica a mesma partição mesmo que os rótulos numéricos sejam diferentes. Um valor perto de zero indica acordo próximo ao esperado ao acaso, e valores negativos indicam acordo menor. Neste exemplo, Ward e K-means coincidem com ARI 1,000.
+
+~~~{#lst-u09-hierarquia .python lst-cap="Hierarquia de Ward, descrição dos perfis, casos extremos e estabilidade."}
+from scipy.cluster.hierarchy import linkage
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.metrics import adjusted_rand_score
+
+arvore = linkage(Xz, method="ward")
+print("Últimas alturas de fusão:", arvore[-3:, 2].round(2).tolist())
+grupos = AgglomerativeClustering(n_clusters=3, linkage="ward").fit_predict(Xz)
+perfil = instituicoes.assign(grupo=grupos)
+por_grupo = perfil.groupby("grupo")
+print(por_grupo[campos].median().assign(n=por_grupo.size()).round(1))
+print(pd.crosstab(perfil["grupo"], perfil["regiao"], normalize="index"))
+print("ARI entre métodos:", round(adjusted_rand_score(grupos, padronizado.labels_), 3))
+
+centros = por_grupo[campos].transform("mean")
+perfil["distância ao perfil"] = np.linalg.norm((perfil[campos] - centros) / X.std(), axis=1)
+g0 = perfil.loc[perfil["grupo"].eq(0), "distância ao perfil"]
+print(perfil.loc[[g0.idxmin(), g0.idxmax()], [*campos, "distância ao perfil"]].round(2))
+
+def medir_estabilidade(matriz):
+    referencia = ajustar_kmeans(matriz).labels_
+    rng = np.random.default_rng(42)
+    resultados = []
+    for repeticao in range(20):
+        indices = np.sort(rng.choice(len(matriz), size=96, replace=False))
+        parcial = ajustar_kmeans(matriz[indices], semente=repeticao).labels_
+        resultados.append(adjusted_rand_score(referencia[indices], parcial))
+    return resultados
+
+ruido = np.random.default_rng(73).normal(0, 1.5, size=Xz.shape)
+estabilidade = pd.DataFrame({
+    "original": medir_estabilidade(Xz),
+    "com sobreposição simulada": medir_estabilidade(Xz + ruido),
+})
+print(estabilidade.agg(["mean", "median", "min", "max"]).round(3))
+~~~
+
+### Dê um nome que admita exceções
+
+Na @tbl-u09-perfis, o grupo 0 tem as maiores medianas de acervo, público e orçamento. O grupo 2 tem mais eventos. O grupo 1 tem as menores medianas nas quatro dimensões. Um nome como *acervos maiores nesta base* pode ensinar mais que *instituições de elite*, que introduz uma categoria social sem evidência sobre governança, público ou financiamento. As cinco regiões aparecem com 20% cada dentro de todos os grupos nesse exercício. Cada nome descreve os campos usados e merece ser conferido em exemplos concretos.
+
+| Grupo de Ward | N | Itens catalogados | Eventos anuais | Público anual | Orçamento anual |
+|---|---:|---:|---:|---:|---:|
+| 0 | 40 | 14.540,0 | 55,4 | 28.156,6 | 1.247.788,6 |
+| 1 | 40 | 4.323,7 | 18,0 | 8.688,6 | 387.572,4 |
+| 2 | 40 | 7.030,0 | 87,6 | 16.928,8 | 746.016,4 |
+
+: Tamanhos e medianas dos três perfis de Ward na escala original. {#tbl-u09-perfis}
+
+A @tbl-u09-casos contrasta o caso do grupo 0 mais próximo do perfil médio com o mais distante. Veja como [I104](#registro-i104) conserva a pertença ao grupo mesmo com acervo, público e orçamento bem acima de [I044](#registro-i044). A distância ao próprio perfil indica o quanto o caso se afasta do centro descritivo. Para decidir se está na fronteira de dois grupos, também seria preciso verificar sua proximidade aos outros grupos. Em um caso real, volte ao cadastro para investigar por que a instituição aparece tão distante.
+
+| Instituição | Itens catalogados | Eventos anuais | Público anual | Orçamento anual | Distância ao perfil |
+|---|---:|---:|---:|---:|---:|
+| [I044]{#registro-i044} | 15.497,0 | 55,9 | 28.508,6 | 1.272.854,4 | 0,23 |
+| [I104]{#registro-i104} | 19.571,3 | 74,4 | 35.227,0 | 1.642.736,5 | 1,77 |
+
+: Casos mais próximo e mais distante do centro do grupo 0 de Ward, usando distância euclidiana em unidades de desvio-padrão amostral. {#tbl-u09-casos}
+
+### Verifique se a partição reaparece {#estabilidade}
+
+O acordo entre métodos compara duas soluções no conjunto completo. A estabilidade sob subamostragem pergunta o que acontece quando mudamos os casos incluídos. No @lst-u09-hierarquia, repetimos 20 vezes a seleção de 96 das 120 instituições, sem reposição. Comparamos o agrupamento de cada subamostra com o da base completa restrito àqueles mesmos 96 casos. A segunda coluna da @tbl-u09-estabilidade repete o procedimento após acrescentar ruído simulado para aproximar perfis. Nesse cenário usamos como referência a partição da própria base com ruído. Assim, a comparação avalia estabilidade em cada cenário.
+
+| Resumo de 20 subamostras | Original | Com sobreposição simulada |
+|---|---:|---:|
+| ARI médio | 1,000 | 0,571 |
+| ARI mediano | 1,000 | 0,382 |
+| Menor ARI | 1,000 | 0,289 |
+| Maior ARI | 1,000 | 1,000 |
+
+: Estabilidade de K-means em subamostras de 80% dos casos, com a escala fixada na base de cada cenário. {#tbl-u09-estabilidade}
+
+A partição original reapareceu nas 20 tentativas. Com sobreposição, uma subamostra chegou a ARI 1,000, embora a mediana tenha sido 0,382. Uma execução isolada poderia sugerir uma solidez que as demais contradizem. Em um estudo real, examine também sementes, cobertura, preditores e representação. Se várias escolhas plausíveis mudarem justamente os casos que interessam, a instabilidade é parte do resultado.
+
+## Agrupar documentos e voltar aos trechos {#agrupamento-textual}
+
+Podemos levar essa pergunta sobre proximidade de volta aos documentos. O segundo conjunto contém [180 excertos simulados](dados/documentos_temas.csv), 60 por período fictício. Cada linha tem identificador, ano, período e texto. A [proveniência](dados/proveniencia.json) registra três vocabulários inseridos de propósito e documentos com palavras de mais de um tema. A leitura dos excertos também revela a repetição de moldes. Os excertos são exemplos de vocabulário, sem o contexto de documentos históricos integrais. Nas três décadas, os tamanhos são iguais por construção. Em um acervo histórico, cobertura e critérios de seleção poderiam variar junto com o vocabulário.
+
+Na @tbl-u09-excertos, [T001](#registro-t001) combina saúde e biblioteca. [T099](#registro-t099) combina cultura e vocabulário médico. Veja como uma descrição única começa a perder informação mesmo em trechos curtos.
+
+| Documento | Período | Excerto de vocabulário simulado |
+|---|---|---|
+| [T001]{#registro-t001} | 1890–1899 | saúde sanitária cuidado médico posto prevenção doença atendimento biblioteca leitura |
+| [T004]{#registro-t004} | 1890–1899 | saúde sanitária cuidado salubridade remédio enfermaria campanha sanitária |
+| [T005]{#registro-t005} | 1890–1899 | educação escolar ensino biblioteca leitura curso matrícula educação |
+| [T009]{#registro-t009} | 1890–1899 | cultura artística patrimônio teatro música exposição artista concerto |
+| [T099]{#registro-t099} | 1890–1899 | cultura artística patrimônio poesia espetáculo associação literária palco médico posto |
+| [T169]{#registro-t169} | 1900–1909 | saúde sanitária cuidado hospital vacina higiene epidemia cuidado escola professor |
+
+: Seis excertos da base sintética. O sufixo administrativo “registro” com seu número foi omitido apenas nesta exibição. {#tbl-u09-excertos}
+
+A @fig-u09-vetores mostra como passamos dos trechos aos vetores TF-IDF e voltamos para ler os casos. Como vimos no [Capítulo 5](../05-comparacao/capitulo.qmd#similaridade-documental), a representação dá peso a palavras mais discriminativas na coleção. Aqui também entram sequências de duas palavras que aparecem em dois ou mais documentos. O K-means usa distância euclidiana durante o ajuste. Calculamos a silhueta por cosseno depois, como diagnóstico separado da proximidade entre perfis vocabulares.
+
+![Do excerto vetorizado à leitura dos grupos e dos casos. Esquema do terceiro laboratório.](imagens/03_textos_clusters.svg){#fig-u09-vetores fig-alt="Os textos tornam-se vetores, são reunidos em grupos e voltam à leitura dos documentos."}
+
+O @lst-u09-textos imprime os termos de maior peso nos centros dos grupos e recupera o documento mais próximo de cada centro. Depois compara, para cada texto, a distância aos dois centros mais próximos. Uma **margem** pequena indica atribuição mais sensível à posição dos centros. A silhueta por cosseno foi 0,434 nesta partição textual. Como a representação e a métrica são diferentes das usadas nas instituições, leia esse número no contexto textual.
+
+~~~{#lst-u09-textos .python lst-cap="Agrupamento por TF-IDF, termos representativos e caso com margem pequena."}
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+documentos = pd.read_csv("dados/documentos_temas.csv").set_index("id_documento")
+vetorizador = TfidfVectorizer(min_df=2, ngram_range=(1, 2))
+Xtexto = vetorizador.fit_transform(documentos["texto"])
+modelo_texto = ajustar_kmeans(Xtexto)
+rotulos = modelo_texto.labels_
+print("Silhueta por cosseno:", round(silhouette_score(Xtexto, rotulos, metric="cosine"), 3))
+
+termos = vetorizador.get_feature_names_out()
+distancias = modelo_texto.transform(Xtexto)
+for g, centro in enumerate(modelo_texto.cluster_centers_):
+    mais_pesados = termos[centro.argsort()[-4:][::-1]]
+    indices = np.flatnonzero(rotulos == g)
+    proximo = indices[distancias[indices, g].argmin()]
+    print(g, ", ".join(mais_pesados), documentos.index[proximo])
+
+proximos = np.sort(distancias, axis=1)[:, :2]
+margens = pd.Series(proximos[:, 1] - proximos[:, 0], index=documentos.index)
+print(margens.loc[["T001", "T169"]].round(3).to_string())
+print(pd.crosstab(documentos["periodo"], rotulos))
+~~~
+
+Na @tbl-u09-rotulos, os termos de maior peso dão nomes provisórios. O caso [T169](#registro-t169) tem a menor margem, cerca de 0,276, entre os centros mais próximos. Ele ficou no grupo de saúde e também traz “escola” e “professor”. Para uma tarefa sobre educação e higiene escolar, esse caso seria um ponto de partida. Se usarmos o grupo como filtro rígido, ele pode desaparecer do conjunto que queremos ler.
+
+| Grupo | Termos de maior peso | Caso próximo ao centro |
+|---|---|---|
+| 0 | educação, ensino, escolar ensino, escolar | [T005](#registro-t005) |
+| 1 | sanitária, cuidado, saúde, sanitária cuidado | [T004](#registro-t004) |
+| 2 | cultura, patrimônio, artística patrimônio, cultura artística | [T009](#registro-t009) |
+
+: Termos e excertos representativos da partição textual com três grupos. Quando há empate técnico, mais de um excerto pode representar o centro. {#tbl-u09-rotulos}
+
+O fim do @lst-u09-textos cruza os grupos com os períodos. Na @tbl-u09-grupos-tempo, o segundo período atribui seis excertos a mais ao grupo de educação e seis a menos ao de saúde. A contagem diz quantos excertos foram atribuídos a cada grupo. Agora podemos perguntar o que muda se cada texto contribuir com pesos para vários tópicos.
+
+| Período | Grupo 0 | Grupo 1 | Grupo 2 |
+|---|---:|---:|---:|
+| 1890–1899 | 18 | 24 | 18 |
+| 1900–1909 | 24 | 18 | 18 |
+| 1910–1919 | 18 | 24 | 18 |
+
+: Contagem de excertos atribuídos a um único grupo por período. Cada linha soma 60. {#tbl-u09-grupos-tempo}
+
+## Do rótulo único à mistura de tópicos {#modelagem-de-topicos}
+
+Os casos de fronteira sugerem outra pergunta. Quanto de cada padrão de vocabulário aparece no mesmo trecho? A **alocação latente de Dirichlet**, ou **LDA**, representa cada documento por uma mistura de tópicos. Cada tópico é uma distribuição sobre o vocabulário. A @fig-u09-lda liga as duas ideias. Um tema permite várias palavras prováveis, e palavras iguais podem receber pesos em tópicos diferentes. O modelo usa contagens em uma representação que conserva ocorrências e descarta a ordem das palavras. [Artigo original de Blei, Ng e Jordan](https://www.jmlr.org/papers/v3/blei03a.html)
+
+![Relação entre documentos, misturas de tópicos e distribuições de palavras. Esquema do quarto laboratório.](imagens/04_lda.svg){#fig-u09-lda fig-alt="O documento admite uma mistura de tópicos, e cada tópico distribui pesos entre palavras."}
+
+O @lst-u09-lda ajusta três tópicos e examina palavras, misturas e períodos. Os parâmetros 0,1 favorecem, antes de observar os dados, misturas de tópicos e distribuições de palavras mais concentradas do que valores maiores. Isso importa porque os excertos são curtos. O código reproduz a configuração do laboratório e refaz o ajuste mudando uma decisão por vez. O ARI da comparação usa somente o tópico de maior peso atribuído a cada documento. As proporções exibidas para cada caso preservam informação que essa comparação resumida deixa de fora.
+
+~~~{#lst-u09-lda .python lst-cap="LDA, inspeção das misturas, sensibilidade e composição por período."}
+from sklearn.decomposition import LatentDirichletAllocation
+from sklearn.feature_extraction.text import CountVectorizer
+
+def ajustar_topicos(semente, palavras_excluidas=None):
+    vetor = CountVectorizer(min_df=2, stop_words=palavras_excluidas)
+    contagens = vetor.fit_transform(documentos["texto"])
+    modelo = LatentDirichletAllocation(
+        n_components=3, random_state=semente, learning_method="batch",
+        max_iter=80, doc_topic_prior=.1, topic_word_prior=.1,
+    )
+    proporcoes = modelo.fit_transform(contagens)
+    palavras = vetor.get_feature_names_out()
+    for g, pesos in enumerate(modelo.components_):
+        print(g, ", ".join(palavras[pesos.argsort()[-5:][::-1]]))
+    return proporcoes
+
+print("Configuração do laboratório")
+mistura = ajustar_topicos(42)
+por_documento = pd.DataFrame(mistura, index=documentos.index, columns=["Tópico 0", "Tópico 1", "Tópico 2"])
+print(por_documento.loc[["T001", "T099"]].round(3))
+
+print("Outra inicialização")
+outra_semente = ajustar_topicos(7)
+print("Sem o marcador administrativo")
+sem_registro = ajustar_topicos(42, ["registro"])
+
+for nome, alternativa in (("semente 7", outra_semente), ("sem registro", sem_registro)):
+    ari = adjusted_rand_score(mistura.argmax(axis=1), alternativa.argmax(axis=1))
+    print(nome, f"ARI: {ari:.3f}")
+
+por_periodo = por_documento.groupby(documentos["periodo"]).mean()
+print(por_periodo.round(3))
+~~~
+
+### Nomeie o tópico com palavras e casos {#interpretacao-dos-topicos}
+
+Na @tbl-u09-topicos, o tópico 0 parece ligado a saúde. Os tópicos 1 e 2 compartilham vocabulário de ensino e patrimônio, o que pede uma descrição provisória. Leia agora a @tbl-u09-misturas. O tópico 0 representa cerca de 79% da mistura de [T001](#registro-t001). O restante se concentra no tópico 2, que reúne, entre outras, palavras ligadas a leitura e biblioteca. O peso descreve como o modelo acomodou as palavras do trecho.
+
+| Tópico | Cinco termos de maior peso |
+|---|---|
+| 0 | sanitária, registro, cuidado, saúde, médico |
+| 1 | registro, ensino, professor, escola, patrimônio |
+| 2 | educação, registro, escolar, ensino, patrimônio |
+
+: Termos de maior peso na configuração do quarto laboratório, calculados pelo @lst-u09-lda. {#tbl-u09-topicos}
+
+| Documento | Tópico 0 | Tópico 1 | Tópico 2 |
+|---|---:|---:|---:|
+| [T001](#registro-t001) | 0,790 | 0,009 | 0,201 |
+| [T099](#registro-t099) | 0,982 | 0,009 | 0,009 |
+
+: Pesos dos tópicos em dois excertos. A soma original é 1 e pode variar ligeiramente após arredondamento. {#tbl-u09-misturas}
+
+Repare em [T099](#registro-t099). O modelo concentrou cerca de 98% do peso no tópico 0, mesmo que o trecho inclua patrimônio, poesia e espetáculo. A presença de *médico* e *posto* e a leitura dos demais casos ajudam a investigar por que o modelo juntou palavras tão diferentes. Um peso muito alto ainda pede interpretação. Usar “saúde” como rótulo definitivo ocultaria aspectos do excerto que interessariam a uma pesquisa sobre atividades culturais.
+
+Na @tbl-u09-sensibilidade-lda, mudar a inicialização altera os tópicos predominantes, e retirar *registro* altera ainda mais esse resumo. O ARI já desconta a permutação dos números dos tópicos. A diferença indica reorganização na atribuição dos excertos. Compare palavras e documentos antes de nomear tópicos entre ajustes. Se a leitura dos casos divergir do nome, explicite o que ele ilumina e o que deixa de fora, amplie a inspeção ou adie a proposta de categorias.
+
+| Ajuste comparado com a configuração do laboratório | ARI dos tópicos predominantes |
+|---|---:|
+| Alterar a semente de 42 para 7 | 0,549 |
+| Retirar apenas a palavra *registro* do vocabulário | 0,261 |
+
+: Sensibilidade do tópico de maior peso às duas escolhas no LDA. Os números descrevem esta coleção simulada. {#tbl-u09-sensibilidade-lda}
+
+### Outras representações dos temas {#topicos-vetoriais}
+
+A sensibilidade do LDA também convida a pensar na representação. Uma alternativa é representar documentos por **embeddings**, vetores que podem aproximar passagens com palavras diferentes, agrupá-los no espaço vetorial e descrever cada grupo pelos termos que o distinguem da coleção. O BERTopic é um exemplo que usa uma variação do TF-IDF calculada sobre os grupos para descrevê-los. Os vetores, a regra de agrupamento e a nomeação introduzem escolhas diferentes das misturas estimadas pelo LDA. Em uma comparação, mantenha o mesmo corpus, documente o modelo que gerou os vetores e leia os casos que mudaram de grupo ou ficaram sem atribuição. [Artigo de Maarten Grootendorst sobre BERTopic](https://arxiv.org/abs/2203.05794)
+
+### Leia a curva como composição da coleção {#topicos-ao-longo-do-tempo}
+
+Depois de decidir o que vale chamar de tópico, podemos perguntar como a sua participação muda entre períodos. Ajustamos um único modelo à coleção reunida. Assim, as três colunas significam a mesma coisa nas três décadas da simulação. Na @tbl-u09-tempo, cada valor é a média do peso nos 60 documentos do período, dando um voto a cada documento. A @fig-u09-tempo mostra que a média do tópico 0 desce de 0,473 para 0,376 e sobe para 0,524. Uma medida ponderada pelo tamanho dos textos responderia a outra pergunta sobre a composição da coleção.
+
+| Período | N | Tópico 0 | Tópico 1 | Tópico 2 |
+|---|---:|---:|---:|---:|
+| 1890–1899 | 60 | 0,473 | 0,220 | 0,307 |
+| 1900–1909 | 60 | 0,376 | 0,252 | 0,372 |
+| 1910–1919 | 60 | 0,524 | 0,188 | 0,288 |
+
+: Pesos médios dos tópicos por período, calculados com o mesmo modelo e dando peso igual a cada documento. {#tbl-u09-tempo}
+
+![Composição média de tópicos ao longo dos três períodos simulados. Gráfico do quarto laboratório, com marcadores distintos para os três tópicos.](imagens/04-resultado.png){#fig-u09-tempo fig-alt="O tópico 0 cai na segunda década e sobe na terceira. O tópico 2 atinge o maior peso na segunda década. O tópico 1 é o menos frequente em todos os períodos."}
+
+Um acervo histórico pode registrar uma coleção maior de periódicos especializados em uma década e uma coleção mais diversa em outra. A curva pode refletir essa composição, diferenças no OCR ou mudanças reais do vocabulário. Confira denominadores, compare gêneros ou fontes comparáveis e leia documentos que puxaram a média para cima. Um aumento observado no corpus abre uma pergunta sobre mudança histórica. Para sustentar essa interpretação, documente a relação entre composição, cobertura e acontecimento.
+
+## Prática e oficina {#oficina-agrupamentos}
+
+Antes de levar uma tipologia ao relatório, volte à pergunta inicial. A @fig-u09-oficina liga representação, teste de sensibilidade e retorno aos casos. Escolha uma modificação que possa alterar de forma plausível sua interpretação e compare as duas versões na escala adequada.
+
+![Trilha de evidência para defender ou revisar uma hipótese de grupos ou temas. Esquema da oficina da Unidade 9.](imagens/05_cadeia_entrega.svg){#fig-u09-oficina fig-alt="A representação prepara o ajuste. A sensibilidade e a leitura de casos sustentam a interpretação e seus limites."}
+
+1. **Escolha o que conta como proximidade.** Entre [I002](#registro-i002) e [I003](#registro-i003), qual está mais perto de [I001](#registro-i001)?
+
+   **Resposta comentada.** Pela @tbl-u09-vizinhos, a resposta muda com a escala. Se o projeto quer comparar programação, faça uma segunda versão que dê atenção explícita aos eventos e explique por que aceita ou rejeita o resultado.
+2. **Confronte o nome com o caso.** O grupo de saúde contém [T169](#registro-t169), com palavras de educação. Que parte da hipótese o exemplo ajuda a rever?
+
+   **Resposta comentada.** O nome captura a vizinhança segundo a representação, enquanto o documento mistura vocabulários. Uma seleção sobre higiene escolar pode cruzar grupos e incluir casos fronteiriços. A @tbl-u09-rotulos fornece casos típicos para comparar.
+3. **Teste a leitura temporal.** O peso de um tópico aumenta quando mais jornais especializados entram no corpus. Que comparação faria antes de escrever sobre mudança histórica?
+
+   **Resposta comentada.** Refaça a comparação com base em fontes ou gêneros presentes nos dois períodos, informe quantos documentos sustentam cada média e leia trechos que explicam a mudança. Consulte a @tbl-u09-tempo para ver o cálculo com peso igual por documento.
+
+No relatório-notebook cumulativo, registre unidade, fontes, representação, distância ou modelo, parâmetros, sementes e tamanho dos grupos. Apresente duas soluções, nomeie os grupos com termos e trechos e confira ao menos um caso típico e um limítrofe. Mostre onde a interpretação mudou e diga em que condições suspenderia a tipologia. Reserve 75 minutos para a oficina. Na revisão por pares, peça a uma colega que reconstrua o nome de um grupo e desafie a interpretação com outro caso. Anote o que mudou na redação após a leitura.
 
 ## Laboratórios da unidade
 
-Nos notebooks, produza duas soluções comparáveis e leia os casos que mudaram. Use a oficina para registrar como essa leitura alterou o nome ou o alcance do perfil proposto.
+Os laboratórios permitem modificar uma decisão por vez. No primeiro, teste outra seleção de variáveis. No segundo, examine o que acontece quando o corte do dendrograma muda. Nos dois seguintes, confronte os termos com outras leituras e experimente uma preparação de texto que faça sentido para o corpus.
 
+- [Guia de estudo](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/00_guia_da_unidade.ipynb)
 - [Padronização, distância e K-means](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/01_padronizacao_distancia_e_kmeans.ipynb)
 - [Agrupamento hierárquico, caracterização e estabilidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/02_hierarquia_caracterizacao_e_estabilidade.ipynb)
 - [Agrupamento de documentos](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/03_agrupamento_de_documentos.ipynb)
 - [Modelagem de tópicos com LDA](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/04_modelagem_de_topicos_e_tempo.ipynb)
-- [Oficina — perfis, agrupamentos ou temas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/05_oficina_agrupamentos_e_temas.ipynb)
+- [Oficina de perfis, agrupamentos ou temas](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/05_oficina_agrupamentos_e_temas.ipynb)
+- [Referências da unidade](https://github.com/lalvim/disciplina_computacao_aplicada_humanidades_digitais/blob/main/unidade_09/referencias.md)
 
 ## Continuidade
 
-Para interpretar perfis e tópicos, voltamos a documentos inteiros. Em um trecho específico, podemos fazer outra pergunta, sobre quem aparece, que papel assume ou que acontecimento é relatado.
-
-[Continuar em Entidades, relações e eventos](../10-extracao/capitulo.qmd)
+Ler os casos nos devolve ao interior do documento. Em vez de medir se dois textos se parecem, podemos perguntar quem aparece, em que papel e com que evidência. No [Capítulo 10 · Entidades, relações e eventos](../10-extracao/capitulo.qmd), transformaremos essas observações em registros que podem ser conferidos nos trechos de origem.

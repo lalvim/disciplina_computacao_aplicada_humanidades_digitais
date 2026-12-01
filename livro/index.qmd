@@ -13,3 +13,13 @@ Os capítulos 1 a 14 acompanham as unidades da disciplina, da [formulação da p
 - [Sumário dos 15 capítulos](sumario.qmd)
 - [Índice remissivo para consultar conceitos](indice-remissivo.qmd)
 - [Referências e fontes para aprofundamento](referencias.qmd)
+
+## Pré-requisitos para a leitura {#pre-requisitos}
+
+Para aproveitar os exemplos e acompanhar os experimentos, recomendamos uma base em três pontos.
+
+- **Pensamento computacional.** Dividir um problema em etapas, explicitar as regras de cada uma e conferir se elas produzem o resultado esperado. Por exemplo, para contar quantas escolas têm biblioteca, precisamos primeiro decidir o que conta como uma escola e como tratar um campo sem resposta.
+- **Python básico.** Ler e modificar trechos curtos com variáveis, listas, dicionários, condicionais, laços e funções simples. Para refazer os experimentos, ajuda saber abrir um notebook e executar suas células em ordem.
+- **Leitura básica de dados.** Interpretar tabelas e gráficos e acompanhar contagens, proporções, porcentagens e médias. Ao ler que 60% das escolas têm biblioteca, por exemplo, vale perguntar quais escolas entraram no cálculo.
+
+Se você está começando em Python, pode ler a pergunta, acompanhar as decisões e interpretar os resultados no próprio capítulo. Volte ao notebook quando quiser refazer a análise ou testar uma escolha. O livro apresenta os conceitos de pesquisa e de estatística e explica as ferramentas de análise conforme elas aparecem nos casos.

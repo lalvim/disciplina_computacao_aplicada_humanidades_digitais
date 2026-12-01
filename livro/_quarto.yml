@@ -33,8 +33,10 @@ project:
     - capitulos/15-aplicacoes/laboratorio.ipynb
 
 book:
-  title: "Computação aplicada a problemas em Humanidades Digitais"
-  subtitle: "Da pergunta de pesquisa à comunicação da evidência"
+  title: "Da pergunta à evidência"
+  subtitle: "Métodos computacionais para pesquisa em Humanidades Digitais"
+  cover-image: imagens/capa-da-pergunta-a-evidencia.png
+  cover-image-alt: "Capa de Da pergunta à evidência. Documentos de arquivo ligados por um grafo a uma matriz e a um gráfico de barras."
   author:
     - Leandro Guimarães Marques Alvim
     - Ricardo Cordeiro Corrêa

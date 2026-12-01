@@ -1,4 +1,6 @@
-# Livro de computação aplicada a problemas em Humanidades Digitais
+# Da pergunta à evidência
+
+*Métodos computacionais para pesquisa em Humanidades Digitais*
 
 O livro é a leitura de referência da disciplina. Os notebooks são os laboratórios onde o estudante pode executar o código, conferir resultados e alterar escolhas. Os capítulos 1 a 14 seguem o [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas).
 
@@ -17,6 +19,17 @@ Nos capítulos 7 e 8, o percurso vai da escolha da resposta à avaliação em ca
 - [Diretrizes de formatação e acessibilidade](diretrizes-formatacao.md)
 - [Banca de revisão e pareceres](revisores/README.md)
 - [Avaliação dos formatos e instruções de geração](formatos.md)
+
+## Capa
+
+A [capa em PNG](imagens/capa-da-pergunta-a-evidencia.png) foi criada com a ferramenta integrada de geração de imagens do Codex. A ilustração liga documentos de arquivo a uma matriz e a um gráfico de barras.
+
+<details>
+<summary>Instrução usada para gerar a capa</summary>
+
+> Use case: stylized-concept. Create a finished flat front cover for a Portuguese academic book, portrait 2:3, full bleed, straight-on artwork suitable for an actual digital cover. Use a deep ink-navy field with subtle fine paper grain, generous margins, warm ivory typography and copper and muted teal accents. Set the title in an elegant, bold editorial serif across two lines in the top third, left-aligned: “Da pergunta” and “à evidência”. Below, in a restrained highly readable sans serif on two lines, typeset exactly “Métodos computacionais para” and “pesquisa em Humanidades Digitais”. In the lower middle, one original editorial illustration: pale archival leaves with understated ruling, connected by a branching thin copper graph to a small teal matrix and an illuminated circular node. Make it feel like a woodcut or fine intaglio print revised into an orderly scientific diagram, a visual progression from source to auditable evidence. Keep all details below the subtitle and above the author block. At the bottom, typeset exactly on two separate lines, in this order, in warm ivory, title case and a readable size: “Leandro Guimarães Marques Alvim” and “Ricardo Cordeiro Corrêa”. Portuguese accents must be precisely correct. Use no other text, characters, icons, imprints, labels or decorative numbering. No book mockup, no spine, no perspective, no border.
+
+</details>
 
 ## Manuscritos dos capítulos no repositório
 

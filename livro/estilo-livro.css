@@ -31,7 +31,21 @@ main figcaption.quarto-float-caption {
   color: var(--bs-body-color);
 }
 
+main .quarto-cover-image {
+  width: min(42%, 19rem);
+  max-width: 100%;
+  height: auto;
+  margin: 0.25rem 0 1.25rem 1.5rem;
+}
+
 @media (max-width: 767.98px) {
+  main .quarto-cover-image {
+    display: block;
+    float: none;
+    width: min(100%, 22rem);
+    margin: 0.75rem auto 1.5rem;
+  }
+
   main figure.quarto-float-tbl {
     max-inline-size: 100%;
   }

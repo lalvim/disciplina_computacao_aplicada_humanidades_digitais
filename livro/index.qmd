@@ -1,6 +1,8 @@
 # Apresentação {.unnumbered}
 
-Como passar de uma pergunta sobre documentos, práticas ou instituições a uma evidência que outra pessoa possa examinar? Este livro acompanha as decisões dessa passagem. Começa pela construção da pergunta e do corpus, passa pelas escolhas de representação e análise e termina na avaliação e comunicação dos resultados.
+Como passar de uma pergunta sobre documentos, práticas ou instituições a uma evidência que outra pessoa possa examinar? Desenhamos este livro a partir de perguntas de pesquisa como essa. A pergunta que abre cada capítulo orienta as decisões que vêm depois. Ela ajuda a escolher as fontes, preparar os dados, selecionar um método e avaliar o que os resultados permitem afirmar.
+
+Imagine que você queira entender como as diferenças entre duas edições de um poema afetam sua leitura. Uma troca de pontuação pode mudar o ritmo de um verso. Nesse caso, precisamos preservar a pontuação desde a transcrição, para depois localizar e interpretar a mudança. É a pergunta de pesquisa que dá sentido a essa escolha.
 
 O [guia de leitura por área](trilhas-de-leitura.qmd#trilhas-por-area) reúne exemplos de Direito, Educação, Turismo, História, Economia, Letras, Geografia Política e Ciências Sociais para ajudar você a escolher os capítulos que respondem à sua pergunta. Em cada capítulo consultado, acompanhe um exemplo e pondere alternativas. Abra os notebooks indicados para reproduzir a análise ou testar uma escolha diferente. No projeto cumulativo da disciplina, você pode registrar as decisões que afetam sua pesquisa e a evidência que as sustenta.
 

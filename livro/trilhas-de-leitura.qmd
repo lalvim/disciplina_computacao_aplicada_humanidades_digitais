@@ -12,27 +12,29 @@ Para chegar a uma evidência que outra pessoa possa conferir, pense na decisão 
 
 ## Problemas e percursos por área {#trilhas-por-area}
 
-A @fig-trilhas-leitura organiza dez perguntas em cinco áreas. Cada ramo mostra dois problemas e os capítulos que ajudam a investigá-los. Use a área para encontrar um exemplo próximo do seu e a pergunta para escolher o percurso. A trilha de busca em decisões judiciais, por exemplo, também serve de ponto de partida para quem procura evidências em atas de conselhos escolares. Em cada capítulo, escolha as seções de que precisa. Se uma leitura direta e uma comparação bem delimitada já sustentam a conclusão, siga para a conferência do resultado. Se surgir uma lacuna nas fontes, volte ao recorte.
+A @fig-trilhas-leitura organiza 14 perguntas em sete áreas. Cada ramo mostra dois problemas e os capítulos que ajudam a investigá-los. Use a área para encontrar um exemplo próximo do seu e a pergunta para escolher o percurso. A trilha de busca em decisões judiciais, por exemplo, também serve de ponto de partida para quem procura evidências em atas de conselhos escolares. Em cada capítulo, escolha as seções de que precisa. Se uma leitura direta e uma comparação bem delimitada já sustentam a conclusão, siga para a conferência do resultado. Se surgir uma lacuna nas fontes, volte ao recorte.
 
 ```{mermaid}
 %%| label: fig-trilhas-leitura
 %%| fig-cap: "Árvore de trilhas por área. Cada ramo apresenta dois problemas e a ordem sugerida dos capítulos."
-%%{init: {"flowchart": {"rankSpacing": 20, "nodeSpacing": 12, "padding": 8}}}%%
+%%{init: {"flowchart": {"rankSpacing": 16, "nodeSpacing": 12, "padding": 6}}}%%
 flowchart LR
     accTitle: Árvore de trilhas por área
-    accDescr: O nó Pergunta de pesquisa se ramifica em Direito, Educação, Turismo, História e Economia. Cada área apresenta dois problemas com uma sequência de capítulos. A seção abaixo descreve os dez percursos com links.
-    pergunta["Pergunta<br/>de pesquisa"]
-    pergunta --> direito["<b>Direito</b><br/>Fundamentos · 2 → 3 → 12<br/>Tipos de pedido · 3 → 7 → 8"]
-    pergunta --> educacao["<b>Educação</b><br/>Entrevistas · 2 → 3 → 9<br/>Bibliotecas · 2 → 4 → 5"]
-    pergunta --> turismo["<b>Turismo</b><br/>Sazonalidade · 2 → 4 → 11<br/>Roteiros · 3 → 6"]
-    pergunta --> historia["<b>História</b><br/>Imprensa · 2 → 3 → 4 → 5<br/>Cartas · 2 → 3 → 6"]
-    pergunta --> economia["<b>Economia</b><br/>Contratações · 2 → 7 → 8<br/>Aluguéis · 3 → 5 → 11"]
+    accDescr: O nó Pergunta de pesquisa se ramifica em Direito, Educação, Turismo, História, Economia, Letras e Geografia Política. Cada área apresenta dois problemas com uma sequência de capítulos. A seção abaixo descreve os 14 percursos com links.
+    pergunta["Pergunta<br/>de<br/>pesquisa"]
+    pergunta --> direito["<b>Direito</b><br/>Fundamentos · 2→3→12<br/>Tipos de pedido · 3→7→8"]
+    pergunta --> educacao["<b>Educação</b><br/>Entrevistas · 2→3→9<br/>Bibliotecas · 2→4→5"]
+    pergunta --> turismo["<b>Turismo</b><br/>Sazonalidade · 2→4→11<br/>Roteiros · 3→6"]
+    pergunta --> historia["<b>História</b><br/>Imprensa · 2→3→4→5<br/>Cartas · 2→3→6"]
+    pergunta --> economia["<b>Economia</b><br/>Contratações · 2→7→8<br/>Aluguéis · 3→5→11"]
+    pergunta --> letras["<b>Letras</b><br/>Sentidos · 2→4→6<br/>Versões · 2→3→5"]
+    pergunta --> geografia["<b>Geografia Política</b><br/>Voto e escala · 2→11→13<br/>Disputas · 2→10→11"]
     classDef default fill:#edf4f8,stroke:#526775,color:#18354a
 ```
 
 Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo ajuda a tomar e até onde o percurso sustenta uma resposta.
 
-[Direito](#direito) · [Educação](#educacao) · [Turismo](#turismo) · [História](#historia) · [Economia](#economia)
+[Direito](#direito) · [Educação](#educacao) · [Turismo](#turismo) · [História](#historia) · [Economia](#economia) · [Letras](#letras) · [Geografia Política](#geografia-politica)
 
 ### Direito {#direito}
 
@@ -63,6 +65,18 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 **É possível prever quantas admissões em empregos formais serão registradas em um município no próximo mês?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para definir a cobertura da série e verificar quando os dados de cada mês ficam disponíveis. No [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa), defina a resposta numérica e o horizonte da previsão. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#regressao-linear), ajuste um modelo de regressão, reserve meses posteriores para o teste e compare seus erros com os de uma regra simples, como repetir o valor do mesmo mês do ano anterior.
 
 **Como o aluguel anunciado por metro quadrado varia entre bairros?** No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), padronize área e preço, trate anúncios duplicados e registre a janela de coleta. Use o [Capítulo 5](capitulos/05-comparacao/capitulo.qmd) para comparar as distribuições de imóveis semelhantes e o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd) para mostrar a variação entre bairros com a cobertura de cada área visível. Delimite a conclusão aos valores pedidos nos anúncios consultados.
+
+### Letras {#letras}
+
+**Que sentidos a palavra *terra* assume em poemas e contos de um mesmo período?** No [Capítulo 2](capitulos/02-fontes/capitulo.qmd), delimite a seleção de obras por gênero e autoria. Use as concordâncias do [Capítulo 4](capitulos/04-exploracao/capitulo.qmd#concordancias) para ler a palavra em trechos em que ela pode designar solo, território ou lugar de origem. No [Capítulo 6](capitulos/06-associacao/capitulo.qmd#janela-textual), compare as palavras que aparecem em sua vizinhança nos dois gêneros. Volte aos trechos para interpretar ambiguidades e verificar se o padrão aparece em várias obras ou se concentra em um único autor.
+
+**Que mudanças entre duas edições de um poema alteram sua leitura?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para identificar as edições e estabelecer sua proveniência. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare as transcrições preservando pontuação, grafia e quebras de verso, além da ligação com a página de origem. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd#distancia-de-edicao), compare os versos preservando a ordem das palavras. Confira as diferenças nas páginas e escolha passagens em que uma substituição ou supressão afeta o ritmo, a voz ou o sentido.
+
+### Geografia Política {#geografia-politica}
+
+**O padrão territorial da votação de uma candidatura muda quando passamos dos municípios às regiões?** No [Capítulo 2](capitulos/02-fontes/capitulo.qmd), selecione o pleito, o cargo e os resultados com cobertura compatível. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#escala-territorial), calcule a proporção de votos válidos da candidatura nos municípios e recalcule-a nas regiões somando primeiro as contagens. Compare os mapas e veja onde a agregação suaviza diferenças locais. No [Capítulo 13](capitulos/13-validade/capitulo.qmd#robustez-e-incerteza), teste a sensibilidade a outro recorte territorial e delimite a conclusão aos padrões agregados.
+
+**Onde se situam as disputas por terra registradas em atas de audiências públicas?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para delimitar o conjunto de atas e identificar lacunas de cobertura. No [Capítulo 10](capitulos/10-extracao/capitulo.qmd#relacoes-eventos), extraia o lugar associado à disputa e guarde o trecho que sustenta essa identificação. Uma mesma ata pode citar o local da audiência, a sede de um órgão e a área em disputa. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#entidades-no-mapa), represente no mapa os lugares identificados com evidência suficiente e registre os casos sem localização precisa. Use a cobertura das atas para interpretar os espaços vazios no mapa.
 
 ## Como concluir qualquer percurso {#concluir-a-trilha}
 

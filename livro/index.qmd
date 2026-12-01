@@ -2,7 +2,7 @@
 
 Como passar de uma pergunta sobre documentos, práticas ou instituições a uma evidência que outra pessoa possa examinar? Este livro acompanha as decisões dessa passagem. Começa pela construção da pergunta e do corpus, passa pelas escolhas de representação e análise e termina na avaliação e comunicação dos resultados.
 
-O [guia de leitura por área](trilhas-de-leitura.qmd#trilhas-por-area) reúne exemplos de Direito, Educação, Turismo, História e Economia para ajudar você a escolher os capítulos que respondem à sua pergunta. Em cada capítulo consultado, acompanhe um exemplo e pondere alternativas. Abra os notebooks indicados para reproduzir a análise ou testar uma escolha diferente. No projeto cumulativo da disciplina, você pode registrar as decisões que afetam sua pesquisa e a evidência que as sustenta.
+O [guia de leitura por área](trilhas-de-leitura.qmd#trilhas-por-area) reúne exemplos de Direito, Educação, Turismo, História, Economia, Letras e Geografia Política para ajudar você a escolher os capítulos que respondem à sua pergunta. Em cada capítulo consultado, acompanhe um exemplo e pondere alternativas. Abra os notebooks indicados para reproduzir a análise ou testar uma escolha diferente. No projeto cumulativo da disciplina, você pode registrar as decisões que afetam sua pesquisa e a evidência que as sustenta.
 
 Os 14 capítulos reúnem exposição, exemplos trabalhados e atividades comentadas. O percurso vai da [formulação da pergunta](capitulos/01-perguntas/capitulo.qmd) à [entrega de uma pesquisa verificável](capitulos/14-comunicacao/capitulo.qmd). Esta edição está em preparação para leitura-piloto.
 

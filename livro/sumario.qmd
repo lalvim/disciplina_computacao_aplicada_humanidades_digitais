@@ -10,36 +10,51 @@ Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios
 
 ## Da pergunta à base
 
-- Capítulo 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)
-- Capítulo 2. [Fontes, seleção e governança dos dados](capitulos/02-fontes/capitulo.qmd)
-- Capítulo 3. [Da fonte à base processável](capitulos/03-transformacao/capitulo.qmd)
+- Capítulo 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)\
+  [*Como representar um fenômeno das Humanidades sem perder de vista sua complexidade?*]{.sumario-pergunta}
+- Capítulo 2. [Fontes, seleção e governança dos dados](capitulos/02-fontes/capitulo.qmd)\
+  [*De que dados precisamos, e o que eles permitem observar?*]{.sumario-pergunta}
+- Capítulo 3. [Da fonte à base processável](capitulos/03-transformacao/capitulo.qmd)\
+  [*Como transformar fontes em dados que possamos analisar e conferir?*]{.sumario-pergunta}
 
 ## Exploração e comparação
 
-- Capítulo 4. [Exploração quantitativa, textual e visual](capitulos/04-exploracao/capitulo.qmd)
-- Capítulo 5. [Comparações, incerteza e similaridade](capitulos/05-comparacao/capitulo.qmd)
-- Capítulo 6. [Associação, coocorrência e redes](capitulos/06-associacao/capitulo.qmd)
+- Capítulo 4. [Exploração quantitativa, textual e visual](capitulos/04-exploracao/capitulo.qmd)\
+  [*Como conhecer os padrões, os erros e os limites de uma base?*]{.sumario-pergunta}
+- Capítulo 5. [Comparações, incerteza e similaridade](capitulos/05-comparacao/capitulo.qmd)\
+  [*Como comparar grupos, períodos e documentos e interpretar as diferenças?*]{.sumario-pergunta}
+- Capítulo 6. [Associação, coocorrência e redes](capitulos/06-associacao/capitulo.qmd)\
+  [*Como investigar o que varia junto e o que aparece ligado nas fontes?*]{.sumario-pergunta}
 
 ## Modelagem e descoberta de padrões
 
-- Capítulo 7. [Da pergunta ao problema de previsão](capitulos/07-regressao/capitulo.qmd) — escolha da resposta, da tarefa e do uso.
-- Capítulo 8. [Regressão, classificação e análise dos erros](capitulos/08-classificacao/capitulo.qmd) — ajuste de modelos, treino, validação, teste e explicabilidade.
-- Capítulo 9. [Agrupamentos e modelagem de tópicos](capitulos/09-agrupamentos/capitulo.qmd)
+- Capítulo 7. [Da pergunta ao problema de previsão](capitulos/07-regressao/capitulo.qmd) — escolha da resposta, da tarefa e do uso.\
+  [*O que queremos prever: uma quantidade ou uma categoria?*]{.sumario-pergunta}
+- Capítulo 8. [Regressão, classificação e análise dos erros](capitulos/08-classificacao/capitulo.qmd) — ajuste de modelos, treino, validação, teste e explicabilidade.\
+  [*Como ajustar um modelo e saber onde ele erra em casos novos?*]{.sumario-pergunta}
+- Capítulo 9. [Agrupamentos e modelagem de tópicos](capitulos/09-agrupamentos/capitulo.qmd)\
+  [*Como descobrir grupos e temas quando as categorias ainda estão em aberto?*]{.sumario-pergunta}
 
 ## Documentos, tempo, espaço e linguagem
 
-- Capítulo 10. [Entidades, relações e eventos](capitulos/10-extracao/capitulo.qmd)
-- Capítulo 11. [Séries temporais e distribuição espacial](capitulos/11-tempo-espaco/capitulo.qmd)
-- Capítulo 12. [Modelos de linguagem, recuperação e avaliação](capitulos/12-modelos-linguagem/capitulo.qmd)
+- Capítulo 10. [Entidades, relações e eventos](capitulos/10-extracao/capitulo.qmd)\
+  [*Como identificar pessoas, lugares, eventos e relações em documentos?*]{.sumario-pergunta}
+- Capítulo 11. [Séries temporais e distribuição espacial](capitulos/11-tempo-espaco/capitulo.qmd)\
+  [*Como analisar mudanças no tempo e diferenças entre lugares?*]{.sumario-pergunta}
+- Capítulo 12. [Modelos de linguagem, recuperação e avaliação](capitulos/12-modelos-linguagem/capitulo.qmd)\
+  [*Quando um modelo de linguagem ajuda a pesquisa e como conferir suas respostas?*]{.sumario-pergunta}
 
 ## Validade e comunicação
 
-- Capítulo 13. [Validade, robustez, incerteza e vieses](capitulos/13-validade/capitulo.qmd)
-- Capítulo 14. [Reprodutibilidade, comunicação e compartilhamento](capitulos/14-comunicacao/capitulo.qmd)
+- Capítulo 13. [Validade, robustez, incerteza e vieses](capitulos/13-validade/capitulo.qmd)\
+  [*Até onde os resultados sustentam a conclusão?*]{.sumario-pergunta}
+- Capítulo 14. [Reprodutibilidade, comunicação e compartilhamento](capitulos/14-comunicacao/capitulo.qmd)\
+  [*Como documentar a pesquisa para que outra pessoa possa entendê-la e conferi-la?*]{.sumario-pergunta}
 
 ## Aplicações
 
-- Capítulo 15. [Aplicações em Humanidades Digitais](capitulos/15-aplicacoes/capitulo.qmd)
+- Capítulo 15. [Aplicações em Humanidades Digitais](capitulos/15-aplicacoes/capitulo.qmd)\
+  [*Como conduzir uma pesquisa da pergunta à evidência na minha área?*]{.sumario-pergunta}
 
 ## Consulta
 

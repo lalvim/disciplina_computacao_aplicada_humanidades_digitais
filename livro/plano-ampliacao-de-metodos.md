@@ -24,9 +24,9 @@ A análise temática está desenvolvida no [Capítulo 9](capitulos/09-agrupament
 - **Completar a avaliação no [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#da-probabilidade-a-classificacao) e retomá-la no [Capítulo 13](capitulos/13-validade/capitulo.qmd#vieses-e-transporte).** Incluir curva precisão–revocação e comparação de calibração em predições fora do ajuste. Mostrar que a escolha de um limiar e a interpretação de diferenças por grupo dependem do tipo de caso reservado.
 - **Aplicar no [Capítulo 15](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-economia).** Ampliar a previsão de admissões com origens sucessivas. Fixar o horizonte, usar apenas dados disponíveis em cada origem e calcular, nas mesmas datas, os erros da regressão e da regra sazonal simples. Retomar a lógica na discussão temporal do [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#tendencia-e-ruptura).
 
-## Segunda etapa
+## Segunda etapa · concluída
 
-As três ampliações a seguir desenvolvem trilhas em que a técnica adicional muda o que o estudante consegue observar ou avaliar.
+O Capítulo 8 compara [modelos para contagens](capitulos/08-classificacao/capitulo.qmd#regressao-para-contagens) e [modelos para respostas agrupadas por biblioteca](capitulos/08-classificacao/capitulo.qmd#intercepto-por-biblioteca). O Capítulo 11 passa das médias móveis à [decomposição sazonal](capitulos/11-tempo-espaco/capitulo.qmd#decomposicao-sazonal) e dos coropléticos à [comparação de vizinhanças](capitulos/11-tempo-espaco/capitulo.qmd#autocorrelacao-espacial). O Capítulo 10 [compara catálogo e modelo treinado](capitulos/10-extracao/capitulo.qmd#ner-modelo-treinado) e o Capítulo 12 [executa e audita o RAG](capitulos/12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta). Cada capítulo tem um laboratório complementar com saídas gravadas.
 
 | Ampliação | Ponto de inserção | O que o exemplo deve permitir conferir |
 |---|---|---|

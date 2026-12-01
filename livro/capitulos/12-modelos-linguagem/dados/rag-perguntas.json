@@ -1,0 +1,8 @@
+[
+  {"id":"Q01","pergunta":"Quantas matrículas a Escola Livre registrou em 1902?","ano":1902,"padrao":"\\d+ matrículas","evidencia":["F002.1"]},
+  {"id":"Q02","pergunta":"Quantas matrículas constam nos dois relatórios da Escola Livre e quantas presenças regulares constam no relatório de 1909? Separe por ano.","padrao":"\\d+ matrículas","evidencia":["F002.1","F009.1"]},
+  {"id":"Q03","pergunta":"Bento Reis pediu o fechamento da escola na carta de 1906?","ano":1906,"padrao":"pediu o fechamento","evidencia":["F006.1"]},
+  {"id":"Q04","pergunta":"Em que dia da semana Ana afirmou que ocorreriam as aulas?","padrao":"aulas ocorreriam","evidencia":["F003.1"]},
+  {"id":"Q05","pergunta":"Quantas pessoas assistiram à conferência sobre higiene no Teatro União?","padrao":"\\d+ pessoas","evidencia":[]},
+  {"id":"Q06","pergunta":"Para que nova data foi marcada a mudança de sede mencionada na ata da Liga Aurora de 1910?","ano":1910,"padrao":"marcada para","evidencia":[]}
+]

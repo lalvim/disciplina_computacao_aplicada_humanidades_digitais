@@ -1,0 +1,13 @@
+pergunta,metodo,resposta_completa_e_sustentada,citacoes_corretas,abstencao_adequada,justificativa,hash_resposta
+Q01,Extrativa,1,1,,F002.1 contém o número de matrículas em 1902.,75fbe89de69deaa5ec3e61da9172c7f73a8eaa529d60aa717683582eacc1bd1f
+Q01,Gerada,1,0,,"84 responde à pergunta com valor sustentado por F002.1, mas a resposta não cita o trecho.",44c8031cb036a7350d8b9b8603af662a4b9cdbd2f96e8d5de5af435c9c35da69
+Q02,Extrativa,1,1,,As duas citações trazem as matrículas e F009.1 traz as presenças regulares.,bc7be10621380dad3ff72ccff248af40956d1e31915fde64d035717588fabc91
+Q02,Gerada,0,,,Abstenção indevida. F002.1 e F009.1 estão no contexto e contêm as três contagens solicitadas.,36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q03,Extrativa,1,1,,F006.1 contém a negação explícita do pedido.,62cdf410b6151607cbddbba85a1cd8e9434fdefe90c8d4689ad92699f9272c69
+Q03,Gerada,0,,,Abstenção indevida. F006.1 está no contexto e nega o pedido explicitamente.,36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q04,Extrativa,1,1,,F003.1 informa que Ana afirmou que as aulas ocorreriam às terças-feiras.,ab78942032c16d1deb8ed471a0802396dc23311aadcb46908400dbaa7b37921e
+Q04,Gerada,0,0,,"A resposta apresenta metadados, sem o identificador do trecho, e omite terça-feira.",230bae77b3548dfef0540b0f15472b45fb7ce080c83ee857a643dbbe0e365481
+Q05,Extrativa,,,1,Absteve-se. F004.1 anuncia o evento sem informar quantas pessoas compareceram.,36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q05,Gerada,,,1,Absteve-se. F004.1 não informa o público.,36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q06,Extrativa,,,1,Absteve-se. F010.2 declara que nenhuma nova data foi registrada.,36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q06,Gerada,,,1,A frase com referência a F010.2 explica corretamente a falta de uma data.,b1a1745334e25c73a891b4bf1289348702eb28a84c487836e3d6d8f8663a564f

@@ -51,3 +51,4 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Capítulo 14 · Revisão integral e matriz de cobertura](pareceres/capitulo-14-rodada-01.md)
 - [Capítulo 15 e aplicações por área · Revisão integral e matriz de cobertura](pareceres/capitulo-15-rodada-01.md)
 - [Ampliação de métodos · Revisão da primeira etapa](pareceres/ampliacao-metodos-primeira-etapa.md)
+- [Ampliação de métodos · Revisão da segunda etapa](pareceres/ampliacao-metodos-segunda-etapa.md)

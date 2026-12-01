@@ -1,0 +1,12 @@
+# Ambiente dos quatro laboratórios da ampliação de métodos.
+jupyterlab>=4,<5
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+scipy==1.15.3
+scikit-learn==1.7.2
+statsmodels==0.14.6
+geopandas==1.1.2
+shapely==2.1.2
+spacy==3.8.18
+pt-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl

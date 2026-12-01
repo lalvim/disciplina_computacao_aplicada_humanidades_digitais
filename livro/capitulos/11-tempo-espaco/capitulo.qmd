@@ -112,6 +112,26 @@ A @tbl-u11-periodos compara a média e a mediana das taxas anuais. A média dá 
 
 A leitura desses períodos é retrospectiva. Para avaliar o que poderíamos ter previsto em cada data, usaremos as [origens sucessivas do caso de Economia](../15-aplicacoes/capitulo.qmd#economia-origens-sucessivas), com apenas a informação disponível no momento de cada previsão.
 
+### Separe a tendência do calendário de cada ano {#decomposicao-sazonal}
+
+A média móvel ajuda a enxergar movimentos lentos. Quando temos uma observação por mês, podemos também perguntar o quanto cada mês costuma se afastar da tendência. Para experimentar, voltamos às [48 contagens fictícias de admissões](../15-aplicacoes/dados/economia.csv), de janeiro de 2018 a dezembro de 2021. Cada linha tem a data e o total do mês para um único município simulado. O calendário mensal é regular e tem quatro ciclos completos. Se faltasse um mês, teríamos de recuperar o registro ou justificar como tratar a lacuna antes do ajuste.
+
+O @lst-u11-stl decompõe a série com **STL**, um procedimento de suavização local que separa tendência, sazonalidade e resíduo. Informamos que um ciclo tem 12 meses. No exemplo aditivo, a contagem observada é a soma das três parcelas. A versão robusta reduz a influência de observações que se afastam muito do padrão recorrente sobre os componentes ajustados. Para compreender o efeito dessa escolha, comparamos em maio de 2021 o resíduo com e sem o ajuste robusto. Execute este código e o de Moran no [laboratório de tempo e espaço](laboratorio-etapa2.ipynb), junto ao [módulo de análise](espaco_sazonal.py). [Documentação de STL](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html)
+
+~~~{.python #lst-u11-stl lst-cap="Decompor a série mensal e comparar a leitura de maio de 2021."}
+from espaco_sazonal import decompor_admissoes, figura_stl
+
+componentes = decompor_admissoes()
+print(componentes.loc[["2021-05-01"]].round(1).to_string())
+figura_stl(componentes)
+~~~
+
+Na @fig-u11-stl, veja maio de 2021, assinalado nos quatro painéis. Nesse mês, há 106 admissões. A STL robusta estima tendência de **128,2** e componente sazonal de **−5,4**. O resíduo fica em **−16,8**, ante **−8,9** no ajuste comum. A decomposição ajuda a perguntar se maio se afastou mais do que esperávamos para aquela parte do ano. Um resíduo grande oferece um ponto de partida para buscar mudanças no registro ou no contexto econômico.
+
+![Quarenta e oito meses de admissões fictícias e decomposição STL robusta. A linha pontilhada localiza maio de 2021 nos quatro painéis.](imagens/decomposicao-stl.png){#fig-u11-stl fig-alt="A série tem altas recorrentes em alguns meses e tendência ascendente. Em maio de 2021, o resíduo robusto cai abaixo do padrão dos meses vizinhos."}
+
+Esta é uma leitura retrospectiva com o ano completo. Para avaliar uma regra de previsão, seria preciso ajustar a decomposição só com as observações disponíveis em cada data, como na [aplicação de Economia sobre origens sucessivas](../15-aplicacoes/capitulo.qmd#economia-origens-sucessivas). Na sequência, vamos levar a comparação entre períodos a um acervo de textos e perguntar se a curva de uma palavra acompanha o volume publicado.
+
 ## Palavras e temas ao longo do tempo {#tempo-textual}
 
 A pergunta sobre cobertura volta quando a série vem de textos. Uma palavra pode aparecer mais vezes porque o tema ganhou espaço, porque a coleção cresceu ou porque novos gêneros entraram no acervo. A [base textual simulada](dados/termos_por_ano.csv) fornece uma linha por ano de 1960 a 2020, com número de documentos e contagens de *patrimônio* e *digital*. Cada linha já é um agregado e a simulação fornece contagens, sem os textos de origem. Não podemos calcular a proporção de documentos que contêm o termo, a frequência por mil palavras ou analisar seus usos no contexto apenas a partir desse arquivo. A [proveniência](dados/proveniencia.json) descreve o caráter fictício dos dados.
@@ -256,6 +276,43 @@ Também podemos mudar as fronteiras do agrupamento. Na @tbl-u11-agregacao, as du
 A **falácia ecológica** surge quando atribuímos a indivíduos um padrão encontrado em áreas. Uma taxa mais alta em territórios com maior proporção de pessoas idosas descreve uma relação na escala territorial. Para investigar quem participou e em que condições, precisaríamos de dados no nível correspondente e de um desenho adequado. Mesmo uma taxa padronizada continua sendo uma medida agregada. [W. S. Robinson, correlações ecológicas e individuais](https://fisher.stats.uwo.ca/faculty/aim/2015/9938/articles/Robinson1950AmericanSociologicalReview.pdf)
 
 [Num estudo eleitoral]{#exemplo-geografia-denominador}, um município com 75 votos na candidatura entre 250 válidos e outro com 520 entre 800 têm 30% e 65%. Se formassem uma mesma região, ela teria 595 votos na candidatura entre 1.050 válidos, cerca de 56,7%. A média simples de 47,5% responderia pelo município médio. O [estudo de Geografia Política](../15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica) mostra como o denominador e o traçado das regiões mudam a leitura do mapa.
+
+### Pergunte se municípios vizinhos se parecem {#autocorrelacao-espacial}
+
+O mapa anterior mostrou que mudar a unidade territorial altera a comparação. Agora vamos manter os municípios e mudar o que chamamos de **vizinho**. Usamos a [malha de 92 municípios do Rio de Janeiro](dados/rj-malha-ibge.geojson), obtida pela API de Malhas do IBGE, e um [índice fictício](dados/rj-indicador-simulado.csv) com uma linha por município. A geometria é real; os valores foram simulados com um gradiente de oeste a leste e ruído para que possamos observar um padrão conhecido. A [ficha de proveniência](dados/rj-leia-me.md) explica essa separação. Em um estudo real, confira também a data das divisas e a correspondência com o período e a definição do indicador. [IBGE, Malha Municipal](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html)
+
+A junção usa o código municipal de sete dígitos e confere se todos os registros têm uma única correspondência. Os polígonos são reprojetados para SIRGAS 2000 / UTM 23S (EPSG:31983), de modo que a distância entre centroides seja calculada em metros. Na primeira definição, a **contiguidade por divisa** liga municípios que têm pelo menos um segmento de limite em comum. Um contato apenas num ponto fica de fora. Na segunda, cada município escolhe os **quatro centroides mais próximos**. Essa escolha pode ser assimétrica. Em cada linha, os vizinhos recebem pesos iguais cuja soma é 1. Um município sem vizinhos teria linha de zeros e seria identificado no diagnóstico.
+
+O **I de Moran global** resume a semelhança entre valores municipais e os valores de seus vizinhos. Se municípios acima da média costumam ter vizinhos também acima e os baixos se concentram entre baixos, esperamos um I positivo. O @lst-u11-moran mantém o mapa de vizinhanças fixo e reatribui os valores aleatoriamente aos 92 municípios 999 vezes. Para cada regra, calcula a proporção de resultados pelo menos tão altos quanto o observado, incluindo o próprio observado no numerador e no denominador. Esse valor de referência unilateral responde à pergunta sobre semelhança positiva. Seu uso inferencial supõe que, sob a hipótese nula, os valores possam trocar de lugar. A @tbl-u11-moran compara as duas regras. [Anselin, indicadores locais de associação espacial](https://doi.org/10.1111/j.1538-4632.1995.tb00338.x)
+
+~~~{.python #lst-u11-moran lst-cap="Comparar duas definições de vizinhança e inspecionar os testes locais."}
+from espaco_sazonal import figura_moran, ler_municipios, moran_global, moran_local, vizinhancas
+
+municipios = ler_municipios()
+vizinhos = vizinhancas(municipios)
+valores = municipios["indice_simulado"].to_numpy()
+for regra, matriz in vizinhos.items():
+    indice, p = moran_global(valores, matriz)
+    print(regra, f"I = {indice:.3f}; p = {p:.3f}", "sem vizinhos:", sum(~matriz.any(axis=1)))
+divisas = vizinhos["Contiguidade por divisa"]
+locais = moran_local(valores, divisas)
+print(f"Municípios com valor de referência local abaixo de 0,05: {(locais['p bruto'] < .05).sum()} sem ajuste;"
+      f" {(locais['p Holm'] < .05).sum()} com Holm.")
+figura_moran(municipios, divisas)
+~~~
+
+| Vizinhança | Municípios sem vizinhos | I de Moran | Referência por permutação |
+|---|---:|---:|---:|
+| Contiguidade por divisa | 0 | 0,672 | 0,001 |
+| Quatro centroides mais próximos | 0 | 0,635 | 0,001 |
+
+: Autocorrelação global do índice fictício no @lst-u11-moran. Cada linha mantém a própria matriz de vizinhança fixa nas permutações. {#tbl-u11-moran}
+
+Na @fig-u11-moran, compare a distribuição no mapa com o gráfico da direita. Cada ponto cruza o valor padronizado do município com a média dos valores padronizados de seus vizinhos por divisa. Pontos no quadrante superior direito têm valor alto perto de valores altos. Já um município com valor baixo e vizinhos altos aparece no quadrante superior esquerdo. O índice global resume essas relações. Ele não diz quais municípios merecem investigação primeiro.
+
+![Índice fictício nos 92 municípios do Rio de Janeiro, com geometria da API de Malhas do IBGE, e gráfico de dispersão para a vizinhança por divisa. As linhas de referência separam valores acima e abaixo da média.](imagens/moran-rj.png){#fig-u11-moran fig-alt="Municípios a leste tendem a obter valores mais altos no índice simulado. No gráfico, os pontos se concentram perto dos quadrantes em que o índice municipal e o de seus vizinhos têm o mesmo sinal."}
+
+Para explorar casos locais, o código calcula o produto entre o valor padronizado do município e a média dos vizinhos e compara esse resultado a 4.999 sorteios de vizinhos dentre os demais municípios. Mantemos fixo o valor do município avaliado e preservamos o número de vizinhos. Nessa comparação bilateral, **34** municípios ficam abaixo de 0,05 antes do ajuste e **um** depois do ajuste de Holm para o conjunto de testes. Barra Mansa é o único município abaixo desse corte após o ajuste. O valor do índice simulado e a média dos seus vizinhos estão abaixo da média estadual. Os valores baixos antes da correção servem para levantar perguntas. O gradiente simulado já induz semelhança espacial. Ao aplicar o método a dados reais, investigue tendências, decisões de recorte e outras explicações para o agrupamento, além de justificar o que torna uma vizinhança substantiva para a pergunta.
 
 ### Localize o lugar a partir do papel no documento {#entidades-no-mapa}
 

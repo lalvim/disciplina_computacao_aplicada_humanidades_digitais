@@ -60,8 +60,7 @@ As listas descrevem o conteúdo disponível nesta edição e indicam quando uma 
 - Ajustar regressão linear simples e múltipla por mínimos quadrados. Ler coeficientes, categorias de referência, interações, resíduos, R², MAE e RMSE. Ajustar regressão logística, interpretar probabilidades e chances, escolher limiares e inspecionar calibração no conjunto do ajuste. Examinar o comportamento geral do modelo e reconstruir uma previsão individual. [Regressão linear](capitulos/08-classificacao/capitulo.qmd#regressao-linear) · [Logística e limiares](capitulos/08-classificacao/capitulo.qmd#regressao-logistica) · [Explicabilidade](capitulos/08-classificacao/capitulo.qmd#explicabilidade)
 - Separar treino, validação e teste, comparar linhas de base, verificar vazamento e ler matriz de confusão, acurácia, precisão, revocação e F1. Avaliar acordo de anotação com kappa de Cohen e comparar classificação com metadados, árvore de decisão e regressão logística com TF-IDF. O capítulo apresenta validação cruzada e separação por fonte como opções de desenho. [Partições](capitulos/08-classificacao/capitulo.qmd#treino-validacao-teste) · [Classificação textual](capitulos/08-classificacao/capitulo.qmd#classificacao-avaliacao)
 - Comparar validação cruzada aleatória e agrupada e testar em textos recentes com moldes conhecidos e inéditos. Ler a curva de precisão–revocação, a precisão média (AP), o erro de Brier e a calibração fora do ajuste. [Validação por moldes](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada)
-
-**Em planejamento.** Regressão de Poisson e binomial negativa com exposição e uma introdução a modelos multinível.
+- Comparar Poisson e binomial negativa com exposição, examinar sobredispersão e ajustar interceptos por grupo para uma resposta contínua. Avaliar separadamente grupos conhecidos e inéditos. [Regressão para contagens](capitulos/08-classificacao/capitulo.qmd#regressao-para-contagens) · [Intercepto por biblioteca](capitulos/08-classificacao/capitulo.qmd#intercepto-por-biblioteca)
 
 ### Capítulo 9 · Agrupamentos e modelagem de tópicos {#metodos-capitulo-09}
 
@@ -76,24 +75,21 @@ As listas descrevem o conteúdo disponível nesta edição e indicam quando uma 
 ### Capítulo 10 · Entidades, relações e eventos {#metodos-capitulo-10}
 
 - Reconhecer entidades por dicionário e expressões regulares. Normalizar grafias, vincular variantes a um catálogo de autoridades e desambiguar pelo contexto. [Reconhecimento](capitulos/10-extracao/capitulo.qmd#reconhecimento-de-entidades) · [Vinculação](capitulos/10-extracao/capitulo.qmd#vinculacao-e-desambiguacao)
-- Extrair relações e eventos por regras, com papéis, direção e trecho de evidência. Confrontar a extração com anotação de referência, calcular precisão, revocação e F1 e derivar uma rede de vínculos verificados. O capítulo apresenta o reconhecimento por modelos treinados como alternativa. [Relações e eventos](capitulos/10-extracao/capitulo.qmd#relacoes-eventos) · [Avaliação](capitulos/10-extracao/capitulo.qmd#avaliacao-da-extracao)
-
-**Em planejamento.** Comparação executada entre reconhecimento por regras e por modelo treinado.
+- Extrair relações e eventos por regras, com papéis, direção e trecho de evidência. Confrontar a extração com anotação de referência, calcular precisão, revocação e F1 e derivar uma rede de vínculos verificados. O capítulo também compara um reconhecedor treinado com o catálogo em 12 excertos. [Relações e eventos](capitulos/10-extracao/capitulo.qmd#relacoes-eventos) · [Avaliação](capitulos/10-extracao/capitulo.qmd#avaliacao-da-extracao)
+- Avaliar fronteiras e tipos de entidades com um catálogo e um modelo spaCy para português. [Comparação por ocorrência](capitulos/10-extracao/capitulo.qmd#ner-modelo-treinado)
 
 ### Capítulo 11 · Séries temporais e distribuição espacial {#metodos-capitulo-11}
 
 - Construir séries de contagens e taxas, calcular crescimento relativo e médias móveis, ler lacunas e mudanças de definição e comparar frequências textuais ao longo do tempo. [Séries e taxas](capitulos/11-tempo-espaco/capitulo.qmd#tempo-espaco-taxas) · [Tendências e rupturas](capitulos/11-tempo-espaco/capitulo.qmd#tendencia-e-ruptura)
 - Ligar dados a áreas, mapear com coropléticos, calcular taxas por faixa e padronização direta e avaliar denominadores pequenos, escala e agregação territorial. [Mapas e unidades](capitulos/11-tempo-espaco/capitulo.qmd#mapas-e-unidades) · [Padronização](capitulos/11-tempo-espaco/capitulo.qmd#padronizacao-direta)
 - Para previsão, distinguir a descrição retrospectiva da informação disponível em cada data e avaliar a regra em origens sucessivas. [Previsão mensal no caso de Economia](capitulos/15-aplicacoes/capitulo.qmd#economia-origens-sucessivas)
-
-**Em planejamento.** Malha real, georreferenciamento, vizinhança, autocorrelação espacial de Moran e, como extensão, agrupamentos espaciais locais. Decomposição sazonal.
+- Decompor série mensal por STL com e sem ajuste robusto. Ligar a malha do IBGE a um indicador simulado, comparar vizinhança por divisa e por distância, calcular I de Moran e revisar os testes locais com correção de Holm. [Decomposição sazonal](capitulos/11-tempo-espaco/capitulo.qmd#decomposicao-sazonal) · [Autocorrelação espacial](capitulos/11-tempo-espaco/capitulo.qmd#autocorrelacao-espacial)
 
 ### Capítulo 12 · Modelos de linguagem, recuperação e avaliação {#metodos-capitulo-12}
 
 - Comparar recuperação lexical por TF-IDF com projeção densa por SVD. Entender o papel da atenção e das representações contextualizadas em transformers. [Das palavras aos vizinhos](capitulos/12-modelos-linguagem/capitulo.qmd#representacoes-e-transformers)
-- Delimitar a tarefa e a instrução, estabelecer um protocolo de avaliação, medir cobertura dos primeiros resultados e auditar fidelidade, citações e abstenção. O exemplo executa busca e resposta extrativa por regras. A etapa generativa do RAG é apresentada conceitualmente. [Recuperação aumentada](capitulos/12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada) · [Rubrica de avaliação](capitulos/12-modelos-linguagem/capitulo.qmd#rubrica-e-abstencao)
-
-**Em planejamento.** RAG de ponta a ponta, com busca lexical e vetorial, segmentação, geração, citações e comparação com a referência extrativa.
+- Delimitar a tarefa e a instrução, estabelecer um protocolo de avaliação, medir cobertura dos primeiros resultados e auditar fidelidade, citações e abstenção. A primeira prática usa busca e resposta extrativa por regras. [Recuperação aumentada](capitulos/12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada) · [Rubrica de avaliação](capitulos/12-modelos-linguagem/capitulo.qmd#rubrica-e-abstencao)
+- Executar RAG com segmentação, cosseno lexical e em projeção densa, fusão por posição e geração local. Comparar com uma regra extrativa nas mesmas perguntas e auditar citações e abstenção. [RAG de ponta a ponta](capitulos/12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta)
 
 ## Validade e comunicação {#metodos-validade-comunicacao}
 

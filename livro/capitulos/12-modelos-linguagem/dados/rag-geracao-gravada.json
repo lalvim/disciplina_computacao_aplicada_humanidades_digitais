@@ -1,0 +1,47 @@
+{
+  "modelo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revisao": "df5bf01389a39c743ab467d734bf501681e041c5",
+  "quantizacao": "Q4_K_M",
+  "sha256_gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama-cpp-python 0.3.16",
+  "configuracao": {
+    "chat_format": "chatml",
+    "temperatura": 0,
+    "limite_tokens": 96,
+    "contexto": 2048,
+    "threads": 2,
+    "semente": 42
+  },
+  "respostas": {
+    "Q01": {
+      "hash_mensagens": "5c128e6f2d8b4ad52ad791a7ce6cf7e32a9dcd7739d975e94d669b0da8d09ee4",
+      "resposta": "84",
+      "termino": "stop"
+    },
+    "Q02": {
+      "hash_mensagens": "9148a5fcd10547f69a8a4742e73c2d37418dc1e343758965ae153256f1801b2c",
+      "resposta": "SEM EVIDÊNCIA",
+      "termino": "stop"
+    },
+    "Q03": {
+      "hash_mensagens": "e4d47ccfc53a08bde063b0fb73a6424a53ffff1d5724b857781dfdb9698587cb",
+      "resposta": "SEM EVIDÊNCIA",
+      "termino": "stop"
+    },
+    "Q04": {
+      "hash_mensagens": "94e0ae6795b217d1349f3091839b294bfbf7cc4574e15a06dbdd220d2d064229",
+      "resposta": "[1903, Carta de Ana Ferreira]",
+      "termino": "stop"
+    },
+    "Q05": {
+      "hash_mensagens": "16f0222d061d7e7a33529f33f621412a00d5d1649ec247784a31526288170cc9",
+      "resposta": "SEM EVIDÊNCIA",
+      "termino": "stop"
+    },
+    "Q06": {
+      "hash_mensagens": "53536ea100050847b25dea45d44d213b1587a4681ad579428a182efcd1cd3930",
+      "resposta": "[F010.2] (1910, Ata da Liga Aurora) nenhuma nova data foi registrada.",
+      "termino": "stop"
+    }
+  }
+}

@@ -172,9 +172,62 @@ Na @tbl-u07-sens, compare primeiro o RMSE de 0,639 com o de 0,5487. A primeira l
 
 : Sensibilidade do ajuste com interação. A comparação nas duas últimas linhas mantém a base de avaliação fixa. {#tbl-u07-sens}
 
+## Quando contamos visitas ou medimos resultados por biblioteca {#contagens-e-grupos}
+
+A regressão linear descreveu como uma taxa varia entre municípios. Vamos usar duas respostas de outro estudo para ver como o tipo de medida e a organização das observações mudam o modelo. O [cadastro mensal fictício](dados/bibliotecas-mensais.csv) reúne 216 registros, um por mês para cada uma de 18 bibliotecas, ao longo de um ano simulado. Cada linha tem o identificador da biblioteca, o mês de 1 a 12, as horas de abertura, um indicador de oficina programada, o número de visitas registradas e a duração média de visita em minutos. Uma biblioteca aberta por mais tempo oferece mais oportunidade para registrar visitas. Além disso, dois meses da mesma biblioteca podem ter durações parecidas por condições que persistem de um mês para outro.
+
+### Modele a contagem levando em conta a exposição {#regressao-para-contagens}
+
+Se o interesse é saber se meses com oficina têm maior intensidade de visitas, compare as contagens para a mesma quantidade de horas abertas. **Exposição** é a oportunidade medida: as horas de funcionamento no mês. Para uma exposição positiva $h$, escrevemos a média da contagem como $\mu=h\exp(\beta_0+\beta_1 x)$, com $x=1$ nos meses com oficina e $x=0$ nos demais. Na escala logarítmica, $\log h$ entra com coeficiente fixo igual a 1, como *offset*. Por exemplo, a mesma taxa implica o dobro de visitas esperadas com 80 horas em relação a 40. A razão de taxas $\exp(\beta_1)$ compara meses com e sem oficina para a mesma exposição. Um mês com zero visitas ainda informa o ajuste se esteve aberto. Um mês sem abertura pede uma decisão sobre a população observada e não admite o logaritmo da exposição nesse modelo.
+
+Na regressão de **Poisson**, a variância da contagem, condicionada aos preditores e à exposição, é igual à média. Veja o que ocorre quando há meses extraordinariamente movimentados ou vazios mesmo após o ajuste. A soma dos quadrados dos resíduos de Pearson dividida pelos graus de liberdade fica em **28,82** no treino, bem acima de 1. Esse é um indício de **sobredispersão**. Vale investigar também variáveis omitidas, dependência e falhas de registro. A **binomial negativa** do exemplo permite variância $\mu+\alpha\mu^2$ e estima $\alpha$ junto com os coeficientes. Neste caso, $\alpha$ é **0,50**. [Documentação da regressão binomial negativa](https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html)
+
+O @lst-u08-contagens ajusta os modelos nos nove primeiros meses e testa ambos nos 54 registros dos três seguintes. Na @tbl-u08-contagens, o MAE mede o erro na contagem média prevista. A última coluna mede a qualidade da distribuição preditiva. Para cada registro, calculamos menos o logaritmo da probabilidade atribuída à contagem que de fato ocorreu. A média dessa perda é menor quando o modelo dá mais probabilidade aos resultados observados. Execute este exemplo e o seguinte no [laboratório de contagens e dados agrupados](laboratorio-etapa2.ipynb), junto ao [módulo de ajustes](modelos_contagens.py).
+
+~~~{.python #lst-u08-contagens lst-cap="Comparar Poisson e binomial negativa nos meses reservados."}
+from modelos_contagens import comparar_contagens, ler_bibliotecas
+
+bibliotecas = ler_bibliotecas()
+comparacao, dispersao, alpha = comparar_contagens(bibliotecas)
+print(f"Dispersão de Pearson: {dispersao:.2f}; α: {alpha:.2f}")
+print(comparacao.round(2).to_string(index=False))
+~~~
+
+| Modelo | Razão de taxas | MAE em visitas | Perda logarítmica média |
+|---|---:|---:|---:|
+| Poisson | 1,56 | 34,55 | 17,47 |
+| Binomial negativa | 1,59 | 34,39 | 4,98 |
+
+: Modelos ajustados para a mesma exposição e avaliados nos mesmos meses pelo @lst-u08-contagens. {#tbl-u08-contagens}
+
+A razão de 1,59 na binomial negativa corresponde a uma taxa prevista cerca de 59% maior nos meses com oficina, para as mesmas horas de abertura. As razões de taxas e o MAE são parecidos nos dois ajustes. A diferença aparece na perda logarítmica. Podemos estimar médias parecidas e, ainda assim, atribuir probabilidades muito diferentes às contagens observadas. A relação com a oficina descreve esta simulação. Em bibliotecas reais, a decisão de oferecer oficinas pode refletir condições que também afetam a visitação.
+
+### Aproveite a história de cada grupo quando ela estiver disponível {#intercepto-por-biblioteca}
+
+A contagem exigiu ajustar a oportunidade de receber visitas. Agora a resposta é a **duração média de visita no mês**, em minutos. Pense em duas bibliotecas com a mesma programação, mas rotinas diferentes. Num modelo linear multinível com **intercepto aleatório**, todas partilham o coeficiente da oficina. Cada biblioteca recebe um desvio em relação ao intercepto comum, estimado a partir de seu histórico e da variação entre bibliotecas. A informação do conjunto ajuda a moderar os desvios estimados com poucos registros. Para uma biblioteca inédita sem observações anteriores, usamos o intercepto comum e o mesmo coeficiente de oficina. [Documentação de modelos lineares mistos](https://www.statsmodels.org/stable/mixed_linear.html)
+
+O @lst-u08-multinivel ajusta um modelo linear comum e um multinível com os nove primeiros meses de 13 bibliotecas. Reserva cinco bibliotecas inteiras e testa os dois procedimentos nos últimos três meses de cada grupo. O desvio de cada biblioteca conhecida vem apenas do treino. A @tbl-u08-multinivel mede os erros em minutos, dando o mesmo peso a cada mês de cada biblioteca.
+
+~~~{.python #lst-u08-multinivel lst-cap="Medir o erro com e sem o histórico da biblioteca no ajuste."}
+from modelos_contagens import comparar_grupos
+
+avaliacao, desvios = comparar_grupos(bibliotecas)
+print(avaliacao.round(2).to_string(index=False))
+print(f"Desvios estimados nos grupos de treino: {len(desvios)}")
+~~~
+
+| Recorte de teste | Meses-biblioteca | MAE do ajuste comum | MAE do multinível |
+|---|---:|---:|---:|
+| Bibliotecas conhecidas | 39 | 7,61 | 2,55 |
+| Bibliotecas novas | 15 | 4,81 | 4,91 |
+
+: Erro absoluto médio em minutos, calculado pelo @lst-u08-multinivel. {#tbl-u08-multinivel}
+
+Veja a diferença entre as duas linhas. O histórico ajuda a prever em bibliotecas já observadas. Para as bibliotecas inéditas, o modelo ainda desconhece o desvio local. Para planejar uma avaliação própria, pense primeiro em quem receberá a previsão. Os próximos meses de bibliotecas conhecidas e os primeiros registros de bibliotecas inéditas pedem testes diferentes. A mesma escolha volta na [validação agrupada de documentos](#validacao-agrupada).
+
 ## Classificação binária com regressão logística {#regressao-logistica}
 
-Até aqui, a resposta foi a taxa de equipamentos. Voltemos ao campo *biblioteca pública* na @tbl-u07-dados. Agora cada município recebe um rótulo observado. Codificamos *sim* como 1 e *não* como 0 para ajustar o modelo. Esses valores identificam as classes. Para um município com determinado perfil, a regressão logística estima a probabilidade de pertencer à classe *sim*. A classificação acrescenta uma segunda escolha. A partir de que probabilidade estimada vamos atribuir esse rótulo?
+Contagens, taxas e durações são respostas numéricas. Para investigar se há ou não uma biblioteca pública em cada município, voltamos ao campo *biblioteca pública* na @tbl-u07-dados. Agora cada município recebe um rótulo observado. Codificamos *sim* como 1 e *não* como 0 para ajustar o modelo. Esses valores identificam as classes. Para um município com determinado perfil, a regressão logística estima a probabilidade de pertencer à classe *sim*. A classificação acrescenta uma segunda escolha. A partir de que probabilidade estimada vamos atribuir esse rótulo?
 
 ### Da resposta observada à probabilidade estimada {#probabilidade-estimada}
 

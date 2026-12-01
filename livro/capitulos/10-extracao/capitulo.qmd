@@ -293,6 +293,32 @@ arestas.to_csv("dados/arestas_verificadas.csv", index=False)
 
 Para avaliar **relações**, compare o tipo, o par de entidades e a direção. Para avaliar **eventos**, considere também ação, papéis e, se o projeto os usar, tempo e lugar. Um reconhecimento correto de pessoa pode coexistir com um erro na direção do vínculo. Uma revisão humana precisa inspecionar casos propostos e trechos sem proposta. Examinar apenas o que a regra encontrou ajuda a estimar a precisão, mas deixa invisíveis omissões como a saída da Biblioteca Popular em [D009](#registro-d009).
 
+### Compare o catálogo com um modelo treinado {#ner-modelo-treinado}
+
+Voltamos agora à etapa que antecede o vínculo. E se, no lugar do catálogo, usarmos um reconhecedor que já aprendeu padrões em textos em português? No @lst-u10-ner-treinado, comparamos o reconhecimento por dicionário ao componente de entidades do [modelo spaCy para português](https://spacy.io/models/pt#pt_core_news_sm), versão 3.8.0. O modelo vem treinado de fora do exercício e é aplicado sem adaptação às frases fictícias. Usamos o mesmo [corpus de 12 excertos](dados/documentos.csv) para os dois procedimentos. A [referência por posição](dados/ner-referencia-posicoes.csv) registra todas as ocorrências das três categorias compartilhadas. O guia anota pessoa, organização e lugar com início e fim exclusivos no texto original, incluindo o ponto na abreviatura *Ana F.*. Ele deixa de fora datas e embarcações. A comparação considera fronteiras e tipo da entidade. A identificação do referente no catálogo fica para a etapa de vinculação.
+
+~~~{.python #lst-u10-ner-treinado lst-cap="Comparar reconhecimento por dicionário e spaCy e localizar diferenças de extensão e tipo."}
+from comparar_ner import avaliar_ner
+
+resumo, erros = avaliar_ner()
+print(resumo.round(3).to_string(index=False))
+casos = erros.loc[erros["id_documento"].isin(["D004", "D007", "D008"])]
+print(casos[["método", "erro", "id_documento", "trecho", "tipo"]].to_string(index=False))
+~~~
+
+No @tbl-u10-ner-treinado, cada acerto exige o mesmo documento, os mesmos limites de caracteres e o mesmo tipo da referência. Um trecho marcado com um tipo diferente entra como uma proposta sem par (**FP**) e uma referência que ficou por encontrar (**FN**). O [laboratório de reconhecimento](laboratorio-etapa2.ipynb) e o [módulo da comparação](comparar_ner.py) redirecionam esses erros às frases originais.
+
+| Procedimento | Acertos | Propostas | Referência | Precisão | Revocação | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Dicionário | 34 | 35 | 34 | 0,971 | 1,000 | 0,986 |
+| spaCy | 23 | 31 | 34 | 0,742 | 0,676 | 0,708 |
+
+: Avaliação por ocorrência e tipo nos 12 excertos, calculada pelo @lst-u10-ner-treinado. {#tbl-u10-ner-treinado}
+
+Em [D004](#registro-d004), o modelo propõe um único lugar, *Hospital Central de Santa Rita*. A anotação distingue a organização *Hospital Central* do lugar *Santa Rita*. Em [D007](#registro-d007), o modelo encontra os mesmos limites de *Teatro União*, mas o rotula como lugar quando o guia o trata como organização. Em [D008](#registro-d008), os dois procedimentos classificam o nome do vapor *Santa Rita* como lugar. Esses erros pedem intervenções diferentes. Podemos esclarecer no guia como tratar instituições com nome geográfico e revisar as propostas com menções a embarcações antes de vinculá-las.
+
+O catálogo didático já cobre quase todos os nomes anotados, condição favorável a essa estratégia. Num acervo com grafias ausentes do catálogo, a relação pode mudar. Reserve fontes e períodos representativos, anote uma amostra antes de ajustar qualquer regra e examine onde cada procedimento muda a fronteira, troca o tipo ou deixa parte do material sem proposta. Essa inspeção evita levar enganos da primeira etapa para a rede de relações.
+
 ## Da tabela verificada à rede {#rede-derivada}
 
 Só depois de conferir os papéis faz sentido agregar as arestas. Como no [Capítulo 6](../06-associacao/capitulo.qmd#grafos-e-centralidades), precisamos definir nós, direção e peso. Na @tbl-u10-arestas, os nós representam entidades do catálogo e cada aresta vai do agente ou participante para a entidade de destino. O peso conta registros de evento para o mesmo par dirigido e tipo. A lista de fontes permite recuperar os registros. A @fig-u10-rede apresenta as quatro arestas verificadas. Consulte as saídas do @lst-u10-auditoria. [Eventos conferidos](dados/eventos_conferidos.csv) · [Arestas verificadas](dados/arestas_verificadas.csv).

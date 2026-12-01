@@ -9,6 +9,7 @@ project:
   type: book
   output-dir: _book
   resources:
+    - requisitos-laboratorios-etapa2.txt
     - capitulos/01-perguntas/dados/*
     - capitulos/02-fontes/dados/*
     - capitulos/03-transformacao/dados/brutos/*
@@ -22,10 +23,18 @@ project:
     - capitulos/06-associacao/graficos.py
     - capitulos/07-regressao/dados/*
     - capitulos/08-classificacao/dados/*
+    - capitulos/08-classificacao/modelos_contagens.py
+    - capitulos/08-classificacao/laboratorio-etapa2.ipynb
     - capitulos/09-agrupamentos/dados/*
     - capitulos/10-extracao/dados/*
+    - capitulos/10-extracao/comparar_ner.py
+    - capitulos/10-extracao/laboratorio-etapa2.ipynb
     - capitulos/11-tempo-espaco/dados/*
+    - capitulos/11-tempo-espaco/espaco_sazonal.py
+    - capitulos/11-tempo-espaco/laboratorio-etapa2.ipynb
     - capitulos/12-modelos-linguagem/dados/*
+    - capitulos/12-modelos-linguagem/rag_local.py
+    - capitulos/12-modelos-linguagem/laboratorio-etapa2.ipynb
     - capitulos/13-validade/dados/*
     - capitulos/14-comunicacao/dados/*
     - capitulos/15-aplicacoes/dados/*

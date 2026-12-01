@@ -43,7 +43,7 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 ### Direito {#direito}
 
-**Que trechos de decisões judiciais documentam os fundamentos empregados em pedidos de moradia?** Selecione o tribunal, o período e os tipos de decisão no [Capítulo 2](capitulos/02-fontes/capitulo.qmd). Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para que cada trecho continue ligado à decisão de origem. No [Capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca por palavras com a recuperação de trechos por significado. Confira se o trecho recuperado sustenta a resposta e inclua perguntas para as quais o corpus oferece evidência insuficiente.
+**Que trechos de decisões judiciais documentam os fundamentos empregados em pedidos de moradia?** Selecione o tribunal, o período e os tipos de decisão no [Capítulo 2](capitulos/02-fontes/capitulo.qmd). Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para que cada trecho continue ligado à decisão de origem. No [Capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca por palavras com a recuperação de trechos por significado. Confira se o trecho recuperado sustenta a resposta e inclua perguntas para as quais o corpus oferece evidência insuficiente. O [exemplo de RAG](capitulos/12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta) mostra como avaliar a resposta e a citação em separado.
 
 [**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?**]{#trilha-direito-classificacao} No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
 
@@ -55,7 +55,7 @@ Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de 
 
 **A proporção de escolas com biblioteca em funcionamento difere entre áreas urbanas e rurais?** Defina no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) o que o cadastro permite chamar de biblioteca em funcionamento. Use o [Capítulo 4](capitulos/04-exploracao/capitulo.qmd) para inspecionar a cobertura e as respostas ausentes. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd), compare as proporções com denominadores explícitos e diga a quais escolas o resultado se aplica.
 
-Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao). Se precisar selecionar quais escolas convidar, siga o [exemplo de sorteio e ponderação](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio).
+Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao). Para dados mensais de visitação, o [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#contagens-e-grupos) compara meses com diferentes horas de abertura e bibliotecas com ou sem histórico. Se precisar selecionar quais escolas convidar, siga o [exemplo de sorteio e ponderação](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio).
 
 ### Turismo {#turismo}
 
@@ -63,7 +63,7 @@ Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urb
 
 [**Quais atrativos costumam aparecer juntos nos roteiros publicados de uma cidade?**]{#trilha-turismo-roteiros} Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para organizar uma lista de atrativos por roteiro, reunir variantes de nome e identificar duplicatas. No [Capítulo 6](capitulos/06-associacao/capitulo.qmd), construa uma rede de coocorrência e confira pares que aparecem juntos com frequência. A rede descreve os roteiros selecionados. Para investigar os deslocamentos de visitantes, seria preciso observar trajetos realizados.
 
-Compare dois atrativos e examine a lacuna na série no [estudo do calendário de visitas](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo).
+Compare dois atrativos e examine a lacuna na série no [estudo do calendário de visitas](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo). Se tiver uma série mensal regular com vários anos, veja como [separar a sazonalidade da tendência](capitulos/11-tempo-espaco/capitulo.qmd#decomposicao-sazonal).
 
 ### História {#historia}
 
@@ -95,7 +95,7 @@ Veja como a pontuação pode mudar a leitura no [estudo de duas edições do mes
 
 [**Onde se situam as disputas por terra registradas em atas de audiências públicas?**]{#trilha-geografia-disputas} Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para delimitar o conjunto de atas e identificar lacunas de cobertura. No [Capítulo 10](capitulos/10-extracao/capitulo.qmd#relacoes-eventos), extraia o lugar associado à disputa e guarde o trecho que sustenta essa identificação. Uma mesma ata pode citar o local da audiência, a sede de um órgão e a área em disputa. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#entidades-no-mapa), represente no mapa os lugares identificados com evidência suficiente e registre os casos sem localização precisa. Use a cobertura das atas para interpretar os espaços vazios no mapa.
 
-Recalcule as proporções com outra divisão no [estudo de votação e escala territorial](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica).
+Recalcule as proporções com outra divisão no [estudo de votação e escala territorial](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica). Para investigar semelhança entre municípios próximos, compare [duas regras de vizinhança](capitulos/11-tempo-espaco/capitulo.qmd#autocorrelacao-espacial).
 
 ### Ciências Sociais {#ciencias-sociais}
 

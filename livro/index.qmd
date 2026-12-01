@@ -13,6 +13,7 @@ Os capítulos 1 a 14 acompanham as unidades da disciplina, da [formulação da p
 - [Sobre os autores](sobre-os-autores.qmd)
 - [Como usar este livro e escolher uma trilha de leitura](trilhas-de-leitura.qmd)
 - [Sumário dos 15 capítulos](sumario.qmd)
+- [Guia de métodos por capítulo](guia-de-metodos.qmd)
 - [Índice remissivo para consultar conceitos](indice-remissivo.qmd)
 - [Referências e fontes para aprofundamento](referencias.qmd)
 

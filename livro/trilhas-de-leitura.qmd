@@ -2,6 +2,8 @@
 
 Se estiver começando, consulte os [pré-requisitos para a leitura](index.qmd#pre-requisitos) antes de escolher uma trilha.
 
+Se já procura uma técnica específica, consulte o [guia de métodos por capítulo](guia-de-metodos.qmd).
+
 ## Como escolhemos os capítulos
 
 Nas orientações de mestrado em Humanidades Digitais e nas aulas do PPGIHD da UFRRJ, vimos perguntas muito diferentes esbarrarem em dificuldades parecidas. Para comparar dois períodos, por exemplo, precisamos lidar com a possibilidade de que um deles tenha deixado mais fontes. Para reconstruir uma rede de correspondência, talvez seja preciso decidir se duas grafias nas cartas se referem à mesma pessoa. Dificuldades como essas orientaram a escolha dos temas da disciplina e, a partir de suas 14 unidades, dos capítulos deste livro. Reunimos em cada capítulo os procedimentos que ajudam a tomar uma decisão de pesquisa e a examinar suas consequências.

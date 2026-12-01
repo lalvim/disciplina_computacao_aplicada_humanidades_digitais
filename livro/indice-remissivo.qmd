@@ -1,6 +1,6 @@
 # Índice remissivo {.unnumbered}
 
-Localize conceitos pelos exemplos de cada capítulo. O índice passa a apontar para seções mais específicas à medida que os capítulos são desenvolvidos.
+Localize conceitos pelos exemplos de cada capítulo. Para consultar os métodos na ordem em que são apresentados, use o [guia de métodos por capítulo](guia-de-metodos.qmd).
 
 - **Abstenção** — [capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd#modelos-recuperacao)
 - **Agrupamento** — [K-means e silhueta](capitulos/09-agrupamentos/capitulo.qmd#kmeans-e-silhueta)

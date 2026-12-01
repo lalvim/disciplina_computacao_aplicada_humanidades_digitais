@@ -47,6 +47,7 @@ book:
     - sobre-os-autores.qmd
     - trilhas-de-leitura.qmd
     - sumario.qmd
+    - guia-de-metodos.qmd
     - part: "Da pergunta à base"
       chapters:
         - capitulos/01-perguntas/capitulo.qmd

@@ -1,0 +1,123 @@
+# Guia de métodos por capítulo {.unnumbered}
+
+Quando você já sabe o que quer fazer com as fontes, este guia ajuda a encontrar o método e o exemplo correspondente. Para partir de uma pergunta da sua área, consulte as [trilhas de leitura](trilhas-de-leitura.qmd#trilhas-por-area). Para seguir a sequência do livro, use o [sumário](sumario.qmd).
+
+As listas descrevem o conteúdo disponível nesta edição e indicam quando uma técnica é apenas apresentada ou indicada para o laboratório. As linhas **Em planejamento** mostram onde os novos métodos deverão entrar em uma próxima edição.
+
+## Da pergunta à base {#metodos-da-pergunta-a-base}
+
+### Capítulo 1 · Da pergunta humanística ao problema computacional {#metodos-capitulo-01}
+
+- Formular perguntas descritivas, explicativas e preditivas. Delimitar unidade de análise, população, amostra e corpus. [Finalidades e estrutura da análise](capitulos/01-perguntas/capitulo.qmd#finalidades-da-pergunta)
+- Operacionalizar conceitos com indicadores e regras de codificação. Comparar duas regras nos mesmos textos, registrar divergências e indeterminação e testar denominadores. Contar gêneros, temas dominantes e pares de temas. [Regras de observação](capitulos/01-perguntas/capitulo.qmd#pergunta-operacionalizacao) · [Temas e unidade de contagem](capitulos/01-perguntas/capitulo.qmd#temas-e-unidade-de-contagem)
+
+**Em planejamento.** Um exemplo de livro de códigos para entrevistas fará a ponte com a análise temática nos capítulos 9 e 15.
+
+### Capítulo 2 · Fontes, seleção e governança dos dados {#metodos-capitulo-02}
+
+- Inventariar fontes e documentar critérios de inclusão e exclusão. Auditar cobertura, digitalização, representatividade e silêncios. [Seleção de fontes](capitulos/02-fontes/capitulo.qmd#cobertura-selecao) · [Cobertura e silêncios](capitulos/02-fontes/capitulo.qmd#vieses-e-silencios)
+- Construir dicionário, identificar registros, verificar metadados e documentar proveniência, autorização e licença. Aplicar verificações FAIR e discutir governança CARE. [Auditoria de metadados](capitulos/02-fontes/capitulo.qmd#auditoria-dos-metadados) · [Governança](capitulos/02-fontes/capitulo.qmd#governanca-e-reuso)
+
+**Em planejamento.** Amostragem aleatória simples e estratificada, não resposta, ponderação e coleta documentada por API.
+
+### Capítulo 3 · Da fonte à base processável {#metodos-capitulo-03}
+
+- Importar CSV e XLSX, ler JSON, XML e TXT e extrair a camada de texto de PDF. O capítulo calcula as taxas de erro do OCR por caractere e palavra com transcrições fornecidas. O laboratório indica como executar o reconhecedor. [Importação](capitulos/03-transformacao/capitulo.qmd#formatos-e-importacao) · [OCR e transcrições](capitulos/03-transformacao/capitulo.qmd#ocr)
+- Passar de tabela larga para longa, normalizar texto e datas, distinguir zero de ausência, sinalizar duplicatas, validar junções e preservar a unidade de cada tabela. Exportar a base e verificar esquema, domínios, chaves e totais. [Preparação e limpeza](capitulos/03-transformacao/capitulo.qmd#preparacao-da-base) · [Junções e exportação](capitulos/03-transformacao/capitulo.qmd#juncoes-e-cardinalidade)
+
+**Em planejamento.** Consulta e junção em SQL, integração de dados recebidos por API e marcação de variantes textuais em TEI.
+
+## Exploração e comparação {#metodos-exploracao-comparacao}
+
+### Capítulo 4 · Exploração quantitativa, textual e visual {#metodos-capitulo-04}
+
+- Calcular frequências, proporções, média, mediana, moda, amplitude, quartis, intervalo interquartil, variância e desvio-padrão. Ler tabelas de contingência e sinalizar valores extremos. Escolher barras, histogramas, boxplots, dispersões ou séries de resumos. [Perfil quantitativo](capitulos/04-exploracao/capitulo.qmd#perfil-quantitativo) · [Visualização](capitulos/04-exploracao/capitulo.qmd#visualizacao-exploratoria)
+- Tokenizar, comparar frequências por ocorrência e por documento, examinar concordâncias, identificar colocações com bigramas e informação mútua pontual (PMI) e comparar diversidade lexical pela razão forma–token. [Exploração textual](capitulos/04-exploracao/capitulo.qmd#exploracao-textual)
+
+**Em planejamento.** Comparação entre formas originais e lematizadas, voltando às concordâncias para avaliar o efeito da escolha.
+
+### Capítulo 5 · Comparações, incerteza e similaridade {#metodos-capitulo-05}
+
+- Comparar médias, medianas e proporções. Medir efeito na unidade original, em pontos percentuais, em relação a uma referência ou numa escala padronizada. Usar bootstrap para um intervalo percentil e permutação bilateral para um teste de hipótese. [Tamanhos de efeito](capitulos/05-comparacao/capitulo.qmd#tamanho-do-efeito) · [Incerteza e permutação](capitulos/05-comparacao/capitulo.qmd#incerteza-similaridade)
+- Construir matriz documento–termo, calcular TF-IDF e comparar documentos por Jaccard, cosseno ou distância de edição de Levenshtein, conforme a pergunta. [Representação e similaridade](capitulos/05-comparacao/capitulo.qmd#representacao-vetorial) · [Distância de edição](capitulos/05-comparacao/capitulo.qmd#distancia-de-edicao)
+
+**Em planejamento.** Análise de casos completos, cenários e imputação sob hipóteses declaradas. Teste t de Welch, testes pareados, teste exato de Fisher e comparações múltiplas.
+
+### Capítulo 6 · Associação, coocorrência e redes {#metodos-capitulo-06}
+
+- Usar contagens esperadas, estatística qui-quadrado de Pearson e V de Cramér para descrever associações categóricas. Calcular covariância e correlações de Pearson e Spearman. Comparar resultados por estrato e sob alterações do recorte. [Associação categórica](capitulos/06-associacao/capitulo.qmd#contingencia-e-cramer) · [Associação numérica](capitulos/06-associacao/capitulo.qmd#pearson-e-spearman)
+- Contar coocorrências em janelas, projetar uma matriz documento–entidade em rede e preservar a evidência de cada aresta. Calcular grau, força e intermediação, explorar comunidades por modularidade e construir redes dirigidas. [Coocorrência](capitulos/06-associacao/capitulo.qmd#coocorrencia) · [Centralidades e comunidades](capitulos/06-associacao/capitulo.qmd#grafos-e-centralidades)
+
+## Modelagem e descoberta de padrões {#metodos-modelagem}
+
+### Capítulo 7 · Da pergunta ao problema de previsão {#metodos-capitulo-07}
+
+- Escolher entre regressão e classificação, definir a resposta e o horizonte e identificar quais preditores estarão disponíveis no momento da previsão. Especificar a decisão apoiada pela previsão e os erros que importam. [Escolha da tarefa](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) · [Especificação da previsão](capitulos/07-regressao/capitulo.qmd#especificacao-da-tarefa)
+
+### Capítulo 8 · Regressão, classificação e análise dos erros {#metodos-capitulo-08}
+
+- Ajustar regressão linear simples e múltipla por mínimos quadrados. Ler coeficientes, categorias de referência, interações, resíduos, R², MAE e RMSE. Ajustar regressão logística, interpretar probabilidades e chances, escolher limiares e inspecionar calibração no conjunto do ajuste. Examinar o comportamento geral do modelo e reconstruir uma previsão individual. [Regressão linear](capitulos/08-classificacao/capitulo.qmd#regressao-linear) · [Logística e limiares](capitulos/08-classificacao/capitulo.qmd#regressao-logistica) · [Explicabilidade](capitulos/08-classificacao/capitulo.qmd#explicabilidade)
+- Separar treino, validação e teste, comparar linhas de base, verificar vazamento e ler matriz de confusão, acurácia, precisão, revocação e F1. Avaliar acordo de anotação com kappa de Cohen e comparar classificação com metadados, árvore de decisão e regressão logística com TF-IDF. O capítulo apresenta validação cruzada e separação por fonte como opções de desenho. [Partições](capitulos/08-classificacao/capitulo.qmd#treino-validacao-teste) · [Classificação textual](capitulos/08-classificacao/capitulo.qmd#classificacao-avaliacao)
+
+**Em planejamento.** Validação cruzada agrupada, curva de precisão–revocação, calibração fora do ajuste, regressão de Poisson e binomial negativa com exposição e uma introdução a modelos multinível.
+
+### Capítulo 9 · Agrupamentos e modelagem de tópicos {#metodos-capitulo-09}
+
+- Calcular distâncias euclidianas antes e depois da padronização. Ajustar K-means e agrupamento hierárquico de Ward. Interpretar inércia, cotovelo, silhueta, dendrograma, índice de Rand ajustado e estabilidade sob subamostragem. [K-means e hierarquia](capitulos/09-agrupamentos/capitulo.qmd#kmeans-e-silhueta) · [Estabilidade](capitulos/09-agrupamentos/capitulo.qmd#estabilidade)
+- Agrupar textos por TF-IDF e examinar termos, trechos e casos de fronteira. Estimar misturas de tópicos com LDA, nomeá-las e comparar pesos por período. O capítulo apresenta BERTopic como alternativa. [Agrupamento textual](capitulos/09-agrupamentos/capitulo.qmd#agrupamento-textual) · [Tópicos e tempo](capitulos/09-agrupamentos/capitulo.qmd#modelagem-de-topicos)
+
+**Em planejamento.** Análise temática de entrevistas com guias de codificação e memos. Comparação de LDA com um método baseado em embeddings. PCA ou UMAP são ampliações opcionais para perguntas sobre projeções.
+
+## Documentos, tempo, espaço e linguagem {#metodos-documentos-tempo-espaco-linguagem}
+
+### Capítulo 10 · Entidades, relações e eventos {#metodos-capitulo-10}
+
+- Reconhecer entidades por dicionário e expressões regulares. Normalizar grafias, vincular variantes a um catálogo de autoridades e desambiguar pelo contexto. [Reconhecimento](capitulos/10-extracao/capitulo.qmd#reconhecimento-de-entidades) · [Vinculação](capitulos/10-extracao/capitulo.qmd#vinculacao-e-desambiguacao)
+- Extrair relações e eventos por regras, com papéis, direção e trecho de evidência. Confrontar a extração com anotação de referência, calcular precisão, revocação e F1 e derivar uma rede de vínculos verificados. O capítulo apresenta o reconhecimento por modelos treinados como alternativa. [Relações e eventos](capitulos/10-extracao/capitulo.qmd#relacoes-eventos) · [Avaliação](capitulos/10-extracao/capitulo.qmd#avaliacao-da-extracao)
+
+**Em planejamento.** Comparação executada entre reconhecimento por regras e por modelo treinado.
+
+### Capítulo 11 · Séries temporais e distribuição espacial {#metodos-capitulo-11}
+
+- Construir séries de contagens e taxas, calcular crescimento relativo e médias móveis, ler lacunas e mudanças de definição e comparar frequências textuais ao longo do tempo. [Séries e taxas](capitulos/11-tempo-espaco/capitulo.qmd#tempo-espaco-taxas) · [Tendências e rupturas](capitulos/11-tempo-espaco/capitulo.qmd#tendencia-e-ruptura)
+- Ligar dados a áreas, mapear com coropléticos, calcular taxas por faixa e padronização direta e avaliar denominadores pequenos, escala e agregação territorial. [Mapas e unidades](capitulos/11-tempo-espaco/capitulo.qmd#mapas-e-unidades) · [Padronização](capitulos/11-tempo-espaco/capitulo.qmd#padronizacao-direta)
+
+**Em planejamento.** Malha real, georreferenciamento, vizinhança, autocorrelação espacial de Moran e, como extensão, agrupamentos espaciais locais. Decomposição sazonal e avaliação temporal em janelas sucessivas.
+
+### Capítulo 12 · Modelos de linguagem, recuperação e avaliação {#metodos-capitulo-12}
+
+- Comparar recuperação lexical por TF-IDF com projeção densa por SVD. Entender o papel da atenção e das representações contextualizadas em transformers. [Das palavras aos vizinhos](capitulos/12-modelos-linguagem/capitulo.qmd#representacoes-e-transformers)
+- Delimitar a tarefa e a instrução, estabelecer um protocolo de avaliação, medir cobertura dos primeiros resultados e auditar fidelidade, citações e abstenção. O exemplo executa busca e resposta extrativa por regras. A etapa generativa do RAG é apresentada conceitualmente. [Recuperação aumentada](capitulos/12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada) · [Rubrica de avaliação](capitulos/12-modelos-linguagem/capitulo.qmd#rubrica-e-abstencao)
+
+**Em planejamento.** RAG de ponta a ponta, com busca lexical e vetorial, segmentação, geração, citações e comparação com a referência extrativa.
+
+## Validade e comunicação {#metodos-validade-comunicacao}
+
+### Capítulo 13 · Validade, robustez, incerteza e vieses {#metodos-capitulo-13}
+
+- Avaliar validade de construto, interna e externa. Combinar métricas e leitura de casos, rastrear erros de classificação e comparar desempenho por período, origem e cruzamento dos dois. [Tipos de validade](capitulos/13-validade/capitulo.qmd#tipos-de-validade) · [Auditoria por grupos](capitulos/13-validade/capitulo.qmd#vieses-e-transporte)
+- Reamostrar predições de um modelo fixo para estimar a incerteza da acurácia. Interpretar análises de sensibilidade e distinguir resultados negativos de inconclusivos. [Incerteza e robustez](capitulos/13-validade/capitulo.qmd#robustez-e-incerteza)
+
+**Em planejamento.** Comparação de desempenho entre divisões por fonte e por tempo, em conexão com o Capítulo 8. Diferenças em diferenças como extensão para uma pergunta explicitamente causal.
+
+### Capítulo 14 · Reprodutibilidade, comunicação e compartilhamento {#metodos-capitulo-14}
+
+- Documentar código, dados, versões e decisões. Usar Git, manifesto, dicionário, proveniência e execução limpa. Verificar identidade de arquivos por SHA-256 e validar estrutura e conteúdo. [Documentação](capitulos/14-comunicacao/capitulo.qmd#documentacao-versionamento) · [Execução limpa](capitulos/14-comunicacao/capitulo.qmd#execucao-limpa)
+- Comunicar estimativas, intervalos e limites. Inspecionar combinações raras, compreender pseudonimização e anonimização e planejar as condições de acesso aos materiais. [Visualização e incerteza](capitulos/14-comunicacao/capitulo.qmd#visualizacao-e-incerteza) · [Proteção e acesso](capitulos/14-comunicacao/capitulo.qmd#protecao-e-acesso)
+
+## Aplicações {#metodos-aplicacoes}
+
+### Capítulo 15 · Aplicações em Humanidades Digitais {#metodos-capitulo-15}
+
+Os casos combinam técnicas para responder a perguntas de pesquisa e mostram o que muda quando alteramos uma decisão.
+
+- **Direito.** Busca por palavras e por vocabulário de conceitos, leitura da passagem e verificação da resposta. [Decisões judiciais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito)
+- **Educação.** Diferenças de proporção e cenários de não resposta. [Bibliotecas escolares](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao)
+- **Turismo.** Comparação de séries mensais com calendário em comum, zero registrado e lacunas. [Visitas a atrativos](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo)
+- **História.** Frequência lexical normalizada e análise de sensibilidade à composição do acervo. [Vocabulário da imprensa](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-historia)
+- **Economia.** Regressão com defasagem sazonal, linha de base e erro em meses reservados. [Previsão de admissões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-economia)
+- **Letras.** Alinhamento de versos e cotejo de variantes com e sem pontuação. [Edições de um poema](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-letras)
+- **Geografia Política.** Mapas eleitorais em duas escalas e sensibilidade à divisão regional. [Votação e escala territorial](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica)
+- **Ciências Sociais.** Comparação de proporções no total e por bairro e recálculo com pesos iguais entre bairros. [Participação comunitária](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais)
+
+**Em planejamento.** Entrevistas sobre participação comunitária, amostra e não resposta em um questionário e avaliação de previsão em janelas sucessivas. As demais técnicas previstas serão aplicadas conforme a pergunta e a disponibilidade das fontes.

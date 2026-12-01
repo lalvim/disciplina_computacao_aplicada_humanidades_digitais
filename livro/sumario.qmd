@@ -7,6 +7,7 @@ Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios
 - [Prefácio](prefacio.qmd)
 - [Sobre os autores](sobre-os-autores.qmd)
 - [Como usar este livro](trilhas-de-leitura.qmd)
+- [Guia de métodos por capítulo](guia-de-metodos.qmd)
 
 ## Da pergunta à base
 

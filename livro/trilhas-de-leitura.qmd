@@ -32,7 +32,7 @@ flowchart LR
     classDef default fill:#edf4f8,stroke:#526775,color:#18354a
 ```
 
-Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo ajuda a tomar e até onde o percurso sustenta uma resposta.
+Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo ajuda a tomar e até onde o percurso sustenta uma resposta. Cada área também aponta para um estudo de caso desenvolvido no [Capítulo 15](capitulos/15-aplicacoes/capitulo.qmd).
 
 [Direito](#direito) · [Educação](#educacao) · [Turismo](#turismo) · [História](#historia) · [Economia](#economia) · [Letras](#letras) · [Geografia Política](#geografia-politica)
 
@@ -40,19 +40,25 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 **Que trechos de decisões judiciais documentam os fundamentos empregados em pedidos de moradia?** Selecione o tribunal, o período e os tipos de decisão no [Capítulo 2](capitulos/02-fontes/capitulo.qmd). Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para que cada trecho continue ligado à decisão de origem. No [Capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca por palavras com a recuperação de trechos por significado. Confira se o trecho recuperado sustenta a resposta e inclua perguntas para as quais o corpus oferece evidência insuficiente.
 
-**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?** No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#classificacao-avaliacao), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
+[**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?**]{#trilha-direito-classificacao} No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#classificacao-avaliacao), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
+
+Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de busca em decisões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito).
 
 ### Educação {#educacao}
 
-**Que temas aparecem nos relatos de docentes sobre o retorno às aulas presenciais?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para verificar quem foi ouvido e em que condições as entrevistas podem ser usadas. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), organize as transcrições com identificadores que permitam conferir citações conforme o acesso autorizado. Siga para o [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd) se ainda estiver explorando temas. Volte aos relatos para interpretar os grupos e examinar experiências que o padrão dominante deixa de fora.
+[**Que temas aparecem nos relatos de docentes sobre o retorno às aulas presenciais?**]{#trilha-educacao-entrevistas} Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para verificar quem foi ouvido e em que condições as entrevistas podem ser usadas. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), organize as transcrições com identificadores que permitam conferir citações conforme o acesso autorizado. Siga para o [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd) se ainda estiver explorando temas. Volte aos relatos para interpretar os grupos e examinar experiências que o padrão dominante deixa de fora.
 
 **A proporção de escolas com biblioteca em funcionamento difere entre áreas urbanas e rurais?** Defina no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) o que o cadastro permite chamar de biblioteca em funcionamento. Use o [Capítulo 4](capitulos/04-exploracao/capitulo.qmd) para inspecionar a cobertura e as respostas ausentes. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd), compare as proporções com denominadores explícitos e diga a quais escolas o resultado se aplica.
+
+Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao).
 
 ### Turismo {#turismo}
 
 **Em que meses as visitas a atrativos de uma região se concentram, e esse padrão se repete ao longo dos anos?** Confira no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) quais atrativos registram entradas e em que períodos. No [Capítulo 4](capitulos/04-exploracao/capitulo.qmd), separe mês sem registro de mês com zero visita e procure mudanças na forma de contagem. Use o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd) para comparar perfis mensais e verificar se a sazonalidade aparece em vários atrativos ou se o total reflete sobretudo os que recebem mais visitas.
 
-**Quais atrativos costumam aparecer juntos nos roteiros publicados de uma cidade?** Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para organizar uma lista de atrativos por roteiro, reunir variantes de nome e identificar duplicatas. No [Capítulo 6](capitulos/06-associacao/capitulo.qmd), construa uma rede de coocorrência e confira pares que aparecem juntos com frequência. A rede descreve os roteiros selecionados. Para investigar os deslocamentos de visitantes, seria preciso observar trajetos realizados.
+[**Quais atrativos costumam aparecer juntos nos roteiros publicados de uma cidade?**]{#trilha-turismo-roteiros} Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para organizar uma lista de atrativos por roteiro, reunir variantes de nome e identificar duplicatas. No [Capítulo 6](capitulos/06-associacao/capitulo.qmd), construa uma rede de coocorrência e confira pares que aparecem juntos com frequência. A rede descreve os roteiros selecionados. Para investigar os deslocamentos de visitantes, seria preciso observar trajetos realizados.
+
+Compare dois atrativos e examine a lacuna na série no [estudo do calendário de visitas](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo).
 
 ### História {#historia}
 
@@ -60,11 +66,15 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 **Quem se correspondia com quem em um acervo de cartas?** Examine no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) de quem são as cartas preservadas e em que momentos há lacunas. Se as fichas já trazem remetentes e destinatários, use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para registrar variantes de grafia e as evidências de que dois nomes designam a mesma pessoa. Se precisar extrair nomes e papéis do texto, passe pelo [Capítulo 10](capitulos/10-extracao/capitulo.qmd). No [Capítulo 6](capitulos/06-associacao/capitulo.qmd), monte uma rede dirigida e interprete as conexões à luz do que restou do acervo.
 
+Refaça a comparação com os jornais em comum no [estudo de vocabulário e composição da imprensa](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-historia).
+
 ### Economia {#economia}
 
 **É possível prever quantas admissões em empregos formais serão registradas em um município no próximo mês?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para definir a cobertura da série e verificar quando os dados de cada mês ficam disponíveis. No [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa), defina a resposta numérica e o horizonte da previsão. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#regressao-linear), ajuste um modelo de regressão, reserve meses posteriores para o teste e compare seus erros com os de uma regra simples, como repetir o valor do mesmo mês do ano anterior.
 
 **Como o aluguel anunciado por metro quadrado varia entre bairros?** No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), padronize área e preço, trate anúncios duplicados e registre a janela de coleta. Use o [Capítulo 5](capitulos/05-comparacao/capitulo.qmd) para comparar as distribuições de imóveis semelhantes e o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd) para mostrar a variação entre bairros com a cobertura de cada área visível. Delimite a conclusão aos valores pedidos nos anúncios consultados.
+
+Examine o erro mês a mês no [estudo de previsão de admissões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-economia).
 
 ### Letras {#letras}
 
@@ -72,12 +82,16 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 **Que mudanças entre duas edições de um poema alteram sua leitura?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para identificar as edições e estabelecer sua proveniência. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare as transcrições preservando pontuação, grafia e quebras de verso, além da ligação com a página de origem. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd#distancia-de-edicao), compare os versos preservando a ordem das palavras. Confira as diferenças nas páginas e escolha passagens em que uma substituição ou supressão afeta o ritmo, a voz ou o sentido.
 
+Veja como a pontuação pode mudar a leitura no [estudo de duas edições do mesmo poema](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-letras).
+
 ### Geografia Política {#geografia-politica}
 
 **O padrão territorial da votação de uma candidatura muda quando passamos dos municípios às regiões?** No [Capítulo 2](capitulos/02-fontes/capitulo.qmd), selecione o pleito, o cargo e os resultados com cobertura compatível. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#escala-territorial), calcule a proporção de votos válidos da candidatura nos municípios e recalcule-a nas regiões somando primeiro as contagens. Compare os mapas e veja onde a agregação suaviza diferenças locais. No [Capítulo 13](capitulos/13-validade/capitulo.qmd#robustez-e-incerteza), teste a sensibilidade a outro recorte territorial e delimite a conclusão aos padrões agregados.
 
-**Onde se situam as disputas por terra registradas em atas de audiências públicas?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para delimitar o conjunto de atas e identificar lacunas de cobertura. No [Capítulo 10](capitulos/10-extracao/capitulo.qmd#relacoes-eventos), extraia o lugar associado à disputa e guarde o trecho que sustenta essa identificação. Uma mesma ata pode citar o local da audiência, a sede de um órgão e a área em disputa. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#entidades-no-mapa), represente no mapa os lugares identificados com evidência suficiente e registre os casos sem localização precisa. Use a cobertura das atas para interpretar os espaços vazios no mapa.
+[**Onde se situam as disputas por terra registradas em atas de audiências públicas?**]{#trilha-geografia-disputas} Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para delimitar o conjunto de atas e identificar lacunas de cobertura. No [Capítulo 10](capitulos/10-extracao/capitulo.qmd#relacoes-eventos), extraia o lugar associado à disputa e guarde o trecho que sustenta essa identificação. Uma mesma ata pode citar o local da audiência, a sede de um órgão e a área em disputa. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#entidades-no-mapa), represente no mapa os lugares identificados com evidência suficiente e registre os casos sem localização precisa. Use a cobertura das atas para interpretar os espaços vazios no mapa.
+
+Recalcule as proporções com outra divisão no [estudo de votação e escala territorial](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica).
 
 ## Como concluir qualquer percurso {#concluir-a-trilha}
 
-Ao reunir os resultados, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos 14 capítulos](sumario.qmd).
+Ao reunir os resultados, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos 15 capítulos](sumario.qmd).

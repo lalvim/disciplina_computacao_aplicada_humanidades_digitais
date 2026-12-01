@@ -263,6 +263,8 @@ O fim do @lst-u09-textos cruza os grupos com os períodos. Na @tbl-u09-grupos-te
 
 : Contagem de excertos atribuídos a um único grupo por período. Cada linha soma 60. {#tbl-u09-grupos-tempo}
 
+[Num acervo de entrevistas com docentes]{#exemplo-educacao-agrupamentos}, um grupo com termos como *horário*, *retorno* e *cansaço* pode reunir relatos diferentes sobre trabalho. Leia trechos que ficaram perto e longe do centro antes de nomear o grupo. Veja ainda se uma entrevista longa contribuiu com muitos segmentos e passou a dominar o vocabulário. Na [trilha de entrevistas em Educação](../../trilhas-de-leitura.qmd#trilha-educacao-entrevistas), o nome do tema é uma hipótese interpretativa que precisa voltar aos relatos.
+
 ## Do rótulo único à mistura de tópicos {#modelagem-de-topicos}
 
 Os casos de fronteira sugerem outra pergunta. Quanto de cada padrão de vocabulário aparece no mesmo trecho? A **alocação latente de Dirichlet**, ou **LDA**, representa cada documento por uma mistura de tópicos. Cada tópico é uma distribuição sobre o vocabulário. A @fig-u09-lda liga as duas ideias. Um tema permite várias palavras prováveis, e palavras iguais podem receber pesos em tópicos diferentes. O modelo usa contagens em uma representação que conserva ocorrências e descarta a ordem das palavras. [Artigo original de Blei, Ng e Jordan](https://www.jmlr.org/papers/v3/blei03a.html)

@@ -31,6 +31,8 @@ Na @tbl-u03-fichas, compare [D001](#u03-ficha-d001) com [D003](#u03-ficha-d003).
 
 O catálogo descreve os documentos. Uma segunda entrada registra como alguns deles se ligam a arquivos de texto e a temas. Os [metadados em JSON](dados/brutos/metadados.json) contêm três objetos, cada um com um identificador e uma lista de temas. Os [metadados em XML](dados/brutos/metadados.xml) são um recorte com dois elementos de documento, ambos dentro de uma coleção. Os trechos fictícios em [TXT de D001](dados/brutos/D001.txt) e [TXT de D002](dados/brutos/D002.txt) permitem ler o conteúdo associado a essas fichas. Para [D003](#u03-ficha-d003), o JSON registra `null` no campo de arquivo. Temos a descrição da ficha e um tema atribuído, mas o pacote não fornece seu texto.
 
+[Ao cotejar duas edições de um poema]{#exemplo-letras-transcricao}, guarde uma transcrição que mantenha a pontuação e as quebras de verso. Você pode gerar uma cópia com a grafia padronizada para procurar palavras, desde que cada trecho continue ligado ao original. No [estudo de Letras](../15-aplicacoes/capitulo.qmd#aplicacao-letras), a transcrição conservada permite localizar um ponto final que vira dois-pontos. A forma de guardar as quebras depende do formato escolhido.
+
 ## O formato orienta a leitura {#formatos-e-importacao}
 
 Depois de distinguir as fichas dos metadados, podemos perguntar o que cada arquivo nos deixa recuperar. Uma linha do CSV corresponde a uma ficha no nosso exemplo. No JSON, um único objeto pode conter uma lista de temas. Forçar os dois a caber no mesmo tipo de tabela sem decidir antes o que cada linha representará pode esconder essa diferença.

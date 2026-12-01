@@ -1,8 +1,8 @@
 # Livro de computação aplicada a problemas em Humanidades Digitais
 
-O livro é a leitura de referência da disciplina. Os notebooks são os laboratórios onde o estudante pode executar o código, conferir resultados e alterar escolhas. Os 14 capítulos seguem o [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas).
+O livro é a leitura de referência da disciplina. Os notebooks são os laboratórios onde o estudante pode executar o código, conferir resultados e alterar escolhas. Os capítulos 1 a 14 seguem o [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas).
 
-Os 14 capítulos têm redação integral, com atividades comentadas e percurso de laboratório. A edição está em preparação para leitura-piloto.
+Os 15 capítulos têm redação integral. O capítulo integrador reúne sete estudos de caso por área e um laboratório complementar. A edição está em preparação para leitura-piloto.
 
 Nos capítulos 7 e 8, o percurso vai da escolha da resposta à avaliação em casos novos. O [Capítulo 7](capitulos/07-regressao/capitulo.qmd) apresenta a formulação de uma tarefa de regressão ou classificação. O [Capítulo 8](capitulos/08-classificacao/capitulo.qmd) reúne o ajuste dos dois tipos de modelo, a separação entre treino, validação e teste e a análise dos erros. Os laboratórios da Unidade 7 que ensinam ajuste estão referenciados no Capítulo 8, junto aos da Unidade 8.
 
@@ -12,6 +12,7 @@ Nos capítulos 7 e 8, o percurso vai da escolha da resposta à avaliação em ca
 - [Sumário clicável](sumario.qmd)
 - [Índice remissivo por assunto](indice-remissivo.qmd)
 - [Referências e fontes](referencias.qmd)
+- [Plano de execução das aplicações por área](plano-aplicacoes.md)
 - [Diretrizes editoriais](diretrizes-editoriais.md)
 - [Diretrizes de formatação e acessibilidade](diretrizes-formatacao.md)
 - [Banca de revisão e pareceres](revisores/README.md)
@@ -35,6 +36,7 @@ Os links desta seção abrem os manuscritos Quarto para edição. Para ler o liv
 12. [Modelos de linguagem, recuperação e avaliação](capitulos/12-modelos-linguagem/capitulo.qmd)
 13. [Validade, robustez, incerteza e vieses](capitulos/13-validade/capitulo.qmd)
 14. [Reprodutibilidade, comunicação e compartilhamento](capitulos/14-comunicacao/capitulo.qmd)
+15. [Aplicações em Humanidades Digitais](capitulos/15-aplicacoes/capitulo.qmd)
 
 ## Gerar a edição de leitura
 

@@ -54,6 +54,8 @@ Na @fig-u04-percurso, note que a leitura de um documento pode levar de volta à 
 
 ![Percurso da exploração e retorno às decisões anteriores.](imagens/00_percurso_exploracao.svg){#fig-u04-percurso fig-alt="Cinco etapas ligam base documentada, descrição, visualização, leitura próxima e hipóteses. Uma seta retorna às etapas anteriores."}
 
+[Num registro de visitas]{#exemplo-turismo-ausencias}, o campo vazio de um mês pede uma conferência diferente da de um zero informado. No primeiro, procure a causa da lacuna. No segundo, leia o valor como contagem registrada e verifique se o atrativo estava aberto. No [estudo de Turismo](../15-aplicacoes/capitulo.qmd#aplicacao-turismo), as duas situações aparecem na mesma série. A exploração começa ao decidir o que deve entrar nos resumos.
+
 ## O que resumir depende do tipo de variável {#perfil-quantitativo}
 
 Para transformar essas perguntas em descrições, precisamos saber que operações cada campo permite. A @fig-u04-tipos organiza um primeiro diagnóstico. Gênero, local e tema são categorias **nominais**, sem ordem intrínseca. Um estado de conservação de baixo a alto seria **ordinal**, com ordem conhecida e distâncias indefinidas. Um escore padronizado é um exemplo **intervalar**, com diferenças comparáveis e zero convencional. Palavras, pessoas e páginas são contagens **discretas** em escala de **razão**, em que zero significa ausência da quantidade. Uma duração medida com precisão é um exemplo de quantidade contínua. [Stevens, *On the Theory of Scales of Measurement*](https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Stevens%201946.pdf)

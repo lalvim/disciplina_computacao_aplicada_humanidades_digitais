@@ -159,6 +159,8 @@ Na @tbl-u10-leituras, três trechos mostram por que a modelagem precisa registra
 
 : Leituras possíveis de três excertos antes de escolher o que a regra deve extrair. {#tbl-u10-leituras}
 
+[Em Geografia Política]{#exemplo-geografia-papeis}, uma ata pode dizer que uma audiência aconteceu na capital, mas que a área em disputa fica em outro município. Para mapear a disputa, registre o lugar no papel de área em disputa e preserve o trecho que sustenta a atribuição. O local da audiência também pode integrar a tabela, em outra coluna. Veja a [trilha de disputas territoriais](../../trilhas-de-leitura.qmd#trilha-geografia-disputas).
+
 ### Faça uma tabela que permita voltar ao texto {#tabela-de-evidencias}
 
 O @lst-u10-eventos implementa as quatro regras do laboratório. Para cada ocorrência, guarda o documento, a fonte, o intervalo de caracteres, o recorte, os papéis e os vínculos das duas menções. No exercício, [D001](#registro-d001) e [D012](#registro-d012) têm uma data explicitada no início da frase. A revisão associa essa data à ação e usa a convenção ano-mês-dia. Em outros casos, o ano do documento continua no seu próprio campo. Antes de preencher a data do evento, verifique se o texto traz uma data da ocorrência ou apenas uma data de publicação, de referência ou de relato posterior.

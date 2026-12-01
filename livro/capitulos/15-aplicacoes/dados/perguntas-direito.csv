@@ -1,0 +1,4 @@
+id,pergunta,termos,conceitos,evidencia
+Q01,Qual passagem menciona risco de despejo ao deferir o pedido?,risco|despejo|deferir|pedido,risco_remocao|concessao,D03
+Q02,Onde o pedido foi indeferido por falta de prova da residência?,pedido|indeferido|falta|prova|residência,rejeicao|prova_residencia,D05
+Q03,Qual indenização por danos morais foi fixada?,indenização|danos|morais|fixada,indenizacao|fixacao,

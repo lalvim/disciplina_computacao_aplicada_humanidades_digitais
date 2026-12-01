@@ -36,6 +36,8 @@ Chamamos de **classificação** a tarefa de atribuir uma categoria. Podemos perg
 
 Veja o que acontece se mudarmos a pergunta sobre equipamentos para “o município está abaixo de quatro equipamentos por 100 mil?”. Passamos de um número a duas classes porque o corte faz parte da decisão. Os valores 3,9 e 1,5 passam à mesma classe, embora indiquem situações distintas. Vale escolher a classe quando a ação depende desse corte e conservar o valor numérico quando importa saber a distância até ele.
 
+[Em Economia]{#exemplo-economia-horizonte}, prever admissões do próximo mês exige explicitar quando a estimativa será feita. Se a equipe fecha a previsão antes de receber o total de admissões do mês corrente, o valor desse mês ainda não pode servir como preditor. Um número de 12 meses antes pode estar disponível. No [estudo de Economia](../15-aplicacoes/capitulo.qmd#aplicacao-economia), esse detalhe define tanto a regra de referência quanto a regressão a avaliar.
+
 ## O que precisaremos explicar {#o-que-explicar}
 
 Depois de escolher a tarefa, declare o uso da resposta. Se a equipe quer planejar a revisão de artigos que ainda não leu, precisamos saber se consegue estimar o tempo em documentos novos. Se quer entender por que o modelo prevê tempos diferentes, precisamos comparar perfis e conferir quais características entraram no cálculo. Para sustentar que uma mudança na qualidade da digitalização reduziria o tempo de revisão, a pesquisa precisa ainda de um desenho que permita atribuir a diferença a essa mudança. São perguntas distintas sobre desempenho, comportamento do modelo e causalidade.

@@ -314,6 +314,8 @@ Como escolher os casos reservados? A divisão aleatória é uma opção quando o
 
 Há **vazamento** quando uma informação indisponível na aplicação chega ao ajuste ou quando informação do conjunto reservado orienta decisões sobre o procedimento. Entre os exemplos estão calcular a padronização na base inteira, descobrir o vocabulário de teste antes de treinar ou usar a contagem de bibliotecas para prever se há biblioteca. Uma maneira prática de se proteger é aprender toda transformação dentro do treino e aplicar a transformação já aprendida aos demais casos.
 
+[Ao classificar peças judiciais]{#exemplo-direito-separacao}, duas petições do mesmo processo podem repetir alegações ou trechos longos. Se forem sorteadas como documentos independentes, uma pode ir ao treino e outra ao teste. Quando o uso previsto é classificar processos novos, mantenha juntas as peças de cada processo e depois distribua os processos entre os conjuntos. A [trilha de classificação de pedidos](../../trilhas-de-leitura.qmd#trilha-direito-classificacao) aplica essa decisão a um caso de Direito.
+
 ### Um teste municipal para duas respostas {#teste-municipal}
 
 Vamos separar os 150 municípios da simulação em 90 para treino, 30 para validação e 30 para teste. Usaremos a mesma divisão para a taxa e a presença de biblioteca. Estratificamos pela classe de presença e usamos renda, urbanização, escolaridade e distância como preditores. Para a regressão, a referência é estimar sempre a taxa média do treino. Para a classificação, é atribuir sempre a classe mais frequente no treino. Uma **linha de base** mostra o que já conseguiríamos com uma regra simples.

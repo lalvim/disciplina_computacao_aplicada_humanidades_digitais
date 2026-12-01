@@ -1,6 +1,6 @@
 # Sumário {.unnumbered}
 
-O sumário segue a ordem das 14 unidades da disciplina. Cada capítulo inclui links para os laboratórios associados. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
+Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios associados. O Capítulo 15 reúne aplicações completas em sete áreas. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
 
 ## Abertura
 
@@ -36,6 +36,10 @@ O sumário segue a ordem das 14 unidades da disciplina. Cada capítulo inclui li
 
 - Capítulo 13. [Validade, robustez, incerteza e vieses](capitulos/13-validade/capitulo.qmd)
 - Capítulo 14. [Reprodutibilidade, comunicação e compartilhamento](capitulos/14-comunicacao/capitulo.qmd)
+
+## Aplicações
+
+- Capítulo 15. [Aplicações em Humanidades Digitais](capitulos/15-aplicacoes/capitulo.qmd)
 
 ## Consulta
 

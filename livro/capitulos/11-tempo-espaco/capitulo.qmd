@@ -249,6 +249,8 @@ Também podemos mudar as fronteiras do agrupamento. Na @tbl-u11-agregacao, as du
 
 A **falácia ecológica** surge quando atribuímos a indivíduos um padrão encontrado em áreas. Uma taxa mais alta em territórios com maior proporção de pessoas idosas descreve uma relação na escala territorial. Para investigar quem participou e em que condições, precisaríamos de dados no nível correspondente e de um desenho adequado. Mesmo uma taxa padronizada continua sendo uma medida agregada. [W. S. Robinson, correlações ecológicas e individuais](https://fisher.stats.uwo.ca/faculty/aim/2015/9938/articles/Robinson1950AmericanSociologicalReview.pdf)
 
+[Num estudo eleitoral]{#exemplo-geografia-denominador}, um município com 75 votos na candidatura entre 250 válidos e outro com 520 entre 800 têm 30% e 65%. Se formassem uma mesma região, ela teria 595 votos na candidatura entre 1.050 válidos, cerca de 56,7%. A média simples de 47,5% responderia pelo município médio. O [estudo de Geografia Política](../15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica) mostra como o denominador e o traçado das regiões mudam a leitura do mapa.
+
 ### Localize o lugar a partir do papel no documento {#entidades-no-mapa}
 
 A escala geográfica também importa quando o mapa começa num texto. Volte ao [registro D008 do Capítulo 10](../10-extracao/capitulo.qmd#registro-d008). *Santa Rita* designa o vapor. Porto Claro é o destino da chegada. Se a pergunta for para onde chegaram as embarcações mencionadas, Porto Claro entra como ponto de destino. Se estivermos contando topônimos mencionados, precisamos ainda definir como tratar o nome do vapor e que registros contam como referência a uma cidade. O mesmo documento pode alimentar mapas diferentes conforme a unidade e o papel escolhido.

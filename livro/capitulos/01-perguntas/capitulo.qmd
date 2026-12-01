@@ -122,6 +122,8 @@ Na @fig-u01-conjuntos, compare os dois primeiros painéis. Os pontos aparecem na
 
 No nosso exemplo, a pergunta se dirige aos editoriais e às cartas dos periódicos selecionados entre 1890 e 1895. Para planejar a coleta, vamos começar pelas fichas de uma coleção fictícia. Se a pesquisa fosse feita com jornais históricos, examinar os argumentos exigiria reunir e ler os textos.
 
+[Em Educação]{#exemplo-educacao-pergunta}, a pergunta sobre bibliotecas muda conforme a unidade de análise. O cadastro pode dizer quais escolas têm uma biblioteca em funcionamento. Para saber quais estudantes conseguem frequentá-la, precisaríamos de registros de uso, um denominador de estudantes e um período definidos. No [estudo sobre bibliotecas](../15-aplicacoes/capitulo.qmd#aplicacao-educacao), começamos pela pergunta que o cadastro permite responder.
+
 ### A coleção didática de periódicos {#colecao-didatica-de-periodicos}
 
 A equipe da disciplina preparou 12 fichas simuladas para praticar o recorte de uma coleção e a leitura dos metadados. Elas cobrem datas descontínuas entre 1890 e 1905 e distribuem os registros por três títulos fictícios, *Jornal Aurora*, *Gazeta Popular* e *Correio do Vale*. A unidade é o documento jornalístico. Cada linha identifica um editorial, uma carta ou uma notícia. Os campos registram o identificador, o ano, o periódico, o gênero, a localidade ampla (*Capital* ou *Interior*), um tema dominante atribuído manualmente e a extensão simulada em palavras.

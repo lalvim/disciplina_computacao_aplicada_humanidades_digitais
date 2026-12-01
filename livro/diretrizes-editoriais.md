@@ -4,7 +4,7 @@ O livro deve permitir que um estudante de pós-graduação em Humanidades recons
 
 ## Escopo e relação com os notebooks
 
-Cada capítulo corresponde a uma unidade do [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas). O livro deve cobrir integralmente **todos os itens do conteúdo programático de `notes/contexto_disciplina.md` e todos os conteúdos didáticos dos notebooks das unidades**. Isso inclui assuntos que aparecem apenas nos notebooks, como conceitos, distinções, procedimentos, exemplos, interpretações de saídas, limitações e aprendizagens trabalhadas nas atividades.
+Os capítulos 1 a 14 correspondem às unidades do [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas). O [capítulo integrador](capitulos/15-aplicacoes/capitulo.qmd) reúne aplicações que combinam decisões ensinadas em diferentes unidades. O livro deve cobrir integralmente **todos os itens do conteúdo programático de `notes/contexto_disciplina.md` e todos os conteúdos didáticos dos notebooks das unidades**. Isso inclui assuntos que aparecem apenas nos notebooks, como conceitos, distinções, procedimentos, exemplos, interpretações de saídas, limitações e aprendizagens trabalhadas nas atividades.
 
 **O livro deve ser autônomo em conteúdo.** Quem lê apenas o capítulo deve poder entender os conceitos, conhecer as fontes e os dados usados, acompanhar as decisões metodológicas e interpretar os resultados apresentados. Os notebooks complementam a leitura com a parte experimental: executar o código, reproduzir resultados, alterar condições e explorar novos casos. Apresente no livro a informação necessária para entender o experimento e o que ele demonstra.
 

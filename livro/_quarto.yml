@@ -28,6 +28,9 @@ project:
     - capitulos/12-modelos-linguagem/dados/*
     - capitulos/13-validade/dados/*
     - capitulos/14-comunicacao/dados/*
+    - capitulos/15-aplicacoes/dados/*
+    - capitulos/15-aplicacoes/analises.py
+    - capitulos/15-aplicacoes/laboratorio.ipynb
 
 book:
   title: "Computação aplicada a problemas em Humanidades Digitais"
@@ -66,6 +69,9 @@ book:
       chapters:
         - capitulos/13-validade/capitulo.qmd
         - capitulos/14-comunicacao/capitulo.qmd
+    - part: "Aplicações"
+      chapters:
+        - capitulos/15-aplicacoes/capitulo.qmd
     - referencias.qmd
     - indice-remissivo.qmd
 

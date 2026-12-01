@@ -254,6 +254,8 @@ Na @tbl-u06-janela, “associação” e “educação” ficam a dois passos em
 
 : Contagens de pares sem direção para duas janelas da mesma sequência. {#tbl-u06-janela}
 
+[Um roteiro turístico pode ser a unidade de coocorrência]{#exemplo-turismo-roteiros}. Se três pontos aparecem no mesmo roteiro, você pode registrar os três pares e ponderar cada ligação pelo número de roteiros em que o par se repete. A interpretação depende dessa escolha. A rede caracteriza o que os roteiros publicam. Investigar deslocamentos vividos exige registros de trajetos realizados. Veja a [trilha de roteiros turísticos](../../trilhas-de-leitura.qmd#trilha-turismo-roteiros).
+
 ### Projetar uma matriz documento–entidade {#incidencia-e-projecao}
 
 Quando a pergunta é quais pessoas e instituições aparecem na mesma fonte, podemos usar o documento como unidade. Na @fig-u06-projecao, a primeira relação é **bipartida**. Documentos de um lado ligam-se a entidades do outro. Na matriz de incidência $B$, $B_{de}=1$ indica a presença da entidade $e$ no documento $d$, e zero indica ausência segundo a anotação. Repetir o nome na mesma ficha mantém o valor 1.

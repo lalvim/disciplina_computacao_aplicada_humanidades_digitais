@@ -28,6 +28,8 @@ Repare que o corpus quantitativo tem duas fichas por ano, enquanto o conjunto le
 
 Antes de calcular, tente responder a quatro perguntas. Qual diferença entre os grupos seria importante para sua pesquisa? Que procedimentos poderiam produzir diferenças em novas amostras? Em que sentido dois textos com o mesmo vocabulário seriam próximos? Que escolha poderia inverter sua conclusão? Vamos usar o corpus para experimentar cada uma.
 
+[Numa comparação histórica de jornais]{#exemplo-historia-denominador}, encontrar mais ocorrências de *moradia* pode refletir um volume maior de texto no segundo período. Compare as frequências por mil palavras e volte aos trechos para ler como o termo foi usado. Se os títulos disponíveis mudaram, repita a comparação com os jornais presentes nos dois períodos. O [estudo de História](../15-aplicacoes/capitulo.qmd#aplicacao-historia) mostra como esse recorte pode inverter a direção da diferença.
+
 ## Quanto os grupos diferem no corpus {#estimativas-e-efeito}
 
 Comecemos pela extensão. Cada ficha contribui com uma contagem de palavras. Formamos dois grupos pela localidade registrada e declaramos o contraste **Capital menos Interior** antes da conta. Se $\hat\theta_A$ e $\hat\theta_B$ são os resumos dos grupos, a diferença absoluta com sinal é $\Delta=\hat\theta_A-\hat\theta_B$. Aqui “absoluta” indica a escala original. O sinal indica a direção do contraste, e sua magnitude é $|\Delta|$.

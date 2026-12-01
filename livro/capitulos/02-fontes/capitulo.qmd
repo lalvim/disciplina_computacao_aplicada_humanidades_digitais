@@ -213,6 +213,8 @@ Distinga essas situações antes de tratar um valor como zero. Se faltasse a aut
 
 Schwartz e Cook chamam atenção para decisões de seleção, descrição e preservação que moldam a memória disponível. No nosso exemplo, a baixa presença de cartas pode refletir tanto a política atual de acesso quanto escolhas anteriores sobre o que guardar e descrever. Para distinguir essas hipóteses, procure inventários, registros de incorporação e informações do custodiante. A planilha de cobertura aponta para onde olhar. [Schwartz e Cook, 2002](https://doi.org/10.1007/BF02435628)
 
+[Em Direito]{#exemplo-direito-cobertura}, uma coleção pública pode trazer decisões de um tribunal e poucos documentos de outro. Se a pesquisa procura fundamentos invocados em pedidos de moradia, registre tribunal, período e tipo de decisão antes da busca. Indique também os documentos que o acervo deixa fora. Essas escolhas dão sentido à pergunta “o que aparece nestas decisões?” e à resposta sobre o alcance da busca no [estudo integrador de Direito](../15-aplicacoes/capitulo.qmd#aplicacao-direito).
+
 ## Metadados, identificadores e proveniência {#metadados-e-proveniencia}
 
 Se uma carta aparece no catálogo, precisamos recuperar o que foi registrado sobre ela para entender por que ficou fora da consulta. Os **metadados** descrevem o documento e sua condição de uso. O **dicionário de dados** explica o significado e o domínio de cada campo, quem o atribuiu e o que um valor ausente quer dizer. Com um **identificador**, podemos reencontrar o item mesmo quando o título, a grafia ou a posição da linha muda. A @tbl-dicionario-fontes mostra como essas informações entram no protocolo.

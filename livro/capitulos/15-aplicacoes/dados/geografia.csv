@@ -1,0 +1,7 @@
+municipio,regiao,faixa,coluna,linha,votos_candidatura,votos_validos
+M01,Oeste,Norte,0,1,520,800
+M02,Oeste,Sul,0,0,75,250
+M03,Oeste,Norte,1,1,45,150
+M04,Leste,Sul,1,0,180,300
+M05,Leste,Norte,2,1,105,150
+M06,Leste,Sul,2,0,330,750

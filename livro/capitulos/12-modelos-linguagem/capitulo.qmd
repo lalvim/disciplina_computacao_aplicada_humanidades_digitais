@@ -193,6 +193,8 @@ Depois de verificar a busca, leia as afirmações uma por uma. A @fig-u12-audito
 
 ![Da afirmação e de sua fonte ao rótulo e à decisão de uso. Esquema do quarto laboratório.](imagens/04_auditoria.svg){#fig-u12-auditoria fig-alt="A avaliação confronta afirmação e fonte, anota o tipo de erro, identifica o risco e fundamenta a decisão."}
 
+[Ao responder sobre os fundamentos de uma decisão]{#exemplo-direito-fonte}, a busca pode encontrar um trecho que menciona *risco de despejo*. A avaliação precisa conferir quem fez essa afirmação e que papel ela teve. Uma passagem que registra só a alegação da parte serve a uma pergunta diferente da que pede o fundamento usado pelo juízo. No [estudo integrador de Direito](../15-aplicacoes/capitulo.qmd#aplicacao-direito), essa diferença muda a resposta e orienta quando registrar evidência insuficiente.
+
 ### Uma rubrica com denominadores explícitos {#rubrica-e-abstencao}
 
 Monte uma rubrica que possa ser aplicada a uma réplica. A @tbl-u12-rubrica propõe quatro dimensões. Em uma comparação entre procedimentos, peça a avaliadores que apliquem a mesma regra, sem saber qual variante produziu a resposta, quando isso for viável. Registre desacordos, o motivo da adjudicação e os casos cujo julgamento continua incerto.

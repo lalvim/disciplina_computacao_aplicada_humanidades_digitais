@@ -366,6 +366,68 @@ Na @tbl-u09-sensibilidade-lda, mudar a inicialização altera os tópicos predom
 
 A sensibilidade do LDA também convida a pensar na representação. Uma alternativa é representar documentos por **embeddings**, vetores que podem aproximar passagens com palavras diferentes, agrupá-los no espaço vetorial e descrever cada grupo pelos termos que o distinguem da coleção. O BERTopic é um exemplo que usa uma variação do TF-IDF calculada sobre os grupos para descrevê-los. Os vetores, a regra de agrupamento e a nomeação introduzem escolhas diferentes das misturas estimadas pelo LDA. Em uma comparação, mantenha o mesmo corpus, documente o modelo que gerou os vetores e leia os casos que mudaram de grupo ou ficaram sem atribuição. [Artigo de Maarten Grootendorst sobre BERTopic](https://arxiv.org/abs/2203.05794)
 
+#### Compare as duas representações nos mesmos documentos {#lda-e-embeddings}
+
+Podemos colocar essa diferença à prova mantendo o corpus fixo. Voltamos aos [180 excertos simulados](dados/documentos_temas.csv) e retiramos dos dois métodos o sufixo administrativo “registro N”. Restam 29 textos distintos, repetidos em documentos diferentes da coleção. No @lst-u09-embeddings, cada documento continua a contar como uma observação no ajuste. O LDA recebe contagens e estima a mistura de três tópicos de palavras em cada documento. Para comparar atribuições, tomamos seu tópico de maior peso. O outro procedimento recebe um vetor normalizado de 1.024 dimensões por documento, produzido pelo [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF), e aplica K-means com três grupos. Os documentos de texto igual recebem o mesmo vetor. [Origem e versão dos vetores](dados/vetores-temas-leia-me.md)
+
+Para ler a comparação na @tbl-u09-embeddings, renomeamos os grupos de K-means de modo a maximizar a coincidência com os rótulos do LDA. A numeração serve à leitura e deixa intactos os agrupamentos. Os termos indicados para o LDA têm maior peso dentro do tópico. Para o agrupamento vetorial, mostramos as palavras mais frequentes nos documentos atribuídos ao grupo. O [laboratório de representações](laboratorio-etapa3.ipynb) executa a comparação com os [vetores arquivados](dados/vetores-temas-qwen3.npz) e o [módulo de análise](comparar_topicos.py).
+
+~~~{.python #lst-u09-embeddings lst-cap="Comparar tópicos de LDA com agrupamento de embeddings e abrir três casos divergentes."}
+from comparar_topicos import comparar_representacoes, ler_trechos, ler_vetores
+
+dados = ler_trechos()
+vetores = ler_vetores(dados)
+casos, perfis, ari = comparar_representacoes(dados, vetores)
+print(perfis.to_string(index=False))
+print(f"ARI: {ari:.3f}; atribuições diferentes: {(casos['lda'] != casos['grupo']).sum()}")
+print(casos.loc[["T009", "T022", "T169"], ["lda", "grupo", "trecho"]].to_string())
+~~~
+
+| Rótulo alinhado | Documentos no LDA | Termos do LDA | Documentos por embeddings | Termos do grupo vetorial |
+|---|---:|---|---:|---|
+| 0 | 86 | sanitária, patrimônio, cultura, saúde | 66 | sanitária, cuidado, saúde, remédio |
+| 1 | 41 | educação, ensino, escolar, leitura | 60 | educação, ensino, escolar, matrícula |
+| 2 | 53 | ensino, cuidado, professor, escola | 54 | patrimônio, cultura, artística, teatro |
+
+: Tópico de maior peso e grupo de embeddings nos mesmos 180 documentos, calculados pelo @lst-u09-embeddings. {#tbl-u09-embeddings}
+
+O índice de Rand ajustado foi 0,322 e 71 documentos receberam rótulos diferentes depois do alinhamento. O desacordo leva de volta à fonte. Em [T009](#registro-t009), há apenas termos de cultura no trecho. O LDA o coloca no tópico 0, que reúne vocabulário cultural e sanitário; o agrupamento vetorial o coloca no grupo 2, associado a cultura. [T022](dados/documentos_temas.csv) reúne ensino e “teatro música”. O LDA atribui cerca de 54% ao tópico 2. O grupo vetorial 1 aproxima o trecho do vocabulário escolar. Já [T169](#registro-t169) combina hospital, vacina, escola e professor. O agrupamento vetorial o aproxima de saúde. Essa atribuição ajuda a localizar o excerto, e os termos escolares continuam relevantes para a interpretação. Os resultados descrevem uma coleção simulada e dependem das repetições, da preparação e da escolha de três grupos.
+
+#### Confira o que a projeção preserva {#pca-vizinhancas}
+
+O agrupamento comparou vetores com 1.024 coordenadas. Como inspecionar essa estrutura em uma página? A **análise de componentes principais** (PCA) encontra direções lineares ao longo das quais os dados mais variam. O @lst-u09-pca ajusta a PCA aos 29 textos distintos, para que repetições não ocupem o mesmo ponto nem dominem a figura. A distância euclidiana entre os vetores originais normalizados ordena vizinhos como a distância por cosseno. Na projeção, a distância é calculada nas duas coordenadas da figura. [Documentação da PCA no scikit-learn](https://scikit-learn.org/1.7/modules/generated/sklearn.decomposition.PCA.html)
+
+~~~{.python #lst-u09-pca lst-cap="Projetar 29 textos, comparar os três vizinhos mais próximos e desenhar os grupos."}
+from comparar_topicos import figura_pca, projetar_vetores
+
+projecao, proporcoes, preservacao, vizinhos = projetar_vetores(casos, vetores)
+print(f"Variância nas duas componentes: {sum(proporcoes):.1%}")
+print(f"Vizinhos recuperados na projeção: {preservacao:.1%}")
+print(vizinhos.loc[["T009"]].to_string())
+figura_pca(projecao, proporcoes)
+~~~
+
+Na @fig-u09-pca, os símbolos representam os grupos obtidos antes de projetar os vetores. As duas componentes respondem por 59,1% da variância dos 29 vetores normalizados. Ao comparar, para cada texto, os três vizinhos mais próximos no espaço original com os três na figura, encontramos 39,1% de coincidência em média. Veja [T009](#registro-t009). No espaço original, seus vizinhos são [T078, T029 e T036](dados/documentos_temas.csv); na figura, são [T003](dados/documentos_temas.csv), [T099](#registro-t099) e [T078](dados/documentos_temas.csv). Só um aparece nas duas listas. A projeção ajuda a ler a separação geral. Para escolher quais passagens reler por semelhança, consulte as distâncias no espaço original.
+
+![PCA dos 29 textos distintos, com os grupos obtidos no espaço original. O primeiro eixo explica 35,3% da variância e o segundo 23,7%.](imagens/pca-embeddings.png){#fig-u09-pca fig-alt="Os símbolos dos três grupos formam conjuntos separados em duas dimensões. Os triângulos ficam no alto à esquerda, os quadrados embaixo à esquerda e os círculos à direita. A comparação numérica indica que muitos vizinhos mudam com a projeção."}
+
+Quem quiser recalcular os embeddings pode usar o @lst-u09-gerar-vetores. O bloco abre o arquivo GGUF indicado em [Origem e versão dos vetores](dados/vetores-temas-leia-me.md) e informa se a nova execução ficou dentro da tolerância em relação aos vetores publicados. Sem o arquivo do modelo, o notebook ainda calcula os grupos e a PCA com a cópia arquivada.
+
+~~~{.python #lst-u09-gerar-vetores lst-cap="Regenerar opcionalmente os embeddings e conferir a tolerância numérica."}
+import os
+import numpy as np
+from comparar_topicos import gerar_vetores
+
+caminho = os.environ.get("LIVRO_EMBEDDINGS_GGUF")
+if caminho:
+    novos = gerar_vetores(dados["trecho"], caminho)
+    print("Vetores dentro da tolerância?", np.allclose(novos, vetores, rtol=1e-5, atol=1e-6))
+else:
+    print("Comparação e PCA executadas com os vetores arquivados.")
+~~~
+
+No laboratório, modifique o número de vizinhos e confira a sensibilidade da medida. A figura responde a uma pergunta sobre a representação. Na próxima seção, a pergunta retorna à composição do acervo no tempo, usando os pesos do LDA em cada período.
+
 ### Leia a curva como composição da coleção {#topicos-ao-longo-do-tempo}
 
 Depois de decidir o que vale chamar de tópico, podemos perguntar como a sua participação muda entre períodos. Ajustamos um único modelo à coleção reunida. Assim, as três colunas significam a mesma coisa nas três décadas da simulação. Na @tbl-u09-tempo, cada valor é a média do peso nos 60 documentos do período, dando um voto a cada documento. A @fig-u09-tempo mostra que a média do tópico 0 desce de 0,473 para 0,376 e sobe para 0,524. Uma medida ponderada pelo tamanho dos textos responderia a outra pergunta sobre a composição da coleção.

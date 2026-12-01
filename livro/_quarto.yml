@@ -12,12 +12,20 @@ project:
     - requisitos-laboratorios-etapa2.txt
     - capitulos/01-perguntas/dados/*
     - capitulos/02-fontes/dados/*
+    - capitulos/02-fontes/aquisicao_api.py
+    - capitulos/02-fontes/laboratorio-etapa3.ipynb
     - capitulos/03-transformacao/dados/brutos/*
     - capitulos/03-transformacao/dados/intermediarios/*
     - capitulos/03-transformacao/dados/derivados/*
+    - capitulos/03-transformacao/integracao_etapa3.py
+    - capitulos/03-transformacao/laboratorio-etapa3.ipynb
     - capitulos/04-exploracao/dados/*
+    - capitulos/04-exploracao/comparar_lemas.py
+    - capitulos/04-exploracao/laboratorio-etapa3.ipynb
     - capitulos/04-exploracao/graficos.py
     - capitulos/05-comparacao/dados/*
+    - capitulos/05-comparacao/comparar_testes.py
+    - capitulos/05-comparacao/laboratorio-etapa3.ipynb
     - capitulos/05-comparacao/graficos.py
     - capitulos/06-associacao/dados/*
     - capitulos/06-associacao/graficos.py
@@ -26,6 +34,8 @@ project:
     - capitulos/08-classificacao/modelos_contagens.py
     - capitulos/08-classificacao/laboratorio-etapa2.ipynb
     - capitulos/09-agrupamentos/dados/*
+    - capitulos/09-agrupamentos/comparar_topicos.py
+    - capitulos/09-agrupamentos/laboratorio-etapa3.ipynb
     - capitulos/10-extracao/dados/*
     - capitulos/10-extracao/comparar_ner.py
     - capitulos/10-extracao/laboratorio-etapa2.ipynb
@@ -36,8 +46,12 @@ project:
     - capitulos/12-modelos-linguagem/rag_local.py
     - capitulos/12-modelos-linguagem/laboratorio-etapa2.ipynb
     - capitulos/13-validade/dados/*
+    - capitulos/13-validade/avaliar_politica.py
+    - capitulos/13-validade/laboratorio-etapa3.ipynb
     - capitulos/14-comunicacao/dados/*
     - capitulos/15-aplicacoes/dados/*
+    - capitulos/15-aplicacoes/ler_variantes_tei.py
+    - capitulos/15-aplicacoes/laboratorio-etapa3.ipynb
     - capitulos/15-aplicacoes/analises.py
     - capitulos/15-aplicacoes/metodos_complementares.py
     - capitulos/15-aplicacoes/laboratorio.ipynb

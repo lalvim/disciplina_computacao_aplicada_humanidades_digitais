@@ -268,6 +268,47 @@ plotar_simulacao(nula, contraste, imagens, pasta, "permutacao", bilateral=True)
 
 ![Distribuição das diferenças permutadas, com linha observada e marcação das duas caudas.](imagens/permutacao.svg){#fig-u05-permutacao fig-alt="O histograma das diferenças sob permutação se concentra próximo de zero. Duas linhas verticais localizam os limiares em menos e mais 203 palavras. As regiões mais afastadas das linhas são as caudas."}
 
+### Escolha o teste pelo desenho da comparação {#welch-pareado-fisher}
+
+Os testes por permutação começaram por uma pergunta sobre o que podia ser trocado de lugar no desenho. Essa mesma pergunta ajuda a escolher entre procedimentos usuais da literatura. Imagine um laboratório sobre o uso de interfaces para consultar jornais. No [primeiro conjunto fictício](dados/medidas-inferencia.csv), 36 participantes distintos usam uma interface cada, 18 na versão *Guiada* e 18 na *Simples*. Cada linha guarda tempo de leitura, tempo para localizar passagens, número de itens localizados e ocorrência de falha de acesso. No [segundo conjunto fictício](dados/medidas-pareadas.csv), outros 12 participantes fazem duas sessões em sequência. Cada linha tem os dois tempos da mesma pessoa. As amostras são simuladas para comparar os procedimentos. [SciPy, teste t de Welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html)
+
+Para comparar duas médias entre **pessoas distintas**, o teste t de **Welch** permite variâncias diferentes entre os grupos. Supõe observações independentes dentro de cada grupo e entre eles. Em amostras pequenas, confira assimetrias severas e valores extremos antes de usar a aproximação t. No @lst-u05-inferencia, subtraímos a média da interface simples da média da guiada. O intervalo de 95% de cada diferença usa o erro-padrão e os graus de liberdade de Welch. [Medição de efeito no Capítulo 5](#tamanho-do-efeito)
+
+Antes de calcular os valores de p, definimos uma **família de três comparações** para a pergunta sobre desempenho. Formalmente, queremos limitar a probabilidade de pelo menos um falso positivo nessa família. A correção de **Holm** ordena os valores de p e aplica limites progressivos. Para comparar os valores ajustados a 0,05, usamos o mesmo nível para a família. Os intervalos da @tbl-u05-welch são individuais de 95%. A correção ajusta as decisões da família e esses intervalos mantêm sua interpretação individual. Nesta simulação, a diferença no tempo de localização tem p bruto de 0,035 e p ajustado de 0,070. A escolha da família muda o que apresentamos como evidência ao testar o conjunto de medidas. [Statsmodels, correções para testes múltiplos](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html)
+
+~~~{.python #lst-u05-inferencia lst-cap="Comparar Welch, Fisher e o teste pareado e ajustar a família de testes por Holm."}
+from comparar_testes import comparar_pares, comparar_salas
+
+welch, falhas, fisher = comparar_salas()
+print(welch.round(5).to_string(index=False))
+print(falhas.to_string())
+print("Fisher, razão condicional, IC inferior, IC superior e p:",
+      [round(x, 5) for x in fisher])
+print("Pares, n, alteração média, IC inferior, IC superior e p:",
+      [round(x, 5) for x in comparar_pares()])
+~~~
+
+| Desfecho | Diferença guiada − simples | IC individual de 95% | p bruto | p Holm |
+|---|---:|---:|---:|---:|
+| Tempo de leitura (min) | −4,06 | [−5,71; −2,40] | 0,00002 | 0,00006 |
+| Tempo de localização (min) | −1,47 | [−2,83; −0,11] | 0,035 | 0,070 |
+| Itens localizados | 1,56 | [−0,45; 3,57] | 0,125 | 0,125 |
+
+: Três testes bilaterais de Welch e valores de p ajustados pelo @lst-u05-inferencia. {#tbl-u05-welch}
+
+Nas duas sessões, a comparação acompanha a **mesma pessoa**. Fazemos a diferença sessão 2 menos sessão 1 e verificamos se a média das diferenças é compatível com zero. É o teste t **pareado**. A independência é entre pessoas. Em amostras pequenas, examine a distribuição das diferenças. O tempo cai **0,60 minuto** em média, com intervalo de 95% de −1,59 a 0,39 e p de 0,211. O intervalo admite redução e aumento pequenos. Como a ordem foi fixa, melhora por prática ou fadiga pode influenciar o resultado. [SciPy, teste t pareado](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html)
+
+Para as falhas, temos uma tabela 2 × 2 com contagens pequenas. O teste exato bilateral de **Fisher** calcula a probabilidade, sob a hipótese de independência e margens fixadas, de tabelas pelo menos tão incompatíveis com essa hipótese quanto a observada. Na @tbl-u05-falhas, a falha ocorreu em 1 de 18 sessões guiadas e em 5 de 18 simples. A razão de chances condicional da falha é **0,16** para a guiada em relação à simples, com intervalo exato de 95% de 0,003 a 1,69. O p bilateral é 0,177. A estimativa é compatível com uma ampla faixa de razões. O [Capítulo 6](../06-associacao/capitulo.qmd#contingencia-e-cramer) explica como ler associação na tabela; Fisher oferece uma opção inferencial quando há poucas ocorrências. [SciPy, teste de Fisher](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html) · [SciPy, razão de chances condicional](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.contingency.odds_ratio.html)
+
+| Interface | Falha | Sem falha | Total |
+|---|---:|---:|---:|
+| Guiada | 1 | 17 | 18 |
+| Simples | 5 | 13 | 18 |
+
+: Contagens usadas no teste exato de Fisher no @lst-u05-inferencia. {#tbl-u05-falhas}
+
+O pareamento corresponde a outro estudo, e a falha de acesso responde a uma pergunta de funcionamento separada das três medidas de desempenho. Se a pesquisa agrupar também as falhas na mesma decisão, inclua esse desfecho na família desde o desenho. No [laboratório de inferência](laboratorio-etapa3.ipynb), com o [módulo dos testes](comparar_testes.py), experimente ampliar a família e compare as conclusões. Em seguida, vamos levar a ideia de comparação para uma situação em que cada unidade é um texto.
+
 ### Relatar magnitude, incerteza e relevância juntas {#significancia-e-relevancia}
 
 A @fig-u05-interpretacao reúne quatro componentes. A estimativa e o efeito descrevem tamanho e direção. O intervalo mostra a precisão segundo o procedimento de estimação. O valor de *p* resume quão extremos são os dados sob o modelo nulo e o teste especificado. O contexto indica quais efeitos teriam consequência para a pesquisa.

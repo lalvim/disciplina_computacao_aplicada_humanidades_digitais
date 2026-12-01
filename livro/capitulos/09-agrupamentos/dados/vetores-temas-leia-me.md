@@ -1,0 +1,7 @@
+# Origem dos vetores usados na comparação
+
+Os [180 documentos simulados](documentos_temas.csv) são os mesmos do exemplo de LDA. Para a comparação com embeddings, os dois procedimentos recebem o texto após retirar o sufixo sintético “registro N”. Esse recorte tem 29 textos distintos. Cada um foi codificado uma vez e o vetor foi associado a todos os documentos de texto igual. O [arquivo NPZ](vetores-temas-qwen3.npz) guarda o identificador, o SHA-256 do texto preparado e um vetor normalizado de 1.024 posições por documento. A execução padrão confere identificadores e hashes antes de abrir a comparação.
+
+Usamos Qwen3-Embedding-0.6B-GGUF em Q8_0, revisão `370f27d7550e0def9b39c1f16d3fbaa13aa67728`. A geração ocorreu em CPU com `llama-cpp-python 0.3.16`, duas threads, contexto de 2.048, sem truncar os excertos, com o vetor referente ao último token e normalização L2. O arquivo GGUF tem 639 MB. Seu SHA-256 é `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`.
+
+Para recalcular os vetores, instale a versão indicada do runtime no ambiente Python, baixe o arquivo da revisão usada e defina `LIVRO_EMBEDDINGS_GGUF` com o caminho local antes de iniciar o kernel do [laboratório](../laboratorio-etapa3.ipynb). O notebook compara numericamente os vetores calculados com os arquivados. Uma variação pode decorrer do runtime ou da configuração. [Arquivo GGUF na revisão utilizada](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/blob/370f27d7550e0def9b39c1f16d3fbaa13aa67728/Qwen3-Embedding-0.6B-Q8_0.gguf)

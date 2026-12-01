@@ -260,6 +260,34 @@ Leia os seis versos na @tbl-u15-letras. No verso 2, o rio *traz* a noite em E1 e
 
 Ao retirar os sinais, o verso 3 desaparece da lista de diferenças. Essa verificação mostra por que a versão de trabalho depende da pergunta. O alinhamento aponta para um lugar da leitura. Atribuir uma mudança ao autor, ao editor ou ao tipógrafo exigiria uma história documental das edições. Neste caso, podemos sustentar a interpretação de variantes presentes nas duas transcrições fictícias.
 
+### Preserve as variantes de cada edição em TEI {#letras-tei}
+
+O alinhamento localizou o que mudou entre as duas transcrições. Para voltar a essas diferenças sem perder o vínculo com as edições, podemos marcar a variante no ponto em que ela aparece. No [Capítulo 3](../03-transformacao/capitulo.qmd#introducao-tei), vimos como a TEI distingue uma leitura e seu testemunho. O [XML de *À margem*](dados/letras-tei.xml) traz uma linha de verso em cada elemento `<l>`. Em três versos, `<app>` reúne as duas leituras. `wit="#E1"` ou `wit="#E2"` aponta para o testemunho declarado no cabeçalho. Para este aparato, E1 foi adotada como leitura de base. A escolha organiza o arquivo e permite reconstruir as duas versões a partir de um só texto marcado.
+
+No @lst-u15-tei, o [leitor de variantes](ler_variantes_tei.py) percorre os seis versos e escolhe, a cada variação, o trecho do testemunho solicitado. Depois conferimos as duas transcrições com o [CSV de origem](dados/letras.csv). O bloco está disponível no [laboratório da edição em TEI](laboratorio-etapa3.ipynb).
+
+~~~{.python #lst-u15-tei lst-cap="Reconstruir as duas transcrições do poema e conferir as três variantes marcadas."}
+from analises import ler_csv
+from ler_variantes_tei import ler_tei
+
+versos, variantes_tei = ler_tei()
+print(f"{len(versos)} versos; coincidem com as transcrições? {versos == ler_csv('letras')}")
+for numero, leituras in variantes_tei:
+    print(f"Verso {numero}: E1={leituras['E1']!r}; E2={leituras['E2']!r}")
+~~~
+
+O código recupera os seis versos de cada edição com a mesma grafia e pontuação das transcrições. Na @tbl-u15-tei, veja que o verso 3 tem uma variante formada por um único sinal. A comparação por palavras deixava essa mudança de fora. A marcação permite localizá-la no verso e escolher a edição de origem.
+
+| Verso | Leitura em E1 | Leitura em E2 |
+|---|---|---|
+| 2 | traz | leva |
+| 3 | ponto final (`.`) | dois-pontos (`:`) |
+| 5 | antes | depois |
+
+: Leituras associadas às duas edições fictícias pelo @lst-u15-tei. {#tbl-u15-tei}
+
+Se uma edição tivesse versos omitidos ou uma mudança que atravessa a fronteira entre linhas, seria preciso decidir como representar o alinhamento e explicitar esse critério em uma nota de edição. Neste exemplo, a transcrição e o aparato permitem revisitar o argumento literário com os sinais preservados. [Diretrizes TEI, segmentação paralela](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html)
+
 ## Geografia Política · O que a região oculta sobre os municípios? {#aplicacao-geografia-politica}
 
 O cotejo do poema mostrou o que uma representação pode apagar. Algo parecido acontece quando trocamos municípios por regiões num mapa. Uma equipe quer descrever o padrão territorial da votação de uma candidatura. A pergunta é o que muda na leitura quando os mesmos votos são reunidos em unidades maiores.

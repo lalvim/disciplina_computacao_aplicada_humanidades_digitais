@@ -265,6 +265,32 @@ Na @tbl-u04-concordancias, “nas oficinas” aparece logo depois de “trabalho
 
 : As primeiras três concordâncias de trabalho na ordem do corpus. {#tbl-u04-concordancias}
 
+#### Veja o que muda quando buscamos pelo lema {#lematizacao}
+
+As concordâncias mostram por que um total precisa de contexto. Também nos ajudam a decidir se formas diferentes devem entrar na mesma contagem. Para examinar esse efeito, usamos [oito excertos fictícios](dados/trechos-lemas.csv), com uma frase por registro, sobre assembleias e situações de bairro. Cada linha guarda o identificador e o texto original. No @lst-u04-lemas, usamos uma só segmentação para comparar as formas em minúsculas e os **lemas**, formas de referência que o modelo atribui a cada ocorrência. Entre outras informações, o contexto ajuda o modelo a identificar a categoria gramatical. O procedimento difere de cortar terminações, pois aplica uma análise linguística à ocorrência. O [laboratório de lematização](laboratorio-etapa3.ipynb) executa o [módulo da comparação](comparar_lemas.py) com o modelo português do spaCy, versão 3.8.0. [Documentação do lematizador spaCy](https://spacy.io/api/lemmatizer)
+
+~~~{.python #lst-u04-lemas lst-cap="Comparar formas, lemas e concordâncias nos mesmos excertos."}
+from comparar_lemas import lematizar_excertos
+
+ocorrencias = lematizar_excertos()
+for termo in ("assembleia", "banco"):
+    literal = ocorrencias.loc[ocorrencias["forma"].eq(termo)]
+    lemas = ocorrencias.loc[ocorrencias["lema"].eq(termo)]
+    print(termo, "forma literal:", len(literal), "pelo lema:", len(lemas))
+    print(lemas[["id", "forma", "posição", "contexto"]].to_string(index=False))
+~~~
+
+Na @tbl-u04-lemas, procurar apenas a forma `assembleia` recupera duas ocorrências. Procurar o lema reúne também `assembleias` e chega a quatro. Você pode conferir o plural em [L02 e L03](dados/trechos-lemas.csv). Já o lema `banco` reúne quatro ocorrências, mas a concordância mostra duas leituras. Em [L04 e L06](dados/trechos-lemas.csv), trata-se de mobiliário da praça. Em [L05 e L07](dados/trechos-lemas.csv), trata-se de instituições que oferecem crédito. A contagem recupera quatro usos da palavra e a leitura distingue os sentidos.
+
+| Consulta | Ocorrências pela forma singular | Ocorrências pelo lema | Formas reunidas no lema |
+|---|---:|---:|---|
+| assembleia | 2 | 4 | assembleia, assembleias |
+| banco | 2 | 4 | banco, bancos |
+
+: Contagens dos mesmos oito excertos pelo @lst-u04-lemas. {#tbl-u04-lemas}
+
+Se a pergunta for quantas vezes os textos falam de crédito, conte só as ocorrências conferidas no contexto. Em um corpus com grafia histórica ou OCR irregular, inspecione também os lemas que o modelo deixou escapar. A decisão sobre que formas reunir volta na próxima seção, quando passarmos de uma palavra às combinações que aparecem perto dela.
+
 ### De vizinhança a colocação {#bigramas-e-pmi}
 
 As concordâncias deixam ver uma companhia recorrente. Um **n-grama** é uma sequência de $n$ tokens consecutivos. Com dois, temos um bigrama. Podemos procurar **colocações**, ou combinações com associação acima da esperada por uma referência de independência, comparando a frequência conjunta com as frequências marginais das duas posições.

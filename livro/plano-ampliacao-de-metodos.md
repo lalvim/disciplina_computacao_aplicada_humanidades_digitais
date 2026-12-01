@@ -1,6 +1,6 @@
 # Plano de ampliação dos métodos
 
-O [inventário](inventario-de-metodos.md) registra a cobertura dos 15 capítulos. O [guia de métodos](guia-de-metodos.qmd) já indica os métodos disponíveis e os previstos. Este plano organiza a ampliação a partir de perguntas que o livro ajudará o leitor a responder. Cada ampliação aproveita uma seção existente e retoma uma trilha ou um caso quando isso ajuda a entender o valor da técnica.
+O [inventário](inventario-de-metodos.md) registra a cobertura dos 15 capítulos. O [guia de métodos](guia-de-metodos.qmd) indica onde cada método pode ser consultado. Este plano organiza a ampliação a partir de perguntas que o livro ajudará o leitor a responder. Cada ampliação aproveita uma seção existente e retoma uma trilha ou um caso quando isso ajuda a entender o valor da técnica.
 
 ## Primeira etapa · concluída
 
@@ -34,9 +34,9 @@ O Capítulo 8 compara [modelos para contagens](capitulos/08-classificacao/capitu
 | **5. Vizinhança espacial e decomposição sazonal** | No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#escala-territorial), após os efeitos de escala e agregação. No trecho sobre [tendência e ruptura](capitulos/11-tempo-espaco/capitulo.qmd#tendencia-e-ruptura), ampliar a leitura temporal. | Ligar uma malha real por chaves verificadas, documentar unidade, sistema de coordenadas e vizinhança, e comparar o Moran global com duas especificações. A extensão local examina agrupamentos com suas limitações inferenciais. A parte temporal mostra decomposição sazonal com uma série mensal longa o suficiente e compara o que ela acrescenta à leitura de médias móveis. |
 | **6. Recuperação generativa e reconhecimento de entidades por modelo** | No [Capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada), após a referência extrativa. No [Capítulo 10](capitulos/10-extracao/capitulo.qmd#avaliacao-da-extracao), após a auditoria das regras de reconhecimento. | Executar um RAG pequeno com segmentação, busca lexical e vetorial, geração e auditoria de citações. Comparar as respostas com a referência extrativa usando a mesma rubrica, inclusive perguntas sem evidência. Para entidades, comparar regras e modelo treinado nos mesmos trechos de teste e examinar os erros de fronteira e tipo. Registrar versões, entradas e saídas. |
 
-## Terceira etapa
+## Terceira etapa · concluída
 
-Estas ampliações podem entrar como seções de consulta, aplicações específicas ou material de laboratório, conforme a pergunta que justificou sua inclusão.
+A etapa liga a [coleta paginada](capitulos/02-fontes/capitulo.qmd#coleta-api) à [integração das respostas](capitulos/03-transformacao/capitulo.qmd#integracao-api) e à [junção em SQLite](capitulos/03-transformacao/capitulo.qmd#juncao-sql). A [aplicação de Letras](capitulos/15-aplicacoes/capitulo.qmd#letras-tei) reconstrói as duas edições pela marcação em TEI. O Capítulo 5 compara [procedimentos inferenciais](capitulos/05-comparacao/capitulo.qmd#welch-pareado-fisher), e o Capítulo 13 aplica [diferenças em diferenças](capitulos/13-validade/capitulo.qmd#diferencas-em-diferencas). A [lematização](capitulos/04-exploracao/capitulo.qmd#lematizacao) e a [comparação entre LDA e embeddings](capitulos/09-agrupamentos/capitulo.qmd#lda-e-embeddings) completam as práticas textuais. A projeção demonstrada é a [PCA](capitulos/09-agrupamentos/capitulo.qmd#pca-vizinhancas), usada para verificar quanto da vizinhança original permanece na figura. Os sete laboratórios têm saídas gravadas.
 
 | Ampliação | Ponto de inserção | O que o exemplo deve permitir conferir |
 |---|---|---|
@@ -50,4 +50,4 @@ Estas ampliações podem entrar como seções de consulta, aplicações específ
 1. Explicitar a pergunta, a unidade de análise, os dados necessários e o limite da conclusão. Ligar a seção à passagem que motivou a ampliação e inserir o novo exemplo sem interromper o argumento do capítulo.
 2. Incluir no livro a fonte, os elementos necessários para entender o exemplo e pelo menos uma saída interpretada. Nos casos qualitativos, isso inclui os excertos, a decisão de codificação e seu vínculo com o argumento. Nos exemplos computacionais, numerar e referenciar código, tabela e figura, com legendas e links para os dados.
 3. Preparar a prática no notebook e executá-la de início ao fim. Conferir as saídas, a origem dos dados e os casos de borda. Escolher se o laboratório entra na unidade correspondente ou no laboratório de aplicações do Capítulo 15.
-4. Aplicar a revisão de rigor, didática, encadeamento, fontes, reprodutibilidade, acessibilidade e cobertura. Conferir a edição HTML e trocar a indicação **Em planejamento** no guia quando a seção e sua aplicação estiverem disponíveis para leitura.
+4. Aplicar a revisão de rigor, didática, encadeamento, fontes, reprodutibilidade, acessibilidade e cobertura. Conferir a edição HTML e atualizar o guia quando a seção e sua aplicação estiverem disponíveis para leitura.

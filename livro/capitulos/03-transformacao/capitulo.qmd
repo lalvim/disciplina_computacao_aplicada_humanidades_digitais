@@ -153,6 +153,39 @@ print(municipios.to_string(index=False))
 
 : Registros do extrato didático dos códigos municipais do IBGE. {#tbl-u03-municipios}
 
+### Transforme uma resposta de API em uma tabela de trabalho {#integracao-api}
+
+Ao registrar o extrato municipal, preservamos o nome da fonte e a data da cópia. Com a API, precisamos também conservar o endereço da consulta e o que ficou de fora da coleta. Retome o [recorte de seis projetos da Câmara dos Deputados](../02-fontes/capitulo.qmd#coleta-api), com [página 1](../02-fontes/dados/camara-pl-2024-pagina-1.json), [página 2](../02-fontes/dados/camara-pl-2024-pagina-2.json) e [manifesto](../02-fontes/dados/camara-pl-2024-manifesto.json). Uma resposta guarda tanto os registros quanto as instruções de navegação. Quando transformamos os registros em tabela, levamos para cada linha o número da página e o endereço da proposição. A trilha permanece disponível nos dados estruturados.
+
+O @lst-u03-api lê as páginas com o [módulo de aquisição](../02-fontes/aquisicao_api.py) e seleciona os sete campos da tabela com o [módulo de integração](integracao_etapa3.py). O [laboratório de integração](laboratorio-etapa3.ipynb) reúne os blocos desta seção e da junção SQL. Execute-o na estrutura completa da edição, pois os arquivos da coleta ficam no Capítulo 2.
+
+~~~{.python #lst-u03-api lst-cap="Reunir as duas páginas em uma tabela com uma linha por proposição."}
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path("../02-fontes").resolve()))
+from aquisicao_api import ler_paginas_camara
+from integracao_etapa3 import tabular_proposicoes
+
+paginas, _ = ler_paginas_camara()
+proposicoes = tabular_proposicoes(paginas)
+print(proposicoes[["id", "tipo", "numero", "ano", "pagina"]].to_string(index=False))
+print(f"Dimensões: {proposicoes.shape}; identificadores únicos: {proposicoes['id'].is_unique}")
+~~~
+
+Na @tbl-u03-api, o mesmo ano aparece em todas as linhas. A tabela mantém número, ano, tipo, ementa, endereço do registro, identificador e página. As duas linhas exibidas mostram a primeira proposição de cada página. A tabela completa tem seis linhas, sete colunas e identificadores únicos. Se o objetivo fosse contar temas por proposição, os temas formariam uma segunda tabela, com a chave da proposição e uma linha por tema atribuído.
+
+| ID da proposição | Tipo | Número | Ano | Página arquivada |
+|---|---|---:|---:|---|
+| [253500](../02-fontes/dados/camara-pl-2024-pagina-1.json) | PL | 2597 | 2024 | 1 |
+| [582036](../02-fontes/dados/camara-pl-2024-pagina-2.json) | PL | 429 | 2024 | 2 |
+
+: Primeira linha de cada página na tabela criada pelo @lst-u03-api. Ementas e endereços permanecem na tabela completa. {#tbl-u03-api}
+
+#### Quando a marcação faz parte da informação {#introducao-tei}
+
+No JSON da Câmara, conseguimos selecionar campos inteiros. Em um texto marcado em **TEI**, uma convenção baseada em XML, as marcas também podem acompanhar o ponto exato de uma variação no texto. O [arquivo do poema *À margem*](../15-aplicacoes/dados/letras-tei.xml) declara duas edições fictícias e inclui um elemento `<app>` em cada lugar que diverge. Em cada entrada, `<lem>` guarda a leitura adotada como base e `<rdg>` guarda a outra leitura. O atributo `wit` liga cada leitura à edição que a contém. Essa estrutura permite recuperar tanto a sequência de um testemunho quanto a posição da variante. No [caso de Letras](../15-aplicacoes/capitulo.qmd#letras-tei), vamos reconstruir os seis versos das duas edições e verificar se o arquivo conserva uma mudança de pontuação. [Diretrizes TEI, aparato crítico](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html)
+
 ## Da página ao texto {#extracao-pdf-e-ocr}
 
 No extrato do IBGE, a tabela já vinha organizada por município. Quando a entrada é uma página, primeiro precisamos descobrir quais partes do documento um programa consegue ler. Um PDF pode trazer caracteres codificados, imagens ou ambos. Tente selecionar uma linha e colá-la como texto simples. Confira o resultado na página, sobretudo em documentos com colunas, tabelas ou notas. Em um mesmo PDF, as condições podem variar de uma página para outra. A @fig-u03-pdf indica como escolher a operação a partir desse diagnóstico. [Documentação do pypdf sobre extração de texto](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)
@@ -466,6 +499,41 @@ print(pd.Series(auditoria_juncao).to_string())
 : Auditoria da junção com o extrato didático do IBGE. {#tbl-u03-juncao}
 
 Experimente prever o resultado se faltar o código de Recife no extrato. A junção à esquerda ainda retorna oito fichas, mas agora uma fica sem correspondência. Se duplicarmos a linha de São Paulo, a validação interrompe a junção antes de multiplicar as fichas. São falhas diferentes, e a contagem de linhas sozinha só ajuda a diagnosticar parte delas. Em um projeto que combine períodos, teste também se a chave deveria incluir o ano ou a versão do cadastro.
+
+#### Refaça a junção em SQL {#juncao-sql}
+
+A junção anterior tornou visíveis os casos sem correspondência. A mesma regra pode ser escrita em **SQL**, a linguagem de consulta de bancos relacionais. No @lst-u03-sql, carregamos o [mesmo catálogo de oito fichas](dados/brutos/catalogo_messy.csv) e o [mesmo extrato municipal de quatro linhas](dados/brutos/extrato_codigos_municipios_ibge.csv) em SQLite, preservando os códigos como texto. `SELECT` escolhe as colunas. `LEFT JOIN` conserva cada ficha do lado esquerdo. `ON` diz quais chaves devem coincidir. Quando o lado direito fica nulo, `CASE` marca a ausência de referência. O módulo cria um índice único nos códigos da referência e confere que a saída coincide com a junção em pandas. [SQLite, sintaxe e execução de SELECT](https://www.sqlite.org/lang_select.html)
+
+~~~{.python #lst-u03-sql lst-cap="Reproduzir a junção municipal em SQLite e verificar a saída em pandas."}
+from integracao_etapa3 import conferir_juncao, preparar_catalogo
+
+consulta = """
+SELECT c.id_documento, c.codigo_municipio_chave,
+       m.nome_municipio_ibge, m.uf,
+       CASE WHEN m.codigo_municipio IS NULL THEN 'sem referência'
+            ELSE 'encontrada' END AS vinculo
+FROM catalogo AS c
+LEFT JOIN municipios AS m
+  ON c.codigo_municipio_chave = m.codigo_municipio
+ORDER BY c.id_documento
+"""
+fichas, municipios = preparar_catalogo()
+resultado = conferir_juncao(fichas, municipios, consulta)
+print(resultado.to_string(index=False))
+recorte = municipios.loc[municipios["codigo_municipio"] != "2611606"]
+sem_recife = conferir_juncao(fichas, recorte, consulta)
+print("Sem a referência de Recife:", len(sem_recife), "fichas; sem vínculo:",
+      sem_recife.loc[sem_recife["vinculo"] == "sem referência", "id_documento"].tolist())
+~~~
+
+Repare na @tbl-u03-sql que tanto o catálogo completo quanto o teste sem Recife devolvem oito linhas. Na segunda execução, [D007](dados/brutos/catalogo_messy.csv) perde o vínculo e conserva seu código. Se puséssemos como filtro final uma condição que exige a presença de `m.uf`, a ficha ficaria de fora do resultado do filtro. Escolha primeiro que linhas a pergunta precisa conservar e só então decida onde aplicar a condição.
+
+| Referência municipal | Fichas após a junção | Fichas sem município de referência |
+|---|---:|---|
+| Extrato com quatro municípios | 8 | Nenhuma |
+| Extrato sem Recife | 8 | D007 |
+
+: Resultados do @lst-u03-sql em SQLite, conferidos contra a junção em pandas nas duas versões. {#tbl-u03-sql}
 
 ### Textos, temas e indicadores em suas próprias unidades {#integracao-relacional}
 

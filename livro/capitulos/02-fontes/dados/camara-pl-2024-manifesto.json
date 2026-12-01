@@ -1,0 +1,28 @@
+{
+  "fonte": "Câmara dos Deputados, Dados Abertos",
+  "data_acesso": "2026-12-01",
+  "recorte": "Duas primeiras páginas de projetos do tipo PL para ano=2024, três itens por página, por identificador crescente.",
+  "paginas": [
+    {
+      "arquivo": "camara-pl-2024-pagina-1.json",
+      "consulta": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&ano=2024&itens=3&pagina=1&ordem=ASC&ordenarPor=id",
+      "status_http": 200,
+      "tipo": "application/json",
+      "sha256": "79cf1857c69a977a5954f3ee117e5e9ac8473273f669c50f51ab92a728ff9a40"
+    },
+    {
+      "arquivo": "camara-pl-2024-pagina-2.json",
+      "consulta": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&ano=2024&ordem=ASC&ordenarPor=id&pagina=2&itens=3",
+      "status_http": 200,
+      "tipo": "application/json",
+      "sha256": "88c30d9da84eee5ae8dadd46bfe9b16eba8e1511b9eb8cd87a117dc5d8621f52"
+    }
+  ],
+  "proxima_pagina_nao_coletada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&ano=2024&ordem=ASC&ordenarPor=id&pagina=3&itens=3",
+  "coleta_exaustiva": false,
+  "documentacao": {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/api-docs",
+    "versao_servico": "0.4.362"
+  },
+  "reuso": "Recorte didático de metadados legislativos e ementas do serviço público. A especificação consultada não declara licença específica para o retorno. A cópia conserva o crédito e os endereços originais."
+}

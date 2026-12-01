@@ -117,6 +117,8 @@ plotar_proporcoes(proporcoes["sim"], imagens)
 
 ![Proporção de fichas classificadas com tema educação dentro de cada período.](imagens/proporcoes.svg){#fig-u06-barras fig-alt="As duas barras partem de zero. De 1890 a 1899 são 32,5% de 40 fichas. De 1900 a 1909 são 62,5% de 40 fichas."}
 
+Se a pergunta também envolver inferência e a tabela 2 × 2 tiver poucas ocorrências, consulte o [exemplo do teste exato de Fisher no Capítulo 5](../05-comparacao/capitulo.qmd#welch-pareado-fisher). A leitura das contagens e da magnitude continua necessária para interpretar o resultado.
+
 ### Voltar à regra de classificação e à composição {#conferir-categorias}
 
 O aumento de 30 pontos percentuais na @tbl-u06-categorias nos leva a perguntar como os documentos foram classificados. Podemos abrir [R002](#u06-r002) e [R004](#u06-r004), marcados com educação no primeiro período, [R013](#u06-r013), marcado no segundo, e [R030](#u06-r030), marcado como “não” no primeiro. As fichas são simulações de metadados. Em uma pesquisa documental, casos limítrofes pediriam a descrição da regra de anotação e exemplos de aplicação na fonte.

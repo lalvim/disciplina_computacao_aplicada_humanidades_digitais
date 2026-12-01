@@ -30,6 +30,39 @@ A **validade externa** pergunta para quais outros casos, fontes ou contextos a c
 
 : Matriz para relacionar a ameaça, a verificação e seu efeito na afirmação. {#tbl-u13-ameacas}
 
+### O que teria acontecido sem a política? {#diferencas-em-diferencas}
+
+A validade interna pede uma justificativa para atribuir uma mudança a uma intervenção. Imagine que uma rede de bibliotecas passe a abrir aos sábados em maio de 2024. O total de visitas aumenta. Para saber quanto desse aumento poderia ser atribuído à ampliação, precisamos estimar como as visitas evoluiriam na mesma rede sem a mudança de horário. Aqui acompanhamos uma segunda rede, que mantém seu horário ao longo dos mesmos meses.
+
+O [painel fictício](dados/bibliotecas-politica.csv) tem 84 linhas. Cada linha traz biblioteca, rede, mês e visitas registradas. São seis bibliotecas de cada rede, observadas de janeiro a julho. Janeiro a abril formam o período anterior. Maio a julho formam o posterior. As duas redes já tinham níveis diferentes antes da ampliação. Podemos trabalhar com suas **mudanças médias**, em visitas por biblioteca por mês. Comparamos a mudança da rede que ampliou o horário com a mudança da rede que manteve o horário. Essa subtração é a estimativa por **diferenças em diferenças**. [Callaway e Sant’Anna, desenho de diferenças em diferenças](https://doi.org/10.1016/j.jeconom.2020.12.001)
+
+O @lst-u13-did verifica a cobertura do painel, calcula as médias e marca na @fig-u13-did as trajetórias anteriores à política. Até abril, as duas redes crescem de modo parecido. Como verificação simples, tratamos março como se fosse o início da política e comparamos janeiro–fevereiro com março–abril. O contraste nesse recorte anterior é de −1 visita por biblioteca por mês. Um contraste prévio pequeno torna a referência plausível neste exemplo. O gráfico ajuda a investigar a hipótese, que diz respeito ao que aconteceria depois na ausência da política.
+
+~~~{.python #lst-u13-did lst-cap="Calcular diferenças em diferenças e examinar trajetórias antes da política."}
+from avaliar_politica import avaliar_ampliacao, figura_did
+
+medias, did, placebo, mensal, referencia = avaliar_ampliacao()
+print(medias.to_string())
+print(f"Diferenças em diferenças: {did:.1f}; contraste anterior: {placebo:.1f}")
+figura_did(mensal, referencia)
+~~~
+
+Na @tbl-u13-did, a rede com ampliação aumenta 20,5 visitas em média, e a outra aumenta 10,5. Se a rede com ampliação teria crescido 10,5 sem a política, sua média esperada no período posterior seria 84,0. Essa é a média da linha tracejada do gráfico, construída com a trajetória observada na rede de comparação mais a diferença média que já existia no período anterior. A rede com ampliação teve 94,0. O contraste atribuído à política, sob a hipótese, é de 10,0 visitas por biblioteca por mês.
+
+| Rede | Janeiro a abril | Maio a julho | Mudança |
+|---|---:|---:|---:|
+| Com ampliação | 73,5 | 94,0 | 20,5 |
+| Sem ampliação | 64,5 | 75,0 | 10,5 |
+| Diferença entre redes | 9,0 | 19,0 | 10,0 |
+
+: Médias mensais de visitas por biblioteca e contrastes do @lst-u13-did. {#tbl-u13-did}
+
+![Trajetórias das duas redes fictícias antes e depois da ampliação. A linha tracejada mostra a referência estimada para a rede que ampliou o horário.](imagens/diferencas-em-diferencas.png){#fig-u13-did fig-alt="As duas redes crescem de modo parecido até abril. A partir de maio, a rede com ampliação fica acima da linha tracejada que segue o crescimento da rede de comparação."}
+
+A hipótese de **tendências paralelas** supõe que, sem a intervenção, as duas redes teriam mudado do mesmo modo em média. Também precisamos de ausência de antecipação no período anterior, de um indicador comparável entre redes e de ausência de transbordamento relevante. Por exemplo, se frequentadores de uma rede passaram a visitar a outra aos sábados, o crescimento da rede de comparação já carrega parte do efeito. Uma reforma inaugurada só na rede com ampliação em maio também poderia explicar parte do contraste. A política foi decidida por rede. Com duas redes, as 84 linhas não oferecem 84 decisões independentes. O exercício estima um contraste pontual e limita a interpretação às hipóteses do desenho.
+
+No [laboratório de avaliação de política](laboratorio-etapa3.ipynb), com o [módulo do cálculo](avaliar_politica.py), experimente atribuir a uma reforma independente seis das visitas mensais adicionais por biblioteca na rede com ampliação. Ao descontar essas visitas, restariam quatro no contraste. A interpretação causal depende de separar essa mudança da política. Agora voltamos à avaliação de classificadores, para a qual os arquivos e as verificações são outros.
+
 ### O que há nos arquivos da auditoria {#base-auditoria}
 
 O [arquivo de predições](dados/predicoes_auditoria.csv) contém 240 registros fictícios, com uma linha por caso. Cada linha traz período (*antigo* ou *recente*), origem (*Capital* ou *Interior*), classe de referência (*ouro*), classe prevista, indicação de caso claro ou ambíguo e um escore de confiança simulado. Usamos 1 como classe de interesse e 0 para os demais casos. Há 120 casos de cada classe. Como o exercício não traz textos completos ou um protocolo real de anotação, a coluna de referência serve para comparar predições dentro da simulação.

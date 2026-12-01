@@ -45,6 +45,10 @@ main li:has(.sumario-pergunta) {
   margin-block-end: 0.65rem;
 }
 
+main .header-section-number {
+  color: inherit;
+}
+
 main figcaption.quarto-float-caption {
   color: var(--bs-body-color);
 }

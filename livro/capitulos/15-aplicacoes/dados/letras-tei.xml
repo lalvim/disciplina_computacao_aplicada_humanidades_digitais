@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="pt-BR">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>À margem</title></titleStmt>
+      <publicationStmt><p>Edição didática de Da pergunta à evidência.</p></publicationStmt>
+      <sourceDesc>
+        <listWit>
+          <witness xml:id="E1">Primeira edição fictícia, coluna E1 de <ref target="letras.csv">letras.csv</ref>.</witness>
+          <witness xml:id="E2">Segunda edição fictícia, coluna E2 de <ref target="letras.csv">letras.csv</ref>.</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <variantEncoding method="parallel-segmentation" location="internal"/>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <lg>
+        <l n="1">Na margem, a casa dorme.</l>
+        <l n="2">O rio <app><lem wit="#E1">traz</lem><rdg wit="#E2">leva</rdg></app> a noite.</l>
+        <l n="3">Na janela deixo uma luz<app><lem wit="#E1">.</lem><rdg wit="#E2">:</rdg></app></l>
+        <l n="4">A terra guarda nossos nomes.</l>
+        <l n="5">Volto <app><lem wit="#E1">antes</lem><rdg wit="#E2">depois</rdg></app> da chuva.</l>
+        <l n="6">A ponte fica.</l>
+      </lg>
+    </body>
+  </text>
+</TEI>

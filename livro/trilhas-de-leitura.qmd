@@ -47,7 +47,7 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 [**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?**]{#trilha-direito-classificacao} No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
 
-Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de busca em decisões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito).
+Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de busca em decisões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito). Se a fonte vier de um portal legislativo, veja como [registrar a coleta e a cobertura pela API](capitulos/02-fontes/capitulo.qmd#coleta-api).
 
 ### Educação {#educacao}
 
@@ -55,7 +55,7 @@ Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de 
 
 **A proporção de escolas com biblioteca em funcionamento difere entre áreas urbanas e rurais?** Defina no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) o que o cadastro permite chamar de biblioteca em funcionamento. Use o [Capítulo 4](capitulos/04-exploracao/capitulo.qmd) para inspecionar a cobertura e as respostas ausentes. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd), compare as proporções com denominadores explícitos e diga a quais escolas o resultado se aplica.
 
-Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao). Para dados mensais de visitação, o [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#contagens-e-grupos) compara meses com diferentes horas de abertura e bibliotecas com ou sem histórico. Se precisar selecionar quais escolas convidar, siga o [exemplo de sorteio e ponderação](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio).
+Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao). Para dados mensais de visitação, o [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#contagens-e-grupos) compara meses com diferentes horas de abertura e bibliotecas com ou sem histórico. Se a pergunta for sobre o efeito de ampliar o horário, siga a [avaliação de política no Capítulo 13](capitulos/13-validade/capitulo.qmd#diferencas-em-diferencas). Se precisar selecionar quais escolas convidar, siga o [exemplo de sorteio e ponderação](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio).
 
 ### Turismo {#turismo}
 
@@ -87,7 +87,7 @@ Examine o erro mês a mês no [estudo de previsão de admissões](capitulos/15-a
 
 **Que mudanças entre duas edições de um poema alteram sua leitura?** Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para identificar as edições e estabelecer sua proveniência. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare as transcrições preservando pontuação, grafia e quebras de verso, além da ligação com a página de origem. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd#distancia-de-edicao), compare os versos preservando a ordem das palavras. Confira as diferenças nas páginas e escolha passagens em que uma substituição ou supressão afeta o ritmo, a voz ou o sentido.
 
-Veja como a pontuação pode mudar a leitura no [estudo de duas edições do mesmo poema](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-letras).
+Veja como a pontuação pode mudar a leitura no [estudo de duas edições do mesmo poema](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-letras). Para preservar a variante e a edição de onde ela vem, confira o [aparato em TEI](capitulos/15-aplicacoes/capitulo.qmd#letras-tei).
 
 ### Geografia Política {#geografia-politica}
 

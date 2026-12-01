@@ -331,6 +331,46 @@ Podemos responder às duas perguntas com os arquivos da unidade. Em [`dados/dici
 
 E se você precisasse recuperar a grafia original do nome do custodiante em uma ficha específica? A nota geral de normalização só informa que a transformação ocorreu. Em uma base de pesquisa, conserve a referência à ficha de origem e as informações que permitam refazer essa mudança para o item em questão.
 
+### Da consulta à cópia que outra pessoa pode conferir {#coleta-api}
+
+Proveniência também importa quando a fonte chega de uma interface de programação, ou **API**. Imagine um estudo sobre como projetos de lei mencionam bibliotecas. Antes de contar termos, precisamos saber quais propostas a consulta retornou e em que ordem. Para observar o mecanismo, usamos a [API de Dados Abertos da Câmara dos Deputados](https://dadosabertos.camara.leg.br/swagger/api.html). O exercício guarda as duas primeiras páginas da consulta com `siglaTipo=PL`, `ano=2024`, três resultados por página e ordem crescente de identificador. São seis registros reais selecionados pela ordem da consulta. Cada item representa uma proposição e traz identificador, número, ano, tipo, ementa e um endereço para consultar seu registro. A ordem do identificador é o critério de seleção do exemplo.
+
+O [primeiro JSON preservado](dados/camara-pl-2024-pagina-1.json) traz os itens em `dados` e os endereços em `links`. Para avançar, seguimos o endereço com `rel=next` devolvido pelo serviço. Foi assim que obtivemos o [segundo JSON](dados/camara-pl-2024-pagina-2.json). O campo `self` identifica a consulta respondida. Na segunda página, `next` ainda aponta para outra. Paramos ali por decisão didática. Em uma coleta exaustiva, seria preciso seguir até não haver `next`, tratar falhas e verificar omissões ou duplicações quando a base mudar durante a coleta. [Câmara dos Deputados, guia de paginação](https://dadosabertos.camara.leg.br/howtouse/2017-05-16-js-resultados-paginados.html)
+
+O [manifesto de coleta](dados/camara-pl-2024-manifesto.json) preserva o ponto de parada, as consultas, a data de acesso, o tipo de conteúdo, o código HTTP e o SHA-256 de cada resposta. No @lst-u02-api, verificamos se os bytes continuam iguais, se o endereço da segunda página veio do link anterior e se os identificadores são distintos. Execute-o no [laboratório de aquisição](laboratorio-etapa3.ipynb), com o [módulo de leitura](aquisicao_api.py). O código usa as cópias locais.
+
+~~~{.python #lst-u02-api lst-cap="Conferir páginas, identificadores e ponto de parada na coleta pela API."}
+from aquisicao_api import ler_paginas_camara
+
+paginas, proxima = ler_paginas_camara()
+for numero, registros in enumerate(paginas, 1):
+    print(f"Página {numero}: {[registro['id'] for registro in registros]}")
+print("Há uma página seguinte?", proxima is not None)
+~~~
+
+| Página arquivada | IDs no retorno | Quantidade |
+|---|---|---:|
+| [Página 1](dados/camara-pl-2024-pagina-1.json) | 253500, 380852, 510035 | 3 |
+| [Página 2](dados/camara-pl-2024-pagina-2.json) | 582036, 1548579, 2092056 | 3 |
+
+: Registros nas duas páginas verificadas pelo @lst-u02-api, na ordem do serviço. {#tbl-u02-api}
+
+Na @tbl-u02-api, temos seis proposições distintas e uma página a seguir. Esse recorte serve para conferir a coleta e preparar a integração no [Capítulo 3](../03-transformacao/capitulo.qmd#integracao-api). Ele deixa o pesquisador em condições de explicar por que uma proposição entra na base e o que ficaria fora. Registre também as condições de reuso e mantenha o crédito ao produtor. Neste livro, as cópias contêm apenas os metadados e as ementas fornecidas pelo serviço público de Dados Abertos da Câmara, com a fonte e os endereços originais preservados. [Câmara dos Deputados, sobre Dados Abertos](https://dadosabertos.camara.leg.br/howtouse/sobre-dados-abertos.html)
+
+Para tentar a coleta na API, o @lst-u02-captura usa o primeiro endereço e segue o próximo devolvido pelo serviço. Ele grava as respostas em uma pasta nova indicada pela variável de ambiente `LIVRO_COLETA_CAMARA`. Na coleta deste exemplo recebemos duas páginas com três registros cada. Uma consulta posterior pode trazer registros diferentes. Sem essa variável, o notebook continua trabalhando com as páginas arquivadas.
+
+~~~{.python #lst-u02-captura lst-cap="Obter opcionalmente duas páginas da fonte e preservar uma nova cópia."}
+import os
+from aquisicao_api import capturar_paginas_camara
+
+destino = os.environ.get("LIVRO_COLETA_CAMARA")
+if destino:
+    recorte, proxima_coleta = capturar_paginas_camara(destino)
+    print([len(pagina) for pagina in recorte], "Há próxima página?", proxima_coleta is not None)
+else:
+    print("Conferência feita com as respostas arquivadas.")
+~~~
+
 ## Governança, reuso e responsabilidade {#governanca-e-reuso}
 
 A trilha de produção identifica de onde veio a cópia e quem a transformou. Se outra pessoa quiser consultar ou reutilizar esse material, precisará saber quem define as condições de cada uso. A carta [B002](#ficha-fontes-b002) ajuda a entender por que essa informação deve acompanhar a proveniência no protocolo.

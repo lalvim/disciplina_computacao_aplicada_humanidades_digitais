@@ -110,6 +110,8 @@ A @tbl-u11-periodos compara a média e a mediana das taxas anuais. A média dá 
 
 : Resumo das taxas anuais do @lst-u11-janelas. As taxas estão expressas por 100 mil habitantes. {#tbl-u11-periodos}
 
+A leitura desses períodos é retrospectiva. Para avaliar o que poderíamos ter previsto em cada data, usaremos as [origens sucessivas do caso de Economia](../15-aplicacoes/capitulo.qmd#economia-origens-sucessivas), com apenas a informação disponível no momento de cada previsão.
+
 ## Palavras e temas ao longo do tempo {#tempo-textual}
 
 A pergunta sobre cobertura volta quando a série vem de textos. Uma palavra pode aparecer mais vezes porque o tema ganhou espaço, porque a coleção cresceu ou porque novos gêneros entraram no acervo. A [base textual simulada](dados/termos_por_ano.csv) fornece uma linha por ano de 1960 a 2020, com número de documentos e contagens de *patrimônio* e *digital*. Cada linha já é um agregado e a simulação fornece contagens, sem os textos de origem. Não podemos calcular a proporção de documentos que contêm o termo, a frequência por mil palavras ou analisar seus usos no contexto apenas a partir desse arquivo. A [proveniência](dados/proveniencia.json) descreve o caráter fictício dos dados.

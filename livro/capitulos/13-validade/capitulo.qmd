@@ -235,6 +235,8 @@ Para investigar **generalização**, declare o alvo. Treinar em textos antigos e
 
 [Um questionário sobre participação comunitária]{#exemplo-ciencias-sociais-cobertura} pode circular primeiro nos grupos de mensagem das associações de bairro. Esse canal tende a alcançar quem já tem contato com essas organizações. Para investigar a cobertura, registre por onde veio cada convite e procure alcançar moradores que usam outros canais. Se as respostas vierem principalmente de um grupo, explicite o recorte da afirmação. No [estudo de Ciências Sociais](../15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais), essa conferência ajuda a distinguir o padrão entre os respondentes de uma conclusão sobre todos os moradores.
 
+Quando a fonte ou a família textual muda entre os períodos, convém separar essas duas características antes de interpretar o erro. No [teste por moldes do Capítulo 8](../08-classificacao/capitulo.qmd#validacao-agrupada), os dois grupos de teste são do mesmo período recente. A comparação mostra como o modelo se sai em moldes conhecidos e em duas famílias reservadas desse período. Para atribuir diferenças à passagem do tempo, seria preciso também comparar períodos com composições semelhantes ou explicitar as mudanças de acervo entre eles.
+
 ## Prática e oficina {#oficina-validade}
 
 Volte à afirmação que abriu o capítulo e pergunte o que pode permanecer depois das verificações. A @fig-u13-oficina liga alegação, ameaça, evidência, impacto e ação. Uma boa seção de limitações explica o que o leitor deve mudar na interpretação quando uma ameaça se confirma.

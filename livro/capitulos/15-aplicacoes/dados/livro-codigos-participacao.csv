@@ -1,0 +1,11 @@
+codigo,origem,incluir,excluir
+horario,prévio,Conflito entre o horário da reunião e outro compromisso ou escala,Perda de transporte sem conflito de compromisso
+informacao,prévio na versão 1,Falta ou atraso de informações sobre a reunião,Avaliação sobre o retorno depois da reunião
+aviso_tardio,revisto após leitura,Aviso recebido tarde para organizar ida,Incerteza sobre quem pode participar
+convite_ambiguo,revisto após leitura,Informação insuficiente sobre quem pode participar,Aviso claro que chega tarde
+aviso_antecipado,ampliado após leitura,Aviso recebido com antecedência explícita,Aviso cuja data não consta
+apoio_cuidado,ampliado após leitura,Apoio de terceiros para cuidar de dependentes,Mera referência à existência de dependentes
+apoio_deslocamento,ampliado após leitura,Companhia ou carona que viabiliza a ida,Meio de transporte sem ajuda de outra pessoa
+transporte,ampliado após leitura,Disponibilidade de ônibus ou de meio de transporte como barreira,Conflito de horários com trabalho explicado sem barreira de transporte
+retorno,ampliado após leitura,Registro de devolutiva ou de sua ausência após participar,Informação sobre data ou horário antes da reunião
+participacao_assincrona,ampliado após leitura,Acompanhamento posterior e seus limites,Presença em tempo real

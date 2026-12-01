@@ -1,10 +1,10 @@
 # Plano de ampliação dos métodos
 
-O [inventário](inventario-de-metodos.md) registra a cobertura dos 15 capítulos. O [guia de métodos](guia-de-metodos.qmd) já indica os métodos disponíveis e os previstos. Este plano organiza a redação futura a partir de perguntas que o livro ajudará o leitor a responder. Cada ampliação aproveita uma seção existente e retoma uma trilha ou um caso quando isso ajuda a entender o valor da técnica.
+O [inventário](inventario-de-metodos.md) registra a cobertura dos 15 capítulos. O [guia de métodos](guia-de-metodos.qmd) já indica os métodos disponíveis e os previstos. Este plano organiza a ampliação a partir de perguntas que o livro ajudará o leitor a responder. Cada ampliação aproveita uma seção existente e retoma uma trilha ou um caso quando isso ajuda a entender o valor da técnica.
 
-## Primeira etapa
+## Primeira etapa · concluída
 
-Nesta etapa entram as três ampliações que resolvem dificuldades já visíveis nas trilhas de Educação, Direito e Ciências Sociais.
+A análise temática está desenvolvida no [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas) e no [caso de Ciências Sociais](capitulos/15-aplicacoes/capitulo.qmd#ciencias-sociais-entrevistas). O percurso de Educação liga [sorteio e pesos](capitulos/02-fontes/capitulo.qmd#amostragem-escolas) a [cenários e imputação](capitulos/05-comparacao/capitulo.qmd#imputacao-item) e à [estimativa ponderada](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio). A avaliação aparece na [validação por moldes](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada) e na [previsão em origens sucessivas](capitulos/15-aplicacoes/capitulo.qmd#economia-origens-sucessivas). O [notebook complementar](capitulos/15-aplicacoes/laboratorio.ipynb) reúne as implementações.
 
 ### 1. Análise temática de entrevistas
 

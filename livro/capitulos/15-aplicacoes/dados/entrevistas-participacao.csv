@@ -1,0 +1,13 @@
+excerto,entrevista,trecho,codigos_v1,codigos_v2
+E01,I01,Às seis ainda estou no ônibus de volta do trabalho. Quando chego a reunião acabou.,horario,horario
+E02,I01,O aviso apareceu no grupo dos vizinhos só na tarde da reunião.,informacao,aviso_tardio
+E03,I02,O horário é bom para mim. Minha irmã ficou com as crianças para eu poder ir.,,apoio_cuidado
+E04,I02,A associação mandou o aviso na segunda para uma reunião no sábado.,,aviso_antecipado
+E05,I03,A praça é perto. À noite faço o caminho com uma vizinha e por isso consigo ir.,,apoio_deslocamento
+E06,I03,Já dei opinião mas nunca soube o que fizeram com a proposta.,,retorno
+E07,I04,Fiquei sabendo com antecedência. Mesmo assim a escala do trabalho só saiu naquele dia.,horario,aviso_antecipado|horario
+E08,I04,Assisto à gravação no dia seguinte mas ali já não consigo enviar a pergunta.,,participacao_assincrona
+E09,I05,Consigo chegar às seis. O problema é que o último ônibus sai antes do fim.,horario,transporte
+E10,I05,Num mês a associação ligou antes e conseguimos organizar uma carona.,,aviso_antecipado|apoio_deslocamento
+E11,I06,Não entendi que a reunião do conselho era aberta a qualquer morador.,informacao,convite_ambiguo
+E12,I06,Fui uma vez e recebi a ata na semana seguinte. Depois levei um vizinho comigo.,,retorno|apoio_deslocamento

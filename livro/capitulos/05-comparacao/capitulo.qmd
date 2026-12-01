@@ -161,6 +161,37 @@ Comparar com e sem [D023](#u05-d023) revela dependência de uma decisão analít
 
 Na @tbl-u05-desenhos, a população-alvo faz parte da interpretação. Vamos tratar as fichas fictícias como se viessem de um procedimento repetível apenas para acompanhar os cálculos. Na pesquisa, o desenho decide se as simulações servem à inferência ou a uma demonstração de sensibilidade.
 
+### Quando a escola respondeu e o campo ficou vazio {#imputacao-item}
+
+Os desenhos apresentados acima também definem a interpretação de um campo ausente. No [questionário de bibliotecas do Capítulo 2](../02-fontes/capitulo.qmd#amostragem-escolas), cinco unidades não responderam, e quatro questionários recebidos vieram com o item em branco. Vamos manter o ajuste por localização para a não resposta da unidade e examinar separadamente quatro valores ausentes do item. O universo continua sendo o [cadastro de 60 escolas](../15-aplicacoes/dados/cadastro-amostragem.csv). A fonte das respostas é o [arquivo dos 24 convites fictícios](../15-aplicacoes/dados/respostas-amostragem.csv).
+
+Se analisarmos os 15 casos completos e dermos a cada resposta o mesmo peso, a proporção é de 8 em 15, ou 53,3%. Dentro de cada estrato, encontramos 6 em 8 entre urbanas e 2 em 7 entre rurais. Se as proporções observadas forem aplicáveis aos casos sem informação dentro de cada localização, podemos combinar as duas estimativas dando peso de 40/60 à urbana e 20/60 à rural. Chegamos a 59,5%.
+
+Outra forma de examinar a hipótese é a **imputação**. Para cada item vazio, sorteamos uma resposta dentre as respostas conhecidas de sua localização, com reposição. Esse procedimento equivale, neste exemplo binário, a sortear um *sim* com probabilidade de 6/8 ou 2/7, conforme o estrato. Mantemos as respostas originalmente observadas. O @lst-u05-imputacao repete os sorteios mil vezes, reaplica os pesos ajustados do Capítulo 2 e compara os resultados com os cenários em que os quatro itens vazios são todos *não* ou todos *sim*. Execute-o junto ao [laboratório do Capítulo 15](../15-aplicacoes/laboratorio.ipynb) e ao [módulo de análise](../15-aplicacoes/metodos_complementares.py). [Rubin, hipóteses sobre dados ausentes](https://doi.org/10.1093/biomet/63.3.581)
+
+~~~{#lst-u05-imputacao .python lst-cap="Comparar casos completos, pesos, cenários e preenchimentos sorteados."}
+from metodos_complementares import cenarios_bibliotecas, perfil_resposta_escolas
+
+resultados = cenarios_bibliotecas(perfil_resposta_escolas())
+for metodo, valor in resultados.items():
+    taxas = valor if isinstance(valor, tuple) else (valor,)
+    print(metodo, " a ".join(f"{taxa:.1%}" for taxa in taxas))
+~~~
+
+| Procedimento | Estimativa ou faixa |
+|---|---:|
+| Casos completos, sem pesos | 53,3% |
+| Proporções observadas recompostas pelo tamanho dos estratos | 59,5% |
+| Cenários extremos de preenchimento do item, com pesos ajustados | 47,4% a 68,1% |
+| Média das mil imputações | 59,6% |
+| Percentis 2,5 e 97,5 dos preenchimentos simulados | 47,4% a 68,1% |
+
+: Resultados do @lst-u05-imputacao para o levantamento fictício. Os percentis representam apenas a variação entre os preenchimentos sorteados. {#tbl-u05-imputacao}
+
+Na @tbl-u05-imputacao, os percentis coincidem com os extremos porque existem poucas combinações de respostas e os valores mais distantes ainda ocorrem nos sorteios. Essa faixa tem outra finalidade que um intervalo de confiança. Ela mantém fixos o cadastro, a seleção, as probabilidades estimadas e o ajuste de não resposta. Para inferência com dados imputados seria preciso incorporar também a variação amostral e a incerteza na estimação dessas probabilidades. A hipótese de que a ausência depende apenas da localização é uma escolha de trabalho. Se escolas sem biblioteca pularem a pergunta com mais frequência dentro de cada local, o sorteio pode superestimar o funcionamento.
+
+O [caso de Educação](../15-aplicacoes/capitulo.qmd#educacao-sorteio) reúne as decisões do cadastro até a estimativa. Em seguida, vamos voltar à pergunta sobre a variação de uma medida quando as unidades observadas mudam.
+
 ### Reamostrar para examinar a variação da estimativa {#bootstrap-e-intervalo}
 
 O *bootstrap* começa pela amostra observada. Na @fig-u05-bootstrap, veja que o sorteio tem **reposição**. Uma ficha pode aparecer mais de uma vez ou ficar fora em uma repetição. Para manter os tamanhos de cada grupo, sorteamos 12 fichas da Capital e 12 do Interior, cada lista a partir do seu grupo, e recalculamos a diferença. Esse é um esquema para unidades tratadas como independentes em cada grupo. Com documentos agrupados por periódico, aplicaríamos reamostragem de unidades adequadas ao desenho, como periódicos inteiros.

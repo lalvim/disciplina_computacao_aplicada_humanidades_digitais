@@ -45,17 +45,17 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 **Que trechos de decisões judiciais documentam os fundamentos empregados em pedidos de moradia?** Selecione o tribunal, o período e os tipos de decisão no [Capítulo 2](capitulos/02-fontes/capitulo.qmd). Use o [Capítulo 3](capitulos/03-transformacao/capitulo.qmd) para que cada trecho continue ligado à decisão de origem. No [Capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd), compare uma busca por palavras com a recuperação de trechos por significado. Confira se o trecho recuperado sustenta a resposta e inclua perguntas para as quais o corpus oferece evidência insuficiente.
 
-[**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?**]{#trilha-direito-classificacao} No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#classificacao-avaliacao), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
+[**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?**]{#trilha-direito-classificacao} No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
 
 Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de busca em decisões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito).
 
 ### Educação {#educacao}
 
-[**Que temas aparecem nos relatos de docentes sobre o retorno às aulas presenciais?**]{#trilha-educacao-entrevistas} Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para verificar quem foi ouvido e em que condições as entrevistas podem ser usadas. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), organize as transcrições com identificadores que permitam conferir citações conforme o acesso autorizado. Siga para o [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd) se ainda estiver explorando temas. Volte aos relatos para interpretar os grupos e examinar experiências que o padrão dominante deixa de fora.
+[**Que temas aparecem nos relatos de docentes sobre o retorno às aulas presenciais?**]{#trilha-educacao-entrevistas} Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para verificar quem foi ouvido e em que condições as entrevistas podem ser usadas. No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), organize as transcrições com identificadores que permitam conferir citações conforme o acesso autorizado. No [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas), construa um livro de códigos, registre as decisões num memo e volte aos relatos para conferir os temas e as experiências que desafiam a interpretação.
 
 **A proporção de escolas com biblioteca em funcionamento difere entre áreas urbanas e rurais?** Defina no [Capítulo 2](capitulos/02-fontes/capitulo.qmd) o que o cadastro permite chamar de biblioteca em funcionamento. Use o [Capítulo 4](capitulos/04-exploracao/capitulo.qmd) para inspecionar a cobertura e as respostas ausentes. No [Capítulo 5](capitulos/05-comparacao/capitulo.qmd), compare as proporções com denominadores explícitos e diga a quais escolas o resultado se aplica.
 
-Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao).
+Confira o efeito das respostas ausentes no [estudo de bibliotecas em escolas urbanas e rurais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao). Se precisar selecionar quais escolas convidar, siga o [exemplo de sorteio e ponderação](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio).
 
 ### Turismo {#turismo}
 
@@ -79,7 +79,7 @@ Refaça a comparação com os jornais em comum no [estudo de vocabulário e comp
 
 **Como o aluguel anunciado por metro quadrado varia entre bairros?** No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), padronize área e preço, trate anúncios duplicados e registre a janela de coleta. Use o [Capítulo 5](capitulos/05-comparacao/capitulo.qmd) para comparar as distribuições de imóveis semelhantes e o [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd) para mostrar a variação entre bairros com a cobertura de cada área visível. Delimite a conclusão aos valores pedidos nos anúncios consultados.
 
-Examine o erro mês a mês no [estudo de previsão de admissões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-economia).
+Examine o erro mês a mês no [estudo de previsão de admissões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-economia). Em seguida, veja o que muda ao [atualizar o ajuste a cada mês](capitulos/15-aplicacoes/capitulo.qmd#economia-origens-sucessivas).
 
 ### Letras {#letras}
 
@@ -101,9 +101,9 @@ Recalcule as proporções com outra divisão no [estudo de votação e escala te
 
 **Moradores vinculados a associações de bairro comparecem mais a reuniões públicas?** Defina o que o questionário pode observar no [Capítulo 1](capitulos/01-perguntas/capitulo.qmd#exemplo-ciencias-sociais-medida) e documente quem foi convidado e quem respondeu no [Capítulo 2](capitulos/02-fontes/capitulo.qmd#cobertura-selecao). Use o [Capítulo 6](capitulos/06-associacao/capitulo.qmd#exemplo-ciencias-sociais-composicao) para comparar proporções no total e dentro de cada bairro. No [Capítulo 13](capitulos/13-validade/capitulo.qmd#exemplo-ciencias-sociais-cobertura), verifique até onde o recrutamento e a forma de medir participação sustentam a conclusão.
 
-[**Que obstáculos os moradores relatam para participar das reuniões públicas?**]{#trilha-ciencias-sociais-entrevistas} No [Capítulo 2](capitulos/02-fontes/capitulo.qmd#direitos-e-protecao), planeje como ouvir quem participa e quem fica de fora, e registre as condições de uso dos depoimentos. Organize as transcrições no [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), mantendo cada trecho ligado à entrevista. No [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd#agrupamento-textual), use grupos de trechos para explorar temas e volte aos relatos para conferir o contexto. A frequência de um tema descreve o material reunido. Para estimar a frequência de uma barreira entre todos os moradores, seria preciso outro desenho de coleta.
+[**Que obstáculos os moradores relatam para participar das reuniões públicas?**]{#trilha-ciencias-sociais-entrevistas} No [Capítulo 2](capitulos/02-fontes/capitulo.qmd#direitos-e-protecao), planeje como ouvir quem participa e quem fica de fora, e registre as condições de uso dos depoimentos. Organize as transcrições no [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), mantendo cada trecho ligado à entrevista. No [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas), codifique segmentos de sentido, compare casos e registre num memo como chegou a um tema. A distribuição dos códigos descreve o material reunido. Para estimar a frequência de uma barreira entre todos os moradores, seria preciso outro desenho de coleta.
 
-Compare o resultado agregado com o de cada bairro no [estudo sobre participação comunitária](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais).
+Compare o resultado agregado com o de cada bairro no [estudo sobre participação comunitária](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais) e acompanhe como duas rodadas de codificação ajudam a interpretar os [relatos de participação](capitulos/15-aplicacoes/capitulo.qmd#ciencias-sociais-entrevistas).
 
 ## Como concluir qualquer percurso {#concluir-a-trilha}
 

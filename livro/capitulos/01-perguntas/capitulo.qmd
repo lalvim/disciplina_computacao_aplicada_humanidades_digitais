@@ -108,6 +108,8 @@ Volte à última linha da @tbl-regras-perguntas. O artigo ilegível está entre 
 
 Para estimar a proporção no conjunto de quatro textos, precisamos considerar o que pode acontecer com o artigo ilegível. Se o trecho fosse recuperado e classificado como ausência, a proporção seria **1 em 4**. Se fosse classificado como presença, seria **2 em 4**. Esses valores delimitam o que o conjunto permite afirmar sob as duas classificações possíveis. Reporte o caso indeterminado e o denominador usado. Uma comparação entre gêneros pode ficar distorcida quando um deles tem mais material ilegível.
 
+[Numa entrevista sobre participação comunitária]{#exemplo-livro-de-codigos}, uma mesma fala pode trazer um convite, uma barreira e uma estratégia para comparecer. No excerto [E07](../15-aplicacoes/dados/entrevistas-participacao.csv), a pessoa soube da reunião com antecedência, mas só descobriu naquele dia a escala do trabalho. Podemos usar dois segmentos de sentido e registrar *aviso antecipado* e *horário*, conservando a ligação com a entrevista. O [livro de códigos do exercício](../15-aplicacoes/dados/livro-codigos-participacao.csv) diz o que incluir e excluir. No [Capítulo 9](../09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas), vamos anotar por que essa distinção muda a interpretação.
+
 ### Como verificar a qualidade da representação {#validade-da-representacao}
 
 Registrar o caso ilegível esclarece o que entrou no cálculo. Para saber se o resultado responde à pergunta, precisamos também avaliar a regra que produziu as marcações. Comece pela **validade conceitual**. Releia um caso em que as duas regras discordam e pergunte qual delas corresponde à ideia estudada.

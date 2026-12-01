@@ -269,9 +269,29 @@ O fim do @lst-u09-textos cruza os grupos com os períodos. Na @tbl-u09-grupos-te
 
 [Num acervo de entrevistas com docentes]{#exemplo-educacao-agrupamentos}, um grupo com termos como *horário*, *retorno* e *cansaço* pode reunir relatos diferentes sobre trabalho. Leia trechos que ficaram perto e longe do centro antes de nomear o grupo. Veja ainda se uma entrevista longa contribuiu com muitos segmentos e passou a dominar o vocabulário. Na [trilha de entrevistas em Educação](../../trilhas-de-leitura.qmd#trilha-educacao-entrevistas), o nome do tema é uma hipótese interpretativa que precisa voltar aos relatos.
 
+### Dos trechos aos códigos e aos temas {#analise-tematica-entrevistas}
+
+Até aqui, a semelhança entre vetores nos indicou trechos que valia a pena ler juntos. Se quisermos compreender por que alguém diz que consegue ir a uma reunião, precisamos voltar ao sentido de cada relato. Nos [12 excertos de seis entrevistas fictícias](../15-aplicacoes/dados/entrevistas-participacao.csv), a unidade de codificação é o segmento que expressa uma ideia pertinente à pergunta. A unidade de conferência continua sendo a entrevista identificada. Cada linha conserva as duas versões da codificação. O [livro de códigos](../15-aplicacoes/dados/livro-codigos-participacao.csv) traz o nome, a origem e as condições de inclusão e exclusão de cada código.
+
+Uma análise temática com livro de códigos começa pela leitura do conjunto e pode combinar categorias **dedutivas**, formuladas antes da leitura, e **indutivas**, elaboradas a partir do material. Neste exemplo começamos por *horário* e *informação*. Na primeira passagem, classificamos o aviso tardio e o convite ambíguo como informação. Na revisão, desdobramos essa categoria para distinguir a antecedência do aviso da clareza sobre quem pode participar. Também registramos apoios, como ter com quem deixar as crianças ou conseguir uma carona. A revisão deixa visível como a interpretação se desenvolveu. [Braun e Clarke, abordagens de análise temática](https://uwe-repository.worktribe.com/output/15047347/thematic-analysis)
+
+Na @tbl-u09-codificacao, veja como um trecho pode mudar de categoria ou receber mais de um código. Ao contrário de uma partição com um grupo por trecho, essa decisão permite conservar ideias que coexistem no mesmo relato.
+
+| Excerto e entrevista | Trecho | Versão inicial | Versão revista |
+|---|---|---|---|
+| [E02](../15-aplicacoes/dados/entrevistas-participacao.csv), I01 | “O aviso apareceu no grupo dos vizinhos só na tarde da reunião.” | Informação | Aviso tardio |
+| [E07](../15-aplicacoes/dados/entrevistas-participacao.csv), I04 | “Fiquei sabendo com antecedência. Mesmo assim a escala do trabalho só saiu naquele dia.” | Horário | Aviso antecipado e horário |
+| [E09](../15-aplicacoes/dados/entrevistas-participacao.csv), I05 | “Consigo chegar às seis. O problema é que o último ônibus sai antes do fim.” | Horário | Transporte |
+
+: Três decisões de codificação nas entrevistas simuladas, antes e depois de revisar o livro de códigos. {#tbl-u09-codificacao}
+
+O próximo passo é escrever um **memo**, uma nota que registra a interpretação provisória e a decisão de análise. Para E09, podemos escrever “o horário da reunião permite chegar, mas o transporte dificulta permanecer. A regra deve reservar *horário* para conflitos de compromisso ou escala”. Em seguida, voltamos a E01 para conferir se a nova regra preserva a interpretação anterior. Nesse excerto, a pessoa está voltando do trabalho e chega depois do término.
+
+Um **tema** organiza uma interpretação sustentada por mais de um relato. “Saber da reunião com antecedência ajuda quando há tempo e recursos para organizar a ida” é uma formulação provisória. E10 dá apoio à ideia ao ligar aviso e carona. E07 desafia a leitura de que basta avisar cedo, porque a escala ainda era desconhecida no momento em que a pessoa recebeu o aviso. No [Capítulo 15](../15-aplicacoes/capitulo.qmd#ciencias-sociais-entrevistas), retomamos esses trechos para revisar o tema e indicar o que ele permite afirmar. A contagem de códigos pode ajudar a conferir a cobertura da leitura. A interpretação depende do que os trechos mostram em conjunto.
+
 ## Do rótulo único à mistura de tópicos {#modelagem-de-topicos}
 
-Os casos de fronteira sugerem outra pergunta. Quanto de cada padrão de vocabulário aparece no mesmo trecho? A **alocação latente de Dirichlet**, ou **LDA**, representa cada documento por uma mistura de tópicos. Cada tópico é uma distribuição sobre o vocabulário. A @fig-u09-lda liga as duas ideias. Um tema permite várias palavras prováveis, e palavras iguais podem receber pesos em tópicos diferentes. O modelo usa contagens em uma representação que conserva ocorrências e descarta a ordem das palavras. [Artigo original de Blei, Ng e Jordan](https://www.jmlr.org/papers/v3/blei03a.html)
+Na análise temática, um trecho pode receber mais de um código. Uma pergunta diferente é quanto de cada padrão de vocabulário aparece no mesmo trecho. Aqui vamos estimar essa mistura a partir dos textos. A **alocação latente de Dirichlet**, ou **LDA**, representa cada documento por uma mistura de tópicos. Cada tópico é uma distribuição sobre o vocabulário. A @fig-u09-lda liga as duas ideias. Cada tópico pode atribuir peso alto a várias palavras, e uma mesma palavra pode receber pesos diferentes de um tópico para outro. O modelo usa contagens em uma representação que conserva ocorrências e descarta a ordem das palavras. [Artigo original de Blei, Ng e Jordan](https://www.jmlr.org/papers/v3/blei03a.html)
 
 ![Relação entre documentos, misturas de tópicos e distribuições de palavras. Esquema do quarto laboratório.](imagens/04_lda.svg){#fig-u09-lda fig-alt="O documento admite uma mistura de tópicos, e cada tópico distribui pesos entre palavras."}
 

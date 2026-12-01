@@ -222,8 +222,8 @@ def frequencias_imprensa(documentos, alvo, jornais=None):
     }
 
 
-def prever_admissoes(registros, inicio_teste):
-    """Ajusta uma regressão com a defasagem de 12 meses e compara a regra sazonal."""
+def prever_admissoes(registros, inicio_teste, atualizar=False):
+    """Compara a regressão sazonal, com ajuste fixo ou expansão mensal do treino."""
     import numpy as np
 
     valores = {r["mes"]: int(r["admissoes"]) for r in registros}
@@ -235,16 +235,25 @@ def prever_admissoes(registros, inicio_teste):
             pares.append((mes, valores[anterior], observado))
 
     treino = [(lag, atual) for mes, lag, atual in pares if mes < inicio_teste]
-    preditores = [[1, lag] for lag, _ in treino]
-    intercepto, inclinacao = np.linalg.lstsq(preditores, [atual for _, atual in treino], rcond=None)[0]
+    n_inicial = len(treino)
+
+    def ajustar():
+        preditores = [[1, lag] for lag, _ in treino]
+        resposta = [atual for _, atual in treino]
+        return np.linalg.lstsq(preditores, resposta, rcond=None)[0]
+
+    intercepto, inclinacao = ajustar()
     teste = []
     for mes, lag, atual in pares:
         if mes >= inicio_teste:
             estimado = float(intercepto + inclinacao * lag)
             teste.append((mes, atual, lag, estimado, abs(atual - lag), abs(atual - estimado)))
+            if atualizar:
+                treino.append((lag, atual))
+                intercepto, inclinacao = ajustar()
     mae_sazonal = mean(r[4] for r in teste)
     mae_regressao = mean(r[5] for r in teste)
-    return len(treino), teste, mae_sazonal, mae_regressao
+    return n_inicial, teste, mae_sazonal, mae_regressao
 
 
 def participacao_por_bairro(respostas):

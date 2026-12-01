@@ -8,7 +8,7 @@ No [Capítulo 14](../14-comunicacao/capitulo.qmd), acompanhamos uma leitora que 
 
 Os casos retomam perguntas do [guia de leitura](../../trilhas-de-leitura.qmd#trilhas-por-area). Você pode abrir a área de interesse diretamente. Em cada caso, vamos delimitar a pergunta conforme o [Capítulo 1](../01-perguntas/capitulo.qmd), escolher um procedimento, colocar a conclusão à prova como no [Capítulo 13](../13-validade/capitulo.qmd) e deixar um caminho de conferência como no [Capítulo 14](../14-comunicacao/capitulo.qmd).
 
-Todos os dados deste capítulo são **fictícios** e foram produzidos para fins didáticos. Os arquivos ao lado de cada caso contêm as entradas usadas nos cálculos. Na cópia local da edição HTML, abra o [notebook complementar](laboratorio.ipynb) na pasta deste capítulo, junto ao [código de análise](analises.py) e à pasta de dados. Os trechos mostrados aqui também estão no notebook. A [ficha dos dados e do ambiente](dados/LEIA-ME.md) descreve os campos e a execução.
+Todos os dados deste capítulo são **fictícios** e foram produzidos para fins didáticos. Os arquivos ao lado de cada caso contêm as entradas usadas nos cálculos. Na cópia local da edição HTML, abra o [notebook complementar](laboratorio.ipynb) na pasta deste capítulo, junto aos módulos [de análise](analises.py) e [de métodos complementares](metodos_complementares.py) e à pasta de dados. Os trechos mostrados aqui também estão no notebook. A [ficha dos dados e do ambiente](dados/LEIA-ME.md) descreve os campos e a execução.
 
 ## Direito · Que passagem sustenta a resposta? {#aplicacao-direito}
 
@@ -42,7 +42,7 @@ Na @tbl-u15-direito, veja que a busca por palavras encontra [D01 e D04](dados/di
 | Q02 · Onde a falta de prova de residência fundamenta o indeferimento? | D04 | D05 | D05 |
 | Q03 · Qual indenização por danos morais foi fixada? | D07 | Sem passagem elegível | Sem evidência no acervo |
 
-: Primeira passagem recuperada por cada regra no Código 15.1 e evidência anotada para conferência. {#tbl-u15-direito}
+: Primeira passagem recuperada por cada regra no @lst-u15-direito e evidência anotada para conferência. {#tbl-u15-direito}
 
 Em [D07](dados/direito.csv), alguém pede indenização. Para Q03, a resposta é “as passagens consultadas não informam indenização fixada”. A ausência de resposta diz respeito a essas passagens. Para verificar a regra fora dos casos usados para montar o vocabulário, reserve novas passagens e procure expressões que apareçam com negação ou como alegação. Assim, é possível conferir se a regra continua ajudando quando encontrar as palavras é só o primeiro passo.
 
@@ -73,9 +73,24 @@ Na @tbl-u15-educacao, a diferença entre as escolas com resposta conhecida é de
 | Urbana | 6 | 2 | 2 | 75% | 60% a 80% |
 | Rural | 4 | 4 | 2 | 50% | 40% a 60% |
 
-: Saída do Código 15.2 para as 20 escolas fictícias, com proporções observadas e cenários de ausência. {#tbl-u15-educacao}
+: Saída do @lst-u15-educacao para as 20 escolas fictícias, com proporções observadas e cenários de ausência. {#tbl-u15-educacao}
 
 Os extremos são limites de cenário. Eles mostram o que poderia acontecer sob hipóteses sobre os campos vazios e têm interpretação diferente de um intervalo de confiança. A conclusão cabe no cadastro e no seu conceito de funcionamento. Para investigar acesso efetivo, seriam necessárias outras variáveis, como horários, empréstimos e uso pelos estudantes. Para reduzir a incerteza deste exercício, o passo mais direto seria recuperar as quatro respostas ausentes.
+
+### Do cadastro à estimativa ponderada {#educacao-sorteio}
+
+A comparação anterior mostrou por que o denominador importa num cadastro pequeno. Vamos agora acompanhar um segundo levantamento, montado para distinguir quem podia entrar na amostra, quem foi convidado e quem respondeu. Temos um [cadastro fictício de 60 escolas](dados/cadastro-amostragem.csv), com 40 urbanas e 20 rurais. No [Capítulo 2](../02-fontes/capitulo.qmd#amostragem-escolas), sorteamos 12 de cada grupo. Na [planilha de respostas](dados/respostas-amostragem.csv), é possível voltar do total aos 24 convites pelo identificador da escola.
+
+A @tbl-u15-educacao-sorteio acompanha o caminho até a resposta sobre a biblioteca. Entre as 15 escolas que preencheram o item, oito responderam “sim”, ou 53,3%. As urbanas são dois terços do cadastro, mas oito dos 15 casos com resposta ao item. Entre os casos completos, seis de oito urbanas e duas de sete rurais responderam “sim”. Se multiplicarmos essas duas proporções pela participação de cada grupo no cadastro, a estimativa passa para 59,5%.
+
+| Localização | No cadastro | Convidadas | Responderam ao questionário | Item preenchido | Resposta “sim” |
+|---|---:|---:|---:|---:|---:|
+| Urbana | 40 | 12 | 10 | 8 | 6 |
+| Rural | 20 | 12 | 9 | 7 | 2 |
+
+: Escolas no cadastro, no sorteio e nas respostas do segundo levantamento sobre bibliotecas. {#tbl-u15-educacao-sorteio}
+
+Esse cálculo depende de as escolas com resposta ao item representarem as demais dentro de sua localização. Se as bibliotecas fechadas responderam menos mesmo entre as escolas urbanas, por exemplo, o ajuste por localização pode deixar parte da diferença sem correção. No [Capítulo 5](../05-comparacao/capitulo.qmd#imputacao-item), você pode refazer o cálculo sob outras hipóteses para os quatro itens em branco. Em um estudo próprio, confira também se a equipe consegue contatar de novo escolas que deixaram de responder ao questionário inteiro.
 
 ## Turismo · O calendário de visitas muda de um atrativo para outro? {#aplicacao-turismo}
 
@@ -100,7 +115,7 @@ figura = grafico_visitas(visitas)
 
 Na @fig-u15-turismo, compare janeiro e fevereiro do Mirante com os meses do meio do ano. O padrão visual se repete em 2024. No Museu, a linha de 2024 começa em fevereiro, enquanto o zero de junho de 2023 aparece como ponto. A @tbl-u15-turismo coloca os anos lado a lado com o mesmo conjunto de meses para cada atrativo.
 
-![Visitas por mês a dois atrativos fictícios em 2023 e 2024. Mesma escala vertical nos painéis. O Código 15.3 preserva a lacuna do Museu em janeiro de 2024.](imagens/visitas-mensais.png){#fig-u15-turismo fig-alt="Mirante tem picos no começo e no fim dos dois anos. Museu apresenta menores contagens, zero em junho de 2023 e ausência em janeiro de 2024."}
+![Visitas por mês a dois atrativos fictícios em 2023 e 2024. Mesma escala vertical nos painéis. O @lst-u15-turismo preserva a lacuna do Museu em janeiro de 2024.](imagens/visitas-mensais.png){#fig-u15-turismo fig-alt="Mirante tem picos no começo e no fim dos dois anos. Museu apresenta menores contagens, zero em junho de 2023 e ausência em janeiro de 2024."}
 
 | Atrativo e ano | Meses comparados entre dez., jan. e fev. | Média nesse grupo | Demais meses comparados | Média nos demais meses |
 |---|---:|---:|---:|---:|
@@ -109,7 +124,7 @@ Na @fig-u15-turismo, compare janeiro e fevereiro do Mirante com os meses do meio
 | Museu, 2023 | 2 | 42,5 | 9 | 42,4 |
 | Museu, 2024 | 2 | 44,0 | 9 | 50,0 |
 
-: Médias de visitas registradas por mês a partir do calendário pareado do Código 15.3. {#tbl-u15-turismo}
+: Médias de visitas registradas por mês a partir do calendário pareado do @lst-u15-turismo. {#tbl-u15-turismo}
 
 O Mirante tem médias mais altas nos meses de interesse nos dois anos observados. Para o Museu, elas são próximas ou menores que as dos demais meses. Como o Mirante recebe mais visitas, a série total poderia enfatizar seu padrão e ocultar o do Museu. A conclusão refere-se a dois atrativos e dois anos. Com mais anos e registros de funcionamento, poderíamos verificar se o padrão persiste e se a capacidade de receber visitantes muda ao longo do calendário.
 
@@ -144,7 +159,7 @@ A @tbl-u15-historia mostra o que muda. Na coleção inteira, a frequência cresc
 | Jornais A e B | 1900–1904 | 4 | 53 | 2 | 37,7 |
 | Jornais A e B | 1910–1914 | 4 | 57 | 1 | 17,5 |
 
-: Saída do Código 15.4 para a forma moradia na coleção fictícia completa e no recorte de jornais em comum. {#tbl-u15-historia}
+: Saída do @lst-u15-historia para a forma moradia na coleção fictícia completa e no recorte de jornais em comum. {#tbl-u15-historia}
 
 O aumento no total depende da composição deste acervo. Num estudo histórico, a conferência precisaria examinar quais títulos, seções e gêneros sobreviveram, bem como a qualidade das transcrições. Mesmo o recorte com jornais em comum pode mudar de composição interna. A próxima pergunta, portanto, pode ser sobre o peso de cada gênero ou sobre os sentidos que a palavra assume, com retorno aos exemplares.
 
@@ -178,9 +193,37 @@ Na @tbl-u15-economia, a regressão tem erro médio de 7,08 admissões, ante 11,7
 | Dezembro de 2021 | 105 | 91 | 101,9 | 14 | 3,1 |
 | Média dos erros nos 12 meses | — | — | — | 11,75 | 7,08 |
 
-: Três meses selecionados do Código 15.5 e erros médios calculados nos 12 meses de teste. O notebook exibe a série completa de erros. {#tbl-u15-economia}
+: Três meses selecionados do @lst-u15-economia e erros médios calculados nos 12 meses de teste. O notebook exibe a série completa de erros. {#tbl-u15-economia}
 
 Se a finalidade for antecipar quedas abruptas, essas duas regras oferecem informação limitada. Um registro de eventos disponível no momento da previsão poderia justificar outra especificação. Para avaliar essa mudança, preserve meses novos. Assim a equipe mantém a comparação entre o que a regra prometia antes e o que conseguiu prever depois.
+
+### Preveja de novo quando chega outro mês {#economia-origens-sucessivas}
+
+No teste anterior, a regressão conservou o ajuste de dezembro de 2020 durante todo o ano de 2021. Imagine agora um boletim mensal. Quando chega o total observado de janeiro, podemos refazer o ajuste antes de prever fevereiro. Chamamos de **origem** o último ponto em que dispomos de dados para atualizar a previsão. Com origens mensais sucessivas e uma janela de treino crescente, ela começa em dezembro de 2020 e avança um mês de cada vez. O horizonte continua sendo de um mês. Antes de adotar esse desenho, confira se o valor do mês anterior estaria publicado e se a versão que você usa estaria disponível naquela data.
+
+O @lst-u15-origens-sucessivas compara as duas formas de ajuste nos mesmos meses e com a mesma referência sazonal. Nas duas, guardamos a previsão de cada mês antes de compará-la com o observado. Na janela crescente, só então incluímos esse valor no próximo ajuste.
+
+~~~{.python #lst-u15-origens-sucessivas lst-cap="Comparar o ajuste fixo com a atualização mensal em origens sucessivas."}
+from analises import ler_csv, prever_admissoes
+
+serie = ler_csv("economia")
+_, teste_fixo, mae_sazonal, mae_fixo = prever_admissoes(serie, "2021-01")
+_, teste_crescente, _, mae_crescente = prever_admissoes(serie, "2021-01", atualizar=True)
+print(f"MAE sazonal: {mae_sazonal:.2f}; fixo: {mae_fixo:.2f}; crescente: {mae_crescente:.2f}")
+for fixo, crescente in zip(teste_fixo, teste_crescente):
+    if fixo[0] in ("2021-05", "2021-06"):
+        print(fixo[0], fixo[1], fixo[4], round(fixo[5], 2), round(crescente[5], 2))
+~~~
+
+Veja junho na @tbl-u15-origens. Ao incorporar maio, um mês de queda, o ajuste atualizado estima cerca de 144 admissões em junho. O ajuste fixo estima 150 e o observado é 157. Nos 12 meses, o erro médio da regressão atualizada também é um pouco maior. Para decidir se vale atualizar mensalmente, investigue em que circunstâncias a regra melhora, incluindo períodos adicionais que ainda não tenham sido usados para comparar as regras.
+
+| Recorte | Regra sazonal | Regressão fixa | Regressão com janela crescente |
+|---|---:|---:|---:|
+| Erro absoluto de maio | 28,00 | 36,42 | 36,79 |
+| Erro absoluto de junho | 15,00 | 7,04 | 13,04 |
+| Erro absoluto médio nos 12 meses | 11,75 | 7,08 | 7,30 |
+
+: Erros em admissões previstas no @lst-u15-origens-sucessivas. As duas regressões partem dos mesmos 24 pares de treino. {#tbl-u15-origens}
 
 ## Letras · Duas edições do mesmo poema {#aplicacao-letras}
 
@@ -213,7 +256,7 @@ Leia os seis versos na @tbl-u15-letras. No verso 2, o rio *traz* a noite em E1 e
 | 5 | Volto **antes** da chuva. | Volto **depois** da chuva. |
 | 6 | A ponte fica. | A ponte fica. |
 
-: Transcrições completas do poema fictício nas duas edições, com as três diferenças localizadas pelo Código 15.6 com pontuação. {#tbl-u15-letras}
+: Transcrições completas do poema fictício nas duas edições, com as três diferenças localizadas pelo @lst-u15-letras com pontuação. {#tbl-u15-letras}
 
 Ao retirar os sinais, o verso 3 desaparece da lista de diferenças. Essa verificação mostra por que a versão de trabalho depende da pergunta. O alinhamento aponta para um lugar da leitura. Atribuir uma mudança ao autor, ao editor ou ao tipógrafo exigiria uma história documental das edições. Neste caso, podemos sustentar a interpretação de variantes presentes nas duas transcrições fictícias.
 
@@ -241,7 +284,7 @@ figura = mapa_eleitoral(municipios)
 
 A @fig-u15-geografia usa uma escala comum. À esquerda, M01 tem 65% e M02 e M03 têm 30%. À direita, os três municípios formam o Oeste, com 53,33%. Podemos refazer o cálculo na @tbl-u15-geografia. São 640 votos na candidatura sobre 1.200 válidos. A média simples das três proporções municipais daria 41,67%, pois daria a cada município o mesmo peso. Se a pergunta for sobre a proporção de votos válidos na região, cada voto válido é a unidade do denominador.
 
-![Proporção de votos na candidatura por município e por região na malha fictícia. Os painéis usam a mesma escala. Saída do Código 15.7.](imagens/mapas-eleitorais.png){#fig-u15-geografia fig-alt="No painel municipal, os seis valores variam de 30% a 70%. O painel regional agrega os mesmos municípios em Oeste, com 53,33%, e Leste, com 51,25%."}
+![Proporção de votos na candidatura por município e por região na malha fictícia. Os painéis usam a mesma escala. Saída do @lst-u15-geografia.](imagens/mapas-eleitorais.png){#fig-u15-geografia fig-alt="No painel municipal, os seis valores variam de 30% a 70%. O painel regional agrega os mesmos municípios em Oeste, com 53,33%, e Leste, com 51,25%."}
 
 | Divisão | Unidade | Municípios | Votos na candidatura | Votos válidos | Proporção |
 |---|---|---|---:|---:|---:|
@@ -256,7 +299,7 @@ A @fig-u15-geografia usa uma escala comum. À esquerda, M01 tem 65% e M02 e M03 
 | Alternativa | Norte | M01, M03, M05 | 670 | 1.100 | 60,91% |
 | Alternativa | Sul | M02, M04, M06 | 585 | 1.300 | 45,00% |
 
-: Proporções municipais e regionais do Código 15.7 para os seis municípios fictícios. Cada linha é recalculada a partir dos votos da unidade. {#tbl-u15-geografia}
+: Proporções municipais e regionais do @lst-u15-geografia para os seis municípios fictícios. Cada linha é recalculada a partir dos votos da unidade. {#tbl-u15-geografia}
 
 Com outro recorte, o Norte fica com 60,91% e o Sul com 45,00%. Somamos os mesmos votos em grupos diferentes e passamos de duas regiões próximas a duas faixas bem separadas. O [Capítulo 13](../13-validade/capitulo.qmd#robustez-e-incerteza) ajuda a relatar essa dependência da escala e da divisão territorial. A conclusão descreve os resultados agregados do exercício. Para investigar comportamentos ou motivações individuais, a equipe precisaria de outras evidências.
 
@@ -296,11 +339,44 @@ Na @tbl-u15-ciencias-sociais, metade dos membros declarou ter comparecido a uma 
 | Vila da Praça | 9 de 15 (60%) | 3 de 5 (60%) | 0 |
 | Vila do Alto | 1 de 5 (20%) | 3 de 15 (20%) | 0 |
 
-: Comparecimento declarado nos últimos três meses por vínculo associativo e bairro entre os 40 respondentes fictícios. Saída do Código 15.8. {#tbl-u15-ciencias-sociais}
+: Comparecimento declarado nos últimos três meses por vínculo associativo e bairro entre os 40 respondentes fictícios. Saída do @lst-u15-ciencias-sociais. {#tbl-u15-ciencias-sociais}
 
 A diferença agregada pode ser reconstruída pela composição dos dois grupos. Se os dois bairros recebessem o mesmo peso para membros e demais moradores, a proporção seria de 40% em ambos os casos. Cada grupo ficaria com a média de 60% e 20%. Essa verificação explicita a contribuição do peso de cada bairro para a diferença total.
 
 A conclusão fica restrita ao levantamento fictício. A participação foi maior entre membros no conjunto, e essa diferença não apareceu dentro dos dois bairros. Alguns subgrupos têm apenas cinco respostas. Para avaliar uma hipótese sobre o efeito de se filiar, precisaríamos observar a ordem dos acontecimentos e examinar como horários, locais de reunião e formas de convite afetam quem comparece. O [Capítulo 13](../13-validade/capitulo.qmd#exemplo-ciencias-sociais-cobertura) ajuda a conferir quem o recrutamento alcança antes de estender a conclusão. A [trilha de entrevistas em Ciências Sociais](../../trilhas-de-leitura.qmd#trilha-ciencias-sociais-entrevistas) parte de uma pergunta complementar sobre esses obstáculos.
+
+### Das respostas do questionário aos relatos {#ciencias-sociais-entrevistas}
+
+O questionário levantou uma diferença que muda de figura quando olhamos os bairros separadamente. Para entender como a ida a uma reunião se torna possível no cotidiano, precisamos de outro tipo de material. Nesta etapa, usamos [12 excertos fictícios de seis entrevistas](dados/entrevistas-participacao.csv). Eles formam um corpus próprio, sem ligação individual com as 40 respostas do questionário. Cada linha tem um trecho, seu identificador (E01 a E12), o identificador da entrevista (I01 a I06) e os códigos de duas rodadas de leitura.
+
+O [Capítulo 9](../09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas) mostra como revisamos os critérios do [livro de códigos](dados/livro-codigos-participacao.csv). Na @tbl-u15-entrevistas, podemos colocar juntas três situações anotadas e perguntar de que modo o aviso, o horário e o transporte se combinam.
+
+| Trecho e entrevista | Situação relatada | Como o trecho altera a leitura |
+|---|---|---|
+| [E07 · I04](dados/entrevistas-participacao.csv) | Havia aviso antecipado, mas a escala de trabalho saía no próprio dia. | Conhecer a data com antecedência pode ser insuficiente quando o horário de trabalho é incerto. |
+| [E09 · I05](dados/entrevistas-participacao.csv) | Era possível chegar à reunião, mas o último ônibus saía antes do fim. | A possibilidade de voltar também faz parte da decisão de ir. |
+| [E10 · I05](dados/entrevistas-participacao.csv) | Um aviso antecipado permitiu combinar uma carona. | A antecedência ajudou quando havia uma alternativa concreta de deslocamento. |
+
+: Três excertos para conferir como aviso, disponibilidade e deslocamento se combinam nos relatos de participação. {#tbl-u15-entrevistas}
+
+No memo, podemos propor um tema para conferir no corpus completo. **Saber da reunião com antecedência ajuda a planejar a ida quando há tempo e meios de deslocamento para negociar.** E07 limita a interpretação de E10. E09 e E10 vêm da mesma entrevista, o que permite comparar situações relatadas pela mesma pessoa.
+
+O @lst-u15-entrevistas lista entrevistas distintas associadas a três códigos da segunda rodada. O resultado localiza `aviso_antecipado` em I02, I04 e I05, `horario` em I01 e I04, e `apoio_deslocamento` em I03, I05 e I06. Use essas listas para reencontrar os trechos e colocar o tema à prova. A frequência desses códigos descreve as entrevistas reunidas e as regras que usamos para ler os trechos.
+
+~~~{.python #lst-u15-entrevistas lst-cap="Localizar as entrevistas em que aparecem três códigos da segunda rodada de leitura."}
+from collections import defaultdict
+from analises import ler_csv
+
+por_codigo = defaultdict(set)
+for trecho in ler_csv("entrevistas-participacao"):
+    for codigo in trecho["codigos_v2"].split("|"):
+        if codigo:
+            por_codigo[codigo].add(trecho["entrevista"])
+for codigo in ("aviso_antecipado", "horario", "apoio_deslocamento"):
+    print(codigo, sorted(por_codigo[codigo]))
+~~~
+
+Na sua pesquisa, registre de onde vieram os trechos e o que mudou entre as rodadas. Defina, conforme o [Capítulo 14](../14-comunicacao/capitulo.qmd#protecao-e-acesso), quais excertos têm autorização para circular e onde ficará a versão integral sob acesso controlado.
 
 ## Leve a trilha ao seu projeto {#oficina-aplicacoes}
 

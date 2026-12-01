@@ -219,6 +219,38 @@ Schwartz e Cook chamam atenção para decisões de seleção, descrição e pres
 
 [Em Direito]{#exemplo-direito-cobertura}, uma coleção pública pode trazer decisões de um tribunal e poucos documentos de outro. Se a pesquisa procura fundamentos invocados em pedidos de moradia, registre tribunal, período e tipo de decisão antes da busca. Indique também os documentos que o acervo deixa fora. Essas escolhas dão sentido à pergunta “o que aparece nestas decisões?” e à resposta sobre o alcance da busca no [estudo integrador de Direito](../15-aplicacoes/capitulo.qmd#aplicacao-direito).
 
+### Da lista de escolas ao sorteio {#amostragem-escolas}
+
+Até aqui, examinamos como o acesso muda um corpus. Num questionário, podemos também desenhar uma seleção antes de recolher as respostas. Imagine que você queira estimar a proporção de escolas com biblioteca em funcionamento. A população-alvo precisa ser definida antes do sorteio. Neste exercício, ela coincide com um [cadastro fictício](../15-aplicacoes/dados/cadastro-amostragem.csv) de 60 escolas elegíveis, 40 urbanas e 20 rurais. Cada linha guarda o identificador da escola e sua localização. As [respostas simuladas](../15-aplicacoes/dados/respostas-amostragem.csv) registram uma linha por escola convidada, se ela respondeu ao questionário e, quando disponível, a resposta sobre a biblioteca.
+
+Podemos sortear 24 escolas do cadastro inteiro, sem reposição, dando a cada uma a mesma probabilidade de inclusão, 24/60. Essa é a **amostragem aleatória simples**. Outra opção é fazer um sorteio independente de 12 escolas em cada localização. Esse é o desenho **estratificado** do estudo. Ele garante que as rurais estejam representadas entre os convites no tamanho escolhido. As probabilidades são 12/40 e 12/20. Como são diferentes, cada escola selecionada recebe um **peso de desenho** igual ao inverso da probabilidade de seleção. Os pesos urbano e rural são 3,33 e 1,67. [Statistics Canada, amostragem probabilística](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm)
+
+O @lst-u02-amostragem compara os sorteios e confere o cadastro de respostas. Execute os exemplos de amostragem na pasta do [laboratório do Capítulo 15](../15-aplicacoes/laboratorio.ipynb), ao lado do [módulo de análise](../15-aplicacoes/metodos_complementares.py), do [módulo de leitura](../15-aplicacoes/analises.py) e dos dados da aplicação.
+
+~~~{#lst-u02-amostragem .python lst-cap="Comparar os sorteios e contar convites e respostas por localização."}
+from collections import Counter
+from metodos_complementares import perfil_resposta_escolas, sorteios_escolas
+
+quadro, simples, estratificada = sorteios_escolas()
+for amostra in (quadro, simples, estratificada):
+    print(dict(Counter(escola["localizacao"] for escola in amostra)))
+for local, grupo in perfil_resposta_escolas().items():
+    print(local, grupo["convidadas"], grupo["respondentes"],
+          grupo["item_ausente"], round(grupo["peso_desenho"], 2),
+          round(grupo["peso_ajustado"], 2))
+~~~
+
+Na @tbl-u02-amostragem, observe duas perdas distintas. Três escolas rurais convidadas ficaram sem responder ao questionário. Outras duas responderam e deixaram a pergunta sobre a biblioteca em branco. Para ilustrar um ajuste de **não resposta da unidade**, distribuímos o peso total de cada estrato entre as escolas desse estrato que responderam. Multiplicamos o peso de desenho pela razão entre convidadas e respondentes. O ajuste supõe que as respondentes possam representar as demais dentro da mesma localização. Essa hipótese precisaria ser examinada com dados auxiliares. [Statistics Canada, ponderação e ajuste de não resposta](https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=131)
+
+| Estrato | Cadastro | Sorteio simples | Convites no estratificado | Questionários recebidos | Item vazio entre recebidos | Peso de desenho | Peso após ajuste |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Urbana | 40 | 15 | 12 | 10 (83,3%) | 2 | 3,33 | 4,00 |
+| Rural | 20 | 9 | 12 | 9 (75,0%) | 2 | 1,67 | 2,22 |
+
+: Sorteios sem reposição e resposta por estrato no cadastro fictício. O @lst-u02-amostragem calcula os pesos com precisão integral. {#tbl-u02-amostragem}
+
+Outro sorteio simples poderia produzir contagens diferentes das observadas. As probabilidades conhecidas valem para a lista usada no sorteio. Se houver escolas fora do cadastro, a ponderação acima não permite recuperar suas características. No [Capítulo 5](../05-comparacao/capitulo.qmd#imputacao-item), vamos usar as respostas recebidas para examinar o que muda quando o item sobre a biblioteca fica vazio. Para chegar lá, temos de preservar o identificador, a localização e o estado de resposta de cada escola.
+
 ## Metadados, identificadores e proveniência {#metadados-e-proveniencia}
 
 Se uma carta aparece no catálogo, precisamos recuperar o que foi registrado sobre ela para entender por que ficou fora da consulta. Os **metadados** descrevem o documento e sua condição de uso. O **dicionário de dados** explica o significado e o domínio de cada campo, quem o atribuiu e o que um valor ausente quer dizer. Com um **identificador**, podemos reencontrar o item mesmo quando o título, a grafia ou a posição da linha muda. A @tbl-dicionario-fontes mostra como essas informações entram no protocolo.

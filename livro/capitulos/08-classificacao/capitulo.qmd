@@ -275,6 +275,8 @@ Uma equipe que só precisa da probabilidade pode dispensar o limiar e inspeciona
 
 : Calibração descritiva por quintis nos mesmos municípios usados no ajuste, calculada pelo @lst-u07-logistico. {#tbl-u07-calibracao}
 
+A calibração acima descreve os dados usados no ajuste. Na [classificação de documentos deste capítulo](#validacao-agrupada), vamos voltar ao gráfico com probabilidades calculadas em dados que o modelo ainda não viu.
+
 ## Explicabilidade, diagnóstico e alcance da afirmação {#explicabilidade}
 
 Até aqui, vimos como obter uma taxa estimada, uma probabilidade e uma classe. Cada uma admite uma pergunta de explicabilidade. Por que a taxa estimada difere entre dois perfis? Por que este município recebeu 67,2%? O que levou a equipe a atribuir *sim*? Para responder, podemos examinar o comportamento do modelo em vários perfis, reconstruir o cálculo de um caso e discutir, em outra etapa, o que os dados permitem afirmar sobre o fenômeno.
@@ -569,6 +571,40 @@ Na @tbl-u08-pistas, os pesos positivos de *salubridade pública* e *serviço san
 | [D133]{#registro-d133} | Anúncio de remédio ao lado de programação cultural | Relevante | Não relevante |
 
 : Os dois falsos negativos do modelo textual. Os trechos foram abreviados para facilitar a comparação. {#tbl-u08-erros-texto}
+
+### Valide em documentos de outros grupos {#validacao-agrupada}
+
+A leitura dos erros revelou trechos que repetem uma estrutura. E se o modelo encontrar a mesma estrutura no treino e na avaliação? Para investigar, voltemos aos [160 documentos simulados](dados/documentos_classificacao.csv). Retiramos o sufixo `registro N` e as expressões acrescentadas pela simulação para marcar o período. O texto restante é o **molde**. Ele serve aqui como texto a classificar e como identificador de grupo. Num acervo real, o grupo pode ser o processo, o jornal ou o documento original, conforme o que ficará inédito quando o modelo for usado.
+
+Usamos 68 registros de 1890 a 1899 para comparar duas formas de validação cruzada em quatro partes. Na divisão aleatória estratificada, procuramos preservar a proporção de classes e podemos encontrar o mesmo molde em mais de uma parte. Na [divisão agrupada e estratificada](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html), todos os registros de um molde ficam na mesma parte, procurando preservar a proporção de classes dentro dessa restrição. Em cada rodada, o vocabulário, os pesos do TF-IDF e a regressão logística são ajustados apenas nos dados de treino. Cada registro recebe uma previsão da rodada em que ficou na validação.
+
+Para o teste final, ajustamos o modelo com os 68 registros e usamos 80 registros de 1900 a 1909. Antes do ajuste, reservamos duas famílias de trechos, uma sobre o acervo da biblioteca e outra sobre prevenção e cuidado no hospital. Excluímos as duas do desenvolvimento. Dos 80 registros recentes, 67 têm moldes encontrados no treino e 13 pertencem às duas famílias reservadas. O @lst-u08-validacao-agrupada calcula as métricas e prepara o diagnóstico visual. Execute-o no [laboratório de aplicações](../15-aplicacoes/laboratorio.ipynb), disponível no pacote HTML junto ao módulo e ao corpus.
+
+~~~{.python #lst-u08-validacao-agrupada lst-cap="Comparar partições e traçar o diagnóstico das probabilidades nos recortes de teste."}
+from metodos_complementares import diagnosticar_probabilidades, validar_textos_por_molde
+
+metricas, predicoes = validar_textos_por_molde()
+for nome, quantidade, moldes_em_comum, f1, ap, brier in metricas:
+    print(nome, quantidade, moldes_em_comum, f"{f1:.3f}", f"{ap:.3f}", f"{brier:.3f}")
+figura = diagnosticar_probabilidades(predicoes)
+~~~
+
+A @tbl-u08-validacao-agrupada mostra a mudança na validação com os mesmos 68 registros. Veja como o F1 passa de 0,935 a 0,539 quando nenhum molde atravessa as partes. Isso ajuda a escolher a avaliação para o uso pretendido. Se a tarefa exigir desempenho em famílias inéditas, a separação por registro pode dar uma impressão otimista.
+
+| Recorte | Registros | Moldes em comum por rodada | F1 a 0,50 | AP | Brier |
+|---|---:|---:|---:|---:|---:|
+| Validação aleatória | 68 | 8,75 | 0,935 | 0,991 | 0,083 |
+| Validação agrupada | 68 | 0 | 0,539 | 0,637 | 0,259 |
+| Teste recente, molde conhecido | 67 | — | 0,925 | 0,991 | 0,069 |
+| Teste recente, molde novo | 13 | — | 0,700 | 1,000 | 0,238 |
+
+: Desempenho fora do ajuste em quatro recortes, calculado no @lst-u08-validacao-agrupada. A coluna de moldes em comum é a média do número de moldes compartilhados entre treino e validação nas quatro rodadas. {#tbl-u08-validacao-agrupada}
+
+O lado esquerdo da @fig-u08-validacao-agrupada mostra como a precisão e a revocação mudam conforme variamos o limiar. A precisão mede quantos dos documentos marcados como relevantes o são de fato. A revocação mede quantos dos relevantes foram encontrados. A **precisão média** (AP) resume a curva somando a precisão em cada limiar ponderada pelo incremento na revocação. Nos dois moldes reservados, todas as probabilidades dos relevantes ficaram acima das dos demais, o que dá AP de 1. Ainda assim, os 13 casos ficaram acima de 0,50 e seis seriam falsos positivos com esse limiar. A ordenação e a decisão no limiar respondem a perguntas diferentes.
+
+![Curvas de precisão–revocação e gráfico de calibração nos dois recortes recentes. Os moldes novos apresentam probabilidades em uma única faixa, com média prevista perto de 0,56 e proporção observada perto de 0,54.](imagens/validacao-agrupada.png){#fig-u08-validacao-agrupada fig-alt="Dois painéis. À esquerda, os moldes novos têm precisão um até alcançar revocação um. À direita, os moldes conhecidos ocupam cinco faixas e os novos aparecem em uma só, próxima da diagonal."}
+
+No painel direito, o gráfico de [calibração](https://scikit-learn.org/1.7/modules/calibration.html) reúne as probabilidades em cinco faixas de mesma largura. Em cada faixa ocupada, comparamos a probabilidade média prevista com a fração de documentos realmente relevantes. O **erro de Brier** calcula a média dos desvios quadráticos entre probabilidades e rótulos 0 ou 1. Valores menores indicam probabilidades mais próximas dos resultados observados. Para os moldes novos, as previsões ficaram concentradas perto de 0,56. Assim, a proporção de 7 em 13 perto desse valor descreve uma única faixa com casos de apenas duas famílias. Antes de falar em calibração para um acervo novo, seria preciso observar mais casos e famílias, e verificar o procedimento de escolha do limiar em dados separados do teste.
 
 ## Prática e oficina {#oficina-modelos}
 

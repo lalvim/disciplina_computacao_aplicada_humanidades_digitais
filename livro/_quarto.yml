@@ -30,6 +30,7 @@ project:
     - capitulos/14-comunicacao/dados/*
     - capitulos/15-aplicacoes/dados/*
     - capitulos/15-aplicacoes/analises.py
+    - capitulos/15-aplicacoes/metodos_complementares.py
     - capitulos/15-aplicacoes/laboratorio.ipynb
 
 book:

@@ -1,5 +1,9 @@
 # Fontes, seleção e governança dos dados
 
+::: {.pergunta-orientadora}
+*De que dados precisamos, e o que eles permitem observar?*
+:::
+
 Uma pesquisadora já tem as atas do arquivo municipal e os jornais da biblioteca ao alcance. Das cartas do museu, por enquanto, só viu as fichas. Precisa pedir autorização para ler os documentos. Se você recebesse o primeiro relatório dessa pesquisa, conseguiria distinguir uma diferença histórica de uma diferença de acesso? As atas e os jornais podem ganhar mais espaço no relatório porque ela pôde lê-los. As cartas podem guardar um ponto de vista que ainda falta à análise.
 
 As fichas do museu já nos dizem que as cartas existem. Onde registrar essas fichas enquanto a pesquisadora aguarda autorização? Na @fig-u02-abertura, acompanhe as linhas que saem dos documentos e passam pelos filtros. Algumas chegam à grade à direita. Repare nas linhas tracejadas que descem dos filtros e levam a outros registros. Elas ajudam a imaginar um caminho para as fichas das cartas enquanto os documentos ainda estão fora da consulta.

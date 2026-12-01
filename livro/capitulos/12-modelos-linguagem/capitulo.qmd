@@ -1,5 +1,9 @@
 # Modelos de linguagem, recuperação e avaliação
 
+::: {.pergunta-orientadora}
+*Quando um modelo de linguagem ajuda a pesquisa e como conferir suas respostas?*
+:::
+
 No [Capítulo 11](../11-tempo-espaco/capitulo.qmd), uma comparação mudava quando voltávamos ao cadastro que definia o indicador. Agora imagine que alguém peça a um sistema para consultar dois relatórios da Escola Livre. Um registra matrículas em 1902. O outro registra matrículas e presenças regulares em 1909. Uma síntese pode misturar indicadores ou anos e ainda soar convincente. Como poderíamos detectar essa troca antes de usar a resposta na pesquisa?
 
 ## Comece pela pergunta que pode ser conferida {#modelos-recuperacao}

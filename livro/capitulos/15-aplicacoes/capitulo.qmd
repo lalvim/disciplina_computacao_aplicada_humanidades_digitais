@@ -1,6 +1,10 @@
 # Aplicações em Humanidades Digitais
 
-Você já tem uma pergunta de pesquisa. Agora precisa imaginar a sequência de decisões que levará das fontes a uma conclusão que outra pessoa consiga examinar. Vamos acompanhar oito investigações, uma por área, e prestar atenção aos momentos em que uma escolha de recorte, representação ou avaliação muda o que seria razoável escrever no relatório.
+::: {.pergunta-orientadora}
+*Como conduzir uma pesquisa da pergunta à evidência na minha área?*
+:::
+
+No [Capítulo 14](../14-comunicacao/capitulo.qmd), acompanhamos uma leitora que abriu o relatório e quis refazer uma figura. Agora vamos percorrer oito investigações, uma por área, pelo olhar de quem toma as decisões que essa leitora poderá conferir. Em cada caso, observe como uma escolha de recorte, representação ou avaliação muda o que seria razoável escrever no relatório.
 
 Os casos retomam perguntas do [guia de leitura](../../trilhas-de-leitura.qmd#trilhas-por-area). Você pode abrir a área de interesse diretamente. Em cada caso, vamos delimitar a pergunta conforme o [Capítulo 1](../01-perguntas/capitulo.qmd), escolher um procedimento, colocar a conclusão à prova como no [Capítulo 13](../13-validade/capitulo.qmd) e deixar um caminho de conferência como no [Capítulo 14](../14-comunicacao/capitulo.qmd).
 

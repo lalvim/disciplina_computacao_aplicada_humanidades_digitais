@@ -1,5 +1,9 @@
 # Reprodutibilidade, comunicação e compartilhamento
 
+::: {.pergunta-orientadora}
+*Como documentar a pesquisa para que outra pessoa possa entendê-la e conferi-la?*
+:::
+
 Uma leitora abre seu relatório, encontra a estimativa 0,71 e quer reconstruir a figura em que o número aparece. Consegue localizar a tabela em poucos cliques. Então vêm as perguntas que a tabela, sozinha, deixa em aberto. O que foi medido? De onde vieram os valores? Que parte do procedimento ela pode repetir? Imagine agora que o estudo use entrevistas de história oral. Além de indicar como a análise foi feita, a equipe teria de dizer quais gravações ou transcrições podem circular, em que condições e quem tem autoridade para decidir.
 
 ## Da afirmação ao projeto verificável {#reproducao-compartilhamento}

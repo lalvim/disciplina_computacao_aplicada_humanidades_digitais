@@ -1,5 +1,9 @@
 # Da pergunta humanística ao problema computacional
 
+::: {.pergunta-orientadora}
+*Como representar um fenômeno das Humanidades sem perder de vista sua complexidade?*
+:::
+
 Imagine dois exemplares de jornal sobre a mesa. Em um deles, um editorial defende a abertura de uma escola noturna porque o horário permitiria aos trabalhadores frequentá-la. No outro, a página traz um anúncio de aulas noturnas e uma nota sobre salários. Se você estivesse marcando as páginas para estudar **como a imprensa associava educação e trabalho**, faria a mesma marca nas duas? No editorial, o horário de trabalho é parte do argumento. Na outra página, os assuntos apenas dividem o espaço. Ao usar a mesma marca, passaríamos a contar a proximidade dos assuntos. A regra de anotação teria mudado a pergunta.
 
 Nos dois jornais, uma mesma marca esconderia uma diferença importante. Na @fig-u01-abertura, veja como as marcas feitas nos papéis passam para uma tabela, que por sua vez dá origem aos gráficos. Agora siga a seta de baixo. Ela volta ao documento, onde podemos conferir se a marca fez justiça ao que lemos.

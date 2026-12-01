@@ -4,9 +4,13 @@ html-math-method: mathml
 
 # Agrupamentos e modelagem de tópicos
 
+::: {.pergunta-orientadora}
+*Como descobrir grupos e temas quando as categorias ainda estão em aberto?*
+:::
+
 No [Capítulo 8](../08-classificacao/capitulo.qmd), a equipe já sabia o que queria chamar de *relevante* e precisava avaliar uma regra para atribuir esse rótulo. Imagine agora que o acervo chegou sem um catálogo temático. Ao ler os primeiros documentos, você reconhece assuntos recorrentes, mas ainda hesita em definir as categorias. Pode começar procurando textos que se pareçam e voltando aos casos que resistem a uma descrição comum. A tarefa é propor uma organização que o leitor possa examinar, revisar e, se necessário, abandonar.
 
-## Quando as categorias ainda estão em aberto {#agrupamentos-topicos}
+## Uma primeira organização da coleção {#agrupamentos-topicos}
 
 Pense em uma pesquisadora que compara instituições culturais. Algumas abrigam acervos extensos e outras realizam muitos eventos. Antes de sugerir uma tipologia, ela precisa decidir o que aproxima dois casos. Instituições do mesmo porte podem ter programas diferentes, e instituições com orçamentos distintos podem atender a públicos semelhantes. Portanto, escolha primeiro quais aspectos devem orientar a comparação. A @fig-u09-percurso liga essa decisão à interpretação que será escrita no final.
 

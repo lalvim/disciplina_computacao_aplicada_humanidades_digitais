@@ -1,8 +1,12 @@
 # Validade, robustez, incerteza e vieses
 
+::: {.pergunta-orientadora}
+*Até onde os resultados sustentam a conclusão?*
+:::
+
 No [Capítulo 12](../12-modelos-linguagem/capitulo.qmd), vimos uma resposta citar a fonte certa e ainda assim inverter o que ela dizia. Agora imagine que uma equipe use um classificador para selecionar notícias sobre saúde pública. O sistema acerta cerca de sete em cada dez casos. A equipe pode usar a mesma estimativa para prometer boa cobertura das notícias do período antigo? Para responder, precisamos voltar ao que a categoria representa, à composição da avaliação e aos erros que a média reuniu.
 
-## Que afirmação o resultado sustenta? {#validade-robustez}
+## Do desempenho à afirmação {#validade-robustez}
 
 Um resultado útil vem acompanhado de uma afirmação que outra pessoa possa discutir. Escreva primeiro o que você quer afirmar e em que condições a afirmação valeria. “O classificador acertou 167 dos 240 casos anotados” descreve esta avaliação. “O classificador recupera bem notícias de saúde de outros jornais” amplia o alcance. “Uma política sanitária causou aumento da cobertura” exigiria um desenho capaz de distinguir a política de outras mudanças. Na @fig-u13-cadeia, acompanhe a passagem da pergunta à conclusão. Cada passagem pede uma forma de evidência.
 

@@ -4,6 +4,10 @@ html-math-method: mathml
 
 # Exploração quantitativa, textual e visual
 
+::: {.pergunta-orientadora}
+*Como conhecer os padrões, os erros e os limites de uma base?*
+:::
+
 Em 1900, dois registros da base indicam 790 e 2.100 palavras. Podemos resumir o ano pela média de 1.445 palavras, mas nenhum dos dois documentos tem essa extensão. Se olharmos apenas a linha da média anual, 1900 parece marcar uma mudança. Que parte do desenho vem de um único documento? Que informação precisaríamos conferir antes de propor uma explicação?
 
 No [Capítulo 3](../03-transformacao/capitulo.qmd), acompanhamos cada ficha até seus dados de origem. Vamos usar esse caminho no sentido inverso. Partimos de um padrão numérico ou textual, voltamos aos registros que o compõem e decidimos se a primeira leitura se sustenta. Na @fig-u04-abertura, acompanhe esse retorno da visão de conjunto aos documentos. É nesse movimento que a exploração ajuda a formular perguntas que a base consegue investigar.

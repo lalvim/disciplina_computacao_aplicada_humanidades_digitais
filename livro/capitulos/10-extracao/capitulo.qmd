@@ -1,5 +1,9 @@
 # Entidades, relações e eventos
 
+::: {.pergunta-orientadora}
+*Como identificar pessoas, lugares, eventos e relações em documentos?*
+:::
+
 No [Capítulo 9](../09-agrupamentos/capitulo.qmd), voltamos aos documentos para entender por que o modelo aproximou certos trechos. Desta vez, vamos fazer uma pergunta sobre o que cada trecho permite registrar. Imagine que você queira mapear ações de uma associação cultural na imprensa. Uma notícia menciona a Liga Aurora, a Escola Livre e Bento Reis. A simples presença dos três nomes já renderia uma coocorrência. Para saber quem inaugurou a escola e a quem o texto atribui a direção, precisamos ler o que liga esses nomes.
 
 ## Da menção à alegação que podemos conferir {#extracao-vinculacao}

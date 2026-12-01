@@ -1,8 +1,12 @@
 # Da pergunta ao problema de previsão
 
-No capítulo anterior, uma medida de associação resumiu a relação entre duas características. Agora vamos perguntar se relações como essa ajudam a estimar uma resposta a partir de informações que já conhecemos. Antes de escolher o modelo, pergunte o que o resultado deve entregar. Um número ajuda a planejar uma quantidade. Uma classe ajuda a decidir para qual grupo encaminhar um caso. Essa escolha muda o que precisamos registrar e como vamos conferir o resultado.
+::: {.pergunta-orientadora}
+*O que queremos prever: uma quantidade ou uma categoria?*
+:::
 
-## O que estamos tentando estimar? {#numero-ou-classe}
+No capítulo anterior, uma medida de associação resumiu a relação entre duas características. Para passar dessa relação a uma previsão, precisamos especificar a resposta e as informações que estarão disponíveis quando formos estimá-la. Um número ajuda a planejar uma quantidade. Uma classe ajuda a decidir para qual grupo encaminhar um caso. Essa escolha muda o que precisamos registrar e como vamos conferir o resultado.
+
+## A resposta define a tarefa {#numero-ou-classe}
 
 Imagine um acervo de jornais digitalizados. Uma equipe quer dimensionar a revisão das transcrições automáticas. A partir da extensão dos artigos e da qualidade das imagens, ela pode estimar **quantos minutos de revisão cada artigo exigirá**. A resposta é numérica. Em uma amostra de artigos já revisados, a equipe precisa ter registrado os minutos gastos de acordo com um protocolo comum. Uma estimativa de 12 minutos pode ser comparada a um tempo observado de 15 minutos. A diferença de três minutos tem a mesma unidade do problema.
 

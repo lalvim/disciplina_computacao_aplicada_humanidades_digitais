@@ -4,6 +4,10 @@ html-math-method: mathml
 
 # Séries temporais e distribuição espacial
 
+::: {.pergunta-orientadora}
+*Como analisar mudanças no tempo e diferenças entre lugares?*
+:::
+
 No [Capítulo 10](../10-extracao/capitulo.qmd), vimos que o ano de um jornal e a data de uma ocorrência podem ocupar campos diferentes. Quando reunimos muitas linhas em uma série ou num mapa, essa escolha continua fazendo diferença. Imagine que um relatório mostre um salto no número de eventos culturais em 1990. Pode ter havido mais eventos, uma população maior ou uma mudança na forma de registrar o que conta como evento. Para distinguir essas possibilidades, comece pela unidade da medida e pela documentação de quem produziu o registro.
 
 ## Antes de contar, escolha o tempo e o denominador {#tempo-espaco-taxas}

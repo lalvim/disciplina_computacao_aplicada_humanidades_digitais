@@ -1,5 +1,5 @@
 #title-block-header h1.title:has(> .chapter-number) {
-  margin-block: 1rem 1.75rem;
+  margin-block: 1rem 0.6rem;
   font-size: 0;
   line-height: 0;
 }
@@ -25,6 +25,20 @@
   font-weight: 600;
   line-height: 1.12;
   text-wrap: balance;
+}
+
+.pergunta-orientadora {
+  max-inline-size: 58ch;
+  margin-block: 0 1.6rem;
+  color: var(--bs-emphasis-color, #243d50);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: clamp(1.16rem, 1.05rem + 0.4vw, 1.36rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.pergunta-orientadora p {
+  margin-block: 0;
 }
 
 main figcaption.quarto-float-caption {

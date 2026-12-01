@@ -4,7 +4,11 @@ html-math-method: mathml
 
 # Regressão, classificação e análise dos erros
 
-No [Capítulo 7](../07-regressao/capitulo.qmd), separamos duas perguntas sobre os mesmos municípios simulados. Uma pede a taxa de equipamentos por 100 mil habitantes. A outra pede a classe de presença de biblioteca. Aqui vamos aprender a ajustar modelos para as duas respostas e a avaliar o que acontece quando eles recebem casos novos. Começamos lendo o que os modelos resumem na base. Em seguida, separamos treino, validação e teste para medir erros fora do ajuste. Retomamos esse protocolo em um acervo textual, onde a própria definição da categoria pode explicar parte dos erros.
+::: {.pergunta-orientadora}
+*Como ajustar um modelo e saber onde ele erra em casos novos?*
+:::
+
+No [Capítulo 7](../07-regressao/capitulo.qmd), separamos duas perguntas sobre os mesmos municípios simulados. Uma pede a taxa de equipamentos por 100 mil habitantes. A outra pede a classe de presença de biblioteca. Com as duas respostas definidas, começamos lendo o que os modelos conseguem resumir na base. Em seguida, separamos treino, validação e teste para medir os erros em municípios que ficaram fora do ajuste. Retomamos esse protocolo em um acervo textual, onde a própria definição da categoria pode explicar parte dos erros.
 
 ## Regressão linear para estimar uma quantidade {#regressao-linear}
 

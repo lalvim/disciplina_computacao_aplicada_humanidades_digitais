@@ -1,8 +1,12 @@
 # Da fonte à base processável
 
+::: {.pergunta-orientadora}
+*Como transformar fontes em dados que possamos analisar e conferir?*
+:::
+
 Numa planilha, o código de uma localidade aparece como `00123`. Depois da importação, a tabela ainda tem as mesmas linhas e colunas, mas o código virou `123`. A diferença passa despercebida até tentarmos buscar o registro num catálogo que usa cinco caracteres. Podemos conferir as duas versões e descobrir em qual etapa os zeros desapareceram. Para isso, precisamos ter guardado a planilha recebida e saber como ela foi lida.
 
-No [Capítulo 2](../02-fontes/capitulo.qmd), documentamos quais fontes estavam disponíveis e em que condições podíamos consultá-las. Agora vamos trabalhar com as fontes selecionadas. Como preparar arquivos de naturezas diferentes para a análise e ainda conseguir voltar ao documento que deu origem a cada valor? Na @fig-u03-abertura, observe que os documentos também seguem para um arquivo à parte. É a esses exemplares que podemos retornar quando uma tabela derivada suscitar uma dúvida.
+No [Capítulo 2](../02-fontes/capitulo.qmd), documentamos quais fontes estavam disponíveis e em que condições podíamos consultá-las. Com as fontes selecionadas, vamos preparar arquivos de diferentes formatos de modo que cada valor possa ser rastreado até seu documento de origem. Na @fig-u03-abertura, observe que os documentos também seguem para um arquivo à parte. É a esses exemplares que podemos retornar quando uma tabela derivada suscitar uma dúvida.
 
 ![Fontes preservadas e produtos de uma transformação. Ilustração conceitual gerada com IA para o guia da Unidade 3.](imagens/00_abertura_conceitual.png){#fig-u03-abertura fig-alt="Páginas, imagens e tabelas atravessam etapas de transformação e dão origem a grades e textos derivados. Um conjunto de fontes fica preservado à parte."}
 

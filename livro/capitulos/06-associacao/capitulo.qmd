@@ -4,9 +4,13 @@ html-math-method: mathml
 
 # Associação, coocorrência e redes
 
+::: {.pergunta-orientadora}
+*Como investigar o que varia junto e o que aparece ligado nas fontes?*
+:::
+
 Dois nomes aparecem numa mesma ficha. Podemos registrar que a fonte os menciona juntos. Se a pergunta é se houve troca de cartas entre as pessoas, precisaríamos de outra evidência. Veja como muda a leitura de uma linha quando trocamos a regra que a produziu. O mesmo cuidado vale para dizer que um tema é mais frequente em certo período ou que documentos mais longos citam mais instituições.
 
-No [Capítulo 5](../05-comparacao/capitulo.qmd), escolhemos uma diferença para comparar dois grupos. Agora vamos perguntar como duas características variam juntas e como uma relação documental se transforma em aresta. Na @fig-u06-percurso, siga da pergunta à regra e depois faça o caminho de volta aos casos. É nas fontes que podemos verificar se a medida descreve a relação que nos interessa.
+No [Capítulo 5](../05-comparacao/capitulo.qmd), escolhemos uma diferença para comparar dois grupos. Nesta etapa, podemos comparar duas características na mesma ficha ou construir uma rede a partir dos vínculos que as fontes registram. Na @fig-u06-percurso, siga da pergunta à regra e depois faça o caminho de volta aos casos. É nas fontes que podemos verificar se a medida descreve a relação que nos interessa.
 
 ![Percurso da pergunta à regra de associação e à conferência dos casos.](imagens/00_percurso_associacao.svg){#fig-u06-percurso fig-alt="A pergunta leva a uma regra de relação e a uma medida. A leitura dos casos permite qualificar a conclusão e rever a regra."}
 

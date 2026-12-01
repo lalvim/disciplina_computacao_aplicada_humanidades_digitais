@@ -4,6 +4,10 @@ html-math-method: mathml
 
 # Comparações, incerteza e similaridade
 
+::: {.pergunta-orientadora}
+*Como comparar grupos, períodos e documentos e interpretar as diferenças?*
+:::
+
 No [Capítulo 4](../04-exploracao/capitulo.qmd), uma ficha de 2.100 palavras mudou o desenho da média anual. Agora vamos mudar o recorte. Quanto diferem as extensões registradas na Capital e no Interior? Se o resultado depender muito da mesma ficha, o relatório precisa dizer de que diferença está falando. E se a pergunta mudar para “quais documentos usam um vocabulário parecido?”, precisaremos escolher o que, no próprio texto, vai contar como evidência de proximidade.
 
 Na @fig-u05-abertura, acompanhe os dois caminhos de volta aos documentos. No primeiro, começamos pela diferença observada e examinamos sua incerteza. No segundo, construímos uma representação de cada texto e comparamos os vizinhos que ela recupera. Em ambos, ler os casos ajuda a descobrir o que a medida reuniu e o que deixou de fora.

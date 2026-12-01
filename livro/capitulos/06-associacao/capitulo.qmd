@@ -64,6 +64,8 @@ Na primeira base, vamos perguntar qual parcela das fichas recebeu a classificaç
 
 ![Contagens conjuntas, proporções condicionais e referência de independência.](imagens/01_tabela_condicional.svg){#fig-u06-condicional fig-alt="As contagens observadas passam a proporções dentro dos grupos, frequências esperadas sob independência e uma medida de associação."}
 
+[No exemplo de participação comunitária]{#exemplo-ciencias-sociais-composicao}, compare a proporção de moradores que foram a uma reunião entre membros e pessoas sem vínculo com associações de bairro. Se os membros se concentram justamente onde as reuniões atraem mais gente, a comparação total combina grupos com composições diferentes. O [estudo de Ciências Sociais](../15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais) refaz a contagem dentro de cada bairro para localizar de onde vem a diferença.
+
 ### Comparar proporções e medir a discrepância {#contingencia-e-cramer}
 
 No @lst-u06-categorias, comparamos as contagens com uma referência simples. Se período e tema fossem independentes, conhecer o período deixaria a proporção de educação igual à do conjunto. Para a primeira linha, esperamos $40\times38/80=19$ fichas com educação, dadas as margens. Em geral, $n_{i\cdot}$ e $n_{\cdot j}$ são os totais de linha e coluna, e $n$ é a quantidade de fichas incluídas.

@@ -245,3 +245,16 @@ def prever_admissoes(registros, inicio_teste):
     mae_sazonal = mean(r[4] for r in teste)
     mae_regressao = mean(r[5] for r in teste)
     return len(treino), teste, mae_sazonal, mae_regressao
+
+
+def participacao_por_bairro(respostas):
+    """Conta participação por vínculo associativo, no total e em cada bairro."""
+    contagens = defaultdict(lambda: [0, 0])
+    for resposta in respostas:
+        membro = resposta["membro_associacao"]
+        participou = resposta["participou_reuniao"] == "sim"
+        for recorte in ("Todos", resposta["bairro"]):
+            contagem = contagens[recorte, membro]
+            contagem[0] += int(participou)
+            contagem[1] += 1
+    return {grupo: tuple(contagem) for grupo, contagem in contagens.items()}

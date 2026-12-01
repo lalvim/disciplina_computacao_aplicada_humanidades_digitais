@@ -1,6 +1,6 @@
 # Sumário {.unnumbered}
 
-Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios associados. O Capítulo 15 reúne aplicações completas em sete áreas. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
+Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios associados. O Capítulo 15 reúne aplicações completas em oito áreas. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
 
 ## Abertura
 

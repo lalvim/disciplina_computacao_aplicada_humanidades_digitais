@@ -4,7 +4,7 @@ Localize conceitos pelos exemplos de cada capítulo. O índice passa a apontar p
 
 - **Abstenção** — [capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd#modelos-recuperacao)
 - **Agrupamento** — [K-means e silhueta](capitulos/09-agrupamentos/capitulo.qmd#kmeans-e-silhueta)
-- **Aplicações por área** — [Sete trilhas completas](capitulos/15-aplicacoes/capitulo.qmd), [Guia de leitura](trilhas-de-leitura.qmd#trilhas-por-area)
+- **Aplicações por área** — [Oito trilhas completas](capitulos/15-aplicacoes/capitulo.qmd), [Guia de leitura](trilhas-de-leitura.qmd#trilhas-por-area)
 - **Associação** — [Descrever, comparar e examinar uma associação](capitulos/01-perguntas/capitulo.qmd#estrutura-analitica), [Quando duas categorias variam juntas](capitulos/06-associacao/capitulo.qmd#associacao-categorica)
 - **Associação condicionada** — [Regressão múltipla](capitulos/08-classificacao/capitulo.qmd#regressao-multipla)
 - **Ausências** — [O denominador quando falta informação](capitulos/01-perguntas/capitulo.qmd#ausencia-e-denominador), [Padronização e razões de ausência](capitulos/03-transformacao/capitulo.qmd#normalizacao-e-ausencias)
@@ -54,6 +54,7 @@ Localize conceitos pelos exemplos de cada capítulo. O índice passa a apontar p
 - **OCR** — [capítulo 3](capitulos/03-transformacao/capitulo.qmd#ocr)
 - **Operacionalização** — [Do conceito à regra de observação](capitulos/01-perguntas/capitulo.qmd#pergunta-operacionalizacao)
 - **Padronização** — [Como a escala muda a vizinhança](capitulos/09-agrupamentos/capitulo.qmd#padronizacao-e-distancia), [Padronização direta de taxas](capitulos/11-tempo-espaco/capitulo.qmd#padronizacao-direta)
+- **Participação comunitária** — [Vínculo associativo e comparecimento a reuniões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais)
 - **Permutação** — [Permutar para avaliar uma referência nula](capitulos/05-comparacao/capitulo.qmd#teste-de-permutacao)
 - **Previsão** — [Escolha entre regressão e classificação](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa), [Previsão mensal de admissões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-economia)
 - **Privacidade** — [Acesso, direitos e proteção de pessoas](capitulos/02-fontes/capitulo.qmd#direitos-e-protecao), [Dados e serviços externos](capitulos/12-modelos-linguagem/capitulo.qmd#privacidade-e-decisao), [Combinações raras](capitulos/14-comunicacao/capitulo.qmd#combinacoes-raras)

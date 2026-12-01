@@ -51,3 +51,12 @@ Rodada editorial interna de 30 de novembro de 2026. Escopo definido no [plano de
 A prova em Chromium passou pela navegação por teclado, pela conferência de refluência em três larguras, pela leitura local sem rede e pela checagem automatizada com axe. Os sete trechos foram reexecutados a partir da edição extraída do ZIP, que reúne 15 capítulos.
 
 Aprovado para leitura-piloto com pendências. A leitura-piloto externa e o teste manual com leitor de tela permanecem pendentes para o fechamento editorial.
+
+## Rodada complementar de Ciências Sociais
+
+Revisão editorial interna de 1º de dezembro de 2026. A nova área tem duas perguntas no [guia](../../trilhas-de-leitura.qmd#ciencias-sociais) e um [caso completo](../../capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais). Os capítulos 1, 6 e 13 apresentam, respectivamente, a definição da medida, a comparação dentro do bairro e a cobertura do recrutamento.
+
+- A leitura metodológica conferiu a diferença agregada de 20 pontos percentuais e as diferenças de zero dentro de cada bairro. Com o mesmo peso para os bairros, o comparecimento é de 40% em ambos os grupos. A conclusão explicita o autorrelato, a composição do conjunto, a ordem temporal incerta e o tamanho dos subgrupos.
+- A leitura documental conferiu a descrição e a disponibilidade das 40 respostas fictícias, o dicionário dos campos e as duas propostas de investigação. A trilha de entrevistas distingue temas mencionados de estimativas de frequência na população.
+- A leitura didática conferiu a passagem do mapa agregado à comparação por bairro, a correspondência entre o código e a tabela e a atividade do laboratório que muda os pesos dos bairros. A execução reproduziu as oito saídas do laboratório.
+- A leitura digital conferiu as remissões numeradas, os links entre guia e capítulos, o grafo com oito áreas e a navegação local por teclado. A seção passou pela verificação automatizada de acessibilidade e pela checagem de largura em três tamanhos de tela.

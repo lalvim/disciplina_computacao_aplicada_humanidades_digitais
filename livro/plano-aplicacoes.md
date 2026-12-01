@@ -49,3 +49,7 @@ Começar por Letras e Geografia Política para testar o percurso com evidências
 ## Entrega verificada
 
 O [Capítulo 15](capitulos/15-aplicacoes/capitulo.qmd) está no sumário e ligado às sete áreas do guia. Os sete blocos foram reexecutados com os dados da edição extraída do ZIP e conferidos contra as saídas do notebook. A [rodada editorial](revisores/pareceres/capitulo-15-rodada-01.md) registra as inserções, os resultados e as pendências de fechamento.
+
+## Complemento de Ciências Sociais
+
+A oitava área acrescenta uma trilha de questionário sobre participação comunitária e outra de entrevistas sobre barreiras à participação. O caso completo está no [Capítulo 15](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais) e tem uma célula correspondente no laboratório. Os capítulos 1, 6 e 13 retomam a medida de participação, a composição dos grupos na comparação e a cobertura do recrutamento.

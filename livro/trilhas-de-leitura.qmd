@@ -14,7 +14,7 @@ Para chegar a uma evidência que outra pessoa possa conferir, pense na decisão 
 
 ## Problemas e percursos por área {#trilhas-por-area}
 
-A @fig-trilhas-leitura organiza 14 perguntas em sete áreas. Cada ramo mostra dois problemas e os capítulos que ajudam a investigá-los. Use a área para encontrar um exemplo próximo do seu e a pergunta para escolher o percurso. A trilha de busca em decisões judiciais, por exemplo, também serve de ponto de partida para quem procura evidências em atas de conselhos escolares. Em cada capítulo, escolha as seções de que precisa. Se uma leitura direta e uma comparação bem delimitada já sustentam a conclusão, siga para a conferência do resultado. Se surgir uma lacuna nas fontes, volte ao recorte.
+A @fig-trilhas-leitura organiza 16 perguntas em oito áreas. Cada ramo mostra dois problemas e os capítulos que ajudam a investigá-los. Use a área para encontrar um exemplo próximo do seu e a pergunta para escolher o percurso. A trilha de busca em decisões judiciais, por exemplo, também serve de ponto de partida para quem procura evidências em atas de conselhos escolares. Em cada capítulo, escolha as seções de que precisa. Se uma leitura direta e uma comparação bem delimitada já sustentam a conclusão, siga para a conferência do resultado. Se surgir uma lacuna nas fontes, volte ao recorte.
 
 ```{mermaid}
 %%| label: fig-trilhas-leitura
@@ -22,7 +22,7 @@ A @fig-trilhas-leitura organiza 14 perguntas em sete áreas. Cada ramo mostra do
 %%{init: {"flowchart": {"rankSpacing": 16, "nodeSpacing": 12, "padding": 6}}}%%
 flowchart LR
     accTitle: Árvore de trilhas por área
-    accDescr: O nó Pergunta de pesquisa se ramifica em Direito, Educação, Turismo, História, Economia, Letras e Geografia Política. Cada área apresenta dois problemas com uma sequência de capítulos. A seção abaixo descreve os 14 percursos com links.
+    accDescr: O nó Pergunta de pesquisa se ramifica em Direito, Educação, Turismo, História, Economia, Letras, Geografia Política e Ciências Sociais. Cada área apresenta dois problemas com uma sequência de capítulos. A seção abaixo descreve os 16 percursos com links.
     pergunta["Pergunta<br/>de<br/>pesquisa"]
     pergunta --> direito["<b>Direito</b><br/>Fundamentos · 2→3→12<br/>Tipos de pedido · 3→7→8"]
     pergunta --> educacao["<b>Educação</b><br/>Entrevistas · 2→3→9<br/>Bibliotecas · 2→4→5"]
@@ -31,12 +31,13 @@ flowchart LR
     pergunta --> economia["<b>Economia</b><br/>Contratações · 2→7→8<br/>Aluguéis · 3→5→11"]
     pergunta --> letras["<b>Letras</b><br/>Sentidos · 2→4→6<br/>Versões · 2→3→5"]
     pergunta --> geografia["<b>Geografia Política</b><br/>Voto e escala · 2→11→13<br/>Disputas · 2→10→11"]
+    pergunta --> sociais["<b>Ciências Sociais</b><br/>Associações · 1→2→6→13<br/>Entrevistas · 2→3→9"]
     classDef default fill:#edf4f8,stroke:#526775,color:#18354a
 ```
 
 Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo ajuda a tomar e até onde o percurso sustenta uma resposta. Cada área também aponta para um estudo de caso desenvolvido no [Capítulo 15](capitulos/15-aplicacoes/capitulo.qmd).
 
-[Direito](#direito) · [Educação](#educacao) · [Turismo](#turismo) · [História](#historia) · [Economia](#economia) · [Letras](#letras) · [Geografia Política](#geografia-politica)
+[Direito](#direito) · [Educação](#educacao) · [Turismo](#turismo) · [História](#historia) · [Economia](#economia) · [Letras](#letras) · [Geografia Política](#geografia-politica) · [Ciências Sociais](#ciencias-sociais)
 
 ### Direito {#direito}
 
@@ -93,6 +94,14 @@ Veja como a pontuação pode mudar a leitura no [estudo de duas edições do mes
 [**Onde se situam as disputas por terra registradas em atas de audiências públicas?**]{#trilha-geografia-disputas} Use o [Capítulo 2](capitulos/02-fontes/capitulo.qmd) para delimitar o conjunto de atas e identificar lacunas de cobertura. No [Capítulo 10](capitulos/10-extracao/capitulo.qmd#relacoes-eventos), extraia o lugar associado à disputa e guarde o trecho que sustenta essa identificação. Uma mesma ata pode citar o local da audiência, a sede de um órgão e a área em disputa. No [Capítulo 11](capitulos/11-tempo-espaco/capitulo.qmd#entidades-no-mapa), represente no mapa os lugares identificados com evidência suficiente e registre os casos sem localização precisa. Use a cobertura das atas para interpretar os espaços vazios no mapa.
 
 Recalcule as proporções com outra divisão no [estudo de votação e escala territorial](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica).
+
+### Ciências Sociais {#ciencias-sociais}
+
+**Moradores vinculados a associações de bairro comparecem mais a reuniões públicas?** Defina o que o questionário pode observar no [Capítulo 1](capitulos/01-perguntas/capitulo.qmd#exemplo-ciencias-sociais-medida) e documente quem foi convidado e quem respondeu no [Capítulo 2](capitulos/02-fontes/capitulo.qmd#cobertura-selecao). Use o [Capítulo 6](capitulos/06-associacao/capitulo.qmd#exemplo-ciencias-sociais-composicao) para comparar proporções no total e dentro de cada bairro. No [Capítulo 13](capitulos/13-validade/capitulo.qmd#exemplo-ciencias-sociais-cobertura), verifique até onde o recrutamento e a forma de medir participação sustentam a conclusão.
+
+[**Que obstáculos os moradores relatam para participar das reuniões públicas?**]{#trilha-ciencias-sociais-entrevistas} No [Capítulo 2](capitulos/02-fontes/capitulo.qmd#direitos-e-protecao), planeje como ouvir quem participa e quem fica de fora, e registre as condições de uso dos depoimentos. Organize as transcrições no [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), mantendo cada trecho ligado à entrevista. No [Capítulo 9](capitulos/09-agrupamentos/capitulo.qmd#agrupamento-textual), use grupos de trechos para explorar temas e volte aos relatos para conferir o contexto. A frequência de um tema descreve o material reunido. Para estimar a frequência de uma barreira entre todos os moradores, seria preciso outro desenho de coleta.
+
+Compare o resultado agregado com o de cada bairro no [estudo sobre participação comunitária](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais).
 
 ## Como concluir qualquer percurso {#concluir-a-trilha}
 

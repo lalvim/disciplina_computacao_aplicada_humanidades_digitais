@@ -229,6 +229,8 @@ Peça uma evidência que distinga cada mecanismo rival. A @tbl-u13-vieses mostra
 
 Para investigar **generalização**, declare o alvo. Treinar em textos antigos e testar em recentes verifica uma direção de transporte. Aplicar o sistema a jornais ausentes do treino ou a outra língua faz outra pergunta. Quando fonte, período e origem mudam juntos, uma queda pode sinalizar limitação de transporte, mas o desenho precisa de evidência adicional para atribuí-la a um único fator. Em nosso exemplo, a conclusão pode dizer que o classificador simulado superou a regra fixa no conjunto avaliado e que a menor acurácia apareceu no recorte *antigo, Interior*. Uma conclusão sobre jornais reais exigiria dados e avaliação no contexto desejado.
 
+[Um questionário sobre participação comunitária]{#exemplo-ciencias-sociais-cobertura} pode circular primeiro nos grupos de mensagem das associações de bairro. Esse canal tende a alcançar quem já tem contato com essas organizações. Para investigar a cobertura, registre por onde veio cada convite e procure alcançar moradores que usam outros canais. Se as respostas vierem principalmente de um grupo, explicite o recorte da afirmação. No [estudo de Ciências Sociais](../15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais), essa conferência ajuda a distinguir o padrão entre os respondentes de uma conclusão sobre todos os moradores.
+
 ## Prática e oficina {#oficina-validade}
 
 Volte à afirmação que abriu o capítulo e pergunte o que pode permanecer depois das verificações. A @fig-u13-oficina liga alegação, ameaça, evidência, impacto e ação. Uma boa seção de limitações explica o que o leitor deve mudar na interpretação quando uma ameaça se confirma.

@@ -1,6 +1,6 @@
 # Aplicações em Humanidades Digitais
 
-Você já tem uma pergunta de pesquisa. Agora precisa imaginar a sequência de decisões que levará das fontes a uma conclusão que outra pessoa consiga examinar. Vamos acompanhar sete investigações, uma por área, e prestar atenção aos momentos em que uma escolha de recorte, representação ou avaliação muda o que seria razoável escrever no relatório.
+Você já tem uma pergunta de pesquisa. Agora precisa imaginar a sequência de decisões que levará das fontes a uma conclusão que outra pessoa consiga examinar. Vamos acompanhar oito investigações, uma por área, e prestar atenção aos momentos em que uma escolha de recorte, representação ou avaliação muda o que seria razoável escrever no relatório.
 
 Os casos retomam perguntas do [guia de leitura](../../trilhas-de-leitura.qmd#trilhas-por-area). Você pode abrir a área de interesse diretamente. Em cada caso, vamos delimitar a pergunta conforme o [Capítulo 1](../01-perguntas/capitulo.qmd), escolher um procedimento, colocar a conclusão à prova como no [Capítulo 13](../13-validade/capitulo.qmd) e deixar um caminho de conferência como no [Capítulo 14](../14-comunicacao/capitulo.qmd).
 
@@ -255,6 +255,48 @@ A @fig-u15-geografia usa uma escala comum. À esquerda, M01 tem 65% e M02 e M03 
 : Proporções municipais e regionais do Código 15.7 para os seis municípios fictícios. Cada linha é recalculada a partir dos votos da unidade. {#tbl-u15-geografia}
 
 Com outro recorte, o Norte fica com 60,91% e o Sul com 45,00%. Somamos os mesmos votos em grupos diferentes e passamos de duas regiões próximas a duas faixas bem separadas. O [Capítulo 13](../13-validade/capitulo.qmd#robustez-e-incerteza) ajuda a relatar essa dependência da escala e da divisão territorial. A conclusão descreve os resultados agregados do exercício. Para investigar comportamentos ou motivações individuais, a equipe precisaria de outras evidências.
+
+## Ciências Sociais · Quem participa das reuniões públicas? {#aplicacao-ciencias-sociais}
+
+Os mapas mostraram como agrupar municípios muda a leitura da votação. Vamos agora inverter o movimento e abrir uma contagem por bairro. Uma pesquisadora quer saber se moradores vinculados a associações de bairro comparecem mais a reuniões públicas do que moradores sem esse vínculo. No total, a diferença parece clara. O que acontece quando comparamos moradores do mesmo bairro?
+
+### Da noção de participação à pergunta do questionário
+
+No [Capítulo 1](../01-perguntas/capitulo.qmd#exemplo-ciencias-sociais-medida), a primeira decisão é o que será observado. Neste caso, *participação* significa declarar ter comparecido a pelo menos uma reunião pública sobre serviços do bairro nos últimos três meses. *Vínculo associativo* significa declarar, no momento da entrevista, ser membro de uma associação de moradores. Participar de um protesto ou acompanhar notícias sobre o bairro são outras formas de envolvimento que esse indicador deixa fora. Como o vínculo é medido no momento da entrevista, a ordem entre filiação e comparecimento pode variar.
+
+O [questionário fictício](dados/ciencias-sociais.csv) contém 40 respostas completas, uma por morador adulto, de dois bairros imaginários. Cada bairro tem 20 registros. O arquivo guarda o identificador do respondente, o bairro e as duas respostas binárias. O exercício foi montado para permitir a comparação por bairro com contagens pequenas. Num levantamento real, o [Capítulo 2](../02-fontes/capitulo.qmd#cobertura-selecao) ajuda a documentar como foram feitos os convites e quem ficou de fora. Aqui, as 40 respostas definem o universo que podemos descrever.
+
+### Compare os grupos antes e depois de abrir por bairro
+
+O @lst-u15-ciencias-sociais aplica a comparação de proporções do [Capítulo 6](../06-associacao/capitulo.qmd#exemplo-ciencias-sociais-composicao). Para cada grupo, conta quem respondeu que foi a uma reunião e divide pelo número de respondentes do grupo. Depois repete o cálculo separadamente na Vila da Praça e na Vila do Alto.
+
+~~~{.python #lst-u15-ciencias-sociais lst-cap="Comparar a participação por vínculo associativo no total e em cada bairro."}
+from analises import ler_csv, participacao_por_bairro
+
+contagens = participacao_por_bairro(ler_csv("ciencias-sociais"))
+for recorte in ("Todos", "Vila da Praça", "Vila do Alto"):
+    membros, total_membros = contagens[recorte, "sim"]
+    outros, total_outros = contagens[recorte, "não"]
+    taxa_membros = membros / total_membros
+    taxa_outros = outros / total_outros
+    diferenca = 100 * (taxa_membros - taxa_outros)
+    print(f"{recorte} | {membros}/{total_membros} ({taxa_membros:.0%})"
+          f" | {outros}/{total_outros} ({taxa_outros:.0%}) | {diferenca:.0f} p.p.")
+~~~
+
+Na @tbl-u15-ciencias-sociais, metade dos membros declarou ter comparecido a uma reunião, ante 30% dos demais. Repare onde os membros moram. Quinze dos 20 estão na Vila da Praça, onde o comparecimento é de 60% nos dois grupos. Entre os moradores sem vínculo ocorre o inverso. Quinze dos 20 estão na Vila do Alto, onde o comparecimento é de 20% nos dois grupos.
+
+| Recorte | Membros que compareceram | Demais moradores que compareceram | Diferença em pontos percentuais |
+|---|---:|---:|---:|
+| Todos os respondentes | 10 de 20 (50%) | 6 de 20 (30%) | 20 |
+| Vila da Praça | 9 de 15 (60%) | 3 de 5 (60%) | 0 |
+| Vila do Alto | 1 de 5 (20%) | 3 de 15 (20%) | 0 |
+
+: Comparecimento declarado nos últimos três meses por vínculo associativo e bairro entre os 40 respondentes fictícios. Saída do Código 15.8. {#tbl-u15-ciencias-sociais}
+
+A diferença agregada pode ser reconstruída pela composição dos dois grupos. Se os dois bairros recebessem o mesmo peso para membros e demais moradores, a proporção seria de 40% em ambos os casos. Cada grupo ficaria com a média de 60% e 20%. Essa verificação explicita a contribuição do peso de cada bairro para a diferença total.
+
+A conclusão fica restrita ao levantamento fictício. A participação foi maior entre membros no conjunto, e essa diferença não apareceu dentro dos dois bairros. Alguns subgrupos têm apenas cinco respostas. Para avaliar uma hipótese sobre o efeito de se filiar, precisaríamos observar a ordem dos acontecimentos e examinar como horários, locais de reunião e formas de convite afetam quem comparece. O [Capítulo 13](../13-validade/capitulo.qmd#exemplo-ciencias-sociais-cobertura) ajuda a conferir quem o recrutamento alcança antes de estender a conclusão. A [trilha de entrevistas em Ciências Sociais](../../trilhas-de-leitura.qmd#trilha-ciencias-sociais-entrevistas) parte de uma pergunta complementar sobre esses obstáculos.
 
 ## Leve a trilha ao seu projeto {#oficina-aplicacoes}
 

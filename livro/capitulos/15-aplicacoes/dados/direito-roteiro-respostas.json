@@ -1,0 +1,11 @@
+[
+  {"id": "Q01", "padroes": ["justificou a concessão"]},
+  {"id": "Q02", "padroes": ["foi rejeitado porque"]},
+  {"id": "Q03", "padroes": ["indenização.*(?:fixada em|arbitrada em)|(?:fixou|arbitrou).*indenização"]},
+  {
+    "id": "Q04",
+    "pergunta": "Que motivo justificou a concessão da medida em D03 e que motivo justificou sua manutenção em D06? Responda separadamente para cada passagem.",
+    "padroes": ["justificou a concessão", "foi mantida para"],
+    "fontes_de_referencia": ["D03", "D06"]
+  }
+]

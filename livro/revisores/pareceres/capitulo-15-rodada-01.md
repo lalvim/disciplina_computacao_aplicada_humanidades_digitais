@@ -60,3 +60,9 @@ Revisão editorial interna de 1º de dezembro de 2026. A nova área tem duas per
 - A leitura documental conferiu a descrição e a disponibilidade das 40 respostas fictícias, o dicionário dos campos e as duas propostas de investigação. A trilha de entrevistas distingue temas mencionados de estimativas de frequência na população.
 - A leitura didática conferiu a passagem do mapa agregado à comparação por bairro, a correspondência entre o código e a tabela e a atividade do laboratório que muda os pesos dos bairros. A execução reproduziu as oito saídas do laboratório.
 - A leitura digital conferiu as remissões numeradas, os links entre guia e capítulos, o grafo com oito áreas e a navegação local por teclado. A seção passou pela verificação automatizada de acessibilidade e pela checagem de largura em três tamanhos de tela.
+
+## Rodada complementar de Direito
+
+A [comparação de respostas](../../capitulos/15-aplicacoes/capitulo.qmd#direito-comparar-respostas) vem depois da busca. Os dois procedimentos recebem o mesmo contexto por pergunta. A quarta pergunta pede que cada motivo seja atribuído à sua passagem. O corpus fictício é apresentado no próprio capítulo, com uma âncora para cada um dos sete excertos.
+
+A revisão conferiu as quatro respostas de cada procedimento contra as passagens e registrou os critérios de conteúdo, citação e abstenção. A regra extrativa é específica aos padrões documentados. As duas primeiras respostas do gerador indicam passagens com o papel errado na decisão. O notebook e o texto preservam essas saídas. A ficha de execução registra o modelo e a rubrica liga cada julgamento ao texto avaliado.

@@ -1,0 +1,37 @@
+{
+  "modelo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revisao": "df5bf01389a39c743ab467d734bf501681e041c5",
+  "quantizacao": "Q4_K_M",
+  "sha256_gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama-cpp-python 0.3.16",
+  "configuracao": {
+    "chat_format": "chatml",
+    "temperatura": 0,
+    "limite_tokens": 96,
+    "contexto": 2048,
+    "threads": 2,
+    "semente": 42
+  },
+  "respostas": {
+    "Q01": {
+      "hash_mensagens": "e19abc9b8754fcb1a4bdb924b4f3b826d70edaafbe0aa8324a6e0599d7fbc4b9",
+      "resposta": "[D01]",
+      "termino": "stop"
+    },
+    "Q02": {
+      "hash_mensagens": "88f114004585ef5e61e09d0948273fbfff5d45995a6d95a2e9e1b4f8a2abeb25",
+      "resposta": "[D04]",
+      "termino": "stop"
+    },
+    "Q03": {
+      "hash_mensagens": "1c34403067c4d4840c4d8748961698bda266712f9d8fbc63c2d9d1fa59b85838",
+      "resposta": "SEM EVIDÊNCIA",
+      "termino": "stop"
+    },
+    "Q04": {
+      "hash_mensagens": "c44b95dba8ceaa1bdd91ed26c58caa0074e28a3563a1ecb7cc88a92ae7492989",
+      "resposta": "A alegação da parte do fundamento do juízo em D03 é que a ameaça de remoção imediata justificou a concessão da medida provisória. A concessão da medida provisória foi mantida para garantir o atendimento até a audiência.",
+      "termino": "stop"
+    }
+  }
+}

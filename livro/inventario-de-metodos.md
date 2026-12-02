@@ -107,7 +107,7 @@ Este inventário percorre os 15 capítulos do manuscrito, incluindo as explicaç
 
 | Área | Métodos trabalhados no percurso |
 |---|---|
-| [Direito](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito) | Busca por sobreposição de palavras e busca por vocabulário explícito de conceitos equivalentes. Recuperação da primeira passagem, anotação de evidência, conferência da sustentação e resposta de ausência. |
+| [Direito](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito) | Busca por sobreposição de palavras e busca por vocabulário explícito de conceitos equivalentes. Recuperação da primeira passagem e comparação de respostas extrativas e geradas no mesmo contexto, com rubrica de conteúdo, citações e abstenção. [Perguntas ao acervo](capitulos/15-aplicacoes/capitulo.qmd#direito-comparar-respostas). |
 | [Educação](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao) | Comparação de proporções entre respondentes urbanos e rurais, limites sob cenários extremos de não resposta e recálculo após recuperar uma resposta. A [extensão](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio) inclui seleção estratificada, ponderação e distinção entre não resposta da unidade e do item. |
 | [Turismo](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo) | Série mensal por atrativo e ano, lacuna visível e zero registrado, calendário de meses em comum e contraste entre médias sazonais e demais meses. |
 | [História](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-historia) | Frequência de termo por mil palavras, releitura de trechos e análise de sensibilidade à composição do acervo pela restrição a jornais comuns. |

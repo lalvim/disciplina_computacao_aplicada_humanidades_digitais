@@ -88,8 +88,8 @@ def hash_mensagens(mensagens):
     return sha256(json.dumps(mensagens, ensure_ascii=False, sort_keys=True).encode("utf8")).hexdigest()
 
 
-def carregar_respostas(rag):
-    pacote = json.loads((DADOS / "rag-geracao-gravada.json").read_text(encoding="utf8"))
+def carregar_respostas(rag, arquivo=DADOS / "rag-geracao-gravada.json"):
+    pacote = json.loads(Path(arquivo).read_text(encoding="utf8"))
     respostas = pacote["respostas"]
     if set(respostas) != set(rag) or any(
         r["hash_mensagens"] != hash_mensagens(rag[id_pergunta]["mensagens"])

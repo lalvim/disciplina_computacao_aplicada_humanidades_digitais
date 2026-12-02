@@ -78,7 +78,7 @@ Localize conceitos pelos exemplos de cada capítulo. Para consultar os métodos 
 - **Prompting** — [Defina a tarefa antes de escrever a instrução](capitulos/12-modelos-linguagem/capitulo.qmd#prompting-e-protocolo)
 - **Protocolo da base** — [Laboratório e protocolo do projeto](capitulos/02-fontes/capitulo.qmd#protocolo-da-base)
 - **Proveniência** — [Metadados, identificadores e proveniência](capitulos/02-fontes/capitulo.qmd#metadados-e-proveniencia), [Documentação e proveniência](capitulos/14-comunicacao/capitulo.qmd#documentacao-versionamento)
-- **Recuperação aumentada** — [Recupere os trechos antes de responder](capitulos/12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada), [Da busca à resposta gerada](capitulos/12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta)
+- **Recuperação aumentada** — [Recupere os trechos antes de responder](capitulos/12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada), [Da busca à resposta gerada](capitulos/12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta), [Quatro perguntas ao acervo de Direito](capitulos/15-aplicacoes/capitulo.qmd#direito-comparar-respostas)
 - **Redes** — [Como ler a posição em um grafo](capitulos/06-associacao/capitulo.qmd#grafos-e-centralidades), [capítulo 10](capitulos/10-extracao/capitulo.qmd#extracao-vinculacao)
 - **Regressão de contagens** — [Poisson e binomial negativa](capitulos/08-classificacao/capitulo.qmd#regressao-para-contagens)
 - **Regressão linear** — [Uma reta e a unidade da inclinação](capitulos/08-classificacao/capitulo.qmd#regressao-simples), [Regressão múltipla](capitulos/08-classificacao/capitulo.qmd#regressao-multipla), [Resíduos, alavancagem e sensibilidade](capitulos/08-classificacao/capitulo.qmd#diagnostico-linear)

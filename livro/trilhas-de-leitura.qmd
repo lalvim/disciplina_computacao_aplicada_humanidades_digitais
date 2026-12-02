@@ -47,7 +47,7 @@ Escolha uma área para ver de onde vêm os dados, que decisão cada capítulo aj
 
 [**Um classificador pode ajudar a separar pedidos individuais de pedidos coletivos?**]{#trilha-direito-classificacao} No [Capítulo 3](capitulos/03-transformacao/capitulo.qmd), prepare os textos, preserve a ligação com o processo e confira quais dados precisam de acesso controlado. Defina no [Capítulo 7](capitulos/07-regressao/capitulo.qmd#escolher-a-tarefa) qual trecho será classificado, o que cada rótulo significa e como tratar casos ambíguos. No [Capítulo 8](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada), mantenha peças do mesmo processo no mesmo conjunto ao separar treino e teste. Examine onde a classificação confunde os dois tipos e avalie seu uso como apoio à triagem humana.
 
-Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de busca em decisões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito). Se a fonte vier de um portal legislativo, veja como [registrar a coleta e a cobertura pela API](capitulos/02-fontes/capitulo.qmd#coleta-api).
+Compare duas buscas e confira que passagem sustenta cada resposta no [estudo de busca em decisões](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito). Em seguida, [compare a resposta extrativa e a gerada para quatro perguntas](capitulos/15-aplicacoes/capitulo.qmd#direito-comparar-respostas). Se a fonte vier de um portal legislativo, veja como [registrar a coleta e a cobertura pela API](capitulos/02-fontes/capitulo.qmd#coleta-api).
 
 ### Educação {#educacao}
 

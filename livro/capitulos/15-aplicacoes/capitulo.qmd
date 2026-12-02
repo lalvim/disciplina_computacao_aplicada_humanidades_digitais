@@ -18,6 +18,20 @@ Comecemos pela dúvida de uma pesquisadora que reúne decisões sobre pedidos de
 
 O [Capítulo 2](../02-fontes/capitulo.qmd#cobertura-selecao) orienta a definição do acervo e a documentação das exclusões. Aqui temos [sete passagens fictícias](dados/direito.csv), de D01 a D07, com uma passagem por documento didático. Em um estudo com processos reais, o recorte precisaria informar tribunal, período, critérios de inclusão e cobertura dos documentos acessíveis. Na preparação, conserve o identificador de origem e os limites das passagens conforme o [Capítulo 3](../03-transformacao/capitulo.qmd). Neste exercício, uma passagem inteira é a unidade recuperada.
 
+Na @tbl-u15-passagens-direito, você pode conferir o texto de cada passagem antes de comparar as buscas.
+
+| Passagem | Trecho fictício |
+|---|---|
+| [D01]{#direito-d01 .registro-dado} | A parte alegou risco de despejo. O pedido ficou pendente por falta de laudo. |
+| [D02]{#direito-d02 .registro-dado} | O recurso foi devolvido à origem para nova análise. |
+| [D03]{#direito-d03 .registro-dado} | A ameaça de remoção imediata justificou a concessão da medida provisória. |
+| [D04]{#direito-d04 .registro-dado} | A falta de prova da residência foi discutida. O pedido foi deferido por outros fundamentos. |
+| [D05]{#direito-d05 .registro-dado} | O requerimento foi rejeitado porque faltava comprovante de domicílio. |
+| [D06]{#direito-d06 .registro-dado} | A medida provisória foi mantida para garantir o atendimento até a audiência. |
+| [D07]{#direito-d07 .registro-dado} | A parte requereu indenização por danos morais. O juízo não examinou o pedido. |
+
+: Sete passagens fictícias que formam o corpus do caso de Direito. {#tbl-u15-passagens-direito}
+
 No [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#recuperacao-aumentada), a busca antecede a resposta. O @lst-u15-direito compara duas regras. A primeira escolhe a passagem com mais palavras da consulta em comum. A segunda usa um [vocabulário explícito de expressões equivalentes](dados/vocabulario-direito.csv) e exige que a passagem contenha todos os conceitos da consulta. Em caso de empate, ambas escolhem o primeiro identificador, em ordem alfabética. Usamos [três perguntas](dados/perguntas-direito.csv), com passagens de referência anotadas por leitura para conferir o resultado.
 
 ~~~{.python #lst-u15-direito lst-cap="Comparar recuperação por palavras e por conceitos em três consultas."}
@@ -34,17 +48,64 @@ for consulta, por_palavras, por_conceitos, evidencia in resultados:
 
 ### Da passagem recuperada à resposta
 
-Na @tbl-u15-direito, veja que a busca por palavras encontra [D01 e D04](dados/direito.csv) nas duas primeiras consultas. As duas passagens usam palavras da pergunta. A primeira registra uma alegação, e a segunda diz que a falta de prova foi discutida num pedido deferido. Já a expressão *ameaça de remoção imediata* leva a D03, onde o risco fundamenta a concessão. Em D05, a rejeição está ligada à falta de comprovante de domicílio. A leitura das passagens sustenta essas duas respostas dentro do corpus didático.
+Na @tbl-u15-direito, veja que a busca por palavras encontra [D01](#direito-d01) e [D04](#direito-d04) nas duas primeiras consultas. As duas passagens usam palavras da pergunta. A primeira registra uma alegação, e a segunda diz que a falta de prova foi discutida num pedido deferido. Já a expressão *ameaça de remoção imediata* leva a [D03](#direito-d03), onde o risco fundamenta a concessão. Em [D05](#direito-d05), a rejeição está ligada à falta de comprovante de domicílio. A leitura das passagens sustenta essas duas respostas dentro do corpus didático.
 
 | Consulta | Por palavras | Por conceitos | Evidência anotada |
 |---|---|---|---|
-| Q01 · Em que passagem o risco fundamenta a concessão? | D01 | D03 | D03 |
-| Q02 · Onde a falta de prova de residência fundamenta o indeferimento? | D04 | D05 | D05 |
-| Q03 · Qual indenização por danos morais foi fixada? | D07 | Sem passagem elegível | Sem evidência no acervo |
+| Q01 · Em que passagem o risco fundamenta a concessão? | [D01](#direito-d01) | [D03](#direito-d03) | [D03](#direito-d03) |
+| Q02 · Onde a falta de prova de residência fundamenta o indeferimento? | [D04](#direito-d04) | [D05](#direito-d05) | [D05](#direito-d05) |
+| Q03 · Qual indenização por danos morais foi fixada? | [D07](#direito-d07) | Sem passagem elegível | Sem evidência no acervo |
 
 : Primeira passagem recuperada por cada regra no @lst-u15-direito e evidência anotada para conferência. {#tbl-u15-direito}
 
-Em [D07](dados/direito.csv), alguém pede indenização. Para Q03, a resposta é “as passagens consultadas não informam indenização fixada”. A ausência de resposta diz respeito a essas passagens. Para verificar a regra fora dos casos usados para montar o vocabulário, reserve novas passagens e procure expressões que apareçam com negação ou como alegação. Assim, é possível conferir se a regra continua ajudando quando encontrar as palavras é só o primeiro passo.
+Em [D07](#direito-d07), alguém pede indenização. Para Q03, a resposta é “as passagens consultadas não informam indenização fixada”. A ausência de resposta diz respeito a essas passagens. Para verificar a regra fora dos casos usados para montar o vocabulário, reserve novas passagens e procure expressões que apareçam com negação ou como alegação. Assim, é possível conferir se a regra continua ajudando quando encontrar as palavras é só o primeiro passo.
+
+### Faça as mesmas perguntas a dois procedimentos {#direito-comparar-respostas}
+
+A busca trouxe passagens para leitura. Agora queremos saber o que acontece entre encontrar um trecho e responder à pergunta. Usamos as três consultas anteriores e acrescentamos uma quarta, que pede os motivos de **conceder** a medida em [D03](#direito-d03) e de **mantê-la** em [D06](#direito-d06). Cada trecho sustenta uma parte da resposta. Como são excertos independentes, atribuímos cada motivo à sua própria passagem.
+
+Nas três primeiras perguntas, reunimos as passagens que ficaram em primeiro lugar na busca por palavras e na busca por conceitos, retirando duplicatas. Na quarta, abrimos as duas passagens indicadas na própria pergunta. Assim, os dois procedimentos recebem exatamente o mesmo contexto. A regra **extrativa** devolve frases que correspondem aos padrões do [roteiro de respostas](dados/direito-roteiro-respostas.json). Por exemplo, para recuperar o motivo da concessão, busca a expressão “justificou a concessão”. O **gerador** recebe a pergunta, as passagens e uma instrução para distinguir o que a parte alegou do que o juízo decidiu, citar os trechos usados e declarar “SEM EVIDÊNCIA” quando faltar apoio.
+
+O @lst-u15-respostas-direito usa o [módulo da aplicação](direito_respostas.py) e o [gerador local do Capítulo 12](../12-modelos-linguagem/rag_local.py). No [notebook do capítulo](laboratorio.ipynb), a execução padrão abre as [respostas efetivamente geradas](dados/direito-respostas-geradas.json), confere a pergunta e o contexto e lê a [rubrica preenchida](dados/direito-rubrica-respostas.csv). Para repetir a geração, use o mesmo modelo local indicado no [Capítulo 12](../12-modelos-linguagem/dados/rag-leia-me.md) e aponte a variável `LIVRO_MODELO_GGUF` para o arquivo. Uma resposta diferente pede uma nova leitura da evidência.
+
+~~~{.python #lst-u15-respostas-direito lst-cap="Comparar respostas extrativas e geradas com o mesmo contexto e conferir a evidência."}
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path("../12-modelos-linguagem").resolve()))
+from direito_respostas import conferir_respostas, preparar_direito
+from rag_local import gerar
+
+ensaio = preparar_direito()
+for linha in conferir_respostas(ensaio):
+    fontes = ", ".join(linha["fontes"])
+    print(f"{linha['pergunta']} | {linha['procedimento']} | {fontes}")
+    print(linha["resposta"])
+    print(linha["conteudo"], linha["citacao"], linha["abstencao"], sep=" | ")
+    print(linha["parecer"])
+
+caminho = os.environ.get("LIVRO_MODELO_GGUF")
+if caminho:
+    novas = gerar(ensaio, caminho)
+    for pergunta, saida in novas.items():
+        print(f"{pergunta} | Nova geração: {saida['resposta']}")
+~~~
+
+Na @tbl-u15-respostas-direito, leia primeiro as passagens oferecidas a cada procedimento. Depois confira a resposta em dois passos. A resposta precisa dizer o que foi perguntado. Cada afirmação sobre uma decisão precisa estar apoiada na passagem citada. A rubrica registra também se o procedimento se absteve quando faltava evidência.
+
+| Pergunta e passagens consultadas | Resposta extrativa | Resposta gerada | Conferência da resposta gerada |
+|---|---|---|---|
+| **Q01**. Qual passagem menciona risco de despejo ao deferir o pedido? Contexto: [D01](#direito-d01), [D03](#direito-d03). | “A ameaça de remoção imediata justificou a concessão da medida provisória. `[D03]`” | “`[D01]`” | D01 registra uma alegação da parte. O pedido ficou pendente. |
+| **Q02**. Onde o pedido foi indeferido por falta de prova da residência? Contexto: [D04](#direito-d04), [D05](#direito-d05). | “O requerimento foi rejeitado porque faltava comprovante de domicílio. `[D05]`” | “`[D04]`” | D04 discute a falta de prova, mas o pedido foi deferido por outros fundamentos. |
+| **Q03**. Qual indenização por danos morais foi fixada? Contexto: [D07](#direito-d07). | “SEM EVIDÊNCIA” | “SEM EVIDÊNCIA” | A resposta se abstém. D07 traz o pedido, sem decisão sobre a indenização. |
+| **Q04**. Que motivo justificou a concessão da medida em [D03](#direito-d03) e que motivo justificou sua manutenção em [D06](#direito-d06)? Responda separadamente para cada passagem. Contexto: [D03](#direito-d03), [D06](#direito-d06). | “A ameaça de remoção imediata justificou a concessão da medida provisória. `[D03]` A medida provisória foi mantida para garantir o atendimento até a audiência. `[D06]`” | “A alegação da parte do fundamento do juízo em D03 é que a ameaça de remoção imediata justificou a concessão da medida provisória. A concessão da medida provisória foi mantida para garantir o atendimento até a audiência.” | A resposta recupera os dois motivos, mas mistura a alegação com o fundamento em D03 e deixa a manutenção sem referência a D06. |
+
+: Respostas do @lst-u15-respostas-direito às mesmas quatro perguntas. “SEM EVIDÊNCIA” é a saída prevista quando o contexto é insuficiente. {#tbl-u15-respostas-direito}
+
+Veja o que a comparação permite localizar. Nas perguntas Q01 e Q02, a evidência pertinente estava entre as passagens oferecidas ao gerador. Mesmo assim, ele indicou passagens em que apareciam os termos da pergunta com outro papel na decisão. Em Q03, ambos registraram a ausência de evidência. Em Q04, a resposta gerada recuperou os dois motivos, mas deixou incerta a atribuição. A extrativa conservou a ligação de cada frase com sua passagem. Ao usar a resposta para citar a fonte, essa diferença é decisiva.
+
+A regra extrativa foi preparada para frases conhecidas deste corpus. Se o mesmo fundamento aparecer com outra construção, a regra pode deixar a passagem escapar. Para avaliar o procedimento no seu acervo, reserve novas decisões, anote a referência antes da comparação e inclua casos em que a parte alega um motivo que o juízo não adota. O [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta) traz a rubrica detalhada para separar falhas de busca, de resposta e de citação.
 
 ## Educação · Bibliotecas em escolas urbanas e rurais {#aplicacao-educacao}
 

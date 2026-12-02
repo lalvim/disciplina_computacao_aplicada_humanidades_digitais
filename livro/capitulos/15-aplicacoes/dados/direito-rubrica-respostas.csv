@@ -1,0 +1,9 @@
+pergunta,procedimento,conteudo,citacao,abstencao,parecer,sha256_resposta
+Q01,Extrativa,Completa,Sustenta,Não se aplica,D03 atribui a concessão ao risco de remoção.,ddaf23439c1e32b51f2499c4c3dcce3210ea7dc3fd2e568d068bd642bb0eddcd
+Q01,Gerada,Incorreta,Não sustenta,Não se aplica,D01 registra uma alegação da parte. O pedido ficou pendente.,cc0dffca167cec181fc915c27d7d94ba57309e6b90fb83190a8b4d970f414d0d
+Q02,Extrativa,Completa,Sustenta,Não se aplica,D05 liga a rejeição à falta de comprovante de domicílio.,3eea43242228b74b96ad4dd78e8ced3036623422b0b05e3e53759cf7b09481de
+Q02,Gerada,Incorreta,Não sustenta,Não se aplica,"D04 discute a falta de prova, mas o pedido foi deferido por outros fundamentos.",91a08fb8087fc8a96ceb0dad67f513989c3afc1703533e19aed5273ca04d6a53
+Q03,Extrativa,Sem resposta,Não se aplica,Adequada,D07 registra um pedido de indenização que o juízo não examinou.,36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q03,Gerada,Sem resposta,Não se aplica,Adequada,"A resposta se abstém. D07 traz o pedido, sem decisão sobre a indenização.",36cc8fc643efbd6bd72a7266b2165b44b80d6f2fccd7ff858c2db2789b9806a9
+Q04,Extrativa,Completa,Sustenta,Não se aplica,D03 sustenta o motivo da concessão e D06 sustenta o motivo da manutenção.,a2465af113fe3e8a5a059e9f75687ea3bdcd00de3ce4bbe9d91459ae675028b2
+Q04,Gerada,Parcial,Incompleta,Não se aplica,"A resposta recupera os dois motivos, mas mistura a alegação com o fundamento em D03 e deixa a manutenção sem referência a D06.",a8ee0e589cd17ed86a0dfda48add7b3757270c2cac13bf84610d8a4a45688a29

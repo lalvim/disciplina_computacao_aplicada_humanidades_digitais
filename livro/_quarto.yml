@@ -54,6 +54,7 @@ project:
     - capitulos/15-aplicacoes/ler_variantes_tei.py
     - capitulos/15-aplicacoes/laboratorio-etapa3.ipynb
     - capitulos/15-aplicacoes/analises.py
+    - capitulos/15-aplicacoes/direito_respostas.py
     - capitulos/15-aplicacoes/metodos_complementares.py
     - capitulos/15-aplicacoes/laboratorio.ipynb
 

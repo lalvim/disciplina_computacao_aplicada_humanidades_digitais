@@ -108,7 +108,7 @@ As listas descrevem o conteúdo disponível nesta edição e indicam quando uma 
 
 Os casos combinam técnicas para responder a perguntas de pesquisa e mostram o que muda quando alteramos uma decisão.
 
-- **Direito.** Busca por palavras e por vocabulário de conceitos, leitura da passagem e verificação da resposta. [Decisões judiciais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito)
+- **Direito.** Busca por palavras e por conceitos, comparação entre resposta extrativa e gerada e verificação de citações e abstenções. [Decisões judiciais](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-direito) · [Quatro perguntas ao mesmo acervo](capitulos/15-aplicacoes/capitulo.qmd#direito-comparar-respostas)
 - **Educação.** Diferenças de proporção, amostragem estratificada, ponderação e cenários de não resposta. [Bibliotecas escolares](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-educacao) · [Do cadastro à estimativa](capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio)
 - **Turismo.** Comparação de séries mensais com calendário em comum, zero registrado e lacunas. [Visitas a atrativos](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo)
 - **História.** Frequência lexical normalizada e análise de sensibilidade à composição do acervo. [Vocabulário da imprensa](capitulos/15-aplicacoes/capitulo.qmd#aplicacao-historia)

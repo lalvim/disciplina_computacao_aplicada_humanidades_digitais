@@ -1,4 +1,4 @@
-"""Reconstrói as duas transcrições a partir do aparato paralelo do poema."""
+"""Reconstrói as transcrições a partir dos aparatos paralelos do poema."""
 
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -8,8 +8,8 @@ DADOS = Path(__file__).resolve().parent / "dados"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
-def ler_tei():
-    arvore = ET.parse(DADOS / "letras-tei.xml")
+def ler_tei(nome="letras-tei.xml"):
+    arvore = ET.parse(DADOS / nome)
     testemunhos = [w.attrib[XML_ID] for w in arvore.findall(".//tei:listWit/tei:witness", NS)]
     versos, variantes = [], []
     for elemento in arvore.findall(".//tei:lg/tei:l", NS):

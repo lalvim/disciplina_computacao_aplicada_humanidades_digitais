@@ -39,6 +39,36 @@ def variantes(versos, preservar_pontuacao=True):
     return saida
 
 
+def alinhar_versos(original, revisao):
+    """Alinha em ordem pelo menor custo de troca, inserção ou omissão."""
+    lacuna = 0.45
+    tokens_originais = [palavras(verso) for verso in original]
+    tokens_revisados = [palavras(verso) for verso in revisao]
+    custos = {(0, 0): 0.0}
+    anterior = {}
+    for i in range(1, len(original) + 1):
+        custos[i, 0], anterior[i, 0] = i * lacuna, (i - 1, 0)
+    for j in range(1, len(revisao) + 1):
+        custos[0, j], anterior[0, j] = j * lacuna, (0, j - 1)
+    for i, primeira in enumerate(tokens_originais, 1):
+        for j, segunda in enumerate(tokens_revisados, 1):
+            similaridade = SequenceMatcher(None, primeira, segunda, autojunk=False).ratio()
+            opcoes = [
+                (custos[i - 1, j - 1] + 1 - similaridade, (i - 1, j - 1)),
+                (custos[i - 1, j] + lacuna, (i - 1, j)),
+                (custos[i, j - 1] + lacuna, (i, j - 1)),
+            ]
+            custos[i, j], anterior[i, j] = min(opcoes, key=lambda opcao: opcao[0])
+
+    i, j = len(original), len(revisao)
+    alinhamento = []
+    while i or j:
+        previo_i, previo_j = anterior[i, j]
+        alinhamento.append((i if i != previo_i else None, j if j != previo_j else None))
+        i, j = previo_i, previo_j
+    return alinhamento[::-1]
+
+
 def proporcoes_votos(municipios, unidade):
     """Soma numerador e denominador antes de calcular a proporção."""
     grupos = defaultdict(list)
@@ -58,7 +88,7 @@ def mostrar_votos(resultados):
 
 
 def mapa_eleitoral(municipios, destino=None):
-    """Plota a mesma base em duas escalas numa malha territorial fictícia."""
+    """Plota as três divisões da mesma malha com uma escala de cores comum."""
     import matplotlib.pyplot as plt
     from matplotlib import colormaps
     from matplotlib.cm import ScalarMappable
@@ -66,12 +96,13 @@ def mapa_eleitoral(municipios, destino=None):
     from matplotlib.patches import Rectangle
     from matplotlib.ticker import PercentFormatter
 
-    figura, paineis = plt.subplots(1, 2, figsize=(9, 3.3), layout="constrained")
+    figura, paineis = plt.subplots(1, 3, figsize=(10.5, 3.1), layout="constrained")
     cores = colormaps["Blues"]
     escala = Normalize(0, 1)
     por_celula = {(int(m["coluna"]), int(m["linha"])): m for m in municipios}
     for eixo, unidade, titulo in zip(
-        paineis, ("municipio", "regiao"), ("Municípios", "Regiões Oeste e Leste")
+        paineis, ("municipio", "regiao", "faixa"),
+        ("Municípios", "Oeste e Leste", "Norte e Sul"),
     ):
         taxas = proporcoes_votos(municipios, unidade)
         posicoes = defaultdict(list)
@@ -181,6 +212,20 @@ def visitas_pareadas(registros, meses_de_interesse):
     return saida
 
 
+def totais_regionais(registros):
+    """Soma as visitas apenas quando todos os atrativos têm registro no mês."""
+    atrativos = {r["atrativo"] for r in registros}
+    por_mes = defaultdict(dict)
+    for registro in registros:
+        if registro["visitas"] != "":
+            por_mes[registro["ano"], registro["mes"]][registro["atrativo"]] = int(registro["visitas"])
+    return [
+        {"atrativo": "Total regional", "ano": ano, "mes": mes, "visitas": str(sum(valores.values()))}
+        for (ano, mes), valores in sorted(por_mes.items())
+        if valores.keys() == atrativos
+    ]
+
+
 def grafico_visitas(registros, destino=None):
     """Desenha meses consecutivos sem interpolar registros ausentes."""
     import matplotlib.pyplot as plt
@@ -254,6 +299,27 @@ def prever_admissoes(registros, inicio_teste, atualizar=False):
     mae_sazonal = mean(r[4] for r in teste)
     mae_regressao = mean(r[5] for r in teste)
     return n_inicial, teste, mae_sazonal, mae_regressao
+
+
+def grafico_previsoes(teste_fixo, teste_crescente, mes_destaque, destino=None):
+    """Coloca observações e as três previsões na mesma escala."""
+    import matplotlib.pyplot as plt
+
+    meses, observado, sazonal, fixo, _, _ = zip(*teste_fixo)
+    crescente = [linha[3] for linha in teste_crescente]
+    figura, eixo = plt.subplots(figsize=(8, 3.8), layout="constrained")
+    destaque = meses.index(mes_destaque)
+    eixo.axvspan(destaque - 0.25, destaque + 0.25, color="#e4dac4", label=f"Destaque: {mes_destaque}")
+    eixo.plot(observado, "o-", color="#172a35", label="Observado")
+    eixo.plot(sazonal, "^--", color="#98512b", label="Regra sazonal")
+    eixo.plot(fixo, "s-.", color="#225b85", label="Regressão fixa")
+    eixo.plot(crescente, "x:", color="#52662d", label="Janela crescente")
+    eixo.set(xticks=range(len(meses)), xticklabels=[mes[-2:] for mes in meses],
+             xlabel=f"Mês de {meses[0][:4]}", ylabel="Admissões")
+    eixo.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.26))
+    if destino is not None:
+        figura.savefig(destino, dpi=180)
+    return figura
 
 
 def participacao_por_bairro(respostas):

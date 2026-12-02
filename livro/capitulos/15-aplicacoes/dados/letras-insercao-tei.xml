@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="pt-BR">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>À margem — cotejo entre E2 e E3</title></titleStmt>
+      <publicationStmt><p>Edição didática de Da pergunta à evidência.</p></publicationStmt>
+      <sourceDesc>
+        <listWit>
+          <witness xml:id="E2">Segunda edição fictícia, coluna E2 de <ref target="letras.csv">letras.csv</ref>.</witness>
+          <witness xml:id="E3">Terceira edição fictícia, em <ref target="letras-e3.csv">letras-e3.csv</ref>.</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <variantEncoding method="parallel-segmentation" location="internal"/>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <lg>
+        <l n="1">Na margem, a casa dorme.</l>
+        <l n="2">O rio leva a noite.</l>
+        <l n="2a"><app><lem wit="#E2"/><rdg wit="#E3">Na janela deixo a chave.</rdg></app></l>
+        <l n="3">Na janela deixo uma luz:</l>
+        <l n="4">A terra guarda nossos nomes.</l>
+        <l n="5">Volto depois da chuva.</l>
+        <l n="6">A ponte fica.</l>
+      </lg>
+    </body>
+  </text>
+</TEI>

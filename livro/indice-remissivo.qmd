@@ -5,6 +5,7 @@ Localize conceitos pelos exemplos de cada capítulo. Para consultar os métodos 
 - **Abstenção** — [capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd#modelos-recuperacao)
 - **Agrupamento** — [K-means e silhueta](capitulos/09-agrupamentos/capitulo.qmd#kmeans-e-silhueta), [Ward com embeddings](capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings)
 - **Amostragem** — [Sorteio simples e estratificado](capitulos/02-fontes/capitulo.qmd#amostragem-escolas)
+- **Alinhamento textual** — [Cotejar versos por posição e por semelhança](capitulos/15-aplicacoes/capitulo.qmd#letras-alinhamento)
 - **Análise temática** — [Dos trechos aos códigos e aos temas](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas)
 - **API** — [Coleta paginada da Câmara](capitulos/02-fontes/capitulo.qmd#coleta-api)
 - **Aplicações por área** — [Oito trilhas completas](capitulos/15-aplicacoes/capitulo.qmd), [Guia de leitura](trilhas-de-leitura.qmd#trilhas-por-area)

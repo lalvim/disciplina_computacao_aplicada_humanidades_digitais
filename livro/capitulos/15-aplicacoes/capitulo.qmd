@@ -105,7 +105,30 @@ Na @tbl-u15-respostas-direito, leia primeiro as passagens oferecidas a cada proc
 
 Veja o que a comparação permite localizar. Nas perguntas Q01 e Q02, a evidência pertinente estava entre as passagens oferecidas ao gerador. Mesmo assim, ele indicou passagens em que apareciam os termos da pergunta com outro papel na decisão. Em Q03, ambos registraram a ausência de evidência. Em Q04, a resposta gerada recuperou os dois motivos, mas deixou incerta a atribuição. A extrativa conservou a ligação de cada frase com sua passagem. Ao usar a resposta para citar a fonte, essa diferença é decisiva.
 
-A regra extrativa foi preparada para frases conhecidas deste corpus. Se o mesmo fundamento aparecer com outra construção, a regra pode deixar a passagem escapar. Para avaliar o procedimento no seu acervo, reserve novas decisões, anote a referência antes da comparação e inclua casos em que a parte alega um motivo que o juízo não adota. O [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta) traz a rubrica detalhada para separar falhas de busca, de resposta e de citação.
+### A regra funciona com outras redações?
+
+A regra extrativa acertou quando encontrou a formulação que esperava. Para ver se reconhece o mesmo fundamento em outra redação, aplicamos o padrão de Q01 a [duas passagens fictícias reservadas](dados/direito-passagens-reservadas.csv), sem ajustar o padrão depois de ler os exemplos. O @lst-u15-direito-reserva usa o mesmo ambiente do @lst-u15-respostas-direito e recebe uma passagem por vez. Desse modo, avaliamos a extração quando o texto já está à mão. A comparação com o gerador continua restrita às quatro perguntas anteriores.
+
+~~~{.python #lst-u15-direito-reserva lst-cap="Aplicar o padrão de Q01 a duas passagens que ficaram fora da elaboração da regra."}
+import json
+from analises import DADOS, ler_csv
+from direito_respostas import extrair_resposta
+
+roteiro = json.loads((DADOS / "direito-roteiro-respostas.json").read_text(encoding="utf-8"))
+padroes = next(item["padroes"] for item in roteiro if item["id"] == "Q01")
+for passagem in ler_csv("direito-passagens-reservadas"):
+    resposta = extrair_resposta({passagem["id"]: passagem["trecho"]}, padroes)
+    print(passagem["id"], passagem["evidencia"], resposta, sep=" | ")
+~~~
+
+| Passagem reservada | Trecho completo e leitura de referência | Resposta da regra |
+|---|---|---|
+| [D08]{#direito-d08 .registro-dado} | Diante da possibilidade de retirada forçada da família o juízo deferiu a tutela de urgência. **Há evidência.** | SEM EVIDÊNCIA |
+| [D09]{#direito-d09 .registro-dado} | O risco de despejo não justificou a concessão da medida. O juízo deferiu o pedido em razão da interdição do imóvel. **O risco foi descartado como fundamento.** | “O risco de despejo não justificou a concessão da medida. `[D09]`” |
+
+: Leitura das passagens reservadas e saídas do @lst-u15-direito-reserva. {#tbl-u15-direito-reserva}
+
+Na @tbl-u15-direito-reserva, a regra deixa de encontrar o fundamento quando ele vem parafraseado em [D08](#direito-d08) e devolve uma frase com o sentido oposto em [D09](#direito-d09). Veja como o segundo erro pode passar despercebido. A citação leva ao trecho certo, mas o trecho contraria a premissa da pergunta. Num acervo próprio, preserve exemplos desse tipo até o momento da avaliação. Se você ajustar o padrão após vê-los, será preciso reservar outros trechos para a próxima conferência. [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#rag-de-ponta-a-ponta)
 
 ## Educação · Bibliotecas em escolas urbanas e rurais {#aplicacao-educacao}
 
@@ -142,7 +165,7 @@ Os extremos são limites de cenário. Eles mostram o que poderia acontecer sob h
 
 A comparação anterior mostrou por que o denominador importa num cadastro pequeno. Vamos agora acompanhar um segundo levantamento, montado para distinguir quem podia entrar na amostra, quem foi convidado e quem respondeu. Temos um [cadastro fictício de 60 escolas](dados/cadastro-amostragem.csv), com 40 urbanas e 20 rurais. No [Capítulo 2](../02-fontes/capitulo.qmd#amostragem-escolas), sorteamos 12 de cada grupo. Na [planilha de respostas](dados/respostas-amostragem.csv), é possível voltar do total aos 24 convites pelo identificador da escola.
 
-A @tbl-u15-educacao-sorteio acompanha o caminho até a resposta sobre a biblioteca. Entre as 15 escolas que preencheram o item, oito responderam “sim”, ou 53,3%. As urbanas são dois terços do cadastro, mas oito dos 15 casos com resposta ao item. Entre os casos completos, seis de oito urbanas e duas de sete rurais responderam “sim”. Se multiplicarmos essas duas proporções pela participação de cada grupo no cadastro, a estimativa passa para 59,5%.
+A @tbl-u15-educacao-sorteio acompanha o caminho até a resposta sobre a biblioteca. Podemos fazer duas perguntas com esses dados. **Qual a diferença entre urbanas e rurais?** Entre as escolas que preencheram o item, seis de oito urbanas e duas de sete rurais responderam “sim”, ou 75,0% e 28,6%. A diferença é de 46,4 pontos percentuais neste segundo levantamento. **Qual a proporção geral?** Juntando as 15 respostas, obtemos oito “sim”, ou 53,3%. Como as urbanas representam dois terços do cadastro, podemos ponderar as duas proporções pela composição do cadastro. A estimativa geral passa a 59,5%.
 
 | Localização | No cadastro | Convidadas | Responderam ao questionário | Item preenchido | Resposta “sim” |
 |---|---:|---:|---:|---:|---:|
@@ -151,7 +174,25 @@ A @tbl-u15-educacao-sorteio acompanha o caminho até a resposta sobre a bibliote
 
 : Escolas no cadastro, no sorteio e nas respostas do segundo levantamento sobre bibliotecas. {#tbl-u15-educacao-sorteio}
 
-Esse cálculo depende de as escolas com resposta ao item representarem as demais dentro de sua localização. Se as bibliotecas fechadas responderam menos mesmo entre as escolas urbanas, por exemplo, o ajuste por localização pode deixar parte da diferença sem correção. No [Capítulo 5](../05-comparacao/capitulo.qmd#imputacao-item), você pode refazer o cálculo sob outras hipóteses para os quatro itens em branco. Em um estudo próprio, confira também se a equipe consegue contatar de novo escolas que deixaram de responder ao questionário inteiro.
+O @lst-u15-educacao-diferenca volta à pergunta urbano-rural. Consideramos as escolas que enviaram o questionário e variamos apenas os quatro campos em branco. Para obter a menor diferença, supomos que os dois campos urbanos vazios correspondam a bibliotecas fechadas e os dois rurais, a bibliotecas em funcionamento. Para a maior diferença, invertemos essas duas hipóteses.
+
+~~~{.python #lst-u15-educacao-diferenca lst-cap="Recalcular a diferença urbano-rural sob hipóteses opostas para os itens em branco."}
+from metodos_complementares import perfil_resposta_escolas
+
+perfil = perfil_resposta_escolas()
+urbana, rural = perfil["Urbana"], perfil["Rural"]
+observadas = {local: g["sim"] / (g["sim"] + g["nao"]) for local, g in perfil.items()}
+menor = urbana["sim"] / urbana["respondentes"] - (
+    (rural["sim"] + rural["item_ausente"]) / rural["respondentes"]
+)
+maior = (urbana["sim"] + urbana["item_ausente"]) / urbana["respondentes"] - (
+    rural["sim"] / rural["respondentes"]
+)
+print(f"Casos completos: {100 * (observadas['Urbana'] - observadas['Rural']):.1f} pp")
+print(f"Com preenchimento dos itens: {100 * menor:.1f} a {100 * maior:.1f} pp")
+~~~
+
+A diferença continua positiva sob as duas hipóteses, de **15,6 a 57,8 pontos percentuais** entre as escolas que enviaram o questionário. Esse intervalo descreve os cenários para os itens em branco. As cinco escolas que deixaram de enviar o questionário ficam fora dessa conta. Para entender melhor a diferença entre as escolas sorteadas, vale tentar recuperar tanto os quatro itens quanto os cinco questionários. O [Capítulo 5](../05-comparacao/capitulo.qmd#imputacao-item) mostra como aplicar ao item outras hipóteses de preenchimento.
 
 ## Turismo · O calendário de visitas muda de um atrativo para outro? {#aplicacao-turismo}
 
@@ -187,7 +228,34 @@ Na @fig-u15-turismo, compare janeiro e fevereiro do Mirante com os meses do meio
 
 : Médias de visitas registradas por mês a partir do calendário pareado do @lst-u15-turismo. {#tbl-u15-turismo}
 
-O Mirante tem médias mais altas nos meses de interesse nos dois anos observados. Para o Museu, elas são próximas ou menores que as dos demais meses. Como o Mirante recebe mais visitas, a série total poderia enfatizar seu padrão e ocultar o do Museu. A conclusão refere-se a dois atrativos e dois anos. Com mais anos e registros de funcionamento, poderíamos verificar se o padrão persiste e se a capacidade de receber visitantes muda ao longo do calendário.
+O Mirante tem médias mais altas nos meses de interesse nos dois anos observados. Para o Museu, elas são próximas ou menores que as dos demais meses. Para ver o que aparece no total regional, o @lst-u15-turismo-regiao soma as visitas apenas quando os dois atrativos têm registro. Em seguida, aplica o pareamento entre anos às três séries. Janeiro sai da comparação para todas elas, pois falta o registro do Museu em 2024. Assim comparamos fevereiro e dezembro com os nove meses de março a novembro, na mesma base.
+
+~~~{.python #lst-u15-turismo-regiao lst-cap="Comparar o total regional e os atrativos com a mesma cobertura mensal."}
+from analises import ler_csv, totais_regionais, visitas_pareadas
+
+visitas = ler_csv("turismo")
+regional = totais_regionais(visitas)
+meses_com_registro = {(linha["ano"], linha["mes"]) for linha in regional}
+base_comum = [
+    linha for linha in visitas + regional
+    if (linha["ano"], linha["mes"]) in meses_com_registro
+]
+for nome, ano, _, media, _, demais in visitas_pareadas(base_comum, {12, 1, 2}):
+    print(nome, ano, f"{media:.1f}", f"{demais:.1f}")
+~~~
+
+| Unidade | Ano | Média em fevereiro e dezembro | Média de março a novembro |
+|---|---:|---:|---:|
+| Total regional | 2023 | 200,0 | 120,8 |
+| Mirante | 2023 | 157,5 | 78,3 |
+| Museu | 2023 | 42,5 | 42,4 |
+| Total regional | 2024 | 215,0 | 136,8 |
+| Mirante | 2024 | 171,0 | 86,8 |
+| Museu | 2024 | 44,0 | 50,0 |
+
+: Visitas médias por mês no calendário comum aos dois atrativos e aos dois anos, calculadas pelo @lst-u15-turismo-regiao. {#tbl-u15-turismo-regiao}
+
+Veja na @tbl-u15-turismo-regiao o que aconteceria se a equipe usasse apenas o total para planejar a temporada de 2024. Fevereiro e dezembro parecem mais movimentados na região, mas, no Museu, a média desses meses fica abaixo da observada de março a novembro. O total serve ao planejamento da demanda conjunta. Para distribuir pessoal entre os atrativos, vale conferir primeiro as séries separadas. Com mais anos e registros de funcionamento, poderíamos testar se o padrão persiste e se está associado aos dias em que cada atrativo esteve aberto.
 
 ## História · O vocabulário mudou ou mudou a composição do acervo? {#aplicacao-historia}
 
@@ -265,7 +333,7 @@ No teste anterior, a regressão conservou o ajuste de dezembro de 2020 durante t
 O @lst-u15-origens-sucessivas compara as duas formas de ajuste nos mesmos meses e com a mesma referência sazonal. Nas duas, guardamos a previsão de cada mês antes de compará-la com o observado. Na janela crescente, só então incluímos esse valor no próximo ajuste.
 
 ~~~{.python #lst-u15-origens-sucessivas lst-cap="Comparar o ajuste fixo com a atualização mensal em origens sucessivas."}
-from analises import ler_csv, prever_admissoes
+from analises import grafico_previsoes, ler_csv, prever_admissoes
 
 serie = ler_csv("economia")
 _, teste_fixo, mae_sazonal, mae_fixo = prever_admissoes(serie, "2021-01")
@@ -274,9 +342,12 @@ print(f"MAE sazonal: {mae_sazonal:.2f}; fixo: {mae_fixo:.2f}; crescente: {mae_cr
 for fixo, crescente in zip(teste_fixo, teste_crescente):
     if fixo[0] in ("2021-05", "2021-06"):
         print(fixo[0], fixo[1], fixo[4], round(fixo[5], 2), round(crescente[5], 2))
+figura = grafico_previsoes(teste_fixo, teste_crescente, "2021-05")
 ~~~
 
-Veja junho na @tbl-u15-origens. Ao incorporar maio, um mês de queda, o ajuste atualizado estima cerca de 144 admissões em junho. O ajuste fixo estima 150 e o observado é 157. Nos 12 meses, o erro médio da regressão atualizada também é um pouco maior. Para decidir se vale atualizar mensalmente, investigue em que circunstâncias a regra melhora, incluindo períodos adicionais que ainda não tenham sido usados para comparar as regras.
+Na @fig-u15-economia, acompanhe a linha observada até maio, quando as admissões caem para 106. As três previsões estão acima desse valor. A regra sazonal fica mais perto, ainda com erro de 28 admissões. Veja junho na @tbl-u15-origens. Ao incorporar maio, o ajuste atualizado estima cerca de 144 admissões em junho. O ajuste fixo estima 150 e o observado é 157. Nos 12 meses, o erro médio da regressão atualizada também é um pouco maior.
+
+![Admissões observadas e previstas nos 12 meses de teste de 2021, com maio destacado. Saída do @lst-u15-origens-sucessivas.](imagens/previsoes-admissoes.png){#fig-u15-economia fig-alt="Quatro linhas mostram as admissões observadas e três previsões. Em maio, o observado cai para 106 e todas as previsões ficam acima. Em junho, a regressão fixa fica mais perto do observado que a atualizada."}
 
 | Recorte | Regra sazonal | Regressão fixa | Regressão com janela crescente |
 |---|---:|---:|---:|
@@ -286,7 +357,9 @@ Veja junho na @tbl-u15-origens. Ao incorporar maio, um mês de queda, o ajuste a
 
 : Erros em admissões previstas no @lst-u15-origens-sucessivas. As duas regressões partem dos mesmos 24 pares de treino. {#tbl-u15-origens}
 
-## Letras · Duas edições do mesmo poema {#aplicacao-letras}
+Se a equipe precisa emitir alertas, pode definir com antecedência o que conta como queda relevante, em relação ao mês anterior, e verificar em meses novos quantas quedas cada regra sinaliza e quantos alarmes dispara sem que ocorra uma queda. Maio permite ver o problema em um episódio. Para decidir se vale atualizar mensalmente, precisamos de outras quedas e de períodos sem queda.
+
+## Letras · O que muda entre edições do mesmo poema? {#aplicacao-letras}
 
 A previsão exigiu preservar uma diferença de datas. Em um trabalho de edição textual, uma diferença menor pode merecer toda a atenção. Uma pesquisadora encontra duas versões de um poema e quer entender como as mudanças afetam sua leitura. Uma troca de sinal pode alterar a pausa ou a ligação que o leitor faz entre versos.
 
@@ -347,19 +420,52 @@ O código recupera os seis versos de cada edição com a mesma grafia e pontuaç
 
 : Leituras associadas às duas edições fictícias pelo @lst-u15-tei. {#tbl-u15-tei}
 
-Se uma edição tivesse versos omitidos ou uma mudança que atravessa a fronteira entre linhas, seria preciso decidir como representar o alinhamento e explicitar esse critério em uma nota de edição. Neste exemplo, a transcrição e o aparato permitem revisitar o argumento literário com os sinais preservados. [Diretrizes TEI, segmentação paralela](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html)
+Neste exemplo, a transcrição e o aparato permitem revisitar o argumento literário com os sinais preservados. Vamos testar o que acontece com o próprio alinhamento quando uma terceira edição traz um verso a mais. [Diretrizes TEI, segmentação paralela](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html)
+
+### Quando um verso novo desloca o cotejo {#letras-alinhamento}
+
+A [transcrição fictícia de E3](dados/letras-e3.csv) tem sete versos. Nela, “Na janela deixo a chave.” aparece imediatamente antes de “Na janela deixo uma luz:”. Os dois começam com as mesmas palavras. Qual deles corresponde ao verso 3 de E2? Se seguirmos só o número do verso, comparamos a luz à chave e deslocamos os pares seguintes.
+
+O @lst-u15-letras-alinhamento conserva a ordem dos versos e compara sequências de palavras. Para cada par de posições, o algoritmo guarda o menor custo entre alinhar os versos ou deixar uma lacuna em uma das edições. Um par idêntico em palavras custa zero. Quanto menor a semelhança, maior o custo do par. Uma lacuna custa 0,45 nesta escala de 0 a 1. A pontuação permanece nas transcrições e é retomada na leitura das variantes.
+
+~~~{.python #lst-u15-letras-alinhamento lst-cap="Comparar alinhamentos por posição e por semelhança e conferir o aparato com as fontes."}
+from itertools import zip_longest
+from analises import alinhar_versos, ler_csv
+from ler_variantes_tei import ler_tei
+
+e2 = [linha["E2"] for linha in ler_csv("letras")]
+e3 = [linha["texto"] for linha in ler_csv("letras-e3")]
+por_posicao = list(zip_longest(range(1, len(e2) + 1), range(1, len(e3) + 1)))
+print("Por posição:", por_posicao)
+print("Por semelhança:", alinhar_versos(e2, e3))
+aparato, _ = ler_tei("letras-insercao-tei.xml")
+for sigla, transcricao in (("E2", e2), ("E3", e3)):
+    reconstruida = [linha[sigla] for linha in aparato if linha[sigla]]
+    print(sigla, len(reconstruida), "versos", "coincide com a fonte?", reconstruida == transcricao)
+~~~
+
+| Método | Pares propostos, na ordem de leitura |
+|---|---|
+| Por posição | 1–1, 2–2, 3–3, 4–4, 5–5, 6–6, vazio–7 |
+| Por semelhança | 1–1, 2–2, vazio–3, 3–4, 4–5, 5–6, 6–7 |
+
+: Pares produzidos pelo @lst-u15-letras-alinhamento. Em cada par, o primeiro número é a posição em E2 e o segundo, em E3. {#tbl-u15-letras-alinhamento}
+
+Veja a diferença na @tbl-u15-letras-alinhamento. O segundo método põe frente a frente as duas linhas da luz e deixa sem par a linha da chave. Ao voltar ao poema, podemos sustentar essa escolha pela coincidência do verso da luz e pela continuidade dos versos seguintes. Em outro texto, duas correspondências podem continuar plausíveis após a leitura. Registre nesse caso as duas possibilidades e o critério editorial adotado.
+
+No [aparato em TEI para E2 e E3](dados/letras-insercao-tei.xml), a posição `2a` fica entre os versos 2 e 3 da edição de base E2. O elemento `<lem wit="#E2"/>` registra a leitura vazia de E2 nesse ponto, enquanto `<rdg wit="#E3">` contém o verso da chave. O @lst-u15-letras-alinhamento reconstrói os seis versos de E2 e os sete de E3, cada conjunto idêntico à sua transcrição. [Diretrizes TEI, tratamento de inserções](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html#index-body.1_div.13_div.4)
 
 ## Geografia Política · O que a região oculta sobre os municípios? {#aplicacao-geografia-politica}
 
 O cotejo do poema mostrou o que uma representação pode apagar. Algo parecido acontece quando trocamos municípios por regiões num mapa. Uma equipe quer descrever o padrão territorial da votação de uma candidatura. A pergunta é o que muda na leitura quando os mesmos votos são reunidos em unidades maiores.
 
-### Dos resultados por município aos dois mapas
+### Dos resultados municipais aos dois recortes regionais
 
 O [arquivo de votação](dados/geografia.csv) contém seis municípios fictícios, uma linha por município, com votos na candidatura, votos válidos, coordenadas de uma malha esquemática e dois recortes regionais. Os números representam um pleito fictício, sem ligação com candidaturas reais. Num estudo empírico, delimite pleito, cargo, cobertura e malha territorial conforme o [Capítulo 2](../02-fontes/capitulo.qmd). Como no [Capítulo 11](../11-tempo-espaco/capitulo.qmd#exemplo-geografia-denominador), a unidade do mapa depende da pergunta e do denominador que se quer representar.
 
 O @lst-u15-geografia divide votos na candidatura por votos válidos no município. Para a região, soma separadamente os numeradores e denominadores e divide os totais. Multiplicamos por cem para ler os resultados como percentuais. O código mostra também o recorte alternativo com faixas Norte e Sul, que usaremos como verificação de sensibilidade.
 
-~~~{.python #lst-u15-geografia lst-cap="Calcular as proporções nas três divisões e comparar dois mapas."}
+~~~{.python #lst-u15-geografia lst-cap="Calcular as proporções nas três divisões e compará-las na mesma escala de cores."}
 from analises import ler_csv, mapa_eleitoral, mostrar_votos, proporcoes_votos
 
 municipios = ler_csv("geografia")
@@ -371,9 +477,9 @@ figura = mapa_eleitoral(municipios)
 
 ### Reagregue os mesmos votos e compare a leitura
 
-A @fig-u15-geografia usa uma escala comum. À esquerda, M01 tem 65% e M02 e M03 têm 30%. À direita, os três municípios formam o Oeste, com 53,33%. Podemos refazer o cálculo na @tbl-u15-geografia. São 640 votos na candidatura sobre 1.200 válidos. A média simples das três proporções municipais daria 41,67%, pois daria a cada município o mesmo peso. Se a pergunta for sobre a proporção de votos válidos na região, cada voto válido é a unidade do denominador.
+A @fig-u15-geografia usa uma escala comum nos três painéis. À esquerda, M01 tem 65% e M02 e M03 têm 30%. No centro, os três municípios formam o Oeste, com 53,33%. Podemos refazer o cálculo na @tbl-u15-geografia. São 640 votos na candidatura sobre 1.200 válidos. A média simples das três proporções municipais daria 41,67%, pois daria a cada município o mesmo peso. Se a pergunta for sobre a proporção de votos válidos na região, cada voto válido é a unidade do denominador.
 
-![Proporção de votos na candidatura por município e por região na malha fictícia. Os painéis usam a mesma escala. Saída do @lst-u15-geografia.](imagens/mapas-eleitorais.png){#fig-u15-geografia fig-alt="No painel municipal, os seis valores variam de 30% a 70%. O painel regional agrega os mesmos municípios em Oeste, com 53,33%, e Leste, com 51,25%."}
+![Proporção de votos na candidatura na malha municipal e em dois recortes regionais. Os três painéis usam a mesma escala. Saída do @lst-u15-geografia.](imagens/mapas-eleitorais.png){#fig-u15-geografia fig-alt="No painel municipal, os seis valores variam de 30% a 70%. No painel central, Oeste tem 53,33% e Leste tem 51,25%. No painel da direita, Norte tem 60,91% e Sul tem 45,00%."}
 
 | Divisão | Unidade | Municípios | Votos na candidatura | Votos válidos | Proporção |
 |---|---|---|---:|---:|---:|
@@ -390,7 +496,7 @@ A @fig-u15-geografia usa uma escala comum. À esquerda, M01 tem 65% e M02 e M03 
 
 : Proporções municipais e regionais do @lst-u15-geografia para os seis municípios fictícios. Cada linha é recalculada a partir dos votos da unidade. {#tbl-u15-geografia}
 
-Com outro recorte, o Norte fica com 60,91% e o Sul com 45,00%. Somamos os mesmos votos em grupos diferentes e passamos de duas regiões próximas a duas faixas bem separadas. O [Capítulo 13](../13-validade/capitulo.qmd#robustez-e-incerteza) ajuda a relatar essa dependência da escala e da divisão territorial. A conclusão descreve os resultados agregados do exercício. Para investigar comportamentos ou motivações individuais, a equipe precisaria de outras evidências.
+Compare o centro com a direita na @fig-u15-geografia. A diferença de 2,08 pontos percentuais entre Oeste e Leste sobe para 15,91 pontos entre Norte e Sul. Os votos são os mesmos. O desenho das fronteiras muda o padrão regional que fica visível. O [Capítulo 13](../13-validade/capitulo.qmd#robustez-e-incerteza) ajuda a relatar essa dependência da escala e da divisão territorial. A conclusão descreve os resultados agregados do exercício. Para investigar comportamentos ou motivações individuais, a equipe precisaria de outras evidências.
 
 ## Ciências Sociais · Quem participa das reuniões públicas? {#aplicacao-ciencias-sociais}
 
@@ -465,10 +571,24 @@ for codigo in ("aviso_antecipado", "horario", "apoio_deslocamento"):
     print(codigo, sorted(por_codigo[codigo]))
 ~~~
 
-Na sua pesquisa, registre de onde vieram os trechos e o que mudou entre as rodadas. Defina, conforme o [Capítulo 14](../14-comunicacao/capitulo.qmd#protecao-e-acesso), quais excertos têm autorização para circular e onde ficará a versão integral sob acesso controlado.
+Agora podemos colocar lado a lado o que as duas fontes ajudam a investigar. Na @tbl-u15-participacao-fontes, o questionário mostra como a comparação depende da composição por bairro. Os relatos ajudam a decidir quais condições medir numa próxima coleta. Como vêm de outro conjunto de pessoas, os relatos não demonstram por que surgiu a diferença agregada do questionário.
+
+| Evidência | Pergunta para a próxima coleta |
+|---|---|
+| No questionário, o comparecimento declarado é de 50% entre membros e 30% entre os demais. Ao dar o mesmo peso aos dois bairros, fica em 40% nos dois grupos. | A comparação continua parecida com mais moradores de cada bairro e recrutamento por vários canais? |
+| Nas entrevistas, o aviso antecipado ajudou a combinar carona em [E10](dados/entrevistas-participacao.csv), mas foi insuficiente diante de uma escala incerta em [E07](dados/entrevistas-participacao.csv). Em [E09](dados/entrevistas-participacao.csv), havia ônibus para ir, mas não para voltar no fim. | Ao perguntar sobre aviso, vamos registrar também quando a pessoa soube o horário de trabalho e quais opções tinha para ir e voltar? |
+
+: Resultados do questionário e dos relatos lado a lado, com perguntas de acompanhamento para cada fonte. {#tbl-u15-participacao-fontes}
+
+Na sua pesquisa, registre de onde vieram os trechos, o que mudou entre as rodadas e quais perguntas surgiram do cotejo. Defina, conforme o [Capítulo 14](../14-comunicacao/capitulo.qmd#protecao-e-acesso), quais excertos têm autorização para circular e onde ficará a versão integral sob acesso controlado.
 
 ## Leve a trilha ao seu projeto {#oficina-aplicacoes}
 
-Volte à conclusão de um dos casos e escolha a decisão que mais a afeta. Você pode mudar o que conta como palavra, o grupo de meses usado na comparação ou a unidade territorial do mapa. No [notebook complementar](laboratorio.ipynb), execute o caso escolhido, faça uma alteração e escreva o que muda na evidência. Compare as duas conclusões com outra pessoa, que deve conseguir voltar aos arquivos e encontrar a origem do resultado. Então use o [guia de leitura](../../trilhas-de-leitura.qmd#trilhas-por-area) ou o [Capítulo 14](../14-comunicacao/capitulo.qmd#oficina-comunicacao) para registrar uma verificação equivalente na sua própria pesquisa.
+Volte à conclusão de um dos casos e escolha uma decisão que possa alterá-la. No [notebook complementar](laboratorio.ipynb), execute a análise original e mude uma decisão por vez. Deixe os dois resultados lado a lado. Em seguida, escreva um parágrafo com a pergunta, o que você mudou, a diferença encontrada e a conclusão que ainda consegue sustentar. Inclua o link para o arquivo e indique a linha, o mês ou o verso que outra pessoa deve abrir para conferir.
+
+- **Turismo.** Troque fevereiro e dezembro por um recorte de meses que faça sentido para outra decisão do gestor. Mantenha o mesmo calendário para todas as séries. Compare de novo o total e cada atrativo. Qual decisão ainda seria defensável para o Museu?
+- **Letras.** No exercício de cotejo, troque a posição do verso inserido ou aproxime sua redação da linha da luz. Compare os pares obtidos e volte à transcrição. Em que ponto as mesmas palavras passam a sustentar duas leituras plausíveis?
+
+Peça a outra pessoa para refazer a conferência a partir dos arquivos e marcar onde precisou de mais informação. Então use o [guia de leitura](../../trilhas-de-leitura.qmd#trilhas-por-area) ou o [Capítulo 14](../14-comunicacao/capitulo.qmd#oficina-comunicacao) para registrar uma verificação equivalente na sua própria pesquisa.
 
 Para ver como seria esse registro, volte à @tbl-u15-educacao. Se a escola [E19](dados/educacao.csv) confirmar que sua biblioteca funciona, a proporção rural entre as respostas conhecidas passa de quatro em oito para cinco em nove. Entre todas as rurais cadastradas, ela passa a ficar entre 50% e 60%. Ainda é possível que os dois grupos tenham 60%. A nova resposta melhora a informação sobre um grupo, e a comparação continua dependendo do que aconteceu nas outras escolas sem resposta. Em seu projeto, registre também o que a verificação deixou em aberto.

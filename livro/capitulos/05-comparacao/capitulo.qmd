@@ -513,6 +513,61 @@ O topo da @tbl-u05-ranking coincide nas três medidas. O segundo vizinho depende
 
 Volte ao [CSV de comparação](dados/documentos_comparacao.csv) e compare gênero, local e trechos. [D009](#u05-texto-d009) compartilha as frases sobre escola e oficinas de [D001](#u05-texto-d001) e parte da frase atribuída à Capital. Tem outro gênero e outro ano. [D004](#u05-texto-d004) compartilha a frase construída para editoriais, incluindo “a direção argumenta sobre prioridades e futuro coletivo”. [D005](#u05-texto-d005) repete o trecho sobre escola e oficinas, mas recebe a frase construída para notícia. Assim, repetição e vocabulário comum podem levar a critérios diferentes de vizinhança. Para localizar pares, defina uma consulta, leia um candidato estável e dois divergentes, e justifique qual medida responde à sua pergunta. Similaridade lexical pode orientar consulta; atribuir autoria ou influência histórica exige evidência documental própria.
 
+### Leia a dissimilaridade entre todos os pares {#matriz-dissimilaridade}
+
+O ranking parte de D001. Se a pergunta for quais documentos se parecem mais **entre si**, precisamos comparar também os candidatos uns com os outros. A @tbl-u05-dissimilaridade tem os mesmos quatro documentos nas linhas e nas colunas. Cada célula da **matriz de dissimilaridade** vale $1-\cos(\mathbf x,\mathbf y)$ para os vetores TF-IDF do par. Valores menores indicam perfis de termos mais próximos. A diagonal vale zero porque cada vetor é comparado consigo mesmo. A matriz é simétrica porque trocar a ordem dos documentos conserva o cosseno.
+
+O @lst-u05-dissimilaridade recupera o [corpus de 12 documentos](dados/documentos_comparacao.csv) e usa a mesma preparação de texto e a mesma ponderação da seção de [TF-IDF](#tf-idf). Os pesos são calculados com os 12 documentos. Só então selecionamos quatro linhas para mostrar todos os seus pares. Se uma linha ficar com vetor nulo após a filtragem, o cosseno para esse documento fica indefinido. Este exemplo verifica se os quatro vetores têm termos antes de calcular a matriz. [Scikit-learn, dissimilaridade por cosseno](https://scikit-learn.org/1.7/modules/generated/sklearn.metrics.pairwise.cosine_distances.html)
+
+~~~{.python #lst-u05-dissimilaridade lst-cap="Calcular a dissimilaridade por cosseno dos pares de documentos e desenhar a matriz."}
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_distances
+
+documentos = pd.read_csv("dados/documentos_comparacao.csv").set_index("id_documento")
+ids = ["D001", "D004", "D005", "D009"]
+vetorizador = TfidfVectorizer(
+    strip_accents="unicode", stop_words=["a", "e", "o", "de", "do", "da", "em", "nas", "tambem"],
+    token_pattern=r"[a-z]+", norm=None,
+)
+pesos = vetorizador.fit_transform(documentos["texto_comparacao"])
+vetores = pesos[documentos.index.get_indexer(ids)]
+if not vetores.getnnz(axis=1).all():
+    raise ValueError("Há documento sem termos no recorte.")
+
+distancias = cosine_distances(vetores)
+matriz = pd.DataFrame(distancias, index=ids, columns=ids)
+print(matriz.round(3).to_string())
+
+figura, eixo = plt.subplots(figsize=(5.8, 4.5), layout="constrained")
+cores = eixo.imshow(matriz, cmap="Blues", vmin=0, vmax=1)
+rotulos = range(len(ids))
+eixo.set(xticks=rotulos, xticklabels=ids, yticks=rotulos, yticklabels=ids,
+         xlabel="Documento", ylabel="Documento")
+for i, j in np.ndindex(matriz.shape):
+    valor = matriz.iat[i, j]
+    eixo.text(j, i, f"{valor:.3f}".replace(".", ","), ha="center", va="center",
+              color="white" if valor > .65 else "#131313")
+barra = figura.colorbar(cores, ax=eixo, label="Dissimilaridade por cosseno")
+~~~
+
+| Documento | D001 | D004 | D005 | D009 |
+|---|---:|---:|---:|---:|
+| [D001](#u05-texto-d001) | 0,000 | 0,326 | 0,336 | 0,250 |
+| [D004](#u05-texto-d004) | 0,326 | 0,000 | 0,515 | 0,587 |
+| [D005](#u05-texto-d005) | 0,336 | 0,515 | 0,000 | 0,135 |
+| [D009](#u05-texto-d009) | 0,250 | 0,587 | 0,135 | 0,000 |
+
+: Dissimilaridade por cosseno de cada par no recorte do @lst-u05-dissimilaridade. {#tbl-u05-dissimilaridade}
+
+Na @fig-u05-dissimilaridade, acompanhe a linha de [D001](#u05-texto-d001). [D009](#u05-texto-d009) é o documento mais próximo dele entre os quatro, com 0,250. Agora olhe todas as células fora da diagonal. [D005](#u05-texto-d005) e [D009](#u05-texto-d009) formam o par mais próximo do recorte, com 0,135. O mapa ajuda a localizar o par. Para explicar a semelhança, volte às passagens sobre escola e oficinas nos dois textos.
+
+![Mapa de calor da dissimilaridade entre os quatro documentos. Cada célula exibe a distância do par, na escala de 0 a 1 para estes vetores TF-IDF.](imagens/dissimilaridade-documentos.png){#fig-u05-dissimilaridade fig-alt="Matriz quadrada com zeros na diagonal. Entre documentos distintos, a menor dissimilaridade é 0,135 para D005 e D009. A maior é 0,587 para D004 e D009."}
+
+No [laboratório de representações](laboratorio-representacoes.ipynb), troque um dos quatro documentos e veja se muda o par mais próximo. O [Capítulo 9](../09-agrupamentos/capitulo.qmd#tsne-vizinhancas) retoma a mesma ideia de comparar todos os pares para conferir quais vizinhos cabem numa figura em duas dimensões.
+
 ### Compare quatro representações nos mesmos trechos {#comparar-representacoes-textuais}
 
 Até aqui, mudamos a medida ou o peso atribuído às palavras. O que acontece se mudarmos o próprio modo de transformar o texto em vetor? Vamos comparar três excertos dos [180 documentos simulados do Capítulo 9](../09-agrupamentos/dados/documentos_temas.csv). Cada linha traz um identificador, um ano, um período e um texto curto. Retiramos o sufixo didático “registro N” dos textos para usar a mesma preparação adotada nos [embeddings pré-treinados](../09-agrupamentos/capitulo.qmd#lda-e-embeddings). O vocabulário e os pesos TF-IDF vêm dos 180 registros, com suas repetições. Os três excertos foram escolhidos para mostrar uma inversão na ordem dos vizinhos.

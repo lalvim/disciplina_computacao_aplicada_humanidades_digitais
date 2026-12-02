@@ -11,6 +11,7 @@ from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
 from sklearn.decomposition import LatentDirichletAllocation, PCA
 from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.manifold import TSNE
 from sklearn.metrics import adjusted_rand_score, pairwise_distances, silhouette_samples
 from sklearn.preprocessing import normalize
 
@@ -127,31 +128,79 @@ def figura_hierarquia_textual(arvore, altura):
     return figura
 
 
+def _indices_vizinhos(vetores, k):
+    if not 1 <= k < len(vetores):
+        raise ValueError("Escolha um número de vizinhos menor que o total de textos distintos.")
+    distancias = pairwise_distances(vetores)
+    np.fill_diagonal(distancias, np.inf)
+    return np.argsort(distancias, axis=1, kind="stable")[:, :k]
+
+
+def _conferir_vizinhanca(ids, original, projetada):
+    k = original.shape[1]
+    taxa = np.mean([len(set(a) & set(b)) / k for a, b in zip(original, projetada, strict=True)])
+    vizinhos = pd.DataFrame({"original": [", ".join(ids[x]) for x in original],
+                             "projeção": [", ".join(ids[x]) for x in projetada]}, index=ids)
+    return taxa, vizinhos
+
+
 def projetar_vetores(dados, embeddings, k=3):
     unicos = ~dados["trecho"].duplicated()
     vetores = normalize(embeddings[unicos])
-    if not 1 <= k < len(vetores):
-        raise ValueError("Escolha um número de vizinhos menor que o total de textos distintos.")
+    original = _indices_vizinhos(vetores, k)
     pca = PCA(n_components=2, svd_solver="full")
     coord = pca.fit_transform(vetores)
-    proximos = []
-    for espaco in (vetores, coord):
-        d = pairwise_distances(espaco)
-        np.fill_diagonal(d, np.inf)
-        proximos.append(np.argsort(d, axis=1, kind="stable")[:, :k])
-    proporcao = np.mean([len(set(a) & set(b)) / k for a, b in zip(*proximos, strict=True)])
-    projecao = dados.loc[unicos, ["grupo"]].assign(PC1=coord[:,0], PC2=coord[:,1])
-    ids = projecao.index.to_numpy()
-    vizinhancas = pd.DataFrame({"original": [", ".join(ids[x]) for x in proximos[0]],
-                               "projeção": [", ".join(ids[x]) for x in proximos[1]]}, index=ids)
+    projecao = dados.loc[unicos, ["grupo"]].assign(PC1=coord[:, 0], PC2=coord[:, 1])
+    proporcao, vizinhancas = _conferir_vizinhanca(
+        projecao.index.to_numpy(), original, _indices_vizinhos(coord, k)
+    )
     return projecao, pca.explained_variance_ratio_, proporcao, vizinhancas
+
+
+def projetar_tsne(dados, embeddings, perplexidades=(5, 10), k=3, semente=42):
+    unicos = ~dados["trecho"].duplicated()
+    vetores = normalize(embeddings[unicos])
+    original = _indices_vizinhos(vetores, k)
+    rotulos = dados.loc[unicos, ["grupo"]]
+    projecoes, taxas, vizinhancas = {}, {}, {}
+    for perplexidade in perplexidades:
+        modelo = TSNE(n_components=2, perplexity=perplexidade, init="pca",
+                      learning_rate="auto", method="exact", random_state=semente)
+        coord = modelo.fit_transform(vetores)
+        projecoes[perplexidade] = rotulos.assign(x=coord[:, 0], y=coord[:, 1])
+        taxa, vizinhos = _conferir_vizinhanca(
+            rotulos.index.to_numpy(), original, _indices_vizinhos(coord, k)
+        )
+        taxas[perplexidade] = taxa
+        vizinhancas[perplexidade] = vizinhos
+    return projecoes, taxas, vizinhancas
+
+
+def figura_tsne(projecoes):
+    figura, eixos = plt.subplots(1, len(projecoes), figsize=(8.8, 4.3),
+                               squeeze=False, layout="constrained")
+    for ax, (perplexidade, projecao) in zip(eixos[0], projecoes.items(), strict=True):
+        _marcar_grupos(ax, projecao, "x", "y")
+        ax.set(title=f"Perplexidade {perplexidade}", xticks=[], yticks=[], aspect="equal")
+        ax.set_box_aspect(1)
+        ax.margins(.16)
+        if "T009" in projecao.index:
+            x, y = projecao.loc["T009", ["x", "y"]]
+            ax.annotate("T009", (x, y), xytext=(-5, 7), textcoords="offset points", ha="right")
+    handles, rotulos = eixos[0, 0].get_legend_handles_labels()
+    figura.legend(handles, rotulos, loc="outside lower center", ncol=3, frameon=False)
+    return figura
+
+
+def _marcar_grupos(ax, projecao, x, y):
+    cores = ("#2a6078", "#8d4a35", "#526746")
+    for (grupo, dados), cor, marcador in zip(projecao.groupby("grupo"), cores, ("o", "s", "^"), strict=True):
+        ax.scatter(dados[x], dados[y], color=cor, marker=marcador, label=f"Grupo {grupo}")
 
 
 def figura_pca(projecao, proporcoes):
     figura, ax = plt.subplots(figsize=(7.2, 4.6), layout="constrained")
-    cores = ("#2a6078", "#8d4a35", "#526746")
-    for (grupo, dados), cor, marcador in zip(projecao.groupby("grupo"), cores, ("o", "s", "^"), strict=True):
-        ax.scatter(dados["PC1"], dados["PC2"], color=cor, marker=marcador, label=f"Grupo {grupo}")
+    _marcar_grupos(ax, projecao, "PC1", "PC2")
     pc1, pc2 = (f"{p:.1%}".replace(".", ",") for p in proporcoes)
     ax.set(xlabel=f"Componente 1 ({pc1})", ylabel=f"Componente 2 ({pc2})")
     ax.legend(title="Agrupamento no espaço original", loc="upper center")

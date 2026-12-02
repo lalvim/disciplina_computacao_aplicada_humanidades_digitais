@@ -53,3 +53,7 @@ Redação integral e prova HTML preparadas para leitura-piloto. Foram conferidos
 ## Rodada complementar de hierarquia textual
 
 A [hierarquia com embeddings](../../capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings) reúne o ajuste de Ward, os termos distintivos por c-TF-IDF e a composição de cada grupo. Os perfis remetem a excertos típicos e de fronteira. O LDA é ajustado na coleção inteira, e as médias por grupo preservam a comparabilidade dos tópicos. A leitura diferencia os agrupamentos da mistura de tópicos e considera as repetições do corpus simulado.
+
+## Rodada complementar de dissimilaridade e projeção
+
+O [Capítulo 5](../../capitulos/05-comparacao/capitulo.qmd#matriz-dissimilaridade) abre a matriz de dissimilaridade entre quatro documentos. O [Capítulo 9](../../capitulos/09-agrupamentos/capitulo.qmd#tsne-vizinhancas) usa as mesmas unidades e os mesmos embeddings na comparação entre PCA e duas perplexidades do t-SNE. A leitura de T009 distingue a preservação de vizinhos locais das distâncias entre grupos na figura. As duas práticas e suas saídas estão nos respectivos notebooks.

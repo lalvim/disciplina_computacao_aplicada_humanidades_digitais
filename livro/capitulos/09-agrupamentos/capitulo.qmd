@@ -461,6 +461,38 @@ Na @fig-u09-pca, os símbolos representam os grupos obtidos antes de projetar os
 
 ![PCA dos 29 textos distintos, com os grupos obtidos no espaço original. O primeiro eixo explica 35,3% da variância e o segundo 23,7%.](imagens/pca-embeddings.png){#fig-u09-pca fig-alt="Os símbolos dos três grupos formam conjuntos separados em duas dimensões. Os triângulos ficam no alto à esquerda, os quadrados embaixo à esquerda e os círculos à direita. A comparação numérica indica que muitos vizinhos mudam com a projeção."}
 
+#### Compare a vizinhança na PCA e no t-SNE {#tsne-vizinhancas}
+
+Na PCA, vimos que dois pontos podem trocar de vizinhos ao passar para a figura. O **t-SNE** constrói outra representação em duas dimensões. Ele transforma proximidades em afinidades, que dão mais importância aos vizinhos de cada ponto, e procura uma figura que reproduza essas afinidades. A **perplexidade** regula quantos vizinhos influenciam esse cálculo, aproximadamente. Para os mesmos 29 textos distintos e os mesmos embeddings normalizados, vamos comparar perplexidades 5 e 10. As duas execuções partem de uma inicialização por PCA e usam semente 42. [Van der Maaten e Hinton, artigo sobre t-SNE](https://jmlr.org/papers/v9/vandermaaten08a.html) · [Documentação do scikit-learn](https://scikit-learn.org/1.7/modules/generated/sklearn.manifold.TSNE.html)
+
+O @lst-u09-tsne retoma a lógica da [matriz de dissimilaridade do Capítulo 5](../05-comparacao/capitulo.qmd#matriz-dissimilaridade). Calculamos a distância entre todos os pares no espaço original e em cada projeção. Em cada linha, retiramos a comparação do texto consigo mesmo e localizamos os três vizinhos mais próximos. Usamos distância euclidiana tanto para os vetores normalizados quanto para os pontos na figura. O critério de comparação é o mesmo que aplicamos à PCA, e o resultado está na @tbl-u09-tsne.
+
+~~~{.python #lst-u09-tsne lst-cap="Projetar os mesmos embeddings com t-SNE em duas perplexidades e conferir os vizinhos."}
+from comparar_topicos import figura_tsne, projetar_tsne
+
+mapas, taxas, vizinhos_tsne = projetar_tsne(casos, vetores)
+print(f"PCA: {preservacao:.1%}")
+print(vizinhos.loc[["T009"]].to_string())
+for perplexidade, taxa in taxas.items():
+    print(f"t-SNE, perplexidade {perplexidade}: {taxa:.1%}")
+    print(vizinhos_tsne[perplexidade].loc[["T009"]].to_string())
+figura = figura_tsne(mapas)
+~~~
+
+| Projeção | Vizinhos preservados em média | Três vizinhos de T009 na figura |
+|---|---:|---|
+| PCA | 39,1% | [T003, T099 e T078](dados/documentos_temas.csv) |
+| t-SNE com perplexidade 5 | 89,7% | [T078, T029 e T026](dados/documentos_temas.csv) |
+| t-SNE com perplexidade 10 | 82,8% | [T078, T026 e T036](dados/documentos_temas.csv) |
+
+: Fração média de coincidência entre os três vizinhos de cada texto nos embeddings e na projeção, pelo @lst-u09-tsne. Os vizinhos de T009 no espaço original são T078, T029 e T036. {#tbl-u09-tsne}
+
+A @fig-u09-tsne mostra que a disposição dos pontos muda com a perplexidade. Os símbolos marcam os grupos calculados antes da projeção. No espaço original, [T009](#registro-t009) tem como vizinhos [T078, T029 e T036](dados/documentos_temas.csv). Cada configuração de t-SNE preserva dois deles na figura. As configurações preservam vizinhos diferentes. No laboratório, abra esses trechos, repita o cálculo com outro valor de perplexidade e acompanhe a sobreposição.
+
+![Os mesmos 29 textos em duas projeções t-SNE, com perplexidade 5 e 10. Os símbolos identificam os grupos no espaço original. T009 está marcado nos dois painéis.](imagens/tsne-embeddings.png){#fig-u09-tsne fig-alt="Dois painéis mostram círculos, quadrados e triângulos em regiões distintas. Na perplexidade 5, os círculos ficam embaixo à direita. Na perplexidade 10, ficam embaixo à esquerda. T009 está entre os triângulos nos dois painéis."}
+
+Neste exemplo, o t-SNE conservou mais vizinhos próximos do que a PCA pelo critério usado. Para interpretar o gráfico, concentre-se nas relações locais e confira os vizinhos nos vetores originais. A posição dos grupos, o espaço entre eles e o tamanho que ocupam na figura dependem da projeção. Para comparar a força da separação entre grupos, volte às distâncias ou à silhueta calculadas antes de projetar.
+
 Quem quiser recalcular os embeddings pode usar o @lst-u09-gerar-vetores. O bloco abre o arquivo GGUF indicado em [Origem e versão dos vetores](dados/vetores-temas-leia-me.md) e informa se a nova execução ficou dentro da tolerância em relação aos vetores publicados. Sem o arquivo do modelo, o notebook ainda calcula os grupos e a PCA com a cópia arquivada.
 
 ~~~{.python #lst-u09-gerar-vetores lst-cap="Regenerar opcionalmente os embeddings e conferir a tolerância numérica."}
@@ -476,7 +508,7 @@ else:
     print("Comparação e PCA executadas com os vetores arquivados.")
 ~~~
 
-No laboratório, modifique o número de vizinhos e confira a sensibilidade da medida. A figura responde a uma pergunta sobre a representação. Na próxima seção, a pergunta retorna à composição do acervo no tempo, usando em cada período os pesos do ajuste inicial do LDA, com a preparação daquela seção.
+No laboratório, modifique o número de vizinhos usado na comparação e confira a sensibilidade da medida. As figuras respondem a perguntas sobre a representação. Na próxima seção, a pergunta retorna à composição do acervo no tempo, usando em cada período os pesos do ajuste inicial do LDA, com a preparação daquela seção.
 
 ### Leia a curva como composição da coleção {#topicos-ao-longo-do-tempo}
 

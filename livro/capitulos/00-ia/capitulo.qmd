@@ -4,7 +4,11 @@
 *Como usar IA para escrever código e conduzir experimentos cujos resultados podemos conferir?*
 :::
 
-Um assistente de IA pode ajudar você a transformar uma pergunta em etapas de trabalho, escrever uma função ou explicar uma mensagem de erro. Para usar essa ajuda numa pesquisa, precisamos saber o que pedir, onde o código será executado e como conferir o que ele produziu. Vamos começar por leituras que ensinam essas práticas e preparar um ambiente de trabalho. Depois, acompanharemos uma análise em que um código executado sem erros muda o sentido da pergunta.
+A IA generativa está provocando uma revolução no modo de programar. Imagine que você queira comparar duas formas de organizar um acervo de jornais. Antes, era comum procurar exemplos na documentação, adaptar trechos de código e escrever uma rotina para cada alternativa. Hoje, você pode descrever a comparação em palavras, pedir uma primeira versão do programa e usar a conversa para investigar um erro ou preparar um teste. Isso muda o que é viável experimentar quando o tempo da pesquisa é limitado.
+
+Veja o que essa mudança abre para quem trabalha em Humanidades. Com tempo para ir além da primeira regra que conseguiu implementar, você pode testar outro recorte, voltar aos documentos e observar se a conclusão muda e por quê. Quem depender apenas de escrever cada rotina à mão pode ficar para trás nessa capacidade de experimentar. O ganho depende da tarefa e do tempo necessário para conferir o código. Experimentos de programação encontraram efeitos diferentes em tarefas delimitadas e em projetos já estabelecidos. [Peng e colaboradores](https://arxiv.org/abs/2302.06590) · [Becker e colaboradores](https://arxiv.org/abs/2507.09089)
+
+Saber programar ganha, portanto, um papel ainda mais importante na pesquisa. Você precisa ler o que o assistente escreveu, perceber quando o código mudou a unidade de contagem e conferir se o resultado responde à pergunta. Vamos começar por leituras que ensinam essas práticas e preparar um ambiente de trabalho. Depois, acompanharemos uma análise em que um programa roda sem erros e produz um número convincente para a pergunta errada.
 
 ## Leituras para programar e experimentar com IA {#leituras-ia}
 

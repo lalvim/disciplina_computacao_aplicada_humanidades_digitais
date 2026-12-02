@@ -76,7 +76,8 @@ book:
     - trilhas-de-leitura.qmd
     - sumario.qmd
     - guia-de-metodos.qmd
-    - capitulos/00-ia/capitulo.qmd
+    - href: capitulos/00-ia/capitulo.qmd
+      text: "Programação e experimentos com inteligência artificial"
     - part: "Da pergunta à base"
       chapters:
         - capitulos/01-perguntas/capitulo.qmd

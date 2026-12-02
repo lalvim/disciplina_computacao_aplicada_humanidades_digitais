@@ -33,3 +33,5 @@ A nova abertura orienta três tarefas antes do caso de boletins. As referências
 Os percursos de VS Code e Colab partem dos mesmos dois arquivos. O texto explica o caminho relativo, distingue o kernel do assistente e explicita o que ocorre com os arquivos de uma sessão hospedada. A preparação acrescenta uma versão de partida e uma ordem de diagnóstico para resultados divergentes. As instruções de interface foram conferidas na documentação oficial. A reexecução local em uma pasta limpa confirmou as cinco saídas com os mesmos dados e os mesmos quatro blocos do capítulo.
 
 A subseção de skills usa a conferência de inventários como exemplo de procedimento recorrente. Os campos do cabeçalho e o caminho de projeto do GitHub Copilot foram conferidos na especificação e na documentação do VS Code. O texto indica o que conferir em um caso conhecido e como guardar a versão das instruções.
+
+A motivação abre com uma comparação possível em um acervo de jornais. Os estudos citados sustentam a distinção entre ganhos em tarefas delimitadas e custos de revisão em projetos estabelecidos. O menu lateral usa o título temático, e o rótulo de capítulo permanece na abertura.

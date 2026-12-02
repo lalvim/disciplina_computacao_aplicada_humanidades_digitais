@@ -6,11 +6,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.cluster.hierarchy import cut_tree, dendrogram, linkage
 from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
 from sklearn.decomposition import LatentDirichletAllocation, PCA
 from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics import adjusted_rand_score, pairwise_distances
+from sklearn.metrics import adjusted_rand_score, pairwise_distances, silhouette_samples
 from sklearn.preprocessing import normalize
 
 DADOS = Path(__file__).resolve().parent / "dados"
@@ -45,12 +46,17 @@ def ler_vetores(trechos):
         return arquivo["vetores"]
 
 
-def comparar_representacoes(dados, embeddings):
+def ajustar_lda_comparacao(dados):
     vetor = CountVectorizer(min_df=2)
     contagens = vetor.fit_transform(dados["trecho"])
     modelo = LatentDirichletAllocation(n_components=3, random_state=42, learning_method="batch",
                                        max_iter=80, doc_topic_prior=.1, topic_word_prior=.1)
     proporcoes = modelo.fit_transform(contagens)
+    return vetor.get_feature_names_out(), contagens, modelo, proporcoes
+
+
+def comparar_representacoes(dados, embeddings):
+    palavras, contagens, modelo, proporcoes = ajustar_lda_comparacao(dados)
     dominante = proporcoes.argmax(axis=1)
     embeddings = normalize(embeddings)
     grupo = KMeans(n_clusters=3, n_init=20, random_state=42).fit_predict(embeddings)
@@ -59,7 +65,6 @@ def comparar_representacoes(dados, embeddings):
     mapa = dict(zip(cruzamento.columns[j], cruzamento.index[i]))
     alinhado = np.array([mapa[g] for g in grupo])
     casos = dados.assign(lda=dominante, grupo=alinhado, peso_lda=proporcoes.max(axis=1))
-    palavras = vetor.get_feature_names_out()
     resumos = []
     for g in range(3):
         termos = ", ".join(palavras[np.argsort(modelo.components_[g])[::-1][:4]])
@@ -68,6 +73,58 @@ def comparar_representacoes(dados, embeddings):
         resumos.append((g, int((dominante == g).sum()), termos, int((alinhado == g).sum()), frequentes))
     perfis = pd.DataFrame(resumos, columns=["rótulo", "n LDA", "termos LDA", "n vetores", "termos do grupo"])
     return casos, perfis, adjusted_rand_score(dominante, alinhado)
+
+
+def agrupar_ward(embeddings, n_grupos=3):
+    if not 2 <= n_grupos < len(embeddings):
+        raise ValueError("Escolha um corte entre 2 grupos e o total de excertos menos um.")
+    vetores = normalize(embeddings)
+    arvore = linkage(vetores, method="ward")
+    grupos = cut_tree(arvore, n_clusters=n_grupos).ravel()
+    altura = (arvore[-n_grupos, 2] + arvore[1 - n_grupos, 2]) / 2
+    return arvore, altura, grupos
+
+
+def perfilar_grupos_textuais(dados, embeddings, grupos):
+    palavras, contagens, _, proporcoes = ajustar_lda_comparacao(dados)
+    rotulos = np.unique(grupos)
+    totais = np.vstack([np.asarray(contagens[grupos == g].sum(axis=0)).ravel()
+                        for g in rotulos])
+    comprimento = totais.sum(axis=1, keepdims=True)
+    pesos = (totais / comprimento) * np.log1p(comprimento.mean() / totais.sum(axis=0))
+
+    vetores = normalize(embeddings)
+    separacao = silhouette_samples(vetores, grupos, metric="euclidean")
+    perfis = []
+    casos = []
+    for g, peso in zip(rotulos, pesos, strict=True):
+        indices = np.flatnonzero(grupos == g)
+        centro = vetores[indices].mean(axis=0)
+        distancias = np.linalg.norm(vetores[indices] - centro, axis=1)
+        tipico = indices[distancias.argmin()]
+        fronteira = indices[separacao[indices].argmin()]
+        termos = ", ".join(palavras[np.argsort(-peso, kind="stable")[:4]])
+        perfis.append((g, len(indices), termos, *proporcoes[indices].mean(axis=0)))
+        for tipo, i in (("Típico", tipico), ("Fronteira", fronteira)):
+            casos.append((g, tipo, dados.index[i], float(separacao[i]), dados.iloc[i]["trecho"]))
+
+    periodos = pd.crosstab(grupos, dados["periodo"].to_numpy()).rename_axis("Grupo")
+    perfis = pd.DataFrame(perfis, columns=["Grupo", "N", "Termos c-TF-IDF",
+                                         "Tópico 0", "Tópico 1", "Tópico 2"]).set_index("Grupo")
+    casos = pd.DataFrame(casos, columns=["Grupo", "Papel", "Excerto", "Silhueta", "Trecho"])
+    return perfis.join(periodos), casos
+
+
+def figura_hierarquia_textual(arvore, altura):
+    figura, ax = plt.subplots(figsize=(8.4, 4.4), layout="constrained")
+    dendrogram(arvore, truncate_mode="lastp", p=12, ax=ax,
+               color_threshold=altura, above_threshold_color="#4c4c4c")
+    ax.axhline(altura, color="#303030", linestyle="--",
+               label=f"Corte em {altura:.2f}".replace(".", ","))
+    ax.set(xlabel="Ramos resumidos (número de excertos entre parênteses)",
+           ylabel="Altura da fusão (Ward)")
+    ax.legend(loc="upper right")
+    return figura
 
 
 def projetar_vetores(dados, embeddings, k=3):

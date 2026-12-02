@@ -66,6 +66,7 @@ As listas descrevem o conteúdo disponível nesta edição e indicam quando uma 
 - Agrupar textos por TF-IDF e examinar termos, trechos e casos de fronteira. Estimar misturas de tópicos com LDA, nomeá-las e comparar pesos por período. O capítulo apresenta BERTopic como alternativa. [Agrupamento textual](capitulos/09-agrupamentos/capitulo.qmd#agrupamento-textual) · [Tópicos e tempo](capitulos/09-agrupamentos/capitulo.qmd#modelagem-de-topicos)
 - Fazer análise temática de entrevistas. Aplicar códigos prévios e emergentes, revisar critérios e formular temas com memos e casos que limitam a interpretação. [Dos trechos aos temas](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas)
 - Comparar tópico dominante de LDA com grupos de embeddings. Usar PCA para inspecionar os vetores e medir quanto a projeção preserva da vizinhança original. [LDA e embeddings](capitulos/09-agrupamentos/capitulo.qmd#lda-e-embeddings) · [PCA e vizinhanças](capitulos/09-agrupamentos/capitulo.qmd#pca-vizinhancas)
+- Construir um dendrograma de Ward sobre embeddings, descrever os grupos com c-TF-IDF, tamanho, período, excertos típicos e de fronteira e resumir os pesos do LDA por grupo. [Hierarquia e perfil dos textos](capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings)
 
 ## Documentos, tempo, espaço e linguagem {#metodos-documentos-tempo-espaco-linguagem}
 

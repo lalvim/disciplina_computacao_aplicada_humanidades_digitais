@@ -69,6 +69,7 @@ Este inventário percorre os 15 capítulos do manuscrito, incluindo as explicaç
 - **Apresentado.** Agrupamento de embeddings e BERTopic, com descrição de grupos por uma variante de TF-IDF. [Tópicos vetoriais](capitulos/09-agrupamentos/capitulo.qmd#topicos-vetoriais).
 - **Trabalhado.** Análise temática de entrevistas com critérios prévios e emergentes, revisão do livro de códigos, memos e casos que limitam um tema. [Análise temática](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas).
 - **Trabalhado.** Comparação entre tópico dominante do LDA e K-means sobre embeddings, alinhamento de rótulos, ARI e verificação de vizinhos na PCA. [Comparação de representações](capitulos/09-agrupamentos/capitulo.qmd#lda-e-embeddings) · [Projeção](capitulos/09-agrupamentos/capitulo.qmd#pca-vizinhancas).
+- **Trabalhado.** Ward sobre embeddings, corte da hierarquia textual, c-TF-IDF para termos distintivos, composição por período, excertos típicos e de fronteira e pesos médios dos tópicos do LDA por grupo. [Hierarquia textual](capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings).
 
 ## 10. Entidades, relações e eventos
 

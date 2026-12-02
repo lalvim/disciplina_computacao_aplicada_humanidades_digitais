@@ -393,9 +393,59 @@ print(casos.loc[["T009", "T022", "T169"], ["lda", "grupo", "trecho"]].to_string(
 
 O índice de Rand ajustado foi 0,322 e 71 documentos receberam rótulos diferentes depois do alinhamento. O desacordo leva de volta à fonte. Em [T009](#registro-t009), há apenas termos de cultura no trecho. O LDA o coloca no tópico 0, que reúne vocabulário cultural e sanitário; o agrupamento vetorial o coloca no grupo 2, associado a cultura. [T022](dados/documentos_temas.csv) reúne ensino e “teatro música”. O LDA atribui cerca de 54% ao tópico 2. O grupo vetorial 1 aproxima o trecho do vocabulário escolar. Já [T169](#registro-t169) combina hospital, vacina, escola e professor. O agrupamento vetorial o aproxima de saúde. Essa atribuição ajuda a localizar o excerto, e os termos escolares continuam relevantes para a interpretação. Os resultados descrevem uma coleção simulada e dependem das repetições, da preparação e da escolha de três grupos.
 
+#### Dos embeddings à hierarquia e ao perfil dos textos {#hierarquia-textual-embeddings}
+
+A comparação anterior aproximou textos com K-means e mostrou por que vale reler as misturas do LDA. Podemos agora perguntar se os mesmos grupos reaparecem quando os textos são reunidos aos poucos e o número de grupos é escolhido no dendrograma. Voltamos aos [180 excertos simulados](dados/documentos_temas.csv) e aos [embeddings Qwen3 arquivados](dados/vetores-temas-qwen3.npz). Cada excerto entra como uma observação. Textos repetidos conservam o mesmo vetor e cada ocorrência pesa na formação dos grupos. Normalizamos os vetores para comprimento 1 e aplicamos Ward com distância euclidiana, como na [hierarquia das instituições](#hierarquia-e-perfis).
+
+A @fig-u09-hierarquia-textual mostra a parte superior da árvore. Cada ramo da base resume fusões anteriores e informa quantos excertos contém. Antes do corte, a última fusão interna fica perto de 3,42. A fusão seguinte está em 6,37. A linha em 4,90 cruza três ramos. O @lst-u09-hierarquia-textual extrai a partição da própria árvore. Nesse corte, Ward e K-means reuniram os mesmos excertos em três grupos (ARI de 1,000). Essa coincidência descreve o corpus didático, construído a partir de vocabulários recorrentes. Um corte em quatro grupos separa os 60 excertos do grupo 1 em ramos de 42 e 18. Para saber se a divisão ajuda a pesquisa, precisamos ler os trechos de cada ramo.
+
+~~~{.python #lst-u09-hierarquia-textual lst-cap="Agrupar embeddings por Ward e calcular termos, perfis e tópicos depois do corte."}
+from comparar_topicos import agrupar_ward, figura_hierarquia_textual, perfilar_grupos_textuais
+from sklearn.metrics import adjusted_rand_score
+
+arvore, altura, grupos_ward = agrupar_ward(vetores)
+perfis_ward, exemplos_ward = perfilar_grupos_textuais(dados, vetores, grupos_ward)
+print("Últimas fusões:", arvore[-3:, 2].round(2).tolist())
+print("Altura do corte:", round(altura, 2))
+print("ARI com K-means:", round(adjusted_rand_score(grupos_ward, casos["grupo"]), 3))
+print(perfis_ward.round(3).to_string())
+print(exemplos_ward.round(3).to_string(index=False))
+figura = figura_hierarquia_textual(arvore, altura)
+~~~
+
+![Dendrograma de Ward dos 180 excertos representados por embeddings. A linha tracejada indica o corte em 4,90. Os três ramos contêm, da esquerda para a direita, 66, 54 e 60 excertos.](imagens/dendrograma-embeddings.png){#fig-u09-hierarquia-textual fig-alt="Dendrograma resumido. A linha tracejada em 4,90 atravessa três ramos. À esquerda está o grupo 0, ao centro o grupo 2 e à direita o grupo 1."}
+
+Agora que temos os grupos, podemos dar a cada um um nome provisório. A @tbl-u09-perfis-textuais reúne três pistas. A primeira é o tamanho e a composição por período. A segunda são os **termos distintivos** por c-TF-IDF. Reunimos os textos de cada grupo como se fossem um só documento, dividimos a contagem de cada termo pelo total de termos do grupo e aumentamos o peso das formas menos frequentes no conjunto. O fator de raridade é $\log(1 + A/f)$, em que $A$ é o comprimento médio dos grupos em tokens do vocabulário e $f$ é a contagem total do termo nos grupos. Usamos o mesmo vocabulário do ajuste de LDA desta comparação. Essa ponderação é uma etapa usada pelo BERTopic. Aqui ela descreve os grupos formados por Ward. [BERTopic, c-TF-IDF](https://maartengr.github.io/BERTopic/getting_started/ctfidf/ctfidf.html)
+
+A terceira pista vem da leitura dos casos. O **excerto típico** é o que fica mais perto da média dos vetores do seu grupo. O **caso de fronteira** tem a menor silhueta individual do grupo, calculada por distância euclidiana. A silhueta compara a distância média aos outros membros do grupo com a distância média ao grupo alternativo mais próximo. Valores menores sinalizam casos menos bem separados nesta partição. Quando há empate, mostramos o primeiro excerto na ordem do corpus. [Scikit-learn, silhueta por observação](https://scikit-learn.org/1.7/modules/generated/sklearn.metrics.silhouette_samples.html)
+
+| Grupo e nome provisório | N | Excertos por período | Quatro termos distintivos | Excerto típico | Caso de fronteira e silhueta |
+|---|---:|---|---|---|---|
+| 0 · Saúde e atendimento | 66 | 24, 18, 24 | sanitária, cuidado, saúde, atendimento | [T010](dados/documentos_temas.csv) | [T057](dados/documentos_temas.csv) · 0,341 |
+| 1 · Educação escolar | 60 | 18, 24, 18 | educação, ensino, escolar, curso | [T005](#registro-t005) | [T022](dados/documentos_temas.csv) · 0,239 |
+| 2 · Cultura e patrimônio | 54 | 18, 18, 18 | cultura, patrimônio, artística, artista | [T009](#registro-t009) | [T176](dados/documentos_temas.csv) · 0,369 |
+
+: Perfis dos grupos de Ward calculados pelo @lst-u09-hierarquia-textual. A coluna por período segue a ordem 1890–1899, 1900–1909 e 1910–1919. {#tbl-u09-perfis-textuais}
+
+Veja o que os nomes deixam de fora. No grupo 0, T057 reúne vocabulário de saúde e os termos *colégio* e *livro*. No grupo 1, T022 inclui *teatro* e *música*. No grupo 2, T176 combina poesia e palco com *hospital* e *vacina*. Se sua pergunta envolver relações entre educação, cultura e saúde, esses trechos ajudam a localizar os cruzamentos que um rótulo único deixa em segundo plano.
+
+Podemos ainda combinar o agrupamento com a extração de tópicos de outra maneira. Ajustamos **um LDA para a coleção inteira**, com a mesma preparação e configuração da comparação anterior. Cada excerto tem um peso para cada um dos três tópicos. Depois fazemos a média desses pesos dentro de cada grupo de Ward. Como os tópicos vêm do mesmo ajuste, as colunas da @tbl-u09-topicos-por-grupo têm o mesmo significado para os três grupos.
+
+| Grupo de Ward | Tópico 0 | Tópico 1 | Tópico 2 |
+|---|---:|---:|---:|
+| 0 · Saúde e atendimento | 0,721 | 0,029 | 0,250 |
+| 1 · Educação escolar | 0,015 | 0,671 | 0,314 |
+| 2 · Cultura e patrimônio | 0,675 | 0,012 | 0,314 |
+
+: Pesos médios dos tópicos do LDA dentro de cada grupo de Ward, calculados pelo @lst-u09-hierarquia-textual. Cada excerto tem o mesmo peso na média de seu grupo. {#tbl-u09-topicos-por-grupo}
+
+Saúde e cultura têm maior peso médio no tópico 0 do LDA, que reúne termos sanitários e culturais na comparação anterior. Os termos distintivos e os excertos ajudam a entender por que Ward os separa. Ao dar nome aos grupos, use as duas leituras em conjunto. A mistura de tópicos descreve o vocabulário que o modelo aproximou. O perfil mostra quais termos e casos distinguem cada agrupamento na coleção.
+
+No [laboratório de representações](laboratorio-etapa3.ipynb), repita a análise com quatro grupos e compare os dois ramos de educação. Confira o que muda nos termos, nos pesos do LDA e nos casos de fronteira antes de decidir se a divisão ajuda a responder à pergunta.
+
 #### Confira o que a projeção preserva {#pca-vizinhancas}
 
-O agrupamento comparou vetores com 1.024 coordenadas. Como inspecionar essa estrutura em uma página? A **análise de componentes principais** (PCA) encontra direções lineares ao longo das quais os dados mais variam. O @lst-u09-pca ajusta a PCA aos 29 textos distintos, para que repetições não ocupem o mesmo ponto nem dominem a figura. A distância euclidiana entre os vetores originais normalizados ordena vizinhos como a distância por cosseno. Na projeção, a distância é calculada nas duas coordenadas da figura. [Documentação da PCA no scikit-learn](https://scikit-learn.org/1.7/modules/generated/sklearn.decomposition.PCA.html)
+Tanto Ward quanto K-means compararam vetores com 1.024 coordenadas. Como inspecionar essa estrutura em uma página? A **análise de componentes principais** (PCA) encontra direções lineares ao longo das quais os dados mais variam. O @lst-u09-pca ajusta a PCA aos 29 textos distintos, para que repetições não ocupem o mesmo ponto nem dominem a figura. A distância euclidiana entre os vetores originais normalizados ordena vizinhos como a distância por cosseno. Na projeção, a distância é calculada nas duas coordenadas da figura. [Documentação da PCA no scikit-learn](https://scikit-learn.org/1.7/modules/generated/sklearn.decomposition.PCA.html)
 
 ~~~{.python #lst-u09-pca lst-cap="Projetar 29 textos, comparar os três vizinhos mais próximos e desenhar os grupos."}
 from comparar_topicos import figura_pca, projetar_vetores
@@ -426,7 +476,7 @@ else:
     print("Comparação e PCA executadas com os vetores arquivados.")
 ~~~
 
-No laboratório, modifique o número de vizinhos e confira a sensibilidade da medida. A figura responde a uma pergunta sobre a representação. Na próxima seção, a pergunta retorna à composição do acervo no tempo, usando os pesos do LDA em cada período.
+No laboratório, modifique o número de vizinhos e confira a sensibilidade da medida. A figura responde a uma pergunta sobre a representação. Na próxima seção, a pergunta retorna à composição do acervo no tempo, usando em cada período os pesos do ajuste inicial do LDA, com a preparação daquela seção.
 
 ### Leia a curva como composição da coleção {#topicos-ao-longo-do-tempo}
 

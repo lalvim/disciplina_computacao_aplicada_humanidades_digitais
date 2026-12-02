@@ -3,7 +3,7 @@
 Localize conceitos pelos exemplos de cada capítulo. Para consultar os métodos na ordem em que são apresentados, use o [guia de métodos por capítulo](guia-de-metodos.qmd).
 
 - **Abstenção** — [capítulo 12](capitulos/12-modelos-linguagem/capitulo.qmd#modelos-recuperacao)
-- **Agrupamento** — [K-means e silhueta](capitulos/09-agrupamentos/capitulo.qmd#kmeans-e-silhueta)
+- **Agrupamento** — [K-means e silhueta](capitulos/09-agrupamentos/capitulo.qmd#kmeans-e-silhueta), [Ward com embeddings](capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings)
 - **Amostragem** — [Sorteio simples e estratificado](capitulos/02-fontes/capitulo.qmd#amostragem-escolas)
 - **Análise temática** — [Dos trechos aos códigos e aos temas](capitulos/09-agrupamentos/capitulo.qmd#analise-tematica-entrevistas)
 - **API** — [Coleta paginada da Câmara](capitulos/02-fontes/capitulo.qmd#coleta-api)
@@ -95,7 +95,7 @@ Localize conceitos pelos exemplos de cada capítulo. Para consultar os métodos 
 - **Testes de Welch, pareado e Fisher** — [Desenho da comparação e Holm](capitulos/05-comparacao/capitulo.qmd#welch-pareado-fisher)
 - **TF-IDF** — [Ponderar pela frequência no documento e na coleção](capitulos/05-comparacao/capitulo.qmd#tf-idf)
 - **Tokenização** — [Segmentar, normalizar e declarar o denominador](capitulos/04-exploracao/capitulo.qmd#tokenizacao-e-frequencias)
-- **Tópicos** — [Misturas de tópicos](capitulos/09-agrupamentos/capitulo.qmd#modelagem-de-topicos)
+- **Tópicos** — [Misturas de tópicos](capitulos/09-agrupamentos/capitulo.qmd#modelagem-de-topicos), [Tópicos e perfis por grupo](capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings)
 - **Treino, validação e teste** — [Como separar os dados](capitulos/08-classificacao/capitulo.qmd#treino-validacao-teste)
 - **Validação cruzada agrupada** — [Avaliação por moldes de documentos](capitulos/08-classificacao/capitulo.qmd#validacao-agrupada)
 - **Validade** — [Como verificar a qualidade da representação](capitulos/01-perguntas/capitulo.qmd#validade-da-representacao), [Três perguntas de validade](capitulos/13-validade/capitulo.qmd#tipos-de-validade)

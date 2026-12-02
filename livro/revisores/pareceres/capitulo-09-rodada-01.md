@@ -49,3 +49,7 @@ Revisão editorial interna de 30 de novembro de 2026. O [manuscrito](../../capit
 ## Decisão
 
 Redação integral e prova HTML preparadas para leitura-piloto. Foram conferidos nove figuras, 14 tabelas, quatro códigos, os registros citados e os arquivos distribuídos. O Chromium abriu imagens e fórmulas em MathML sem rede, com navegação por teclado e refluência a 390, 640 e 1.280 pixels. O axe concluiu a auditoria automatizada do conteúdo principal sem apontar violações. A leitura externa e a sessão manual com leitor de tela permanecem pendentes para o fechamento editorial.
+
+## Rodada complementar de hierarquia textual
+
+A [hierarquia com embeddings](../../capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings) reúne o ajuste de Ward, os termos distintivos por c-TF-IDF e a composição de cada grupo. Os perfis remetem a excertos típicos e de fronteira. O LDA é ajustado na coleção inteira, e as médias por grupo preservam a comparabilidade dos tópicos. A leitura diferencia os agrupamentos da mistura de tópicos e considera as repetições do corpus simulado.

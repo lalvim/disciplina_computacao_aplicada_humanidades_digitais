@@ -89,7 +89,7 @@ Na @tbl-u03-importacao, a coincidência entre CSV e XLSX confirma o resultado da
 
 ### Ler as relações entre fichas, textos e temas {#ler-metadados-e-textos}
 
-Na importação do catálogo, usamos a linha para encontrar o identificador. Nos metadados, podemos recuperar o mesmo identificador em estruturas diferentes. No [JSON](dados/brutos/metadados.json), cada item da lista tem um campo `id_documento`. No [XML](dados/brutos/metadados.xml), o identificador é um atributo de cada elemento `documento`. O @lst-u03-metadados usa essas duas formas de percorrer os arquivos e lê o [TXT de D001](dados/brutos/D001.txt) como texto em UTF-8.
+Na importação do catálogo, usamos a linha para encontrar o identificador. Agora podemos seguir o mesmo D001 que usamos para comparar [três formas de dados no Capítulo 1](../01-perguntas/capitulo.qmd#formas-dos-dados). No [JSON](dados/brutos/metadados.json), cada item da lista tem um campo `id_documento`. No [XML](dados/brutos/metadados.xml), o identificador é um atributo de cada elemento `documento`. O @lst-u03-metadados usa essas duas formas de percorrer os arquivos e lê o [TXT de D001](dados/brutos/D001.txt) como texto em UTF-8.
 
 ~~~{#lst-u03-metadados .python lst-cap="Leitura dos identificadores em JSON e XML e do trecho em TXT."}
 import json

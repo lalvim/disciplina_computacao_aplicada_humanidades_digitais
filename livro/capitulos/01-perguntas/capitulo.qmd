@@ -187,11 +187,21 @@ Uma **variável** registra uma característica da unidade. Na linha [D001](#fich
 
 ### Dados estruturados, semiestruturados e não estruturados {#formas-dos-dados}
 
-Os campos da ficha de [D001](#ficha-periodicos-d001) correspondem às colunas do [catálogo CSV](dados/documentos_exemplo.csv). Como cada linha segue o mesmo esquema, os dados são **estruturados**. O [JSON de metadados](dados/metadados_exemplo.json) é **semiestruturado**. Tem chaves e objetos explícitos e pode conter listas e subcampos sem seguir uma única tabela de linhas e colunas. Já o [arquivo TXT do laboratório](dados/texto_exemplo.txt) contém texto corrido sem campos previamente marcados para autor, tema ou lugar. Ele é tratado como **não estruturado** para essa operação. O texto continua tendo estrutura linguística, e a página conserva organização visual. A classificação depende de como a informação está representada para a análise. Um JSON que siga um esquema fixo, por exemplo, também pode representar dados estruturados.
+O identificador liga registros, mas cada representação permite consultar informações diferentes. Para ver isso no mesmo documento, acompanhe na @tbl-u01-formas-dos-dados um editorial fictício do *Jornal Aurora*. Ele é a ficha [D001 do catálogo do Capítulo 3](../03-transformacao/capitulo.qmd#u03-ficha-d001). O identificador pertence àquele catálogo, que é independente do usado até aqui.
 
-Cada forma facilita operações diferentes. No CSV, podemos filtrar o ano. No JSON, podemos consultar os limites temporais registrados para a coleção. No TXT, podemos ler um trecho ou procurar uma expressão. Preserve a ligação com a fonte e sua versão quando converter dados de uma forma a outra.
+| Forma dos dados | O que está registrado sobre o editorial | O que você já pode consultar |
+|---|---|---|
+| **Estruturados** | No [catálogo CSV](../03-transformacao/dados/brutos/catalogo_messy.csv), todas as fichas seguem o mesmo esquema de colunas. A de D001 registra o gênero *Editorial* e a data de 5 de janeiro de 1890. | Selecionar os editoriais de 1890 depois de padronizar as datas. |
+| **Semiestruturados** | Nos [metadados em JSON](../03-transformacao/dados/brutos/metadados.json), as chaves identificam o documento, o arquivo de texto e uma lista de temas que pode ter tamanhos diferentes. D001 tem os temas *educação* e *progresso*. | Recuperar todos os temas já atribuídos a D001 e localizar seu arquivo de texto. |
+| **Não estruturados para esta análise** | O [trecho em TXT](../03-transformacao/dados/brutos/D001.txt) diz “A escola noturna foi apresentada como sinal de progresso”. O argumento aparece numa frase, sem campos próprios para a posição defendida ou para quem a defendeu. | Procurar a expressão *escola noturna* e ler a passagem em que ela ocorre. |
 
-Uma categoria pode vir do vocabulário histórico da fonte ou ser criada para o estudo. Um registro jornalístico pode chamar uma instituição de *escola operária*, enquanto a pesquisa reúne essa e outras expressões na categoria analítica *educação de trabalhadores*. Guarde a expressão original quando a normalização puder apagar distinções relevantes. Documente quem atribuiu a categoria analítica e quais casos ficaram ambíguos.
+: Um editorial fictício em três representações usadas no Capítulo 3. {#tbl-u01-formas-dos-dados}
+
+Veja o que acontece se perguntarmos *quem apresentou a escola noturna como sinal de progresso?* A lista de temas ajuda a encontrar o texto. A frase permite anotar a relação com a ideia de progresso, mas deixa indeterminado quem fez essa associação. Para investigar a autoria da posição, precisaríamos de outros trechos ou da fonte completa.
+
+O tipo de dado depende de como a informação está representada para a pergunta. Mesmo dentro de uma coluna de uma tabela, o texto corrido mantém sua estrutura linguística e ainda precisa ser lido para que possamos registrar as posições e seus autores. Um JSON também pode guardar registros estruturados quando segue um esquema fixo. No [Capítulo 3](../03-transformacao/capitulo.qmd#ler-metadados-e-textos), você verá como recuperar essas informações e manter cada registro ligado à sua fonte.
+
+Ao anotar uma posição ou um tema, também decidimos que palavras usar para descrevê-los. Uma categoria pode vir do vocabulário histórico da fonte ou ser criada para o estudo. Um registro jornalístico pode chamar uma instituição de *escola operária*, enquanto a pesquisa reúne essa e outras expressões na categoria analítica *educação de trabalhadores*. Guarde a expressão original quando a normalização puder apagar distinções relevantes. Documente quem atribuiu a categoria analítica e quais casos ficaram ambíguos.
 
 ### O que uma página de jornal preserva {#materialidade-documental}
 

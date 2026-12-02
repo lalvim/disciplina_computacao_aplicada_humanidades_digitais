@@ -9,6 +9,7 @@ As listas descrevem o conteúdo disponível nesta edição e indicam quando uma 
 ### Capítulo 1 · Da pergunta humanística ao problema computacional {#metodos-capitulo-01}
 
 - Formular perguntas descritivas, explicativas e preditivas. Delimitar unidade de análise, população, amostra e corpus. [Finalidades e estrutura da análise](capitulos/01-perguntas/capitulo.qmd#finalidades-da-pergunta)
+- Distinguir dados estruturados, semiestruturados e não estruturados e reconhecer o que ainda precisa ser extraído ou anotado. [Um editorial em três representações](capitulos/01-perguntas/capitulo.qmd#formas-dos-dados)
 - Operacionalizar conceitos com indicadores e regras de codificação. Comparar duas regras nos mesmos textos, registrar divergências e indeterminação e testar denominadores. Contar gêneros, temas dominantes e pares de temas. [Regras de observação](capitulos/01-perguntas/capitulo.qmd#pergunta-operacionalizacao) · [Temas e unidade de contagem](capitulos/01-perguntas/capitulo.qmd#temas-e-unidade-de-contagem)
 - Aplicar critérios de inclusão e exclusão a um excerto de entrevista e conservar a ligação com a fonte. [Primeira leitura com um livro de códigos](capitulos/01-perguntas/capitulo.qmd#exemplo-livro-de-codigos)
 

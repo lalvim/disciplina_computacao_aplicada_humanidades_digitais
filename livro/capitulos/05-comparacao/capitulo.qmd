@@ -513,9 +513,76 @@ O topo da @tbl-u05-ranking coincide nas três medidas. O segundo vizinho depende
 
 Volte ao [CSV de comparação](dados/documentos_comparacao.csv) e compare gênero, local e trechos. [D009](#u05-texto-d009) compartilha as frases sobre escola e oficinas de [D001](#u05-texto-d001) e parte da frase atribuída à Capital. Tem outro gênero e outro ano. [D004](#u05-texto-d004) compartilha a frase construída para editoriais, incluindo “a direção argumenta sobre prioridades e futuro coletivo”. [D005](#u05-texto-d005) repete o trecho sobre escola e oficinas, mas recebe a frase construída para notícia. Assim, repetição e vocabulário comum podem levar a critérios diferentes de vizinhança. Para localizar pares, defina uma consulta, leia um candidato estável e dois divergentes, e justifique qual medida responde à sua pergunta. Similaridade lexical pode orientar consulta; atribuir autoria ou influência histórica exige evidência documental própria.
 
+### Compare quatro representações nos mesmos trechos {#comparar-representacoes-textuais}
+
+Até aqui, mudamos a medida ou o peso atribuído às palavras. O que acontece se mudarmos o próprio modo de transformar o texto em vetor? Vamos comparar três excertos dos [180 documentos simulados do Capítulo 9](../09-agrupamentos/dados/documentos_temas.csv). Cada linha traz um identificador, um ano, um período e um texto curto. Retiramos o sufixo didático “registro N” dos textos para usar a mesma preparação adotada nos [embeddings pré-treinados](../09-agrupamentos/capitulo.qmd#lda-e-embeddings). O vocabulário e os pesos TF-IDF vêm dos 180 registros, com suas repetições. Os três excertos foram escolhidos para mostrar uma inversão na ordem dos vizinhos.
+
+Em [T022](../09-agrupamentos/dados/documentos_temas.csv), no trecho “educação escolar ensino escola professor aula aluno ensino teatro música”, podemos acompanhar as quatro representações. A @tbl-u05-representacoes distingue o que cada coordenada representa e qual é a unidade do vetor.
+
+| Representação | Unidade e coordenadas | O que acontece em T022 |
+|---|---|---|
+| **One-hot** | Um vetor por ocorrência de token. Há uma posição por termo do vocabulário. A posição do termo observado recebe 1 e as demais recebem 0. | Nas colunas selecionadas (*escola*, *ensino*, *teatro*), a ocorrência de *escola* vira `[1, 0, 0]`. Cada ocorrência de *ensino* vira `[0, 1, 0]`. |
+| **Saco de palavras** | Um vetor por trecho. Somamos os vetores one-hot de suas ocorrências por coluna. | O recorte vira `[1, 2, 1]`. A repetição de *ensino* aparece na contagem. A ordem das ocorrências se perde na soma. |
+| **TF-IDF** | Um vetor por trecho, com as mesmas colunas do vocabulário. O peso combina contagem e raridade na coleção. | O recorte fica aproximadamente `[0,337; 0,459; 0,323]` após normalizar o vetor de 48 termos. |
+| **Embedding de trecho** | Um vetor de 1.024 coordenadas calculado por um modelo pré-treinado. Cada coordenada faz parte de uma representação aprendida e não corresponde a uma palavra específica. | O modelo recebe o trecho inteiro. Podemos comparar seu vetor com o de outra passagem, inclusive quando elas usam palavras diferentes para tratar de assuntos próximos. |
+
+: Quatro representações aplicadas a T022 pelo @lst-u05-representacoes. Nas três primeiras linhas, exibimos apenas as colunas *escola*, *ensino* e *teatro*. {#tbl-u05-representacoes}
+
+Se você quiser registrar apenas se cada termo apareceu no documento, pode converter a contagem `[1, 2, 1]` em `[1, 1, 1]`. Esse é um **vetor binário de presença** com vários termos ativos, também chamado *multi-hot*. O one-hot acima identifica uma ocorrência por vez.
+
+O @lst-u05-representacoes calcula as três representações de **trechos** e compara por cosseno os candidatos a vizinho de [T009](../09-agrupamentos/capitulo.qmd#registro-t009), que traz *teatro*, *música* e outros termos culturais. O [laboratório de representações](laboratorio-representacoes.ipynb) roda na estrutura completa do livro. Ele reutiliza o [módulo do Capítulo 9](../09-agrupamentos/comparar_topicos.py) e a [cópia dos vetores Qwen3](../09-agrupamentos/dados/vetores-temas-qwen3.npz), cuja [origem e versão](../09-agrupamentos/dados/vetores-temas-leia-me.md) estão documentadas. [Scikit-learn, cálculo e normalização de TF-IDF](https://scikit-learn.org/1.7/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html)
+
+~~~{.python #lst-u05-representacoes lst-cap="Codificar tokens, comparar contagens, pesos e embeddings e ordenar dois vizinhos."}
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+sys.path.insert(0, str(Path("../09-agrupamentos").resolve()))
+from comparar_topicos import ler_trechos, ler_vetores
+
+dados = ler_trechos()
+vetorizador = CountVectorizer()
+contagens = vetorizador.fit_transform(dados["trecho"])
+tfidf = TfidfTransformer().fit_transform(contagens)
+embeddings = ler_vetores(dados)
+
+alvo, escola, cultura = dados.index.get_indexer(["T009", "T022", "T099"])
+termos = ["escola", "ensino", "teatro"]
+vocabulario = vetorizador.get_feature_names_out()
+colunas = [vetorizador.vocabulary_[t] for t in termos]
+tokens = vetorizador.build_analyzer()(dados.at["T022", "trecho"])
+one_hot = np.equal.outer(tokens, vocabulario).astype(int)
+print("One-hot (recorte):", one_hot[[tokens.index(t) for t in termos]][:, colunas].tolist())
+print("Contagens (recorte):", one_hot.sum(axis=0)[colunas].tolist())
+print("TF-IDF (recorte):", tfidf[escola, colunas].toarray()[0].round(3).tolist())
+
+candidatos = [escola, cultura]
+matrizes = {"Contagens": contagens, "TF-IDF": tfidf, "Embedding": embeddings}
+escores = {
+    nome: cosine_similarity(matriz[[alvo]], matriz[candidatos])[0]
+    for nome, matriz in matrizes.items()
+}
+print(pd.DataFrame(escores, index=dados.index[candidatos]).round(3).to_string())
+~~~
+
+Na @tbl-u05-comparacao-vetores, a ordem depende da representação. [T022](../09-agrupamentos/dados/documentos_temas.csv) trata sobretudo de educação, mas divide com T009 *teatro* e *música*. Esses termos são menos frequentes no corpus que os termos culturais compartilhados com [T099](../09-agrupamentos/capitulo.qmd#registro-t099), como *cultura*, *artística* e *patrimônio*. O TF-IDF põe T022 à frente. Pelos embeddings, T099 fica mais próximo. Ele traz *poesia*, *espetáculo* e *palco*, que ajudam a reconhecer a afinidade cultural mesmo com vocabulário parcialmente diferente. A comparação mostra como as representações mudam a ordem dos candidatos neste recorte. Leia os trechos antes de decidir qual resultado atende à sua pergunta.
+
+| Candidato a vizinho de T009 | Cosseno de contagens | Cosseno de TF-IDF | Cosseno de embeddings |
+|---|---:|---:|---:|
+| [T022](../09-agrupamentos/dados/documentos_temas.csv) | 0,204 | 0,243 | 0,570 |
+| [T099](../09-agrupamentos/capitulo.qmd#registro-t099) | 0,335 | 0,200 | 0,817 |
+
+: Similaridades calculadas pelo @lst-u05-representacoes, com a mesma consulta e os mesmos candidatos. {#tbl-u05-comparacao-vetores}
+
+Para testar se um embedding aproxima paráfrases no seu corpus, inclua também pares com vocabulário parecido e sentidos diferentes, por exemplo uma afirmação e sua negação. Compare a ordenação com a leitura dos pares. O [Capítulo 9](../09-agrupamentos/capitulo.qmd#lda-e-embeddings) usa os mesmos vetores para agrupar documentos. O [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#atencao-e-transformers) explica como o contexto entra nas representações de um transformer.
+
 ### Comparar versões preservando a ordem {#distancia-de-edicao}
 
-Para os vizinhos, as contagens eram suficientes para localizar casos. Para verificar o que mudou entre duas transcrições, precisamos preservar ordem, acentos e pontuação quando esses detalhes importam. A **distância de edição de Levenshtein** conta o menor número de inserções, exclusões e substituições que transforma uma sequência em outra. Na @fig-u05-edicao, observe como o alinhamento distingue operações. A distância é o custo total mínimo, e a mudança de sentido depende do que cada operação alterou.
+As representações anteriores ajudam a localizar vizinhos por vocabulário ou por afinidade temática. Para verificar o que mudou entre duas transcrições, precisamos preservar ordem, acentos e pontuação quando esses detalhes importam. A **distância de edição de Levenshtein** conta o menor número de inserções, exclusões e substituições que transforma uma sequência em outra. Na @fig-u05-edicao, observe como o alinhamento distingue operações. A distância é o custo total mínimo, e a mudança de sentido depende do que cada operação alterou.
 
 ![Operações elementares num alinhamento de sequências.](imagens/04_distancia_edicao.svg){#fig-u05-edicao fig-alt="Duas sequências são alinhadas. O diagrama distingue manter, substituir, inserir ou excluir elementos."}
 

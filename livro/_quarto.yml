@@ -26,6 +26,7 @@ project:
     - capitulos/05-comparacao/dados/*
     - capitulos/05-comparacao/comparar_testes.py
     - capitulos/05-comparacao/laboratorio-etapa3.ipynb
+    - capitulos/05-comparacao/laboratorio-representacoes.ipynb
     - capitulos/05-comparacao/graficos.py
     - capitulos/06-associacao/dados/*
     - capitulos/06-associacao/graficos.py

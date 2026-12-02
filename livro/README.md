@@ -4,7 +4,7 @@
 
 O livro é a leitura de referência da disciplina. Os notebooks são os laboratórios onde o estudante pode executar o código, conferir resultados e alterar escolhas. Os capítulos 1 a 14 seguem o [conteúdo programático](../notes/contexto_disciplina.md#5-conteúdo-programático-orientado-por-problemas).
 
-Os 15 capítulos têm redação integral. O capítulo integrador reúne oito estudos de caso, um por área, além de um laboratório complementar. A edição está em preparação para leitura-piloto.
+Os capítulos 0 a 15 têm redação integral. O Capítulo 0 apresenta programação e experimentos com apoio de IA. O capítulo integrador reúne oito estudos de caso, um por área, além de um laboratório complementar. A edição está em preparação para leitura-piloto.
 
 Nos capítulos 7 e 8, o percurso vai da escolha da resposta à avaliação em casos novos. O [Capítulo 7](capitulos/07-regressao/capitulo.qmd) apresenta a formulação de uma tarefa de regressão ou classificação. O [Capítulo 8](capitulos/08-classificacao/capitulo.qmd) reúne o ajuste dos dois tipos de modelo, a separação entre treino, validação e teste e a análise dos erros. Os laboratórios da Unidade 7 que ensinam ajuste estão referenciados no Capítulo 8, junto aos da Unidade 8.
 
@@ -37,6 +37,8 @@ A [capa em PNG](imagens/capa-da-pergunta-a-evidencia.png) foi criada com a ferra
 ## Manuscritos dos capítulos no repositório
 
 Os links desta seção abrem os manuscritos Quarto para edição. Para ler o livro com legendas e referências numeradas, abra `livro/_book/index.html` em um navegador. A prévia dos manuscritos no repositório ou no editor pode mostrar a sintaxe de autoria, como `@fig-u01-abertura`.
+
+- Capítulo 0. [Programação e experimentos com inteligência artificial](capitulos/00-ia/capitulo.qmd)
 
 1. [Da pergunta humanística ao problema computacional](capitulos/01-perguntas/capitulo.qmd)
 2. [Fontes, seleção e governança dos dados](capitulos/02-fontes/capitulo.qmd)

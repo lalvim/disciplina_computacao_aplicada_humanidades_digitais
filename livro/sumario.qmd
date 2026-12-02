@@ -1,6 +1,6 @@
 # Sumário {.unnumbered}
 
-Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios associados. O Capítulo 15 reúne aplicações completas em oito áreas. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
+O Capítulo 0 apresenta um modo de programar e conduzir experimentos com apoio de IA. Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios associados. O Capítulo 15 reúne aplicações completas em oito áreas. Para escolher capítulos a partir da sua pergunta, consulte o [guia de leitura](trilhas-de-leitura.qmd).
 
 ## Abertura
 
@@ -8,6 +8,8 @@ Os capítulos 1 a 14 seguem as unidades da disciplina e indicam os laboratórios
 - [Sobre os autores](sobre-os-autores.qmd)
 - [Como usar este livro](trilhas-de-leitura.qmd)
 - [Guia de métodos por capítulo](guia-de-metodos.qmd)
+- Capítulo 0. [Programação e experimentos com inteligência artificial](capitulos/00-ia/capitulo.qmd)\
+  [*Como usar IA para escrever código e conduzir experimentos cujos resultados podemos conferir?*]{.sumario-pergunta}
 
 ## Da pergunta à base
 

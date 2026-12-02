@@ -32,6 +32,7 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 
 ## Rodadas registradas
 
+- [Capítulo 0 · Revisão editorial interna](pareceres/capitulo-00-rodada-01.md)
 - [Capítulo 1 · Primeira rodada](pareceres/capitulo-01-rodada-01.md)
 - [Capítulo 1 · Parecer e matriz de cobertura](pareceres/capitulo-01-matriz-de-cobertura.md)
 - [Capítulo 2 · Parecer e matriz de cobertura](pareceres/capitulo-02-matriz-de-cobertura.md)

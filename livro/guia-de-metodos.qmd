@@ -4,6 +4,15 @@ Quando você já sabe o que quer fazer com as fontes, este guia ajuda a encontra
 
 As listas descrevem o conteúdo disponível nesta edição e indicam quando uma técnica é apenas apresentada ou indicada para o laboratório.
 
+## Abertura {#metodos-abertura}
+
+### Capítulo 0 · Programação e experimentos com inteligência artificial {#metodos-capitulo-00}
+
+- Consultar leituras sobre desenho de pesquisa, programação assistida e reprodutibilidade. Configurar a execução de um notebook no VS Code ou no Colab e guardar uma versão de partida. [Leituras](capitulos/00-ia/capitulo.qmd#leituras-ia) · [Ambientes](capitulos/00-ia/capitulo.qmd#ambientes-ia)
+- Registrar um procedimento recorrente como skill de agente e conferir se suas instruções produzem o resultado esperado em um caso conhecido. [Skills reutilizáveis](capitulos/00-ia/capitulo.qmd#skills-ia)
+- Especificar unidade, entrada e resultado esperado em um pedido à IA. Revisar pequenas alterações de código e conferir resultados com exemplos calculados à mão. [Planejamento](capitulos/00-ia/capitulo.qmd#delinear-com-ia) · [Leitura do código](capitulos/00-ia/capitulo.qmd#conferir-codigo-ia)
+- Criar testes com resultados esperados independentes, comparar cenários com uma mudança por vez e registrar o papel da IA na análise. [Testes](capitulos/00-ia/capitulo.qmd#testes-independentes-ia) · [Experimentos](capitulos/00-ia/capitulo.qmd#experimentos-com-ia) · [Registro do uso de IA](capitulos/00-ia/capitulo.qmd#documentar-uso-ia)
+
 ## Da pergunta à base {#metodos-da-pergunta-a-base}
 
 ### Capítulo 1 · Da pergunta humanística ao problema computacional {#metodos-capitulo-01}

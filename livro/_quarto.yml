@@ -10,6 +10,8 @@ project:
   output-dir: _book
   resources:
     - requisitos-laboratorios-etapa2.txt
+    - capitulos/00-ia/dados/inventario.csv
+    - capitulos/00-ia/laboratorio.ipynb
     - capitulos/01-perguntas/dados/*
     - capitulos/02-fontes/dados/*
     - capitulos/02-fontes/aquisicao_api.py
@@ -74,6 +76,7 @@ book:
     - trilhas-de-leitura.qmd
     - sumario.qmd
     - guia-de-metodos.qmd
+    - capitulos/00-ia/capitulo.qmd
     - part: "Da pergunta à base"
       chapters:
         - capitulos/01-perguntas/capitulo.qmd

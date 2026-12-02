@@ -1,6 +1,6 @@
 # Como usar este livro {.unnumbered}
 
-Se estiver começando, consulte os [pré-requisitos para a leitura](index.qmd#pre-requisitos) antes de escolher uma trilha.
+Se estiver começando, consulte os [pré-requisitos para a leitura](index.qmd#pre-requisitos) antes de escolher uma trilha. Se pretende trabalhar com apoio de IA, o [Capítulo 0](capitulos/00-ia/capitulo.qmd) mostra como pedir alterações no código, testar os resultados e documentar as decisões. Você pode voltar a ele em qualquer ponto da trilha.
 
 Se já procura uma técnica específica, consulte o [guia de métodos por capítulo](guia-de-metodos.qmd).
 
@@ -107,4 +107,4 @@ Compare o resultado agregado com o de cada bairro no [estudo sobre participaçã
 
 ## Como concluir qualquer percurso {#concluir-a-trilha}
 
-Ao reunir os resultados, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos 15 capítulos](sumario.qmd).
+Ao reunir os resultados, volte à afirmação que você pretende defender. O [Capítulo 13, sobre validade e robustez](capitulos/13-validade/capitulo.qmd), ajuda a escolher o que precisa ser conferido para sustentá-la. O [Capítulo 14, sobre reprodutibilidade e comunicação](capitulos/14-comunicacao/capitulo.qmd), ajuda a deixar visível o caminho da fonte à conclusão. Se quiser localizar outro ponto de partida, consulte o [sumário dos capítulos 0 a 15](sumario.qmd).

@@ -1,0 +1,305 @@
+# [Capítulo 0]{.rotulo-capitulo-zero} [·]{.separador-capitulo-zero} [Programação e experimentos com inteligência artificial]{.chapter-title} {.unnumbered}
+
+::: {.pergunta-orientadora}
+*Como usar IA para escrever código e conduzir experimentos cujos resultados podemos conferir?*
+:::
+
+Um assistente de IA pode ajudar você a transformar uma pergunta em etapas de trabalho, escrever uma função ou explicar uma mensagem de erro. Para usar essa ajuda numa pesquisa, precisamos saber o que pedir, onde o código será executado e como conferir o que ele produziu. Vamos começar por leituras que ensinam essas práticas e preparar um ambiente de trabalho. Depois, acompanharemos uma análise em que um código executado sem erros muda o sentido da pergunta.
+
+## Leituras para programar e experimentar com IA {#leituras-ia}
+
+Escolha a leitura pela dificuldade que você quer resolver. Escrever uma função, entender o código que recebeu e preparar uma análise que outra pessoa consiga repetir são aprendizagens que se complementam.
+
+### Use a IA para examinar o plano de pesquisa {#leituras-desenho-ia}
+
+*Generative AI in Research*, de **Oluwaseun Kolade, Abiodun Egbetokun e Adebowale Owoseni**, discute aplicações da IA no desenho de pesquisa, no processamento e na análise de dados. Comece pelos capítulos de desenho de pesquisa e de análise. Ao levá-los para o seu projeto, peça ao assistente que proponha duas maneiras de observar o mesmo problema. Para cada proposta, anote que fonte você teria de consultar e que resultado faria você rever sua interpretação. Esse exercício ajuda a usar a IA para formular alternativas que possam ser examinadas com evidência. [Kolade, Egbetokun e Owoseni, Palgrave Macmillan](https://link.springer.com/book/10.1007/978-3-032-02440-4)
+
+### Aprenda a pedir, ler e testar código {#leituras-programacao-ia}
+
+Em *Learn AI-Assisted Python Programming*, **Leo Porter e Daniel Zingaro** ensinam a dividir uma tarefa em partes, pedir código para cada parte e testar o que foi gerado. É um bom ponto de partida para quem já consegue ler um pequeno trecho de Python, mas ainda costuma pedir ao assistente que escreva o programa inteiro de uma vez. Experimente adaptar a proposta dos autores a uma função que você possa conferir à mão, como contar quantos itens de um catálogo pertencem a cada categoria. [Porter e Zingaro, 2ª edição](https://www.manning.com/books/learn-ai-assisted-python-programming-second-edition)
+
+Se você ainda precisa ganhar confiança para ler uma função ou seguir o valor de uma variável, *AI-Assisted Python for Nonprogrammers*, de **Reuven M. Lerner**, começa pelos fundamentos e intercala exercícios de Python com atividades assistidas por IA. Ao praticar, peça à ferramenta que acompanhe o valor de uma variável ao longo de três entradas e tente prever você mesmo a próxima saída. Assim, quando o código produzir um número inesperado, você terá por onde começar a investigação. [Lerner, O’Reilly](https://www.oreilly.com/library/view/ai-assisted-python-for/9798341661622/copyright-page01.html)
+
+### Passe do código que funciona ao experimento que outra pessoa pode repetir {#leituras-reproducibilidade-ia}
+
+Saber ler o código permite localizar um erro. Para repetir a análise depois, também precisamos reencontrar os dados, a versão executada e as condições da comparação. O livro aberto *The Turing Way* ensina a registrar o ambiente computacional e o histórico das alterações. Use os capítulos sobre ambientes e versionamento quando precisar levar uma análise para outro computador ou explicar por que uma escolha mudou o resultado. [Ambientes reprodutíveis](https://book.the-turing-way.org/reproducible-research/renv/) · [Controle de versões](https://book.the-turing-way.org/reproducible-research/vcs/)
+
+## Escolha onde escrever e executar o código {#ambientes-ia}
+
+O arquivo de notebook tem extensão `.ipynb` e reúne texto, código e saídas. Você pode abrir o mesmo arquivo em diferentes ambientes. O **kernel** é o processo que executa as células e guarda as variáveis enquanto a sessão está ativa. O **assistente** é a ferramenta que ajuda a escrever ou a examinar o código. Identificar esses papéis ajuda a explicar um problema comum. A IA pode sugerir uma função correta, mas o resultado ainda depende do arquivo que o kernel consegue abrir e das variáveis que ele tem na memória.
+
+Para acompanhar o caso, baixe o [notebook do capítulo](laboratorio.ipynb) e o [CSV fictício](dados/inventario.csv). O notebook lê o arquivo no caminho relativo `dados/inventario.csv`, a partir da pasta de trabalho da execução. As células usam a biblioteca padrão de Python. Você pode escolher um dos dois percursos abaixo e usar os pedidos de exemplo com qualquer assistente ao qual tenha acesso.
+
+### Visual Studio Code para trabalhar com uma pasta de projeto {#usar-vscode-ia}
+
+O VS Code é uma opção quando você quer trabalhar com código, dados e histórico de alterações na mesma pasta. Para o caso do livro, abra a pasta do capítulo no editor. Se baixou os arquivos separadamente, coloque o notebook nela e crie a subpasta `dados` para o CSV. Abra o notebook, use as extensões **Python** e **Jupyter** e escolha um kernel Python 3 no seletor no alto do editor. A partir da primeira célula, execute em ordem e confira se aparecem as duas linhas de resultado por década. [Notebooks Jupyter no VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) · [Como selecionar um kernel](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management)
+
+Com um assistente integrado, como o GitHub Copilot, comece pela célula que você quer compreender. Peça que indique quais registros entram na contagem e mostre o que seria alterado em uma única célula. Leia as diferenças antes de aceitar a mudança. Se o assistente puder editar arquivos ou rodar comandos, confira quais arquivos e ações você está autorizando. Num chat separado, você pode trabalhar com a mesma célula e uma amostra fictícia, aplicar a mudança no editor e executar por conta própria. [IA em notebooks no VS Code](https://code.visualstudio.com/docs/agents/guides/notebooks-with-ai) · [Permissões do assistente no VS Code](https://code.visualstudio.com/docs/agents/run/approvals)
+
+### Google Colab para começar pelo navegador {#usar-colab-ia}
+
+O Colab é uma opção para uma aula ou uma primeira execução com dados que podem ir para a nuvem. Em [Google Colab](https://colab.research.google.com/), importe o notebook pelo menu **Arquivo** e conecte-se ao ambiente de execução. No painel **Arquivos**, crie a pasta `dados` no diretório de trabalho da sessão e coloque nela o CSV com o nome `inventario.csv`. Execute todas as células em ordem. Se aparecer um erro de arquivo ausente na primeira, confira se o CSV está em `dados`, com o nome e a extensão esperados. [Documentação do Colab sobre notebooks, arquivos e sessões](https://research.google.com/colaboratory/intl/en-GB/faq.html)
+
+Na sessão hospedada, o Python roda em uma máquina virtual. Os arquivos enviados a ela podem desaparecer quando a sessão termina. Ao compartilhar o notebook, a outra pessoa recebe seu conteúdo, mas precisa obter os arquivos de entrada à parte. Guarde o CSV na pasta do projeto ou em um local autorizado e diga no notebook onde encontrá-lo. Se tiver acesso ao Gemini no Colab, use-o para explicar a célula ou sugerir uma correção e compare o código antes de executar. [Documentação do Colab sobre compartilhamento e recursos de IA](https://research.google.com/colaboratory/intl/en-GB/faq.html)
+
+### Guarde uma versão de partida antes de experimentar {#preparar-experimento-ia}
+
+Nos dois ambientes, salve uma cópia do notebook que você executou com sucesso antes de aceitar sugestões da IA. Guarde também o arquivo de entrada e anote a versão do Python e as bibliotecas adicionais, se houver. Ao testar uma mudança, escreva em uma frase o que permanece fixo, o que muda e qual resultado permitirá comparar as versões. Por exemplo, mantenha o mesmo CSV e os mesmos períodos e altere apenas a regra de contagem. Você poderá atribuir a diferença observada à decisão que mudou.
+
+Se o mesmo notebook der resultados diferentes em dois ambientes, comece pela entrada. Confira se você abriu a mesma versão do CSV e se executou as células em ordem após reiniciar a sessão. Depois confira a versão do Python, as bibliotecas e, quando houver sorteio, a semente usada. Assim você investiga a origem da diferença antes de pedir ao assistente que reescreva a análise.
+
+Escolher a execução local no VS Code também exige distinguir duas permissões. Uma diz onde o código roda e quais arquivos o Python pode abrir. A outra diz que trechos do projeto um assistente conectado pode enviar ao serviço que responde. Se você trabalha com entrevistas restritas ou documentos inéditos, confira essa segunda condição antes de anexar células, arquivos ou saídas. O [registro do uso de IA na pesquisa](#documentar-uso-ia) retoma o que vale guardar e comunicar.
+
+### Transforme um procedimento recorrente em uma skill {#skills-ia}
+
+Imagine que, a cada nova exportação de um catálogo, você peça à IA para fazer a mesma conferência. Na primeira vez, um prompt com os detalhes resolve a tarefa. Quando ela se repete, vale guardar essas instruções junto ao projeto. Uma **skill de agente** reúne um procedimento reutilizável que um assistente compatível pode consultar ao receber uma tarefa daquele tipo. Você continua formulando o pedido da vez, indicando qual arquivo analisar e para que finalidade. A skill traz as regras que devem ser reaplicadas.
+
+No padrão *Agent Skills*, cada skill tem uma pasta própria e um arquivo `SKILL.md`. No cabeçalho, `name` identifica a skill e corresponde ao nome da pasta. `description` resume o que ela faz e quando deve ser usada. No corpo, descreva as entradas, as etapas e a saída esperada. A pasta pode incluir referências ou scripts quando eles ajudarem a executar uma etapa. [Especificação do padrão Agent Skills](https://agentskills.io/specification)
+
+No caso dos boletins, uma skill chamada `conferir-inventario` poderia ser descrita como “Confira exportações de inventários com IDs repetidos e estados de transcrição em branco”. Suas instruções pediriam que o assistente identificasse a unidade de contagem, consolidasse fichas idênticas, sinalizasse conflitos de um mesmo ID e informasse, por período, os estados confirmados e desconhecidos. A saída seria uma tabela com as contagens, o numerador e o denominador. No chat, o pedido da vez poderia ser “Use `conferir-inventario` neste CSV e mostre a tabela para eu conferir”.
+
+No VS Code com GitHub Copilot, essa skill de projeto poderia ficar em `.github/skills/conferir-inventario/SKILL.md`. Confira se o assistente usou as instruções pretendidas e revise as ações que ele propõe. Se o seu ambiente oferecer apenas um chat sem suporte ao formato, você pode colar as instruções pertinentes na conversa e conferir a saída da mesma forma. [Documentação de Agent Skills no VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+
+Antes de levar a skill a um acervo novo, teste-a com uma entrada pequena cujo resultado você já conhece. Uma ficha repetida deve contar como um único boletim, e duas fichas do mesmo ID com estados conflitantes devem gerar um aviso. Guarde a versão das instruções com o código e os dados utilizados. Assim você pode investigar se um resultado diferente veio da fonte, da implementação ou de uma mudança nas regras. É essa conferência que vamos fazer a seguir, começando pelo próprio inventário.
+
+## Um código que roda e uma conclusão a conferir {#caso-inventario-ia}
+
+Com o ambiente pronto e uma versão de partida guardada, imagine que você esteja montando um corpus de boletins de associações de bairro. Antes de escolher um período, quer saber quantos boletins já têm transcrição disponível. Você pede a um assistente de IA um programa em Python. O código roda e indica que a proporção caiu de uma década para outra. Parece uma resposta razoável. Mas o que o programa contou quando encontrou duas fichas para o mesmo boletim? E o que fez quando o catálogo deixou o campo da transcrição em branco?
+
+Vamos seguir essas duas perguntas até o código e de volta ao catálogo. Você pode repetir as operações no [laboratório executado](laboratorio.ipynb). Os pedidos à IA foram redigidos para o ensino, e as saídas numéricas vêm do código que foi executado.
+
+## Antes do código, decida o que conta {#delinear-com-ia}
+
+Para entender a aparente queda, precisamos voltar à pergunta. Queremos saber **qual é a proporção de boletins com transcrição disponível entre aqueles cujo estado foi confirmado**, em cada década. Isso serve para avaliar a cobertura conhecida do catálogo. Se quisermos estimar a cobertura entre todos os boletins inventariados, teremos outra pergunta. Os estados desconhecidos passam a importar diretamente para a resposta.
+
+O [inventário de boletins](dados/inventario.csv) é fictício e foi montado para este exercício. Tem nove linhas e oito identificadores distintos, distribuídos entre 1900–1909 e 1910–1919. Cada linha representa uma ficha exportada do catálogo. Os três campos aparecem na [Tabela 0.1](#tabela-00-inventario). `id` identifica o boletim, `periodo` indica a década e `transcricao` registra se a transcrição está disponível. `sim` e `não` são estados confirmados. A célula vazia indica que o catálogo não informa o estado. Na situação simulada, [A01](#inventario-a01) aparece duas vezes porque sua ficha entrou duas vezes na exportação. Os dados descrevem a cobertura desse inventário. Para avaliar todo o acervo, precisaríamos saber quais boletins ficaram fora dele.
+
+::: {#tabela-00-inventario}
+
+```{=latex}
+\begingroup
+\captionsetup{labelformat=empty}
+```
+
+| Identificador do boletim | Período | Transcrição |
+|---|---|---|
+| [A01]{#inventario-a01} | 1900–1909 | sim |
+| A01 | 1900–1909 | sim |
+| A02 | 1900–1909 | não |
+| [A03]{#inventario-a03} | 1900–1909 | em branco |
+| B01 | 1910–1919 | sim |
+| B02 | 1910–1919 | sim |
+| B03 | 1910–1919 | não |
+| B04 | 1910–1919 | não |
+| B05 | 1910–1919 | em branco |
+
+: **Tabela 0.1.** Nove fichas do inventário fictício de boletins, na ordem em que aparecem no CSV.
+
+```{=latex}
+\endgroup
+```
+
+:::
+
+### Peça que a IA explicite as decisões
+
+Com as fichas à vista, podemos pedir ajuda para planejar a análise. O **prompt** é a instrução que enviamos ao assistente. Um bom primeiro pedido informa o objetivo, descreve a entrada, aponta o que ainda precisa ser decidido e diz o que esperamos receber.
+
+> Quero comparar a disponibilidade de transcrições em duas décadas. O CSV tem as colunas `id`, `periodo` e `transcricao`. Cada linha é uma ficha, o ID identifica um boletim e pode aparecer mais de uma vez. O campo da transcrição admite `sim`, `não` ou vazio. Antes de escrever código, proponha um plano. Diga qual é a unidade da análise, quais denominadores fazem sentido e quais decisões devo tomar sobre linhas repetidas e estados desconhecidos.
+
+Ao avaliar a resposta, imagine duas fichas com o mesmo ID e valores diferentes. Se o assistente sugerir conservar a primeira, pergunte de onde vem o critério de prioridade. Aqui, podemos consolidar fichas que repetem os mesmos dados e sinalizar o conflito quando eles divergem. Uma instrução mais precisa economiza correções no código e, sobretudo, torna visível a decisão que precisa ser defendida.
+
+## Leia o que o programa realmente contou {#conferir-codigo-ia}
+
+Já temos uma unidade e um denominador. Agora veja o que um protótipo feito a partir de “calcule a proporção de boletins com transcrição por década” pode entregar. O [Código 0.1](#codigo-00-linhas) lê o CSV, separa as fichas por período e divide o número de `sim` pelo número de linhas.
+
+::: {#codigo-00-linhas}
+
+**Código 0.1.** Calcular a proporção contando todas as linhas.
+
+~~~python
+from collections import defaultdict
+from csv import DictReader
+from pathlib import Path
+
+with Path("dados/inventario.csv").open(encoding="utf-8", newline="") as arquivo:
+    fichas = list(DictReader(arquivo))
+
+por_periodo = defaultdict(list)
+for ficha in fichas:
+    por_periodo[ficha["periodo"]].append(ficha)
+
+for periodo, grupo in sorted(por_periodo.items()):
+    disponiveis = sum(ficha["transcricao"] == "sim" for ficha in grupo)
+    print(periodo, f"{disponiveis}/{len(grupo)}", f"{disponiveis / len(grupo):.1%}")
+~~~
+
+:::
+
+O programa devolve `1900–1909 2/4 50.0%` e `1910–1919 2/5 40.0%`. Podemos refazer a primeira conta na [Tabela 0.1](#tabela-00-inventario). O mesmo boletim contribuiu duas vezes para o numerador. A ficha de estado desconhecido entrou no denominador, como se sua situação pudesse ser tratada junto com a de quem teve a ausência de transcrição confirmada. A execução foi bem-sucedida. A leitura da saída mostra que o programa respondeu a outra pergunta.
+
+### Peça uma mudança que você consiga inspecionar
+
+Como localizamos a origem do primeiro erro, podemos pedir uma alteração pequena e examinar o que ela faz. Vale solicitar ao assistente que mostre somente as linhas alteradas ou que explique a diferença entre as duas versões.
+
+> Separe a consolidação das fichas da contagem por período. Use o ID como chave. Para fichas idênticas, preserve um registro. Se o mesmo ID tiver período ou estado diferente, interrompa com uma mensagem que indique o ID. Na contagem, mostre sempre quantos boletins estão disponíveis, indisponíveis e sem estado informado. Use apenas a biblioteca padrão de Python e preserve o CSV de entrada.
+
+O [Código 0.2](#codigo-00-itens) transforma essa especificação em duas funções curtas. A primeira devolve uma ficha por boletim. A segunda produz três contagens para cada período, inclusive a dos estados desconhecidos. Mantemos as três na saída porque qualquer proporção calculada depois depende delas.
+
+::: {#codigo-00-itens}
+
+**Código 0.2.** Consolidar as fichas idênticas e contar boletins por estado.
+
+~~~python
+from collections import Counter
+
+
+def por_boletim(fichas):
+    unicas = {}
+    for ficha in fichas:
+        identificador = ficha["id"]
+        if identificador in unicas and unicas[identificador] != ficha:
+            raise ValueError(f"Fichas divergentes para {identificador}")
+        unicas[identificador] = ficha
+    return list(unicas.values())
+
+
+def contar_estados(boletins):
+    totais = defaultdict(Counter)
+    for boletim in boletins:
+        estado = boletim["transcricao"]
+        if estado not in ("sim", "não", ""):
+            raise ValueError(f"Estado desconhecido em {boletim['id']}: {estado!r}")
+        totais[boletim["periodo"]][estado] += 1
+    return totais
+
+
+boletins = por_boletim(fichas)
+contagens = contar_estados(boletins)
+for periodo, grupo in sorted(contagens.items()):
+    print(periodo, grupo["sim"], grupo["não"], grupo[""])
+~~~
+
+:::
+
+A execução dá `1 1 1` para 1900–1909 e `2 2 1` para 1910–1919, na ordem disponível, indisponível e sem informação. Veja como essa saída facilita a revisão. As linhas passam de nove para oito boletins, e a única repetição consolidada pode ser localizada pelo ID. Se a sua base trouxer campos além dos três do exercício, decida quais deles definem um conflito antes de reaproveitar a função.
+
+## Teste com respostas que você já conhece {#testes-independentes-ia}
+
+As duas contagens batem com a leitura do arquivo. Ainda falta examinar situações que o arquivo não contém. Uma maneira de fazer isso é montar um exemplo mínimo e escrever o resultado esperado **antes de executar o código**. A IA pode sugerir outros testes. A expectativa deve vir da regra que você definiu ou de uma leitura independente dos registros. Se pedirmos que o assistente derive a expectativa da própria implementação, um erro pode se repetir dos dois lados.
+
+O [Código 0.3](#codigo-00-testes) começa com três fichas fictícias criadas só para a verificação. Duas são cópias da ficha de `T01`, com transcrição disponível. A terceira, `T02`, está em branco. Esperamos dois boletins, um disponível e um desconhecido. Depois simulamos uma divergência entre as fichas de `T01`. Esperamos que a função interrompa a análise e identifique o item.
+
+::: {#codigo-00-testes}
+
+**Código 0.3.** Verificar repetição, ausência e conflito em um conjunto mínimo.
+
+~~~python
+confirmada = {"id": "T01", "periodo": "teste", "transcricao": "sim"}
+ausente = {"id": "T02", "periodo": "teste", "transcricao": ""}
+conflitante = {**confirmada, "transcricao": "não"}
+
+amostra = por_boletim([confirmada, dict(confirmada), ausente])
+assert len(amostra) == 2
+assert contar_estados(amostra)["teste"] == Counter({"sim": 1, "": 1})
+print("Repetição e ausência: resultado esperado.")
+
+try:
+    por_boletim([confirmada, conflitante])
+except ValueError as erro:
+    assert "T01" in str(erro)
+    print(erro)
+else:
+    raise AssertionError("O conflito deveria interromper a consolidação.")
+~~~
+
+:::
+
+A execução imprime `Repetição e ausência: resultado esperado.` e `Fichas divergentes para T01`. Essas mensagens dão evidência sobre os casos executados. Num projeto maior, reúna as verificações para poder rodá-las de novo a cada alteração. [Documentação de testes da biblioteca padrão de Python](https://docs.python.org/pt-br/3/library/unittest.html)
+
+### Investigue a causa antes de reaplicar a análise
+
+Imagine que, com uma mudança posterior, a saída passe a contar três boletins no primeiro teste. Em vez de enviar o notebook inteiro ao assistente, mostre a função, as três fichas sintéticas, a mensagem de erro, o valor obtido e o esperado. Peça uma explicação que você possa verificar.
+
+> Para estas três fichas, o teste esperava dois IDs únicos e recebeu três registros. Mostre em que ponto a regra do ID deixou de ser aplicada. Proponha a menor mudança que corrige o problema e indique quais verificações devo rodar novamente.
+
+Siga o valor de `T01` dentro do programa e confira se a correção explica a diferença. Em um notebook, reinicie o kernel, que é o processo que guarda as variáveis da sessão, e execute as células de cima a baixo. Assim, você descobre se o código depende de um valor que ficou na memória de uma versão anterior.
+
+## Planeje um experimento em que cada mudança apareça {#experimentos-com-ia}
+
+Os testes verificaram o comportamento do código em casos escolhidos. Agora podemos voltar à comparação entre períodos e perguntar quanto cada decisão muda a resposta. Aqui, um **experimento computacional** é uma execução planejada para comparar resultados sob condições explícitas. Vamos manter o arquivo e os períodos e mudar primeiro a unidade da análise e depois o tratamento do estado desconhecido. O [Código 0.4](#codigo-00-experimento) reaproveita as mesmas funções para calcular os três cenários e, em seguida, calcula os limites para todos os boletins inventariados.
+
+::: {#codigo-00-experimento}
+
+**Código 0.4.** Comparar três denominadores e calcular os limites para a cobertura total.
+
+~~~python
+cenarios = (
+    ("Por ficha", contar_estados(fichas), True),
+    ("Por boletim, todos", contagens, True),
+    ("Por boletim, estado confirmado", contagens, False),
+)
+
+for cenario, grupos, incluir_desconhecidos in cenarios:
+    for periodo, grupo in sorted(grupos.items()):
+        denominador = grupo["sim"] + grupo["não"]
+        if incluir_desconhecidos:
+            denominador += grupo[""]
+        proporcao = f"{grupo['sim'] / denominador:.1%}" if denominador else "sem base"
+        print(cenario, periodo, f"{grupo['sim']}/{denominador}", proporcao)
+
+for periodo, grupo in sorted(contagens.items()):
+    total = sum(grupo.values())
+    minimo = grupo["sim"] / total
+    maximo = (grupo["sim"] + grupo[""]) / total
+    print(periodo, f"{minimo:.1%} a {maximo:.1%}")
+~~~
+
+:::
+
+Na [Tabela 0.2](#tabela-00-cenarios), siga a primeira década pelas três linhas. Quando passamos de ficha a boletim, saímos de duas para uma ocorrência confirmada de transcrição. Quando restringimos a comparação aos estados confirmados, a diferença entre os períodos desaparece. Se o programa encontrar um período sem estados confirmados, a saída será “sem base”, porque o denominador será zero.
+
+::: {#tabela-00-cenarios}
+
+```{=latex}
+\begingroup
+\captionsetup{labelformat=empty}
+```
+
+| Regra de cálculo | 1900–1909 | 1910–1919 |
+|---|---:|---:|
+| Todas as fichas | 2/4 = 50,0% | 2/5 = 40,0% |
+| Todos os boletins, contando somente os `sim` no numerador | 1/3 = 33,3% | 2/5 = 40,0% |
+| Boletins com estado confirmado | 1/2 = 50,0% | 2/4 = 50,0% |
+
+: **Tabela 0.2.** Proporções do Código 0.4 sob três regras de contagem.
+
+```{=latex}
+\endgroup
+```
+
+:::
+
+Se a pergunta for sobre **todos** os boletins inventariados, faça uma análise de sensibilidade. Suponha primeiro que todos os estados desconhecidos sejam `não`. Depois suponha que sejam `sim`. Na primeira década, a proporção vai de **33,3% a 66,7%**. Na segunda, de **40,0% a 60,0%**. Essas faixas indicam o que pode acontecer sob as duas hipóteses. Se os estados desconhecidos forem distintos entre as décadas, a direção da comparação pode mudar. Com os dados disponíveis, podemos relatar os 50% entre estados confirmados e indicar quais fichas precisaríamos investigar para estender a conclusão.
+
+Ao pedir ajuda à IA para planejar outro experimento, informe a comparação, o resultado a observar e o que precisa permanecer fixo. Podemos aproveitar a estrutura da tabela para orientar o pedido.
+
+> Mantenha o mesmo CSV e os mesmos períodos. Compare três regras, primeiro por ficha, depois por boletim e por fim por boletim com estado confirmado. Mude uma regra por vez. Para cada período e cenário, mostre numerador, denominador e porcentagem. Se o denominador for zero, escreva “sem base”. Indique quais comparações podem responder à pergunta de pesquisa.
+
+Se a análise usar sorteio, mantenha a mesma amostra ao comparar duas implementações ou registre as sementes usadas nas repetições. Se a tarefa envolver um modelo ajustado aos dados, separe exemplos para avaliar a versão final. O [Capítulo 8](../08-classificacao/capitulo.qmd) desenvolve essa separação. O [Capítulo 13](../13-validade/capitulo.qmd) retoma o efeito de escolhas plausíveis sobre a conclusão.
+
+## Deixe outra pessoa repetir o percurso {#documentar-uso-ia}
+
+A comparação fica mais fácil de conferir quando podemos voltar à versão da entrada, do programa e das regras. Guarde o arquivo de origem, o código executado, o ambiente usado e as saídas. Registre também os pedidos e as respostas que influenciaram decisões substantivas. Se possível, anote ferramenta, versão ou modelo e data. Uma conversa pode ajudar a entender como o código surgiu. A evidência de que o procedimento funciona está no código guardado, nos testes e na execução conferida.
+
+Antes de compartilhar material com um assistente, veja se ele pode receber aqueles dados e que acesso tem aos arquivos do projeto. Se houver entrevistas restritas, documentos inéditos ou dados pessoais, trabalhe com um exemplo sintético para discutir a estrutura do código. Em assistentes integrados ao editor, delimite os arquivos necessários e revise as alterações propostas antes de aplicá-las à análise. Quando for divulgar o trabalho, descreva o papel da ferramenta e as conferências humanas conforme as orientações do seu programa e do veículo de publicação. [Diretrizes europeias sobre o uso responsável de IA generativa em pesquisa](https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en?filename=ec_rtd_ai-guidelines.pdf) · [Capítulo 14](../14-comunicacao/capitulo.qmd#documentacao-versionamento)
+
+Num trabalho que tenha seguido o exemplo, um registro breve poderia dizer *“Usei um assistente de IA para propor a estrutura das funções de consolidação e contagem. As regras de identidade e de ausência foram definidas pela equipe. Conferi as contagens com o inventário e rodei testes com uma duplicata, um valor ausente e um conflito. O notebook reproduz as tabelas com o CSV arquivado.”* Adapte a declaração ao que realmente ocorreu. Se as respostas do modelo forem elas próprias objeto de análise, o [Capítulo 12](../12-modelos-linguagem/capitulo.qmd) mostra como guardar e avaliar essas saídas.
+
+## Experimente com uma decisão sua {#oficina-ia}
+
+Depois de guardar o procedimento original, use o [laboratório](laboratorio.ipynb) para simular a conferência de [A03](#inventario-a03). Suponha que o arquivo confirme a disponibilidade da transcrição. Mude apenas esse estado numa cópia dos dados, antecipe no papel o resultado e execute as mesmas funções. Peça à IA que sugira um teste para verificar a mudança, depois confira o que o teste realmente exige.
+
+Uma resposta defensável anota que 1900–1909 passa a ter dois boletins disponíveis em três confirmados, **66,7%**, e 1910–1919 continua em **50,0%** entre os confirmados. Na primeira década, a faixa de possibilidades para todos os boletins passa a um único valor, 66,7%. Na segunda, continua de 40,0% a 60,0%. Essa diferença vale para o inventário fictício. Para transferir o procedimento ao seu acervo, escolha uma decisão equivalente e guarde a regra inicial, a nova regra e o efeito observado.
+
+Neste exemplo, a pergunta sobre cobertura já estava formulada. Em uma investigação nova, decidir o que vale observar pode exigir mais trabalho do que escrever o código. Essa é a tarefa do [Capítulo 1, Da pergunta humanística ao problema computacional](../01-perguntas/capitulo.qmd).

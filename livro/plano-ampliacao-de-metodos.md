@@ -1,6 +1,6 @@
 # Plano de ampliação dos métodos
 
-O [inventário](inventario-de-metodos.md) registra a cobertura dos 15 capítulos. O [guia de métodos](guia-de-metodos.qmd) indica onde cada método pode ser consultado. Este plano organiza a ampliação a partir de perguntas que o livro ajudará o leitor a responder. Cada ampliação aproveita uma seção existente e retoma uma trilha ou um caso quando isso ajuda a entender o valor da técnica.
+O [inventário](inventario-de-metodos.md) registra a cobertura dos capítulos 0 a 15. O [guia de métodos](guia-de-metodos.qmd) indica onde cada método pode ser consultado. Este plano organiza a ampliação a partir de perguntas que o livro ajudará o leitor a responder. Cada ampliação aproveita uma seção existente e retoma uma trilha ou um caso quando isso ajuda a entender o valor da técnica.
 
 ## Primeira etapa · concluída
 

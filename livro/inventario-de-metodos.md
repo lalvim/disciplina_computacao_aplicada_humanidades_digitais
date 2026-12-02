@@ -1,6 +1,11 @@
 # Inventário de técnicas e métodos de Da pergunta à evidência
 
-Este inventário percorre os 15 capítulos do manuscrito, incluindo as explicações, os exercícios, o código e as saídas dos casos. **Trabalhado** indica cálculo, aplicação, exemplo interpretado ou exercício comentado. **Apresentado** indica explicação ou protocolo cuja aplicação completa fica em aberto no capítulo. As remissões aos laboratórios ajudam a localizar extensões e preservam a distinção entre o que o leitor encontra no livro e o que pode experimentar no notebook.
+Este inventário percorre os capítulos 0 a 15 do manuscrito, incluindo as explicações, os exercícios, o código e as saídas dos casos. **Trabalhado** indica cálculo, aplicação, exemplo interpretado ou exercício comentado. **Apresentado** indica explicação ou protocolo cuja aplicação completa fica em aberto no capítulo. As remissões aos laboratórios ajudam a localizar extensões e preservam a distinção entre o que o leitor encontra no livro e o que pode experimentar no notebook.
+
+## 0. Programação e experimentos com inteligência artificial
+
+- **Trabalhado.** Especificação de pedidos por etapa, auditoria de denominadores, consolidação de fichas por ID e verificação com resultados esperados independentes. Testes de duplicata, valor desconhecido e conflito. [Leitura da saída](capitulos/00-ia/capitulo.qmd#conferir-codigo-ia) · [Testes](capitulos/00-ia/capitulo.qmd#testes-independentes-ia).
+- **Trabalhado e apresentado.** Comparação no mesmo inventário com uma decisão alterada por vez. Cálculo de limites sob cenários para os estados desconhecidos, execução limpa do notebook e registro do papel do assistente. [Experimento](capitulos/00-ia/capitulo.qmd#experimentos-com-ia) · [Documentação](capitulos/00-ia/capitulo.qmd#documentar-uso-ia).
 
 ## 1. Da pergunta humanística ao problema computacional
 

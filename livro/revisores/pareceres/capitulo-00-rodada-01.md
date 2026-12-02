@@ -34,4 +34,6 @@ Os percursos de VS Code e Colab partem dos mesmos dois arquivos. O texto explica
 
 A subseção de skills usa a conferência de inventários como exemplo de procedimento recorrente. Os campos do cabeçalho e o caminho de projeto do GitHub Copilot foram conferidos na especificação e na documentação do VS Code. O texto indica o que conferir em um caso conhecido e como guardar a versão das instruções.
 
-A motivação abre com uma comparação possível em um acervo de jornais. Os estudos citados sustentam a distinção entre ganhos em tarefas delimitadas e custos de revisão em projetos estabelecidos. O menu lateral usa o título temático, e o rótulo de capítulo permanece na abertura.
+A comparação possível em um acervo de jornais liga a motivação à prática de pesquisa. Os estudos de programação documentam resultados distintos em tarefas delimitadas e em projetos estabelecidos. O menu lateral usa o título temático, e o rótulo de capítulo permanece na abertura.
+
+A abertura foi ampliada com casos documentados de matemática, medicina, música, patrimônio e automação de experimentos. A descrição de Navier–Stokes registra a demonstração anunciada e a classificação vigente do Clay Mathematics Institute. O ensaio de rentosertib é identificado pela fase e pelo grupo comparador. O exemplo do *AI Scientist-v2* distingue o resultado da avaliação do workshop da publicação do manuscrito. As fontes dos casos ficam ao lado das passagens correspondentes.

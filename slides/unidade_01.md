@@ -373,15 +373,15 @@ Para cada pergunta do Notebook 01:
 
 # Gabarito · U01-A03
 
-**1. Falas em romances:** descritiva, sem relação inicial. A contagem ordena personagens.
+| Pergunta sobre romances | Finalidade | Estrutura inicial | Justificativa |
+|---|---|---|---|
+| Quem fala mais? | Descritiva | Sem relação inicial | Ordena personagens por número de falas. |
+| A presença feminina difere entre períodos? | Descritiva | Comparativa | Compara proporções com a mesma regra de presença. |
+| Posição social e número de falas se relacionam? | Descritiva | Associativa | Examina duas características dos personagens. |
+| Que convenções ajudam a explicar as diferenças? | Explicativa | Comparativa | Parte do contraste entre períodos e investiga convenções. |
+| O vocabulário permite prever o período? | Preditiva | Associativa | Estima o período por características do texto. |
 
-**2. Personagens femininas em dois períodos:** descritiva e comparativa. O denominador e a regra de presença precisam ser definidos.
-
-**3. Posição social e falas:** descritiva e associativa. Compara duas características.
-
-**4. Convenções literárias:** explicativa, com comparação inicial entre períodos. A interpretação pede teoria e leitura.
-
-**5. Vocabulário e período do romance:** preditiva e associativa. Avalie em romances reservados.
+Conte falas para descrever a distribuição. Para explicar, confronte hipóteses com fontes. Para prever, teste o modelo em romances reservados.
 
 ---
 
@@ -551,11 +551,14 @@ pergunta.
 
 # Gabarito · U01-A08
 
-**Extensão:** proporção de parágrafos sobre educação. Unidade: documento. Marque os parágrafos pela mesma regra e divida pelo total.
+**Conceito:** centralidade do tema educação. **Unidade:** documento.
 
-**Posição:** presença do tema no título ou na abertura. Unidade: documento. Registre a localização da primeira menção.
+| Dimensão | Indicador | Regra de observação |
+|---|---|---|
+| Extensão | Proporção de parágrafos sobre educação | Marque os parágrafos dedicados ao tema e divida pelo total. |
+| Posição | Presença do tema no título ou na abertura | Registre onde o tema aparece pela primeira vez. |
 
-Para estudar destaque editorial, a posição é a medida direta. Para estudar espaço ocupado, use extensão. Leia um caso em que elas divergem.
+Para estudar destaque editorial, use posição. Para estudar espaço ocupado, use extensão. Releia um caso em que as duas medidas divergem.
 
 ---
 

@@ -123,11 +123,12 @@ inadequada:
 
 # Gabarito · U12-A01
 
-**Busca:** assistência útil para localizar trechos, com verificação de cobertura. **Resumo:** condicionado à conferência de cada afirmação na fonte.
-
-**Interpretação histórica:** use a ferramenta para levantar pistas e preserve a leitura e a decisão analítica da equipe.
-
-**Decisão ética:** mantenha a responsabilidade com pessoas e instâncias autorizadas. Registre os critérios e a decisão.
+| Tarefa | Decisão | Condição |
+|---|---|---|
+| Busca | Assistência útil | Verifique se a busca cobre as fontes pertinentes. |
+| Resumo | Uso condicionado | Confira as afirmações nas fontes. |
+| Interpretação histórica | Apoio para levantar pistas | A equipe faz a leitura e justifica a interpretação. |
+| Decisão ética | Responsabilidade humana | Pessoas e instâncias autorizadas decidem e documentam os critérios. |
 
 ---
 
@@ -235,9 +236,14 @@ Use o notebook [Notebook da atividade](../unidade_12/01_representacoes_e_transfo
 
 # Gabarito · U12-A02
 
-Para “matrículas na escola noturna”, F005 lidera por TF-IDF por compartilhar a expressão, mas trata de orçamento. F002, que sobe com a projeção, traz 84 matrículas.
+**Consulta:** “matrículas na escola noturna”.
 
-Experimente trocar “escola noturna” por “matrículas registradas”. Compare os rankings e abra os trechos. Conte como acerto apenas a fonte que sustenta o indicador perguntado.
+| Vizinho | O que a leitura mostra | Avaliação |
+|---|---|---|
+| F005, primeiro com TF-IDF | Menciona escola noturna, mas trata de orçamento. | Proximidade lexical sem resposta à consulta. |
+| F002, que sobe com a projeção | O relatório registra 84 matrículas. | Fonte que sustenta a resposta. |
+
+Teste “matrículas registradas” e compare quem aparece nos dois rankings antes de conferir as passagens.
 
 ---
 
@@ -334,9 +340,16 @@ Use o notebook [Notebook da atividade](../unidade_12/02_tarefas_prompting_e_sens
 
 # Gabarito · U12-A03
 
-**Prompt-modelo:** “Use apenas F002. Informe quantos estudantes concluíram o curso. Cite o trecho e o ID. Se o número não estiver documentado, escreva ‘não consta em F002’.”
+**Prompt-modelo:** “Use apenas F002. Informe quantos estudantes concluíram o curso. Cite o trecho e o ID. Se o número estiver ausente, escreva ‘não consta em F002’.”
 
-**Rubrica:** fidelidade dos dados, cobertura da pergunta, citação verificável e abstenção quando não há suporte. A resposta esperada para F002 é “não consta”.
+| Critério da rubrica | O que conferir |
+|---|---|
+| Fidelidade | Cada informação tem apoio na fonte. |
+| Cobertura | A resposta trata de concluintes. |
+| Citação | O ID e o trecho são verificáveis. |
+| Abstenção | A saída declara ausência quando o documento não traz o número. |
+
+**Resultado esperado:** “Não consta em F002.”
 
 ---
 
@@ -452,11 +465,13 @@ Use o notebook [Notebook da atividade](../unidade_12/03_recuperacao_aumentada_po
 
 # Gabarito · U12-A04
 
-**Respondível:** F002 registra 84 matrículas. Cite a passagem.
+| Tipo de consulta | Exemplo | Resposta e conferência |
+|---|---|---|
+| Respondível | Quantas matrículas há em F002? | 84 matrículas. Cite o trecho. |
+| Ambígua | Quantas pessoas frequentaram a escola? | Esclareça o ano e se a pergunta é sobre matrícula ou presença. |
+| Ausente | Quantos concluíram o curso em F002? | “Não consta.” A fonte informa matrículas. |
 
-**Ambígua:** “Quantas pessoas frequentaram a escola?” Peça o ano e diferencie matrícula e presença antes de somar registros.
-
-**Ausente:** para “Quantos concluíram o curso em F002?”, registre “não consta”. Confira a afirmação na fonte, inclusive quando a busca traz um trecho relacionado.
+Confira cada afirmação na passagem citada.
 
 ---
 
@@ -579,11 +594,16 @@ Use o notebook [Notebook da atividade](../unidade_12/04_avaliacao_alucinacao_e_p
 
 # Gabarito · U12-A05
 
-**P01 e P04:** adequadas. **P05:** abstenção adequada. **P02:** número inventado. **P03:** contradiz F006. **P06:** extrapola.
+| Saída | Veredito | Evidência |
+|---|---|---|
+| P01 | Adequada | F002 sustenta o número de matrículas e a composição. |
+| P02 | Número inventado | F002 não informa concluintes. |
+| P03 | Contradição | F006 diz que Bento não pediu o fechamento. |
+| P04 | Adequada | F005 sustenta os valores de orçamento. |
+| P05 | Abstenção adequada | F004 não informa o público presente. |
+| P06 | Extrapolação | A narrativa acrescenta afirmações sem apoio no corpus. |
 
-**Taxa apoiada:** (2 adequadas + 1 abstenção adequada) ÷ 6 = **50%**.
-
-**Risco-modelo:** P03 inverte a atribuição a Bento. Exija leitura da passagem antes de publicar. Para arquivos restritos, mantenha a avaliação no ambiente autorizado.
+**Taxa apoiada:** (2 adequadas + 1 abstenção adequada) ÷ 6 = **50%**. Priorize a revisão de P03 antes de publicar e avalie arquivos restritos em ambiente autorizado.
 
 ---
 

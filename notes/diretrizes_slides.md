@@ -401,6 +401,10 @@ Acrescente um slide de gabarito imediatamente após o enunciado de cada atividad
 oficina e exercício de saída. Para propostas abertas, use uma resposta-modelo,
 um exemplo de entrega ou critérios comentados. Em atividades com dados, mostre
 os resultados necessários para a conferência e indique a base ou o caso usado.
+Use uma tabela quando o gabarito pedir a comparação de casos, resultados ou
+decisões pelos mesmos critérios. Para fichas preenchidas, organize uma linha por
+registro e use como colunas os campos solicitados na atividade. Preserve em
+texto corrido propostas, interpretações e justificativas que precisam de encadeamento.
 Conte os gabaritos à parte da faixa de slides principais e reserve tempo para
 discuti-los depois das respostas da turma.
 

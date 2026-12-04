@@ -109,11 +109,14 @@ Use o laboratório para identificar o caso M150. Compare os ajustes com e sem es
 
 # Gabarito · U08-A01
 
-No ajuste com interação, M150 tem **8,40** observados, **4,357** previstos e resíduo **+4,043**.
+**M150:** 8,40 observados, 4,357 previstos e resíduo de +4,043 no modelo com interação.
 
-Nos mesmos 149 casos, o RMSE muda de **0,549** para **0,548** ao refazer o ajuste sem M150. O efeito sobre as previsões desse conjunto é pequeno.
+| Ajuste | RMSE avaliado nos mesmos 149 casos |
+|---|---:|
+| Incluindo M150 no ajuste | 0,549 |
+| Refazendo o ajuste sem M150 | 0,548 |
 
-Uma exclusão poderia ser justificada por erro de registro confirmado ou por regra de inclusão já definida. Preserve o caso e mostre a sensibilidade enquanto a evidência estiver em aberto.
+A mudança de RMSE é pequena. Uma exclusão exige uma justificativa, como erro de registro confirmado ou regra de inclusão definida antes da análise.
 
 ---
 
@@ -328,11 +331,12 @@ Calcule o custo de cada regra no teste com falso positivo de custo 2 e falso neg
 
 # Gabarito · U08-A03
 
-**Maioria:** 10 falsos positivos e zero falsos negativos. Custo = **20**.
+| Regra | Falsos positivos | Falsos negativos | Custo (2 × FP + FN) |
+|---|---:|---:|---:|
+| Maioria | 10 | 0 | 20 |
+| Logística a 0,35 | 9 | 1 | 19 |
 
-**Logística a 0,35:** 9 falsos positivos e 1 falso negativo. Custo = **19**.
-
-A troca de custos muda a preferência neste teste. Para escolher um novo limiar, use uma validação e preserve outra avaliação independente.
+A troca de custos muda a preferência neste teste. Para escolher um novo limiar, use uma validação e preserve uma avaliação independente.
 
 ---
 
@@ -446,11 +450,12 @@ Confira a matriz e abra exemplos dos tipos de erro encontrados. Se um tipo de er
 
 # Gabarito · U08-A04
 
-**Falsos negativos:** D001 e D133 foram anotados como relevantes, mas o modelo excluiu os anúncios de remédio perto da programação. Abra um dos dois.
+| Tipo de erro | Resultado no teste da logística com TF-IDF | O que fazer |
+|---|---|---|
+| Falso negativo | D001 e D133, anúncios anotados como relevantes | Releia um caso e confira a regra sobre pertinência dos anúncios. |
+| Falso positivo | Zero casos | Registre a contagem e procure um contraste em outra regra ou na validação. |
 
-**Falsos positivos:** a logística com TF-IDF não teve nenhum neste teste. Registre o zero e use outra regra ou a validação para obter um caso de contraste.
-
-Teste uma regra que explicite a pertinência de anúncios conforme o objetivo. Reavalie casos mistos em dados de validação.
+Teste a regra revisada em dados de validação com casos mistos.
 
 ---
 
@@ -498,13 +503,14 @@ Declare as partições, compare linha de base e um modelo, calcule os erros no t
 
 # Gabarito da oficina · U08-A05
 
-**Exemplo de entrega.**
+**Exemplo municipal.** Use 90 municípios para treino, 30 para validação e 30 para teste.
 
-**Exemplo municipal:** escolha treino, validação e teste com 90, 30 e 30 municípios. Compare a média do treino com a regressão múltipla nos mesmos 30 casos.
+| Modelo | MAE no mesmo conjunto de teste |
+|---|---:|
+| Média do treino | 0,599 |
+| Regressão linear múltipla | 0,382 |
 
-**Resultado:** MAE **0,599 → 0,382**. A regressão subestima M055 em 1,133 e superestima M131 em 0,948.
-
-**Decisão:** há ganho numérico na simulação. Antes de usar para distribuir recursos, revise os casos e verifique o desempenho em municípios novos e por região.
+**Casos:** a regressão subestima M055 em 1,133 e superestima M131 em 0,948. Antes de usar o resultado, confira o desempenho em novos municípios e por região.
 
 ---
 

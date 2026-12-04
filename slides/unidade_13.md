@@ -129,11 +129,11 @@ Para “o classificador mostra que o discurso cresceu”, identifiquem ameaças 
 
 # Gabarito · U13-A01
 
-**Construto:** um termo isolado pode captar só parte do discurso. Confira concordâncias e compare com anotações humanas.
-
-**Dentro do estudo:** a composição dos jornais ou a qualidade do OCR pode mudar. Audite a cobertura e compare títulos em comum.
-
-**Alcance:** o resultado vale para o acervo estudado. Para testar outros jornais, use novas fontes com cobertura explícita.
+| Dimensão de validade | Ameaça à alegação de que o discurso cresceu | Como investigar |
+|---|---|---|
+| Construto | Um termo pode captar só parte do discurso. | Leia concordâncias e compare com anotações humanas. |
+| Interna | Mudaram a composição do corpus ou a qualidade do OCR. | Compare títulos em comum e audite as transcrições. |
+| Externa | O acervo pode não representar outros jornais. | Verifique o padrão em fontes novas com cobertura explícita. |
 
 ---
 
@@ -475,11 +475,15 @@ Use o notebook [Notebook da atividade](../unidade_13/03_robustez_incerteza_e_sen
 
 # Gabarito · U13-A04
 
-**Faixa de F1:** 0,648 no teste temporal < 0,713 com outra semente < 0,721 sem bigramas < 0,742 na principal < 0,781 sem casos ambíguos.
+| Especificação | F1 |
+|---|---:|
+| Teste temporal | 0,648 |
+| Outra semente | 0,713 |
+| Sem bigramas | 0,721 |
+| Principal | 0,742 |
+| Sem casos ambíguos | 0,781 |
 
-Com limiar didático de 0,75, só o recorte sem casos ambíguos passa. O bootstrap de acurácia (0,633–0,750) descreve reamostragem dos casos observados.
-
-**Conclusão:** o desempenho depende do recorte. Uma promessa de generalização temporal exige outra avaliação.
+Com limiar de 0,75, apenas o recorte sem casos ambíguos passa. O bootstrap de **acurácia** (0,633–0,750) resume reamostragens dos casos observados. A generalização temporal exige outra avaliação.
 
 ---
 
@@ -559,9 +563,12 @@ Valores por mil palavras. **Tarefa:** escreva uma conclusão que explique a inve
 
 # Gabarito · Leitura do caso
 
-A taxa de “moradia” sobe de 37,7 para 56,2 por mil palavras na coleção toda e cai de 37,7 para 17,5 nos jornais presentes nos dois períodos.
+| Recorte | Primeiro período | Segundo período | Mudança |
+|---|---:|---:|---|
+| Coleção toda | 37,7 | 56,2 | Aumento |
+| Jornais presentes nos dois períodos | 37,7 | 17,5 | Queda |
 
-A direção depende da composição. Abra J09 e J10 para ver as ocorrências do período posterior e J05 para comparar o sentido em contexto.
+A unidade é ocorrências de “moradia” por mil palavras. A direção depende da composição. Abra J09 e J10 para conferir o período posterior e J05 para comparar o sentido em contexto.
 
 ---
 
@@ -583,11 +590,15 @@ Use o notebook [Notebook da atividade](../unidade_13/04_vieses_e_mudanca_de_cont
 
 # Gabarito · U13-A05
 
-**Origem:** F1 de 0,713 na Capital e 0,659 no Interior, diferença de **0,054**.
+**Diferença observada:** F1 de 0,713 na Capital e 0,659 no Interior. Distância de 0,054.
 
-**Três hipóteses:** cobertura desigual → compare gêneros e períodos. OCR desigual → confira páginas e transcrições. Guia ambíguo → faça dupla anotação em casos difíceis.
+| Hipótese | Teste | Ação se houver evidência |
+|---|---|---|
+| Cobertura desigual | Compare gêneros e períodos por origem. | Amplie ou restrinja o recorte explicitamente. |
+| OCR desigual | Confira páginas e transcrições dos erros. | Revise o OCR e reavalie os mesmos casos. |
+| Guia ambíguo | Faça dupla anotação dos casos difíceis. | Revise os critérios e documente a adjudicação. |
 
-Escolha a intervenção conforme a evidência de cada teste. Relate os tamanhos dos grupos e a incerteza.
+Informe o tamanho dos grupos e a incerteza ao relatar a diferença.
 
 ---
 

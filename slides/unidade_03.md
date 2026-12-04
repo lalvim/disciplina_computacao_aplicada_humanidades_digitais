@@ -637,11 +637,15 @@ decisão.
 
 # Gabarito · U03-A03
 
-**Campo:** data. **Problema:** alguns registros trazem dia completo, outros apenas ano.
+**Exemplo de log para o campo de data**
 
-**Regra:** grave data completa quando válida e use um campo separado para precisão. Preserve o valor bruto. Conte os registros afetados pelo log.
-
-**Teste:** “1892” preserva o ano e deixa o mês desconhecido. Uma data impossível gera pendência. Registre quem aprova a regra e se ela pode ser refeita.
+| Elemento | Registro |
+|---|---|
+| Problema | Algumas fontes trazem dia completo e outras só o ano. |
+| Regra e justificativa | Preserve o valor bruto. Normalize datas válidas e registre a precisão em campo separado. Assim, o recorte mensal pode distinguir meses conhecidos e desconhecidos. |
+| Casos afetados | Registre IDs e total de linhas normalizadas ou encaminhadas para revisão. |
+| Teste | “1892” preserva o ano e deixa o mês desconhecido. Uma data impossível gera pendência. |
+| Reversibilidade | Guarde o valor bruto e a versão da regra. Registre quem aprovou a mudança. |
 
 ---
 

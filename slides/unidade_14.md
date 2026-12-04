@@ -200,9 +200,13 @@ Indiquem o que precisa ser compartilhado e o que pode permanecer restrito.
 
 # Gabarito · U14-A01
 
-**Reproduzir:** reexecutar com os mesmos dados, código e ambiente. **Replicar:** testar a pergunta em novos dados com protocolo comparável. **Reutilizar:** adaptar um componente com documentação e licença.
+| Objetivo | O que outra pessoa precisa |
+|---|---|
+| Reproduzir a análise | Mesmos dados, código, ambiente e ordem de execução. |
+| Replicar o estudo | Novos dados e um protocolo comparável ao estudo original. |
+| Reutilizar um componente | Código, documentação e licença para adaptar o componente. |
 
-Para dados restritos, documente como solicitar acesso e entregue um exemplo sintético quando for possível. Registre que resultados podem ser conferidos com cada pacote.
+Para dados restritos, documente como pedir acesso e quais verificações um exemplo sintético permite.
 
 ---
 
@@ -312,11 +316,15 @@ Use o notebook [Notebook da atividade](../unidade_14/01_documentacao_e_versionam
 
 # Gabarito · U14-A02
 
-**Manifesto-modelo:** `dados/resultados_comunicacao.csv` guarda estimativas e intervalos. O notebook calcula as saídas e o README indica o ambiente e a ordem de execução.
+**Exemplo de manifesto**
 
-**Três decisões:** a versão do corpus, a regra de exclusão de duplicatas e o nível de acesso. Para cada uma, guarde motivo, alternativa, impacto e versão.
+| Artefato | Papel |
+|---|---|
+| `dados/resultados_comunicacao.csv` | Guarda estimativas e intervalos. |
+| Notebook | Calcula as saídas e liga o resultado à entrada. |
+| README | Indica o ambiente e a ordem de execução. |
 
-**Teste:** peça ao colega para localizar três itens e recontar a trajetória de um resultado só pelos arquivos.
+**Registro de decisão:** guarde versão do corpus, regra de exclusão de duplicatas e nível de acesso, com motivo, alternativa, impacto e versão. Peça ao colega para localizar os itens e reconstruir uma trajetória.
 
 ---
 
@@ -642,11 +650,13 @@ Use o notebook [Notebook da atividade](../unidade_14/04_protecao_direitos_e_comp
 
 # Gabarito · U14-A05
 
-**Aberto:** código e dicionário sem dados pessoais, com licença. **Restrito:** transcrições que permitem identificar pessoas pela combinação de ocupação, idade e local.
+| Acesso | Exemplo | Condição ou alternativa |
+|---|---|---|
+| Aberto | Código e dicionário | Retire dados pessoais, registre direitos e publique com licença. |
+| Restrito | Transcrições com risco de identificação | Autorize conforme as condições acordadas e documente o risco residual. |
+| Sem redistribuição | Gravações cuja autorização limita o uso | Ofereça dados sintéticos ou agregados autorizados para executar o fluxo. |
 
-**Sem redistribuição:** gravações quando a autorização não cobre esse uso. Ofereça dados sintéticos ou agregados autorizados para executar o fluxo.
-
-Registre direitos, risco residual, transformação e perda analítica em cada decisão.
+Registre para cada artefato os direitos, o risco, a transformação e a perda analítica.
 
 ---
 
@@ -745,11 +755,10 @@ Os pares fazem duas perguntas; o autor registra resposta e mudança implementada
 
 # Gabarito · U14-A07
 
-**Pergunta da banca:** “Esse padrão se mantém se o recorte mudar?” Mostre um teste e revise o alcance da conclusão.
-
-**Outra pergunta:** “Como conferir sem acesso ao corpus?” Mostre o procedimento de acesso ou o substituto sintético e indique que verificação ele permite.
-
-**Mudança registrada:** acrescente ao README a versão dos dados e a localização do caso que sustenta a conclusão.
+| Pergunta da banca | Resposta-modelo | Ajuste no trabalho |
+|---|---|---|
+| O padrão se mantém se o recorte mudar? | Mostre a análise de sensibilidade e o que ela sustenta. | Limite a frase às especificações verificadas. |
+| Como conferir sem acesso ao corpus? | Mostre o procedimento de acesso ou o substituto sintético e descreva o que pode ser verificado. | Acrescente ao README a versão dos dados e a localização do caso que sustenta a conclusão. |
 
 ---
 

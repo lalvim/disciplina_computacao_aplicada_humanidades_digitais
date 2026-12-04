@@ -395,11 +395,13 @@ Um cálculo correto não repara categorias instáveis ou corpus enviesado.
 
 # Gabarito · U06-A02
 
-**Tema educação por período:** no primeiro, 13 de 40 (32,5%). No segundo, 25 de 40 (62,5%). A diferença na coleção é de 30 pontos percentuais.
+| Tema educação | Primeiro período | Segundo período |
+|---|---:|---:|
+| Fichas observadas | 13 de 40 | 25 de 40 |
+| Proporção no período | 32,5% | 62,5% |
+| Contagem esperada sob independência | 19 | 19 |
 
-Sob independência, esperamos 19 fichas de educação em cada período. Obtemos χ² ≈ 7,22 e V de Cramér ≈ 0,30.
-
-Confira a composição por gênero e a regra de codificação antes de interpretar o contraste.
+**Contraste:** 30 pontos percentuais. **Medidas da tabela completa:** χ² ≈ 7,22 e V de Cramér ≈ 0,30. Confira a composição por gênero e a regra de codificação antes de interpretar.
 
 ---
 
@@ -507,11 +509,15 @@ variação?”.
 
 # Gabarito · U06-A03
 
-**Exemplo:** a dispersão de circulação estimada × extensão tem Pearson 0,530 e Spearman 0,513. Por local, Pearson é 0,366 na Capital e 0,606 no Interior.
+**Exemplo:** circulação estimada × extensão do documento.
 
-**Interpretação:** associação positiva neste corpus, com intensidade variável por local.
+| Recorte | Pearson | Spearman |
+|---|---:|---:|
+| Todo o corpus | 0,530 | 0,513 |
+| Capital | 0,366 | 0,354 |
+| Interior | 0,606 | 0,586 |
 
-**Alternativas a testar:** composição por gênero e influência de observações extremas. Refaça a análise com o mesmo recorte e registre as escolhas.
+A associação é positiva no corpus e varia por local. Examine as três nuvens e teste se gênero ou casos extremos explicam parte da diferença.
 
 ---
 
@@ -601,11 +607,15 @@ Somente depois de definir essa ontologia faz sentido calcular a estrutura do gra
 
 # Gabarito · U06-A04
 
-**Janela:** uma ficha inteira do acervo. Na matriz binária, marque 1 para cada entidade presente em D001, D003 e D011.
+**Janela:** um documento. Cada 1 indica uma menção à entidade.
 
-**Projeção:** Ana F. e Liga Aurora aparecem juntas em D001 e D011. A aresta tem peso 2. Retire a diagonal ao montar a lista de pares.
+| Documento | Ana F. | Liga Aurora | Escola Livre |
+|---|:---:|:---:|:---:|
+| D001 | 1 | 1 | 1 |
+| D003 | 1 | 0 | 1 |
+| D011 | 1 | 1 | 0 |
 
-A aresta documenta menção conjunta. Para investigar contato entre as pessoas, procure correspondência ou outra evidência direta.
+**Projeção:** Ana F. e Liga Aurora aparecem juntas em D001 e D011. A aresta pesa 2. Retire a diagonal ao montar a lista de pares. Para investigar contato, procure evidência direta.
 
 ---
 
@@ -752,13 +762,13 @@ Não entreguem um notebook separado.
 
 # Gabarito da oficina · U06-A06
 
-**Exemplo de entrega.**
+| Trilha | O que entregar | Conferência |
+|---|---|---|
+| A · Associação | Dispersão, Pearson e Spearman para circulação e extensão | Abra casos atípicos e compare os coeficientes por local. |
+| B · Grafo | Rede de coocorrência com IDs dos documentos que sustentam cada aresta | Refaça a análise usando um limiar de peso maior. |
+| C · Adiamento | Justificativa do adiamento e lista de fontes ou evidências necessárias | Mostre o limite: listas de nomes registram presença conjunta; contato exige evidência direta. |
 
-**A · Associação:** compare circulação e extensão usando dispersão, Pearson e Spearman. Abra casos atípicos e compare por local.
-
-**B · Grafo:** construa a rede de coocorrência por documento, guarde os IDs das fontes por aresta e teste um limiar de peso maior.
-
-**C · Adiamento:** se as fontes trazem somente listas de nomes, registre o que falta para investigar a relação pretendida. Incorpore a decisão ao mesmo relatório.
+Incorpore a decisão ao mesmo relatório-notebook.
 
 ---
 

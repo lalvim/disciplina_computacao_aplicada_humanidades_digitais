@@ -293,9 +293,13 @@ Use o notebook [Notebook da atividade](../unidade_11/01_datas_taxas_e_series.ipy
 
 # Gabarito · U11-A02
 
-**1989 → 1990:** 35 → 41 eventos registrados. A taxa sobe de **49,67** para **57,16** por 100 mil. A contagem cresceu cerca de **17,1%** em relação ao ano anterior.
+| Medida | 1989 | 1990 | Mudança |
+|---|---:|---:|---:|
+| Eventos registrados | 35 | 41 | +6 |
+| Taxa por 100 mil habitantes | 49,67 | 57,16 | +7,49 |
+| Crescimento da contagem em relação a 1989 | Base | +17,1% | (41 − 35) ÷ 35 |
 
-A proveniência informa que o cadastro passou a considerar mais tipos de evento. Uma conclusão sobre aumento substantivo depende de comparar os anos sob uma definição comum.
+Em 1990 passou-se a registrar mais tipos de evento. Para interpretar uma mudança substantiva, compare os anos com a mesma definição.
 
 ---
 
@@ -375,9 +379,12 @@ Use o notebook [Notebook da atividade](../unidade_11/02_tendencias_medias_moveis
 
 # Gabarito · U11-A03
 
-**Janela 3:** conserva mais oscilações locais e deixa um ano por borda. **Janela 9:** suaviza picos e deixa quatro anos por borda.
+| Janela centrada | O que mostra | Anos sem média em cada borda |
+|---|---|---:|
+| 3 anos | Conserva mais oscilações locais. | 1 |
+| 9 anos | Alisa mais picos e variações breves. | 4 |
 
-**Duas soluções:** calcular médias separadas dos dois lados de 1990 ou reconstruir a série com a mesma definição. Se a segunda for impossível, mantenha a ruptura visível e descreva os dois regimes.
+**Duas soluções para 1990:** calcule as médias separadamente dos dois lados da ruptura ou reconstrua a série com um critério comum. Se faltarem dados para a segunda opção, mantenha a ruptura visível.
 
 ---
 
@@ -458,9 +465,14 @@ No caso fictício, comparamos as médias mensais de 2024 nos meses com registro 
 
 # Gabarito · Leitura do caso
 
-Use a série do **Museu** para a escala de funcionários do Museu. Em 2024, ele teve médias de 44 em fevereiro e dezembro e de 50 nos demais meses comparáveis, enquanto o total regional sobe.
+**Médias mensais de 2024**
 
-Examine a cobertura antes de usar a média. Janeiro fica fora da comparação porque falta o registro do Museu.
+| Série | Fevereiro e dezembro | Março a novembro |
+|---|---:|---:|
+| Total regional | 215,0 | 136,8 |
+| Museu | 44,0 | 50,0 |
+
+Use a série do Museu para estimar a escala da própria equipe. Janeiro fica fora porque falta o registro do Museu.
 
 ---
 
@@ -482,9 +494,12 @@ Use o notebook [Notebook da atividade](../unidade_11/03_temas_e_palavras_no_temp
 
 # Gabarito · U11-A04
 
-**Exemplo:** leia patrimônio como menções por 100 documentos, com média móvel de cinco anos. Os dois anos de cada borda ficam sem média quando faltam observações para completar a janela.
+**Exemplo:** patrimônio por 100 documentos, com média móvel de cinco anos. Faltam dois valores em cada borda da série.
 
-**Hipóteses:** mudança no uso do termo ou alteração de gênero, cobertura ou OCR. Releia concordâncias em anos contrastantes e compare volumes e gêneros.
+| Hipótese | Evidência para testar |
+|---|---|
+| Mudança no uso do termo | Releia concordâncias em anos contrastantes e compare os sentidos. |
+| Mudança no corpus ou no processamento | Compare volumes, gêneros, cobertura e qualidade do OCR entre os anos. |
 
 ---
 
@@ -589,9 +604,12 @@ Use o notebook [Notebook da atividade](../unidade_11/04_distribuicao_espacial_e_
 
 # Gabarito · U11-A05
 
-**T16:** 86 ocorrências e primeiro lugar em contagem. **T13:** 55 e população menor, o que produz cerca de 344 ocorrências por 100 mil habitantes.
+| Território | Ocorrências | População | Taxa por 100 mil habitantes |
+|---|---:|---:|---:|
+| T16 | **86** | 26.404 | 326 |
+| T13 | 55 | 15.980 | **344** |
 
-Ao agrupar territórios, some ocorrências e populações antes de recalcular as taxas. A classificação pode mudar com o agrupamento. A conclusão se refere aos territórios agregados.
+T16 lidera em contagem. T13 tem menos ocorrências, mas população menor. Ao reagrupar territórios, some ocorrências e populações antes de calcular a taxa. A conclusão se refere aos territórios agregados.
 
 ---
 

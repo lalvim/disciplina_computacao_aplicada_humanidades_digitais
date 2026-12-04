@@ -319,11 +319,16 @@ casos; escreva significado, relevância e limite.
 
 # Gabarito · U05-A02
 
-**Comparação:** Interior e Capital, uma ficha por documento. Médias de 803,17 e 600 palavras. Diferença Interior − Capital = **203,17 palavras**, cerca de **33,9%** da média da Capital.
+**Unidade:** documento. **Medida:** extensão em palavras.
 
-Examine as medianas e releia D023 junto de um caso próximo da mediana de seu grupo. Recalcule sem D023 para investigar a sensibilidade.
+| Quantidade | Resultado |
+|---|---:|
+| Média no Interior | 803,17 palavras |
+| Média na Capital | 600 palavras |
+| Diferença Interior − Capital | 203,17 palavras |
+| Diferença relativa à Capital | +33,9% |
 
-O contraste descreve esta coleção. O efeito exige contexto antes de receber interpretação histórica.
+Compare também as medianas, releia D023 e um caso central e recalcule sem o extremo. O contraste descreve a coleção e pede contexto para interpretação histórica.
 
 ---
 
@@ -664,11 +669,17 @@ compare versões por edição; justifique a métrica principal.
 
 # Gabarito · U05-A05
 
-**Consulta D001:** D009 lidera nos três rankings. D004 supera D005 por Jaccard e TF-IDF, mas D005 fica à frente no cosseno de contagens.
+**Consulta D001.** A pontuação de cada candidato depende da representação e da medida.
 
-**Leitura:** confirme se a proximidade vem de termos frequentes do acervo ou de vocabulário distintivo no trecho e nos metadados.
+| Candidato | Jaccard | Cosseno de contagens | Cosseno TF-IDF |
+|---|---:|---:|---:|
+| D009 | 0,647 | 0,790 | 0,750 |
+| D004 | 0,528 | 0,691 | 0,674 |
+| D005 | 0,500 | 0,723 | 0,664 |
 
-**Versões:** V005 e V006 (D003) têm distância de três edições na tokenização do notebook. Para cotejar passagens, preserve a ordem dos tokens e confira as operações no texto.
+D009 lidera nas três medidas. D004 e D005 trocam de posição. Releia os trechos para saber que vocabulário explica a diferença.
+
+**Cotejo de versões:** V005 e V006 (D003) têm distância de três edições na tokenização do notebook. Confira as operações no texto preservando a ordem.
 
 ---
 

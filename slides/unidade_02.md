@@ -343,11 +343,13 @@ processo que o produziu.
 
 # Gabarito · U02-A04
 
-**Família proprietária:** 2 → 0 no gráfico. Investigue se os documentos do grupo estão fora do período ou entre os indisponíveis.
+| Grupo | Catálogo | Corpus | Hipótese a conferir na ficha |
+|---|---:|---:|---|
+| Família proprietária | 2 | 0 | As duas fichas podem estar fora do período ou indisponíveis. |
+| Trabalhadores | 2 | 1 | A regra de digitalização ou acesso pode explicar a exclusão. |
+| Público leitor | 5 | 4 | O grupo segue majoritário. Confira o motivo da ficha excluída. |
 
-**Trabalhadores:** 2 → 1. Compare a ficha excluída com a mantida para testar se a exigência de digitalização ou acesso explica a queda.
-
-**Público leitor:** 5 → 4. Continua sendo o grupo mais numeroso. A lista de exclusões permite testar as hipóteses, caso a caso.
+A lista de exclusões permite testar as hipóteses caso a caso.
 
 ---
 
@@ -448,11 +450,14 @@ Um cadastro fictício tem **40 escolas urbanas e 20 rurais**. Sorteamos 12 de ca
 
 # Gabarito · Leitura do caso
 
-**Sorteio:** 12 de 40 urbanas e 12 de 20 rurais receberam convite. A fração de convite é diferente, então pesos iguais no sorteio não recompõem o cadastro.
+| Localização | Cadastro | Sorteadas | Responderam | Preencheram o item |
+|---|---:|---:|---:|---:|
+| Urbana | 40 | 12 | 10 | 8 |
+| Rural | 20 | 12 | 9 | 7 |
 
-**Questionário:** duas urbanas e três rurais não responderam. **Item:** duas respostas urbanas e duas rurais deixaram o campo vazio.
+**Sorteio:** as frações são 12/40 e 12/20. Dar o mesmo peso a cada escola sorteada deixa os dois grupos com a mesma representação, embora o cadastro tenha o dobro de escolas urbanas.
 
-A cobertura fora do cadastro exigiria uma lista de referência ou investigação adicional.
+**Perdas:** duas urbanas e três rurais ficaram sem responder ao questionário. Mais duas de cada grupo deixaram o item vazio. Para verificar quem ficou fora do cadastro, procure outra lista de referência.
 
 ---
 
@@ -481,11 +486,16 @@ Inclua silêncios que uma coleta maior talvez não resolva.
 
 # Gabarito · U02-A05
 
-**Temporal e geográfica:** compare os anos e as localidades desejados aos disponíveis. Indique quais comparações ficariam inviáveis e busque fontes do recorte ausente.
+**Matriz-modelo:** documentos públicos de 1890 a 1900.
 
-**Social e documental:** compare os grupos pretendidos aos representados e os gêneros desejados aos consultáveis. Crie uma lista de grupos e gêneros ausentes por instituição.
+| Dimensão | Desejada | Acessível | Lacuna e ação |
+|---|---|---|---|
+| Temporal | Todos os anos de 1890 a 1900 | Fichas de seis anos | Indique os anos vazios e procure fontes complementares. |
+| Geográfica | Capital e Interior | 5 fichas da Capital e 2 do Interior | Declare a cobertura desigual e busque fontes do Interior. |
+| Social | Participação de trabalhadores | A004; A003 tem acesso restrito | Registre a perda e consulte o custodiante. |
+| Documental | Comparação entre atas e cartas | Atas públicas; cartas pendentes | Adie o contraste até obter autorização para as cartas. |
 
-**Silêncio:** mais digitalização pode recuperar material existente. Relatos que nunca foram registrados exigem outras fontes e uma conclusão mais restrita.
+Mais digitalização ajuda a recuperar material existente. Relatos nunca registrados exigem outras fontes.
 
 ---
 
@@ -624,11 +634,14 @@ trajetória de um registro?
 
 # Gabarito · U02-A06
 
-**Exemplo:** o ID A001 identifica uma ata. O dicionário define `ano` como ano atribuído, inteiro ou ausente, e `situacao_acesso` com valores explícitos.
+**Exemplo de documentação da ata A001**
 
-A proveniência registra custódia, versão, data da consulta, entrada usada, regra de recorte e responsável. A tabela conserva o ID da ficha.
-
-**Teste:** entregue a linha a outra pessoa e peça que reabra a ficha, explique os campos e refaça a transformação.
+| Elemento | Como documentar |
+|---|---|
+| Identificador | A001 liga a tabela à ficha de origem. |
+| Dicionário de dados | `ano` é o ano atribuído, representado por inteiro ou ausente. `condicao_acesso` guarda a condição informada pelo custodiante. |
+| Proveniência | Registre custódia, versão, data da consulta, entrada, regra de recorte e responsável. |
+| Conferência | Peça a outra pessoa que reabra a ficha, interprete os campos e refaça a transformação. |
 
 ---
 

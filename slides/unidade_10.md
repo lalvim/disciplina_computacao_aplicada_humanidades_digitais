@@ -115,9 +115,11 @@ Expliquem o que cada registro afirma e o que ainda precisa ser verificado.
 
 # Gabarito · U10-A01
 
-**Ana F.** é a menção escrita em D007. **P001** é o identificador do referente proposto, Ana Ferreira. A atribuição precisa de catálogo e contexto.
-
-“Ana fundou a Liga” é uma alegação sobre um evento, registrada em D001. A passagem sustenta a extração. Uma afirmação histórica independente exigiria crítica da fonte.
+| Exemplo | Classificação | O que conferir |
+|---|---|---|
+| “Ana F.” em D007 | Menção | Localize a forma escrita no trecho. |
+| P001 | Identificador da entidade no catálogo | Confirme com variantes e contexto que a menção se refere a Ana Ferreira. |
+| “Ana fundou a Liga” | Alegação sobre um evento | D001 sustenta a extração. Para uma afirmação histórica, examine a fonte. |
 
 ---
 
@@ -307,11 +309,16 @@ Use o notebook [Notebook da atividade](../unidade_10/02_desambiguacao_e_vinculac
 
 <!-- _class: gabarito -->
 
-# Gabarito · U10-A03
+# Gabarito · U10-A03 · Fichas de vinculação
 
-**Exemplos de ficha:** D001 → P001 pelo nome completo. D007 → P001 com a variante “Ana F.” e o contexto da Liga Aurora. D002 → O002 para “Escola Livre”, identificada como instituição.
+| Documento | Menção | Evidência para a decisão | Decisão | Confiança |
+|---|---|---|---|---|
+| D001 | Ana Ferreira | Nome completo cadastrado | Vincular a P001 | Alta |
+| D007 | Ana F. | Variante cadastrada e contexto da Liga Aurora | Vincular a P001 | Média |
+| D002 | Escola Livre | A frase menciona a inauguração da instituição | Vincular a O002 | Alta |
+| D008 | Santa Rita | “O vapor Santa Rita” indica uma embarcação | Não vincular a L002 | Alta |
 
-**D008:** “o vapor Santa Rita” indica embarcação. Registre a menção e a decisão **não vincular a L002**. A identidade da embarcação continua em aberto.
+Em D008, a confiança alta diz respeito à rejeição do vínculo com a cidade. A identidade da embarcação continua em aberto.
 
 ---
 
@@ -397,11 +404,14 @@ Use o notebook [Notebook da atividade](../unidade_10/03_relacoes_eventos_e_tabel
 
 # Gabarito · U10-A04
 
-**D003:** Bento Reis escreve a Ana Ferreira sobre a Escola Livre em 4/5/1903. A escola é o assunto.
+| Fonte | Ocorrência | Papéis | Tempo e limite |
+|---|---|---|---|
+| D003 | “escreveu a” | Bento Reis escreve a Ana Ferreira sobre a Escola Livre. | 4/5/1903. A escola é o assunto. |
+| D009 | “deixou” | Dora Silva sai da Biblioteca Popular. | 1909 é o ano do documento. |
+| D009 | “ingressou” | Dora Silva entra na Liga Aurora. | 1909 é o ano do documento. |
+| D010 | “realizou campanha com” | Liga Aurora e Hospital Central atuam em Porto Claro. | 1910 é o ano do documento. Os papéis específicos ficam em aberto. |
 
-**D009:** Dora Silva sai da Biblioteca Popular e ingressa na Liga Aurora. Abra dois registros. 1909 é o ano do documento.
-
-**D010:** Liga Aurora e Hospital Central aparecem em uma campanha em Porto Claro. A divisão das responsabilidades permanece incerta. A regra centrada em “ingressou” recupera só parte de D009.
+A regra que procura “ingressou” em D009 deixa a saída de fora.
 
 ---
 
@@ -521,9 +531,10 @@ Nos mesmos 12 excertos fictícios, avaliamos se cada método acertou o **trecho 
 
 # Gabarito · Leitura do caso
 
-**D004:** teste a delimitação das entidades em nomes que trazem lugar, como “Hospital Central de Santa Rita”. Compare as duas menções esperadas com a saída.
-
-**D008:** teste pistas de tipo como “vapor”, com trechos de outras embarcações e de lugares homônimos. Amplie a avaliação com casos de ambos os tipos.
+| Caso | Erro encontrado | Teste para avaliar a correção |
+|---|---|---|
+| D004 | O spaCy marcou todo “Hospital Central de Santa Rita” como lugar. | Confira os limites de organização e lugar em nomes institucionais com topônimos. |
+| D008 | Os dois métodos marcaram o nome do vapor Santa Rita como lugar. | Compare trechos com embarcações e cidades homônimas e teste pistas de tipo, como “vapor”. |
 
 ---
 
@@ -560,11 +571,12 @@ Use o notebook [Notebook da atividade](../unidade_10/04_avaliacao_validacao_e_re
 
 # Gabarito · U10-A05
 
-**Falso positivo:** vincular o vapor Santa Rita à cidade em D008 atribui a chegada ao nó errado.
+| Erro | Como afeta o grafo | Correção a testar |
+|---|---|---|
+| Falso positivo em D008 | Liga o nó da cidade ao evento de chegada do vapor. | Use o contexto “vapor” para distinguir embarcação e lugar. |
+| Falso negativo em D009 | Omite a saída de Dora Silva da Biblioteca Popular. | Acrescente uma regra para saída e confira os papéis. |
 
-**Falso negativo:** uma regra que só reconhece “ingressou” deixa de registrar a saída de Dora Silva da Biblioteca Popular em D009.
-
-Corrija a tipagem por contexto e inclua uma regra para saída. Reconfira D008 e D009 no mesmo conjunto de referência e compare as arestas afetadas.
+Reavalie D008 e D009 no mesmo conjunto de referência e compare as arestas antes e depois.
 
 ---
 

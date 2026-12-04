@@ -64,9 +64,10 @@ Em dupla, proponha uma resposta que ajude a distribuir o tempo de revisão e out
 
 # Gabarito · U07-A01
 
-**Reserva de tempo:** estime minutos de revisão por lote recebido. Confira depois o tempo lançado no registro de trabalho.
-
-**Distribuição de documentos:** atribua “revisão especializada” ou “revisão habitual” a cada documento. Compare depois com a triagem humana registrada segundo um guia.
+| Decisão | Resposta prevista | Como conferir |
+|---|---|---|
+| Reservar tempo de equipe | Minutos de revisão por lote | Compare com o tempo lançado no registro de trabalho. |
+| Distribuir documentos | Revisão especializada ou habitual por documento | Compare com a triagem humana registrada segundo o guia. |
 
 ---
 
@@ -143,11 +144,11 @@ Para uma previsão do seu acervo, marque chegada, decisão e observação da res
 
 # Gabarito · U07-A02
 
-**Na chegada:** número de páginas e proporção de caracteres suspeitos no OCR. Ambos podem entrar na previsão.
-
-**Na triagem:** estime os minutos de revisão e distribua a equipe.
-
-**Depois da revisão:** minutos efetivamente registrados. Esse terceiro campo é a resposta usada para conferir o erro.
+| Momento | Informação | Papel |
+|---|---|---|
+| Chegada | Número de páginas e proporção de caracteres suspeitos no OCR | Dois campos disponíveis para prever. |
+| Triagem | Minutos estimados para o lote | Previsão usada para distribuir a equipe. |
+| Depois da revisão | Minutos efetivamente registrados | Terceiro campo: resposta usada para conferir o erro. |
 
 ---
 
@@ -205,11 +206,12 @@ Compare uma subestimativa de 3 minutos numa revisão curta e numa revisão longa
 
 # Gabarito · U07-A03
 
-**Documento curto:** 5 minutos observados e 2 previstos. A subestimativa de 3 equivale a **60%** do tempo observado.
+| Documento | Tempo observado | Tempo previsto | Subestimativa | Erro em relação ao observado |
+|---|---:|---:|---:|---:|
+| Curto | 5 min | 2 min | 3 min | 60% |
+| Longo | 60 min | 57 min | 3 min | 5% |
 
-**Documento longo:** 60 minutos observados e 57 previstos. Os mesmos 3 minutos equivalem a **5%**.
-
-Use minutos para avaliar horas de equipe e proporções para comparar o impacto relativo em documentos de durações distintas.
+Use minutos para planejar horas de equipe e proporções para comparar o impacto em documentos de durações distintas.
 
 ---
 
@@ -284,11 +286,13 @@ Defina o positivo para um caso do seu projeto. Inclua um exemplo que entra, um q
 
 # Gabarito · U07-A04
 
-**Positivo:** revisão especializada quando a imagem e o OCR deixam uma passagem central ilegível segundo o guia.
+**Regra para positivo:** revisão especializada quando a imagem e o OCR deixam uma passagem central ilegível segundo o guia.
 
-**Entra:** uma coluna cortada contém parte de um nome decisivo. **Fica de fora:** um espaço duplicado em trecho legível.
-
-**Adjudicação:** grafia histórica parcialmente legível. Uma segunda pessoa consulta a imagem e documenta o consenso ou a dúvida.
+| Caso | Decisão | Evidência |
+|---|---|---|
+| Coluna cortada com parte de um nome decisivo | Entra | A perda impede ler informação central. |
+| Espaço duplicado em passagem legível | Fica de fora | A passagem pode ser lida na revisão habitual. |
+| Grafia histórica parcialmente legível | Adjudicação | Outra pessoa consulta a imagem. Registre consenso ou dúvida. |
 
 ---
 
@@ -379,11 +383,12 @@ Para uma equipe que precisa organizar visitas de conferência, escreva duas tare
 
 # Gabarito · U07-A05
 
-**Regressão:** estimar equipamentos culturais por 100 mil habitantes em cada município. Ajuda a estimar diferenças de oferta.
+| Tarefa | Resposta prevista | Decisão que apoia |
+|---|---|---|
+| Regressão | Equipamentos culturais por 100 mil habitantes | Comparar diferenças de oferta entre municípios. |
+| Classificação | Presença de biblioteca | Selecionar municípios para visita conforme a regra de triagem. |
 
-**Classificação:** prever a presença de biblioteca. Para conferir bibliotecas, encaminhe à equipe casos incertos ou casos previstos como positivos, conforme a finalidade da visita.
-
-A escolha depende da decisão: verificar a existência de uma biblioteca exige um rótulo específico e confirmação em campo.
+Se o objetivo da visita é conferir a presença da biblioteca, escolha a classificação. Priorize os casos em que a visita resolve uma dúvida ou verifica um registro.
 
 ---
 
@@ -420,13 +425,14 @@ Escolha uma tarefa do seu projeto ou adote o caso municipal. Preencha a ficha e 
 
 # Gabarito da oficina · U07-A06
 
-**Exemplo de entrega.**
+**Ficha-modelo**
 
-**Ficha-modelo:** planejar horas na chegada de cada lote, com previsão dos minutos do lote até o fim da revisão.
-
-**Entradas:** número de páginas, idioma registrado e indicadores de OCR disponíveis na chegada. A resposta será o tempo registrado pela equipe.
-
-**Conferência:** 12 minutos previstos e 15 observados. A previsão deixa a equipe com 3 minutos a menos do que o necessário.
+| Campo | Exemplo preenchido |
+|---|---|
+| Decisão, unidade e horizonte | Planejar a escala na chegada de cada lote até o fim da revisão. |
+| Entradas disponíveis | Número de páginas, idioma registrado e indicadores de OCR. |
+| Resposta observada | Minutos de trabalho lançados pela equipe após a revisão. |
+| Exemplo de erro | 12 min previstos e 15 min observados. Faltaram 3 min no planejamento. |
 
 ---
 

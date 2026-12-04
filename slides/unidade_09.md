@@ -255,11 +255,13 @@ grupos; não demonstra que existem três tipos naturais.
 
 # Gabarito · U09-A02
 
-Sem padronização, orçamento pode dominar a distância. Compare a tabela de rótulos obtida antes e depois de igualar as escalas.
+| Escolha | Leitura possível nesta coleção |
+|---|---|
+| Sem padronização | Orçamento pode dominar a distância. Confira a tabela cruzada de rótulos. |
+| Com padronização, k = 2 | A solução resume dois perfis mais amplos. |
+| Com padronização, k = 3 | A solução separa um perfil com mais eventos. |
 
-**k = 2** resume perfis mais amplos. **k = 3** permite distinguir um perfil com mais eventos. Inércia tende a cair com mais grupos. Silhueta examina coesão e separação.
-
-Use casos institucionais e cobertura para decidir qual recorte é interpretável.
+A inércia tende a cair com mais grupos. A silhueta examina coesão e separação. Compare os casos e a cobertura ao escolher a solução.
 
 ---
 
@@ -360,11 +362,13 @@ nítidos; não valida os nomes, as variáveis ou a generalização externa.
 
 # Gabarito · U09-A03
 
-**Perfis possíveis:** menores valores médios, mais eventos ou maior acervo e público. Abra dois casos de cada grupo para conferir se o nome descreve os registros.
+| Evidência | Como ler |
+|---|---|
+| Perfil por grupo | Descreva menores valores médios, mais eventos ou maior acervo e público. Abra dois casos de cada grupo. |
+| Ward × K-means | Compare a composição dos grupos e registre instituições que mudam de grupo. |
+| Mínimo, mediana e máximo do ARI | Mostram, respectivamente, a pior concordância, a concordância típica e a melhor entre as repetições. |
 
-Compare Ward e K-means. Use o mínimo do ARI para localizar a pior repetição, a mediana para a repetição típica e o máximo para a melhor.
-
-A semelhança entre soluções descreve a simulação e precisa de leitura documental para dar sentido aos grupos.
+A concordância descreve a estabilidade do agrupamento na simulação. Os nomes ainda precisam de evidência documental.
 
 ---
 

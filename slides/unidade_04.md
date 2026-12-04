@@ -451,9 +451,12 @@ A busca pelo lema **banco** também devolve quatro ocorrências. A concordância
 
 # Gabarito · Leitura do caso
 
-**Regra-modelo:** classifique “banco” como financeiro quando o trecho mencionar empréstimo, crédito ou uma operação bancária. “Banco da praça” junto a “sentar” indica mobiliário.
+| Sentido de “banco” | Pistas na concordância | Casos do exercício |
+|---|---|---|
+| Financeiro | Empréstimo, crédito ou operação bancária | L05 e L07 |
+| Mobiliário | Praça, sentar ou descansar | L04 e L06 |
 
-Confira L04 e L06 para mobiliário e L05 e L07 para crédito. Separe os casos ambíguos para revisão.
+Classifique pela frase inteira e separe os casos ambíguos para revisão.
 
 ---
 
@@ -645,11 +648,14 @@ Selecione quatro figuras complementares — não quatro versões da mesma inform
 
 # Gabarito · U04-A04
 
-**Quatro figuras:** barras para temas, histograma ou boxplot para extensões, dispersão para páginas × palavras e média anual com pontos individuais.
+| Pergunta | Figura | O que conferir nos dados |
+|---|---|---|
+| Como os temas se distribuem? | Barras | São seis fichas por tema neste corpus. |
+| Qual é a distribuição das extensões? | Histograma ou boxplot | D023 tem 2.100 palavras. |
+| Páginas e palavras variam juntas? | Dispersão | Compare documentos com o mesmo número de páginas. |
+| Que casos alteram a média anual? | Média anual e pontos individuais | D023 eleva a média de 1900, que tem dois registros. |
 
-**Leitura:** tema tem seis fichas por categoria. D023 tem 2.100 palavras e eleva a média de 1900, ano com apenas dois registros.
-
-**Conferência:** acompanhe cada figura com tabela, unidade, escala e texto alternativo. A dispersão permite investigar se o número de páginas explica a extensão.
+Acompanhe cada figura com tabela, unidade, escala e texto alternativo.
 
 ---
 

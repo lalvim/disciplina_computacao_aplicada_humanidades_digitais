@@ -31,6 +31,12 @@ npx @marp-team/marp-cli --server --theme-set slides/tema.css slides
 
 O comando abre um servidor local e atualiza a apresentação durante a edição.
 
+Para abrir os dados e notebooks pelo navegador, exporte o HTML e inicie
+`python3 -m http.server 8000` na raiz do repositório. Abra a apresentação em
+`http://localhost:8000/slides/unidade_01.html`. Os links para o livro apontam
+para os arquivos-fonte do Quarto. Para ler o livro renderizado, siga as
+[instruções de visualização do livro](../livro/README.md).
+
 ## Exportação
 
 Gerar HTML:
@@ -58,6 +64,10 @@ tempo e produto. A implementação completa dos experimentos permanece nos
 notebooks; os slides mostram apenas a entrada, a operação essencial, a saída e
 sua interpretação.
 
+O tempo marcado como **Em aula** corresponde ao recorte projetado. Os links na
+capa levam ao capítulo e ao guia da unidade. Use os notebooks para executar as
+versões completas das atividades e o livro para aprofundar as aplicações.
+
 Os roteiros de fala e as orientações de uso ficam em
 [`roteiros_professor/`](roteiros_professor/). Eles registram as pontes entre slides,
 mas não substituem a necessidade de uma sequência visual compreensível.
@@ -80,8 +90,8 @@ Antes de usar em aula, confira:
 | 4 | Exploração quantitativa, textual e visual | [`unidade_04.md`](unidade_04.md) |
 | 5 | Comparação quantitativa e textual | [`unidade_05.md`](unidade_05.md) |
 | 6 | Associações e grafos | [`unidade_06.md`](unidade_06.md) |
-| 7 | Modelos de associação condicionada | [`unidade_07.md`](unidade_07.md) |
-| 8 | Classificação supervisionada | [`unidade_08.md`](unidade_08.md) |
+| 7 | O que queremos prever? Escolha entre regressão e classificação | [`unidade_07.md`](unidade_07.md) |
+| 8 | Como ajustar modelos e avaliar seus erros em casos novos? | [`unidade_08.md`](unidade_08.md) |
 | 9 | Agrupamentos e temas | [`unidade_09.md`](unidade_09.md) |
 | 10 | Extração estruturada de textos | [`unidade_10.md`](unidade_10.md) |
 | 11 | Tempo e espaço | [`unidade_11.md`](unidade_11.md) |

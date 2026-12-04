@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 4"
 
 ## Exploração quantitativa, textual e visual
 
-**Problema orientador:** como conhecer padrões, diferenças, erros e limites de
-uma base antes de aplicar modelos?
+**Problema orientador:** como conhecer padrões, diferenças, erros e limites de uma base antes de aplicar modelos?
+
+[Capítulo no livro](../livro/capitulos/04-exploracao/capitulo.qmd) · [Guia e notebooks](../unidade_04/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ uma base antes de aplicar modelos?
 4. Escolher gráficos segundo a pergunta
 5. Retornar dos agregados aos documentos
 6. Produzir um relatório exploratório auditável
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -116,38 +119,11 @@ A média não mostra:
 
 ---
 
-# Exploração como movimento de ida e volta
-
-<div class="duas-colunas">
-
-<div>
-
-![w:575 centralizada Registros conduzem a padrões quantitativos e textuais; linhas retornam a documentos examinados e interpretações alternativas.](../unidade_04/imagens/00_abertura_conceitual.png)
-
-<p class="fonte">Ilustração conceitual; não representa evidência histórica.</p>
-
-</div>
-
-<div>
-
-- calcular padrões;
-- visualizar distribuições;
-- localizar casos;
-- reler documentos;
-- revisar categorias;
-- formular novas perguntas.
-
-</div>
-
-</div>
-
----
-
 <!-- _class: atividade -->
 
 # U04-A01 · Diagnóstico
 
-**Modalidade:** individual · **Tempo:** 10 minutos  
+**Modalidade:** individual · **Em aula:** 8 min
 **Produto:** previsão e teste esperado
 
 Escolha uma variável da sua base e responda:
@@ -158,6 +134,8 @@ Escolha uma variável da sua base e responda:
 4. que resultado indicaria erro ou problema de qualidade?
 
 > Registrar a previsão ajuda a distinguir descoberta de expectativa posterior.
+
+[Atividade completa no notebook](../unidade_04/00_guia_da_unidade.ipynb)
 
 ---
 
@@ -184,14 +162,6 @@ de variável.
 
 ---
 
-# Hierarquia adotada na unidade
-
-![w:1120 centralizada Tipos de dados dividem-se em categóricos, numéricos e temporais, com seus respectivos subtipos.](../unidade_04/imagens/01_tipos_variaveis.svg)
-
-O tipo armazenado pelo software não determina sozinho o significado conceitual.
-
----
-
 # Categóricos
 
 | Subtipo | O que permite afirmar | Exemplo |
@@ -215,28 +185,6 @@ rótulos codificados como `1`, `2`, `3` não cria distância substantiva.
 
 “Discreto ou contínuo” é uma distinção complementar. `palavras` é contagem
 discreta e variável de razão.
-
----
-
-# Temporais e identificadores
-
-- **datas:** posições no calendário; permitem ordem e durações com cautela;
-- **horários:** posições em um ciclo; 23h e 0h estão próximos;
-- **identificadores:** distinguem unidades, mesmo quando armazenados como números.
-
-O ano zero do calendário não transforma `ano` em variável de razão. E calcular a
-média de códigos de documento continua sem sentido.
-
----
-
-<!-- _class: exemplo -->
-
-# Primeiro descreva as categorias
-
-![w:930 centralizada Quatro barras de mesma altura mostram seis documentos em cada tema do corpus fictício.](imagens/unidade_04/00_barras_temas.svg)
-
-Cada tema possui 6 dos 24 documentos porque a base foi construída assim. A
-igualdade não demonstra equilíbrio histórico.
 
 ---
 
@@ -315,32 +263,6 @@ não da distância de todos os valores ao centro.
 
 ---
 
-# Moda: o valor mais frequente
-
-A moda pode ser usada com categorias e quantidades.
-
-Nesta variável `palavras`, todos os 24 valores aparecem uma vez. Portanto:
-
-- o software pode devolver todos os valores;
-- escolher apenas o primeiro fabricaria uma moda única;
-- a resposta adequada é **“não há moda informativa”**.
-
-Uma distribuição pode ser unimodal, multimodal ou não ter repetição útil.
-
----
-
-# Tendência central: perguntas diferentes
-
-| Medida | Pergunta | Limite principal |
-|---|---|---|
-| média | qual seria a parcela igual do total? | sensível a extremos |
-| mediana | qual valor ocupa o centro? | não usa todas as distâncias |
-| moda | qual valor/categoria ocorre mais? | pode ser múltipla ou não informativa |
-
-Uma medida central não descreve sozinha forma e dispersão.
-
----
-
 <!-- _class: exemplo -->
 
 # Mesmo centro, dispersões diferentes
@@ -397,21 +319,6 @@ $s^2\approx138.787$ palavras².
 
 ---
 
-# O resumo da extensão
-
-| Medida | Valor |
-|---|---:|
-| mínimo / máximo | 320 / 2.100 palavras |
-| média / mediana | 701,6 / 621,5 |
-| $Q_1$ / $Q_3$ | 459 / 848,75 |
-| $IQR$ | 389,75 |
-| desvio-padrão amostral | 372,54 palavras |
-
-A diferença entre média e mediana e o desvio elevado motivam inspecionar a
-distribuição e os casos.
-
----
-
 # Um boxplot sinaliza; não condena
 
 ![bg right:40% contain O boxplot destaca D023 além do limite superior sem classificá-lo automaticamente como erro.](imagens/unidade_04/02_histograma_boxplot.svg)
@@ -463,13 +370,15 @@ $$
 
 # U04-A02 · Exploração quantitativa
 
-**Modalidade:** individual + discussão · **Tempo:** 40 minutos  
+**Modalidade:** individual + discussão · **Em aula:** 12 min
 **Produto:** perfil quantitativo interpretado
 
 Classifique variáveis; escolha uma medida de centro e uma de dispersão; declare
 denominadores; examine um extremo e uma contingência.
 
 Para cada resultado, separe: **descrição, interpretação, hipótese e limite**.
+
+[Atividade completa no notebook](../unidade_04/01_exploracao_quantitativa.ipynb)
 
 ---
 
@@ -478,19 +387,6 @@ Para cada resultado, separe: **descrição, interpretação, hipótese e limite*
 # 2 · O que as contagens textuais deixam de fora?
 
 ## Do token ao contexto e de volta ao documento
-
----
-
-<!-- _class: exemplo -->
-
-# A palavra “trabalho” ocorre em dois trechos
-
-> “O trabalho nas oficinas reúne jornada, salário e associação.”
-
-> “Este trabalho de memória organiza os documentos do arquivo.”
-
-Uma única contagem reúne usos substantivamente diferentes. Antes de interpretar a
-frequência, precisamos conhecer regras de segmentação e retornar aos contextos.
 
 ---
 
@@ -503,54 +399,27 @@ início do seguinte.
 
 ---
 
-# Cada regra altera o resultado
-
-Perguntas de documentação:
-
-- maiúsculas e minúsculas serão unificadas?
-- hífen, apóstrofo e pontuação delimitam tokens?
-- números e datas serão mantidos?
-- acentos serão preservados?
-- quais stopwords serão retiradas — e por quê?
-- as fronteiras documentais serão mantidas?
-
-Preserve o texto original e registre a transformação.
-
----
-
 # Frequência absoluta e relativa
 
-![bg right:38% contain Barras exibem frequências de termos e tornam visível a diferença entre contagem e proporção.](imagens/unidade_04/05_frequencias_textuais.svg)
+![bg right:38% contain Barras comparam frequências textuais](imagens/unidade_04/05_frequencias_textuais.svg)
 
-$$
-f(w)=\sum_{i=1}^{N}\mathbf{1}(t_i=w),
-\qquad
-p(w)=\frac{f(w)}{N}
-$$
+Se **escola** aparece 24 vezes em 912 tokens, sua frequência absoluta é 24 e a relativa é $24/912\approx2{,}6\%$.
 
-O denominador pode ser:
-
-- $N$: todos os tokens antes de retirar stopwords;
-- $N_c$: tokens de conteúdo depois da filtragem.
-
-Retirar termos do numerador e manter o denominador responde a outra pergunta que
-recalcular a proporção no vocabulário filtrado.
-
-**Exemplo:** se “escola” aparece 24 vezes em 912 tokens, $p\approx2{,}6\%$.
+Declare o denominador: todos os tokens ou somente os que permaneceram após a filtragem.
 
 ---
 
-# Concordância devolve contexto ao agregado
+<!-- _class: exemplo -->
 
-Uma concordância registra:
+# Lematização amplia a busca. E o sentido?
 
-- documento de origem;
-- janela à esquerda;
-- termo-alvo;
-- janela à direita.
+Num corpus fictício de oito excertos, **assembleia** aparece duas vezes na forma singular e quatro quando juntamos o plural pelo lema.
 
-Ela permite verificar polissemia, fórmulas recorrentes, negações e usos
-inesperados. Não precisa ser reduzida a uma única métrica.
+A busca pelo lema **banco** também devolve quatro ocorrências. A concordância separa as que tratam de mobiliário das que tratam de crédito.
+
+**Experimente:** escreva uma regra para contar somente o sentido financeiro. Que palavras vizinhas ajudariam?
+
+[Exemplo e código no livro](../livro/capitulos/04-exploracao/capitulo.qmd#lematizacao) · [Oito excertos](../livro/capitulos/04-exploracao/dados/trechos-lemas.csv)
 
 ---
 
@@ -566,15 +435,6 @@ Contar n-gramas pode revelar expressões como:
 
 Frequência conjunta, porém, pode apenas refletir palavras muito frequentes. Uma
 medida de associação compara a coocorrência com suas marginais.
-
----
-
-# Anatomia da PMI
-
-![w:1050 centralizada A frequência do bigrama é comparada às marginais; frequência mínima e concordâncias condicionam a interpretação.](../unidade_04/imagens/02_anatomia_pmi.svg)
-
-PMI alto indica ocorrência conjunta acima do esperado pelas marginais — não
-causalidade ou importância histórica.
 
 ---
 
@@ -618,34 +478,19 @@ brutos pode confundir diversidade com extensão.
 
 ---
 
-# Um controle simples de tamanho
-
-$$
-TTR_m(d)=\frac{\left|\{t_1,\ldots,t_m\}\right|}{m},
-\qquad N_d\ge m
-$$
-
-![w:1010 centralizada Dois painéis relacionam tamanho e diversidade antes e depois de usar segmentos do mesmo tamanho.](imagens/unidade_04/06_ttr_bruta_padronizada.svg)
-
-Usar os primeiros $m$ tokens controla tamanho, mas pode depender da posição do
-trecho. O protocolo deve declarar a amostragem.
-
-**Exemplo:** em um trecho de $m=100$ tokens com 70 formas distintas,
-$TTR_{100}=70/100=0{,}70$.
-
----
-
 <!-- _class: atividade -->
 
 # U04-A03 · Exploração textual
 
-**Modalidade:** individual + leitura em dupla · **Tempo:** 40 minutos  
+**Modalidade:** individual + leitura em dupla · **Em aula:** 12 min
 **Produto:** perfil textual com retorno aos trechos
 
 Documente tokenização, frequências e denominadores, uma concordância, n-gramas,
 PMI com frequência mínima e TTR controlada por tamanho.
 
 Selecione apenas resultados que mereçam seguir para visualização e interpretação.
+
+[Atividade completa no notebook](../unidade_04/02_exploracao_textual.ipynb)
 
 ---
 
@@ -654,22 +499,6 @@ Selecione apenas resultados que mereçam seguir para visualização e interpreta
 # 3 · O gráfico responde a qual pergunta?
 
 ## Visualização exploratória como argumento
-
----
-
-<!-- _class: exemplo -->
-
-# O mesmo resultado pode parecer diferente
-
-Uma barra com eixo iniciando em 5,8 faz valores 6 e 6,2 parecerem muito distantes.
-Uma linha ligando categorias nominais sugere continuidade inexistente.
-
-Antes de desenhar, pergunte:
-
-- o que está sendo comparado?
-- qual é a escala da variável?
-- qual denominador sustenta a altura?
-- que caso precisa permanecer visível?
 
 ---
 
@@ -728,26 +557,9 @@ palavras nem que todos os gêneros seguem a mesma relação.
 
 # Tempo: agregação pode fabricar continuidade
 
-$$
-\bar{x}_t=\frac{1}{n_t}\sum_{i:\,\mathrm{ano}_i=t}x_i
-$$
+![centralizada w:725 Cruzes marcam documentos e círculos marcam as médias anuais](imagens/unidade_04/04_serie_temporal.svg)
 
-![w:970 centralizada Cruzes mostram documentos e círculos ligados mostram médias anuais; D023 eleva a média de 1900.](imagens/unidade_04/04_serie_temporal.svg)
-
-Cada ano contém apenas dois documentos. A linha representa a composição do corpus,
-não uma mudança histórica contínua comprovada.
-
-**Exemplo:** em 1900, D011 e D023 têm 790 e 2.100 palavras;
-$\bar{x}_{1900}=(790+2100)/2=1445$.
-
----
-
-# Frequências textuais: barras, não decoração
-
-![w:980 centralizada Dez barras horizontais ordenadas mostram frequências absolutas dos tokens de conteúdo.](imagens/unidade_04/05_frequencias_textuais.svg)
-
-A figura precisa ser lida com tokenização, stopwords e denominador. Nuvem de
-palavras costuma ocultar valores e dificultar comparação precisa.
+**1900:** D011 tem 790 palavras e D023, 2.100. A média de 1.445 resume os dois documentos. Justifique que evidência ajudaria a investigar uma mudança histórica.
 
 ---
 
@@ -771,13 +583,15 @@ Cor não pode ser o único meio de distinguir grupos.
 
 # U04-A04 · Visualização exploratória
 
-**Modalidade:** produção individual + teste com colega · **Tempo:** 45 minutos  
+**Modalidade:** produção individual + teste com colega · **Em aula:** 10 min
 **Produto:** conjunto de figuras justificadas
 
 Para cada figura, entregue tabela, descrição alternativa, escala, padrão, caso,
 limite e hipótese. Explique por que a família gráfica responde à pergunta.
 
 Selecione quatro figuras complementares — não quatro versões da mesma informação.
+
+[Atividade completa no notebook](../unidade_04/03_visualizacao_exploratoria.ipynb)
 
 ---
 
@@ -789,29 +603,11 @@ Selecione quatro figuras complementares — não quatro versões da mesma inform
 
 ---
 
-# Cinco camadas da escrita
-
-![w:1110 centralizada A escrita passa por procedimento, descrição, interpretação, limite e próximo passo.](../unidade_04/imagens/00_camadas_escrita.svg)
-
-Evite “o gráfico prova”. Prefira “nesta base”, “o padrão observado” e “uma
-hipótese a investigar”.
-
----
-
-# Cada resultado forma uma cadeia
-
-![w:1100 centralizada Pergunta, tabela, figura, leitura e limite formam uma cadeia; divergências exigem revisão.](../unidade_04/imagens/04_cadeia_argumento.svg)
-
-Se tabela e gráfico parecem divergir, não escolha o que confirma a expectativa:
-revise cálculo, escala e descrição.
-
----
-
 <!-- _class: atividade -->
 
 # U04-A05 · Produto da oficina
 
-**Modalidade:** elaboração individual · **Tempo:** primeira versão em 3 horas  
+**Modalidade:** elaboração individual · **Em aula:** 38 min
 **Produto:** relatório exploratório curto e auditável
 
 Inclua:
@@ -825,65 +621,7 @@ Inclua:
 
 Não inclua testes de significância: eles pertencem à Unidade 5.
 
----
-
-# Comece pelo escopo
-
-Declare antes dos resultados:
-
-| Elemento | Pergunta de controle |
-|---|---|
-| pergunta | é exploratória e compatível com a base? |
-| corpus | quais casos e período estão incluídos? |
-| unidade | o que cada linha representa? |
-| variáveis | quais escalas serão usadas? |
-| qualidade | quais ausências e erros são conhecidos? |
-| adequação | o que a base permite e não permite investigar? |
-
----
-
-# Perfil quantitativo: evidência mínima
-
-Para cada medida, registre:
-
-- variável e unidade;
-- denominador ou convenção;
-- valor observado;
-- distribuição e casos relevantes;
-- interpretação situada;
-- limite da afirmação.
-
-Exemplo: D023 está acima do limite de 1,5 IQR; isso exige conferência, não
-exclusão automática.
-
----
-
-# Perfil textual: evidência mínima
-
-Documente:
-
-- tokenização e normalização;
-- stopwords e denominadores;
-- termo e janela da concordância;
-- frequência mínima da colocação;
-- segmento usado para diversidade;
-- IDs e trechos que qualificam os agregados.
-
-Uma lista de palavras não constitui interpretação.
-
----
-
-# Quatro figuras, quatro funções
-
-Uma combinação possível:
-
-1. barras para composição categórica;
-2. histograma/boxplot para distribuição;
-3. dispersão ou tempo para relação;
-4. barras de termos para resultado textual.
-
-Escolha em função da pergunta. Se duas figuras dizem a mesma coisa, substitua uma
-por evidência complementar.
+[Atividade completa no notebook](../unidade_04/04_oficina_relatorio_exploratorio.ipynb)
 
 ---
 
@@ -896,36 +634,11 @@ apenas exemplos confirmatórios.
 
 ---
 
-# Hipóteses permanecem provisórias
-
-| Hipótese | Evidência exploratória | Alternativa | Dado necessário | Método futuro |
-|---|---|---|---|---|
-| “A diferença pode estar associada a…” | padrão observado | composição do corpus | ampliar/verificar casos | comparação futura |
-
-Evite “comprovamos”, “é significativo” e linguagem causal sem desenho adequado.
-
----
-
-# Reprodutibilidade do relatório
-
-Outra pessoa precisa localizar:
-
-- arquivo e versão da entrada;
-- ambiente e dependências;
-- ordem de execução;
-- parâmetros: stopwords, janelas, frequência mínima e bins;
-- tabela que sustenta cada gráfico;
-- caminho entre agregado, ID e documento.
-
-Reprodução técnica não elimina limites da cobertura ou das categorias.
-
----
-
 <!-- _class: atividade -->
 
 # U04-A06 · Revisão por pares
 
-**Modalidade:** pares · **Tempo:** 20 minutos + revisão  
+**Modalidade:** pares · **Em aula:** 10 min
 **Produto:** parecer e mudanças registradas
 
 O colega deve responder:
@@ -936,19 +649,7 @@ O colega deve responder:
 4. cada gráfico possui tabela e descrição?
 5. a hipótese está formulada como provisória?
 
----
-
-# Critérios da entrega
-
-| Critério | Evidência de qualidade |
-|---|---|
-| escopo | pergunta, unidade, cobertura e limite coerentes |
-| quantitativo | medidas, denominadores e extremos verificados |
-| textual | regras, métricas e concordâncias documentadas |
-| visual | quatro figuras acessíveis com tabelas |
-| casos | três casos que qualificam agregados |
-| hipóteses | alternativas e limites específicos |
-| reprodução | entradas, parâmetros e ordem reconstruíveis |
+[Atividade completa no notebook](../unidade_04/04_oficina_relatorio_exploratorio.ipynb)
 
 ---
 
@@ -978,22 +679,6 @@ Explorar não é acumular gráficos: é aprender a fazer perguntas melhores.
 - gráfico é argumento com escolhas e limites;
 - agregado e leitura próxima se corrigem mutuamente;
 - hipótese exploratória prepara, mas não substitui, a inferência.
-
----
-
-# Conexão com o projeto cumulativo
-
-Na Unidade 4, o relatório-notebook recebe:
-
-1. diagnóstico da base processável;
-2. perfil quantitativo e textual;
-3. quatro visualizações com tabelas;
-4. leitura de três casos;
-5. hipóteses e explicações alternativas;
-6. limites e instruções de reprodução.
-
-Na Unidade 5, uma comparação selecionada será examinada com tamanho de efeito,
-incerteza e relevância substantiva.
 
 ---
 
@@ -1034,4 +719,3 @@ Complete individualmente:
 **Documentação dos recursos visuais:** os gráficos foram reconstruídos a partir
 da base fictícia por `scripts/construir_graficos_slides_unidade_04.py`; diagramas
 e proveniência estão descritos em `unidade_04/imagens/README.md`.
-

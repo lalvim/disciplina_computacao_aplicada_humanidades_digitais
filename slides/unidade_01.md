@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 1"
 
 ## Questões das Humanidades e problemas computacionais
 
-**Problema orientador:** como representar um fenômeno histórico, social,
-linguístico ou cultural sem reduzir indevidamente sua complexidade?
+**Problema orientador:** como representar um fenômeno histórico, social, linguístico ou cultural sem reduzir indevidamente sua complexidade?
+
+[Capítulo no livro](../livro/capitulos/01-perguntas/capitulo.qmd) · [Guia e notebooks](../unidade_01/README.md) · [Laboratório com IA](../livro/capitulos/00-ia/capitulo.qmd)
 
 ---
 
@@ -29,6 +30,8 @@ linguístico ou cultural sem reduzir indevidamente sua complexidade?
 5. Delimitar corpus, dados e metadados
 6. Construir e limitar uma evidência
 7. Esboçar a proposta inicial do projeto
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -71,7 +74,7 @@ pessoas ou processos históricos reais.
 
 # Arquivo tabular da base
 
-### `documentos_exemplo.csv`
+### [`documentos_exemplo.csv`](../unidade_01/dados/documentos_exemplo.csv)
 
 | id | ano | periódico | gênero | local | tema | palavras |
 |---|---:|---|---|---|---|---:|
@@ -91,7 +94,7 @@ Cada linha representa um documento jornalístico fictício.
 
 <div>
 
-### `metadados_exemplo.json`
+### [`metadados_exemplo.json`](../unidade_01/dados/metadados_exemplo.json)
 
 | Campo lógico | Valor de exemplo |
 |---|---|
@@ -104,7 +107,7 @@ Cada linha representa um documento jornalístico fictício.
 
 <div>
 
-### `texto_exemplo.txt`
+### [`texto_exemplo.txt`](../unidade_01/dados/texto_exemplo.txt)
 
 | Unidade | Conteúdo abreviado |
 |---|---|
@@ -168,23 +171,6 @@ Textos classificados como favoráveis à modernização
 <br>
 
 > As três medidas observam exatamente o mesmo fenômeno?
-
----
-
-# A pergunta que organizará a unidade
-
-Os números A, B e C podem estar tecnicamente corretos e, ainda assim, contar
-**coisas diferentes**.
-
-Precisamos decidir:
-
-- o que significa “progresso” neste projeto;
-- quais documentos podem responder à pergunta;
-- qual será a unidade observada;
-- como transformar uma interpretação em registros;
-- até onde o resultado permite concluir.
-
-<p class="pergunta">Como ligar pergunta, fonte, representação, operação e interpretação?</p>
 
 ---
 
@@ -271,7 +257,7 @@ recorte ou da representação.
 
 # U01-A01 · Diagnóstico inicial
 
-**Modalidade:** individual · **Tempo:** 10 minutos  
+**Modalidade:** individual · **Em aula:** 8 min
 **Produto:** registro do ponto de partida no Notebook 00
 
 1. Qual é seu tema de interesse?
@@ -280,6 +266,8 @@ recorte ou da representação.
 4. Qual é sua maior dúvida sobre transformar uma questão em dados?
 
 > Não formule uma pergunta definitiva ainda. Este registro será revisto.
+
+[Atividade completa no notebook](../unidade_01/00_guia_da_unidade.ipynb)
 
 ---
 
@@ -307,14 +295,6 @@ recorte ou da representação.
 Aceite hipóteses. A resposta será construída distinguindo finalidade de
 estrutura analítica.
 -->
-
----
-
-# Duas dimensões combináveis
-
-![w:1050 centralizada Matriz com finalidades descritiva, explicativa e preditiva nas linhas e estruturas sem relação inicial, comparativa e associativa nas colunas.](../unidade_01/imagens/01_matriz_perguntas.svg)
-
-Esta é uma organização **didática**, não uma taxonomia universal.
 
 ---
 
@@ -363,7 +343,7 @@ A mesma pesquisa pode acrescentar depois uma etapa explicativa.
 
 # U01-A03 · Classifique com justificativa
 
-**Modalidade:** trios · **Tempo:** 15 min + 10 min de plenária  
+**Modalidade:** trios · **Em aula:** 10 min
 **Produto:** finalidade, estrutura, justificativa e limite de cinco perguntas
 
 Para cada pergunta do Notebook 01:
@@ -375,36 +355,7 @@ Para cada pergunta do Notebook 01:
 
 > Não basta nomear a classe: indique o que a pergunta solicita.
 
----
-
-# Tratável não significa importante
-
-Uma pergunta é computacionalmente tratável quando existe relação plausível
-entre a questão, os dados disponíveis e operações realizáveis.
-
-Isso **não** significa que:
-
-- toda pergunta deva ser quantificada;
-- o mais fácil de contar seja o mais relevante;
-- as categorias sejam neutras;
-- previsão seja compreensão;
-- digitalização represente todas as experiências.
-
----
-
-<!-- _class: atividade -->
-
-# U01-A05 · Revisão em dupla
-
-**Modalidade:** duplas · **Tempo:** 10 minutos  
-**Produto:** comentários usados na formulação individual
-
-Complete oralmente:
-
-> Quero compreender ______ no contexto ______, observando inicialmente ______.
-
-O colega pergunta: qual fenômeno? qual contexto? qual fonte? qual recorte? o
-verbo promete descrição, explicação ou predição? O que ficará de fora?
+[Atividade completa no notebook](../unidade_01/01_perguntas_e_problemas_computacionais.ipynb)
 
 ---
 
@@ -461,15 +412,6 @@ $$
 
 **Interpretação:** 25% dos parágrafos, segundo a regra adotada, discutem o tema.
 Isso não prova que ele seja o tema “mais importante”.
-
----
-
-# Da observação ao registro
-
-![w:1080 centralizada Ciclo de operacionalização que liga conceito, dimensão, indicador, unidade, variável, categorias, regra e validação.](../unidade_01/imagens/02_ciclo_operacionalizacao.svg)
-
-Cada seta exige uma justificativa. A validação pode nos levar de volta a uma
-decisão anterior.
 
 ---
 
@@ -536,11 +478,18 @@ janela transparente para a experiência vivida.
 
 ---
 
-# Uma decisão altera o resultado
+<!-- _class: exemplo -->
 
-![w:1100 centralizada Comparação entre tema único, temas binários e trechos anotados como formas alternativas de representar temas em documentos.](../unidade_01/imagens/02_representacoes_temas.svg)
+# Uma página, duas evidências possíveis
 
-<p class="pergunta">Qual representação preserva coexistência? Qual facilita uma tabela? O que cada uma apaga?</p>
+No jornal, um anúncio de emprego informa um salário e o editorial da mesma página discute educação.
+
+- Se a unidade de análise é o **editorial**, o salário fica fora da codificação do argumento.
+- Se a pergunta é sobre **ofertas de trabalho**, o anúncio é um registro elegível.
+
+**Em dupla:** escreva uma regra que outro leitor consiga aplicar à próxima página.
+
+[Exemplos de fonte, corpus e evidência](../livro/capitulos/01-perguntas/capitulo.qmd)
 
 ---
 
@@ -548,7 +497,7 @@ janela transparente para a experiência vivida.
 
 # U01-A08 · Mapa de operacionalização
 
-**Modalidade:** individual, com comparação em dupla · **Tempo:** 25 minutos  
+**Modalidade:** individual, com comparação em dupla · **Em aula:** 14 min
 **Produto:** duas alternativas para representar o mesmo conceito
 
 | Conceito | Dimensão | Indicador | Unidade | Variável | Regra | Limite |
@@ -558,6 +507,8 @@ janela transparente para a experiência vivida.
 Depois, proponha uma segunda dimensão e explique qual se ajusta melhor à sua
 pergunta.
 
+[Atividade completa no notebook](../unidade_01/02_representacao_e_operacionalizacao.ipynb)
+
 ---
 
 <!-- _class: divisor -->
@@ -565,23 +516,6 @@ pergunta.
 # 4 · Que conjunto sustenta a análise?
 
 ## Da fonte preservada ao corpus efetivamente analisado
-
----
-
-<!-- _class: exemplo -->
-
-# Exemplo: o que sobreviveu?
-
-Uma hemeroteca contém jornais que:
-
-- foram publicados;
-- sobreviveram ao tempo;
-- chegaram a uma instituição;
-- foram catalogados;
-- foram selecionados e digitalizados;
-- puderam ser localizados pela pesquisadora.
-
-<p class="pergunta">A coleção digital representa toda a imprensa?</p>
 
 ---
 
@@ -642,30 +576,12 @@ Documente também **quem ou o que desaparece** quando o critério é aplicado.
 
 | Arquivo | Classificação didática | Por quê? |
 |---|---|---|
-| `documentos_exemplo.csv` | estruturado | linhas e colunas regulares |
-| `metadados_exemplo.json` | semiestruturado | chaves e hierarquia flexíveis |
-| `texto_exemplo.txt` | não estruturado | conteúdo não dividido em campos regulares |
+| [`documentos_exemplo.csv`](../unidade_01/dados/documentos_exemplo.csv) | estruturado | linhas e colunas regulares |
+| [`metadados_exemplo.json`](../unidade_01/dados/metadados_exemplo.json) | semiestruturado | chaves e hierarquia flexíveis |
+| [`texto_exemplo.txt`](../unidade_01/dados/texto_exemplo.txt) | não estruturado | conteúdo não dividido em campos regulares |
 
 “Não estruturado” não significa sem forma, linguagem ou sentido. Significa que
 a estrutura relevante não está previamente expressa como campos regulares.
-
----
-
-# Documento, variável ou metadado?
-
-O mesmo elemento pode assumir papéis diferentes:
-
-| Elemento | Papel possível |
-|---|---|
-| texto integral | documento analisado |
-| ano de publicação | metadado descritivo |
-| ano usado para comparar períodos | variável analítica |
-| caminho do arquivo | metadado de proveniência |
-| `DOC007` | identificador |
-
-Metadados tornam o dado localizável, interpretável e auditável.
-
-<p class="fonte">Riley (2017).</p>
 
 ---
 
@@ -673,7 +589,7 @@ Metadados tornam o dado localizável, interpretável e auditável.
 
 # U01-A11 · Ficha do corpus
 
-**Modalidade:** individual + revisão em dupla · **Tempo:** 30 + 15 minutos  
+**Modalidade:** individual + revisão em dupla · **Em aula:** 12 min
 **Produto:** delimitação do corpus e uma revisão justificada
 
 Registre: universo, tipo do conjunto, unidade, inclusão/exclusão, formatos,
@@ -684,6 +600,8 @@ O revisor procura:
 1. um critério impreciso;
 2. uma ausência pouco discutida;
 3. uma conclusão que excede o corpus.
+
+[Atividade completa no notebook](../unidade_01/03_dados_corpus_e_evidencias.ipynb)
 
 ---
 
@@ -722,28 +640,12 @@ afirmação histórica ampla.
 
 ---
 
-# O código conhece a regra, não o contexto
-
-```python
-documentos["local"].value_counts()
-```
-
-O código:
-
-- seleciona uma coluna;
-- agrupa rótulos iguais;
-- conta linhas em cada grupo.
-
-Ele não sabe quem criou `local`, como o corpus foi formado nem o que “Capital”
-significa historicamente.
-
----
-
 <!-- _class: atividade -->
 
 # U01-A10 · Prever, executar, interpretar
 
-**Modalidade:** demonstração dialogada · **Tempo:** 10 minutos  
+**Modalidade:** demonstração dialogada · **Em aula:** 10 min
+
 **Produto:** previsão e duas afirmações com alcances diferentes
 
 1. observe a tabela antes do código;
@@ -772,57 +674,6 @@ de produção.
 
 ---
 
-<!-- _class: alerta -->
-
-# O perigo da falsa precisão
-
-`25,0000%` parece exato. Mas a precisão numérica não resolve:
-
-- parágrafos ambíguos;
-- categorias contestáveis;
-- documentos ausentes;
-- erros de transcrição;
-- mudanças históricas de sentido;
-- seleção não representativa.
-
-Automatizar uma regra aumenta sua velocidade e alcance — **não sua validade**.
-
----
-
-# O que a quantificação pode fazer
-
-<div class="duas-colunas">
-
-<div class="cartao">
-
-### Pode ajudar a
-
-- comparar padrões;
-- encontrar exceções;
-- localizar lacunas;
-- trabalhar em escala;
-- formular novas perguntas.
-
-</div>
-
-<div class="cartao">
-
-### Pode também
-
-- estabilizar categorias;
-- apagar ambiguidade;
-- amplificar vieses;
-- privilegiar o preservado;
-- induzir generalizações.
-
-</div>
-
-</div>
-
-<p class="fonte">D'Ignazio e Klein (2020); Rawson e Muñoz (2019).</p>
-
----
-
 <!-- _class: divisor -->
 
 # 6 · Oficina: construir uma proposta coerente
@@ -831,19 +682,11 @@ Automatizar uma regra aumenta sua velocidade e alcance — **não sua validade**
 
 ---
 
-# A oficina não começa do zero
-
-![w:1100 centralizada Pergunta reformulada, mapa de operacionalização e ficha do corpus convergem para uma proposta inicial revisada entre pares.](../unidade_01/imagens/04_construcao_projeto.svg)
-
-Revisar uma decisão diante de nova evidência é parte do trabalho acadêmico.
-
----
-
 <!-- _class: atividade -->
 
 # U01-A12 · Produto da oficina
 
-**Modalidade:** individual + revisão em pares · **Tempo:** 60 + 30 minutos  
+**Modalidade:** individual + revisão em pares · **Em aula:** 40 min
 **Produto:** proposta inicial completa no Notebook 04
 
 A proposta integra:
@@ -856,6 +699,8 @@ A proposta integra:
 - limites, vieses e ética.
 
 Não há código: o trabalho central é **formular e justificar**.
+
+[Atividade completa no notebook](../unidade_01/04_oficina_projeto_de_pesquisa.ipynb)
 
 ---
 
@@ -872,38 +717,6 @@ Para que isso funcione:
 - as perdas e alternativas devem ser explicitadas.
 
 Se uma peça muda, verifique as demais.
-
----
-
-# Critérios de avaliação
-
-| Critério | Pergunta |
-|---|---|
-| relevância | há um problema humanístico significativo? |
-| delimitação | fenômeno, contexto e recorte estão claros? |
-| coerência | pergunta, dados, método e evidência se conectam? |
-| fundamentação | decisões dialogam com referências? |
-| reflexividade | limites, vieses e ética são reconhecidos? |
-| viabilidade | o projeto cabe nos dados, tempo e recursos? |
-
-Uma pergunta modesta e bem justificada é preferível a uma promessa grandiosa.
-
----
-
-<!-- _class: atividade -->
-
-# U01-A13 · Revisão entre pares
-
-**Modalidade:** duplas, com dois turnos · **Tempo:** 15 minutos por proposta  
-**Produto:** parecer recebido e mudanças justificadas
-
-O revisor pergunta:
-
-1. consigo identificar exatamente o que será observado?
-2. os dados propostos podem responder à pergunta?
-3. conceito e indicador estão diferenciados?
-4. o alcance da conclusão está claro?
-5. qual escolha precisa de maior justificativa?
 
 ---
 
@@ -928,21 +741,6 @@ Agora podemos justificar:
 
 O projeto continua aberto: as próximas unidades testarão e revisarão essas
 decisões.
-
----
-
-# Conexão com o projeto cumulativo
-
-Ao final da Unidade 1, registre no relatório-notebook:
-
-1. problema e pergunta provisória;
-2. finalidade e estrutura analítica;
-3. unidade e corpus possíveis;
-4. duas operacionalizações do conceito central;
-5. evidência esperada e interpretações alternativas;
-6. limites, vieses e próxima decisão necessária.
-
-Na Unidade 2, essa formulação orientará o **protocolo de construção da base**.
 
 ---
 
@@ -986,4 +784,3 @@ Complete individualmente:
 - RILEY, J. *Understanding Metadata: What Is Metadata, and What Is It For? A Primer*. Baltimore: NISO Press, 2017.
 - RODRIGUES, A. Humanidades digitais e diáspora africana: questões éticas e metodológicas na elaboração de uma base de dados sobre a população escravizada de Mariana (século XVIII). *Estudos Históricos*, v. 33, n. 69, p. 64–87, 2020. https://doi.org/10.1590/S2178-14942020000100005.
 - SHMUELI, G. To Explain or to Predict? *Statistical Science*, v. 25, n. 3, p. 289–310, 2010. https://doi.org/10.1214/10-STS330.
-

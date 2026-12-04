@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 2"
 
 ## Construção e documentação da base
 
-**Problema orientador:** quais dados são necessários e como saber se eles
-representam adequadamente o fenômeno investigado?
+**Problema orientador:** quais dados são necessários e como saber se eles representam adequadamente o fenômeno investigado?
+
+[Capítulo no livro](../livro/capitulos/02-fontes/capitulo.qmd) · [Guia e notebooks](../unidade_02/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ representam adequadamente o fenômeno investigado?
 4. Documentar campos, identificadores e proveniência
 5. Relacionar FAIR, CARE e *datasheets*
 6. Construir o protocolo da base do projeto
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -74,7 +77,7 @@ representa acervos ou instituições reais.
 
 <div>
 
-### `catalogo_fontes.csv`
+### [`catalogo_fontes.csv`](../unidade_02/dados/catalogo_fontes.csv)
 
 | id | instituição | tipo | ano | acesso |
 |---|---|---|---:|---|
@@ -88,7 +91,7 @@ Cada linha representa uma fonte catalogada; cinco de dez campos são mostrados.
 
 <div>
 
-### `dicionario_dados.csv`
+### [`dicionario_dados.csv`](../unidade_02/dados/dicionario_dados.csv)
 
 | campo | tipo | regra |
 |---|---|---|
@@ -108,7 +111,7 @@ Cada linha descreve um campo do catálogo.
 
 # A proveniência também possui registros
 
-### `proveniencia_catalogo.json`
+### [`proveniencia_catalogo.json`](../unidade_02/dados/proveniencia_catalogo.json)
 
 | Campo lógico | Valor de exemplo |
 |---|---|
@@ -188,7 +191,7 @@ Antes de escolher, precisamos saber:
 
 # U02-A01 · Diagnóstico inicial
 
-**Modalidade:** individual · **Tempo:** 10 minutos  
+**Modalidade:** individual · **Em aula:** 8 min
 **Produto:** quatro respostas breves e uma dúvida
 
 1. Coleção digitalizada é necessariamente representativa?
@@ -197,6 +200,8 @@ Antes de escolher, precisamos saber:
 4. Dados públicos dispensam avaliação ética ou legal?
 
 > Guarde as respostas: elas serão revisitadas ao final da unidade.
+
+[Atividade completa no notebook](../unidade_02/00_guia_da_unidade.ipynb)
 
 ---
 
@@ -228,14 +233,6 @@ presença? Só depois mostre o diagrama dos conjuntos.
 
 ---
 
-# Três conjuntos diferentes
-
-![w:1110 centralizada População de interesse contém a população acessível, que contém o corpus; mediações limitam a passagem entre os conjuntos.](../unidade_02/imagens/01_populacao_acessivel_corpus.svg)
-
-Um corpus grande ainda pode resultar de acesso profundamente desigual.
-
----
-
 # População, acesso e corpus
 
 | Conjunto | Pergunta |
@@ -246,17 +243,6 @@ Um corpus grande ainda pode resultar de acesso profundamente desigual.
 
 Entre eles existem mediações: produção, preservação, catalogação,
 digitalização, localização, acesso e escolhas da pesquisa.
-
----
-
-<!-- _class: exemplo -->
-
-# O mesmo catálogo, dois papéis
-
-![w:1080 centralizada O mesmo catálogo funciona como instrumento para uma pergunta sobre cartas e como fonte primária para uma pergunta sobre catalogação.](../unidade_02/imagens/01_papel_das_fontes.svg)
-
-O papel não é uma propriedade eterna do arquivo: depende da pergunta e do uso
-analítico.
 
 ---
 
@@ -272,22 +258,6 @@ Uma planilha derivada não substitui o documento: precisa permanecer ligada à
 fonte e às decisões que a produziram.
 
 <p class="fonte">American Historical Association (2023).</p>
-
----
-
-# Primária não significa “mais verdadeira”
-
-Toda fonte exige crítica:
-
-- quem a produziu e para quem?
-- com qual finalidade?
-- por quais categorias e convenções?
-- o que pôde ou não ser registrado?
-- como foi preservada e mediada?
-- por que está acessível hoje?
-
-A classificação organiza a relação com a pergunta; não cria uma hierarquia
-automática de confiabilidade.
 
 ---
 
@@ -337,37 +307,6 @@ processo que o produziu.
 
 ---
 
-<!-- _class: atividade -->
-
-# U02-A02 · Interpretar a filtragem
-
-**Modalidade:** pequenos grupos · **Tempo:** 15 minutos  
-**Produto:** leitura dos motivos de exclusão
-
-1. Quantos registros foram excluídos por cada regra?
-2. Quais acumulam mais de um motivo?
-3. “Não digitalizado” pertence ao fenômeno ou à infraestrutura?
-4. Que alternativa permitiria consultar parte do material excluído?
-
-> A contagem mostra o efeito da regra; não explica a origem da perda.
-
----
-
-<!-- _class: atividade -->
-
-# U02-A03 · Protocolo de seleção
-
-**Modalidade:** individual · **Tempo:** 25 minutos  
-**Produto:** primeira seção do protocolo da base
-
-Registre população de interesse, população acessível, unidade, fontes,
-critérios, justificativas, casos limítrofes e forma de registrar exclusões.
-
-**Teste de auditabilidade:** outra pessoa conseguiria reconstruir sua decisão
-sem adivinhar regras?
-
----
-
 <!-- _class: divisor -->
 
 # 2 · Quem e o que permanece visível?
@@ -380,13 +319,11 @@ sem adivinhar regras?
 
 # U02-A04 · Leia a comparação antes da definição
 
-![w:1100 centralizada Barras comparam grupos no catálogo e no corpus após a aplicação dos critérios de seleção.](../unidade_02/imagens/02_cobertura_catalogo_corpus.svg)
+![centralizada w:770 Barras comparam o catálogo e o corpus por grupo após a aplicação dos critérios de seleção](../unidade_02/imagens/02_cobertura_catalogo_corpus.svg)
 
-**Modalidade:** discussão guiada · **Tempo:** 10 minutos  
-**Produto:** grupos que desaparecem, diminuem ou permanecem e sua relação com a seleção
+**Em aula:** 8 min. Identifique um grupo ausente, um que diminuiu e um que permaneceu. Proponha uma regra de seleção que poderia explicar cada mudança.
 
-Família proprietária desaparece; trabalhadores diminuem; público leitor
-permanece majoritário. O gráfico descreve o quê — e não descreve o quê?
+[Notebooks da unidade](../unidade_02/02_cobertura_vieses_e_silencios.ipynb)
 
 ---
 
@@ -432,19 +369,6 @@ Preencher uma célula não recupera uma experiência que nunca foi registrada.
 
 ---
 
-# Diagnosticar a ausência
-
-| Situação | Exemplo | Resposta possível |
-|---|---|---|
-| ausência no registro histórico | experiência não documentada | discutir silêncio e buscar outras fontes |
-| ausência na base | fonte existente não localizada ou selecionada | rever busca, acesso ou recorte |
-| valor ausente | campo vazio em registro incluído | diagnosticar e definir tratamento |
-
-Confundir essas situações transforma um problema histórico em uma falsa tarefa
-de “limpeza”.
-
----
-
 # Silêncios são produzidos
 
 Pergunte quem pôde:
@@ -479,11 +403,29 @@ histórica definitiva.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Educação · Onde as escolas saem da base?
+
+Um cadastro fictício tem **40 escolas urbanas e 20 rurais**. Sorteamos 12 de cada estrato.
+
+| Localização | Convidadas | Responderam | Preencheram o item |
+|---|---:|---:|---:|
+| Urbana | 12 | 10 | 8 |
+| Rural | 12 | 9 | 7 |
+
+**Em dupla:** quais perdas estão no cadastro, na resposta ao questionário ou no item? O mesmo peso para cada escola sorteada reproduz a composição do cadastro?
+
+[Caso completo](../livro/capitulos/15-aplicacoes/capitulo.qmd#educacao-sorteio) · [Cadastro](../livro/capitulos/15-aplicacoes/dados/cadastro-amostragem.csv) · [Respostas](../livro/capitulos/15-aplicacoes/dados/respostas-amostragem.csv)
+
+---
+
 <!-- _class: atividade -->
 
 # U02-A05 · Matriz de cobertura
 
-**Modalidade:** individual + discussão · **Tempo:** 30 minutos  
+**Modalidade:** individual + discussão · **Em aula:** 12 min
+
 **Produto:** matriz incorporada ao protocolo
 
 | Dimensão | Desejada | Acessível | Lacuna | Consequência | Mitigação |
@@ -495,21 +437,7 @@ histórica definitiva.
 
 Inclua silêncios que uma coleta maior talvez não resolva.
 
----
-
-<!-- _class: alerta -->
-
-# Mais dados nem sempre são a resposta
-
-Ampliar o corpus pode reduzir uma lacuna, mas também pode:
-
-- contrariar direitos e protocolos de acesso;
-- aumentar risco de reidentificação;
-- retirar materiais de seus contextos de governança;
-- impor categorias externas;
-- ampliar danos junto com a escala.
-
-Da cobertura passamos, portanto, à documentação e à governança.
+[Atividade completa no notebook](../unidade_02/02_cobertura_vieses_e_silencios.ipynb)
 
 ---
 
@@ -554,18 +482,6 @@ As categorias podem se sobrepor. Elas funcionam aqui como roteiro de inspeção.
 
 ---
 
-# Três arquivos, três perguntas
-
-| Arquivo | Responde principalmente… |
-|---|---|
-| `catalogo_fontes.csv` | quais registros e atributos temos? |
-| `dicionario_dados.csv` | o que cada campo quer dizer? |
-| `proveniencia_catalogo.json` | como e por que a base foi produzida? |
-
-Nenhum deles documenta sozinho a base inteira.
-
----
-
 # O dicionário especifica o campo
 
 | Elemento | Exemplo para `condicao_acesso` |
@@ -593,27 +509,6 @@ Deve ser:
 
 Título e número da linha são candidatos frágeis. Testar duplicatas verifica
 unicidade atual, não persistência futura.
-
----
-
-# Auditoria técnica responde perguntas estreitas
-
-```python
-catalogo["id_fonte"].is_unique
-```
-
-Pode verificar:
-
-- IDs ausentes ou repetidos;
-- campos sem documentação;
-- valores fora de um domínio esperado.
-
-Não pode garantir:
-
-- definição conceitual adequada;
-- origem legítima;
-- persistência institucional;
-- autorização para reutilizar.
 
 ---
 
@@ -664,7 +559,7 @@ Pessoa, equipe, instituição ou sistema responsável.
 
 # U02-A06 · Documentação do projeto
 
-**Modalidade:** individual · **Tempo:** 30 minutos  
+**Modalidade:** individual · **Em aula:** 14 min
 **Produto:** estratégia de documentação e proveniência
 
 Defina identificadores, metadados mínimos, campos e domínios, origem,
@@ -672,6 +567,8 @@ custodiante, versão, data de acesso, transformações e ligação com a fonte.
 
 **Teste:** uma pessoa externa conseguiria interpretar os campos e reconstruir a
 trajetória de um registro?
+
+[Atividade completa no notebook](../unidade_02/03_metadados_identificadores_e_proveniencia.ipynb)
 
 ---
 
@@ -713,28 +610,6 @@ acesso documentados.
 
 ---
 
-# Três lentes complementares
-
-![w:1110 centralizada FAIR focaliza reuso técnico, CARE focaliza pessoas e autoridade, e datasheets documentam o ciclo de vida.](../unidade_02/imagens/04_fair_care_datasheets.svg)
-
-As lentes não formam uma escala e não produzem automaticamente um selo de
-qualidade.
-
----
-
-# Três perguntas diferentes
-
-| Lente | Pergunta central |
-|---|---|
-| FAIR | objetos podem ser encontrados, acessados, combinados e reutilizados? |
-| CARE | quem se beneficia, quem controla e quais responsabilidades existem? |
-| *Datasheets* | como e por que a base foi criada, distribuída e mantida? |
-
-Uma decisão defensável registra evidências e também aquilo que depende de
-consulta, negociação ou avaliação institucional.
-
----
-
 # FAIR: condições de reuso
 
 | Princípio | Sentido | Evidência possível |
@@ -765,21 +640,6 @@ Perguntas úteis:
 - as restrições possuem justificativa e autoridade?
 
 “Consigo baixar?” é uma pergunta insuficiente.
-
----
-
-<!-- _class: atividade -->
-
-# U02-A07 · Auditoria de evidências FAIR
-
-**Modalidade:** previsão + experimento guiado · **Tempo:** 20 minutos  
-**Produto:** lista de evidências, lacunas e limites da auditoria
-
-O código verifica IDs, campos documentados, acesso, formato, proveniência e
-licença. Antes de executar, preveja quais itens falharão.
-
-> Não some os resultados para criar uma “nota FAIR”: presença técnica não mede
-> qualidade semântica, estabilidade ou legitimidade.
 
 ---
 
@@ -816,24 +676,6 @@ alegar adesão sem justificar âmbito e governança.
 
 ---
 
-<!-- _class: atividade -->
-
-# U02-A08 · Abrir, restringir ou negociar?
-
-**Modalidade:** duplas · **Tempo:** 25 minutos  
-**Produto:** decisão provisória e condição que poderia alterá-la
-
-1. escolha um dos dois casos;
-2. use ao menos uma evidência FAIR;
-3. formule duas questões CARE;
-4. identifique quem pode decidir;
-5. declare que informação ainda falta.
-
-Não procure uma regra universal: explicite autoridade, benefício, risco e
-condições.
-
----
-
 # *Datasheets*: documentar o ciclo de vida
 
 | Parte | O que registrar nas Humanidades Digitais |
@@ -847,40 +689,6 @@ condições.
 | manutenção | responsável, correções, versões e descontinuação |
 
 <p class="fonte">Gebru et al. (2021), adaptado criticamente para bases de Humanidades Digitais.</p>
-
----
-
-# O documento não resolve tudo
-
-Um *datasheet*:
-
-- favorece reflexão e comunicação;
-- ajuda produtores e usuários a avaliar usos;
-- preserva decisões ao longo do ciclo de vida.
-
-Mas não substitui:
-
-- descrição arquivística;
-- plano de gestão;
-- avaliação ética ou jurídica;
-- consulta e decisão comunitária;
-- análise substantiva da qualidade.
-
-Seu valor está na reflexão — não em preenchimento totalmente automático.
-
----
-
-<!-- _class: atividade -->
-
-# U02-A09 · Ficha integrada
-
-**Modalidade:** 20 min individual + 15 min em dupla + 10 min de revisão  
-**Produto:** ficha de uma a duas páginas para o protocolo
-
-1. evidência, lacuna e ação para cada princípio FAIR;
-2. questões de autoridade, benefício, responsabilidade e ética;
-3. minidatasheet do ciclo de vida;
-4. parecer sobre afirmação sem evidência, acesso, pessoas ausentes e uso futuro.
 
 ---
 
@@ -920,7 +728,7 @@ Se a pergunta mudar, revise unidade, fontes, critérios, cobertura e riscos.
 
 # U02-A10 · Produto da oficina
 
-**Modalidade:** elaboração individual · **Tempo:** 60 minutos  
+**Modalidade:** elaboração individual · **Em aula:** 40 min
 **Produto:** protocolo da base do projeto cumulativo
 
 O protocolo reúne:
@@ -933,20 +741,7 @@ O protocolo reúne:
 - governança, reuso, ética e questões legais;
 - viabilidade e plano de contingência.
 
----
-
-# Um protocolo não inventa certezas
-
-Se uma informação ainda não foi confirmada, registre:
-
-1. o que está incerto;
-2. por que isso importa;
-3. qual evidência seria necessária;
-4. onde procurá-la;
-5. quem precisa ser consultado;
-6. qual decisão provisória será adotada.
-
-Incerteza documentada é metodologicamente superior a uma resposta inventada.
+[Atividade completa no notebook](../unidade_02/05_oficina_protocolo_da_base.ipynb)
 
 ---
 
@@ -962,25 +757,11 @@ Incerteza documentada é metodologicamente superior a uma resposta inventada.
 
 ---
 
-# Viabilidade também é método
-
-Declare:
-
-- volume e trabalho esperado;
-- amostra piloto;
-- autorizações e infraestrutura necessárias;
-- plano B se a fonte principal falhar;
-- o que ficará deliberadamente de fora.
-
-Reduzir o escopo de modo explícito pode tornar a pesquisa mais defensável.
-
----
-
 <!-- _class: atividade -->
 
 # U02-A11 · Revisão por pares
 
-**Modalidade:** duplas · **Tempo:** 20 minutos por protocolo  
+**Modalidade:** duplas · **Em aula:** 12 min
 **Produto:** parecer recebido e mudanças justificadas
 
 Localize:
@@ -990,6 +771,8 @@ Localize:
 3. um campo ou metadado ambíguo;
 4. um risco ético ou legal a verificar;
 5. uma afirmação que excede a cobertura.
+
+[Atividade completa no notebook](../unidade_02/05_oficina_protocolo_da_base.ipynb)
 
 ---
 
@@ -1020,22 +803,6 @@ Uma terceira decisão também é possível: reformular a pergunta.
 - documentação conecta campos, fontes, agentes e transformações;
 - FAIR, CARE e *datasheets* tornam visíveis perguntas complementares;
 - protocolo é documento vivo, não selo definitivo de qualidade.
-
----
-
-# Conexão com o projeto cumulativo
-
-Na Unidade 2, o relatório-notebook recebe:
-
-1. protocolo de seleção;
-2. matriz de cobertura e limites das afirmações;
-3. esquema de metadados e identificadores;
-4. registro de proveniência;
-5. ficha de governança e ciclo de vida;
-6. plano de viabilidade e contingência.
-
-Na Unidade 3, esse protocolo orientará importação, estruturação, limpeza e
-integração — sem confundir problema documental com problema técnico.
 
 ---
 
@@ -1075,4 +842,3 @@ Complete individualmente:
 - TROUILLOT, M.-R. *Silencing the Past: Power and the Production of History*. Boston: Beacon Press, 1995.
 - WORLD WIDE WEB CONSORTIUM. *PROV-O: The PROV Ontology*. W3C Recommendation, 2013. https://www.w3.org/TR/prov-o/.
 - WILKINSON, M. D. et al. The FAIR Guiding Principles for Scientific Data Management and Stewardship. *Scientific Data*, v. 3, art. 160018, 2016. https://doi.org/10.1038/sdata.2016.18.
-

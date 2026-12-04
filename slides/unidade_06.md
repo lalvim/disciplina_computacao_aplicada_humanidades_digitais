@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 6"
 
 ## Associações e grafos
 
-**Problema orientador:** quando um padrão entre dados sustenta uma relação — e
-quando ele é apenas efeito da forma de observar?
+**Problema orientador:** quando um padrão entre dados sustenta uma relação — e quando ele é apenas efeito da forma de observar?
+
+[Capítulo no livro](../livro/capitulos/06-associacao/capitulo.qmd) · [Guia e notebooks](../unidade_06/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ quando ele é apenas efeito da forma de observar?
 4. Transformar documentos em matrizes relacionais
 5. Interpretar centralidade, comunidades e direção
 6. Construir uma análise defensável para o projeto
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -51,28 +54,12 @@ O método muda; a obrigação de documentar unidades, regras e limites permanece
 
 ---
 
-# A unidade estudará três sentidos de “relação”
-
-| Tipo | Exemplo na unidade | Pergunta em linguagem comum |
-|---|---|---|
-| associação categórica | período × tema educação | a proporção muda entre os períodos? |
-| correlação numérica | extensão × circulação | valores altos de uma tendem a acompanhar valores altos da outra? |
-| coocorrência | entidade × entidade | as duas são mencionadas nos mesmos documentos? |
-
-São relações diferentes e exigem evidências diferentes. Em todas, precisamos
-declarar a **unidade observada**, a **regra de construção** e o **limite da conclusão**.
-
-O **grafo não será um quarto tipo de evidência**: será uma representação de relações
-já definidas, como coocorrências documentais ou correspondências dirigidas.
-
----
-
 <!-- _class: exemplo -->
 
 # Base fictícia: registros e documentos
 
-- `registros_associacao.csv`: 80 registros, 1890–1909, em dois períodos e locais.
-- `documentos_entidades.csv`: 24 documentos com listas de entidades mencionadas.
+- [`registros_associacao.csv`](../unidade_06/dados/registros_associacao.csv): 80 registros, 1890–1909, em dois períodos e locais.
+- [`documentos_entidades.csv`](../unidade_06/dados/documentos_entidades.csv): 24 documentos com listas de entidades mencionadas.
 - Variáveis permitem estudar tema, ilustração, extensão, circulação e OCR.
 
 Os padrões foram construídos para demonstrar associação e confundimento. Não
@@ -88,7 +75,7 @@ descrevem periódicos, entidades ou relações históricas reais.
 
 <div>
 
-### `registros_associacao.csv`
+### [`registros_associacao.csv`](../unidade_06/dados/registros_associacao.csv)
 
 | id | período | local | tema | extensão |
 |---|---|---|---|---:|
@@ -103,7 +90,7 @@ mostra apenas cinco das onze colunas.
 
 <div>
 
-### `documentos_entidades.csv`
+### [`documentos_entidades.csv`](../unidade_06/dados/documentos_entidades.csv)
 
 | id | ano | local | entidades mencionadas |
 |---|---:|---|---|
@@ -120,17 +107,6 @@ as coocorrências.
 
 ---
 
-# Tabelas derivadas para os grafos
-
-- `arestas_coocorrencia.csv`: 42 pares formados por menções no mesmo documento.
-- `correspondencia_direta.csv`: 12 relações remetente–destinatário.
-- **Unidade da coocorrência:** par de entidades dentro de uma janela documental.
-- **Unidade da correspondência:** fluxo explicitamente registrado entre dois atores.
-
-As duas tabelas não são equivalentes: proximidade textual não prova vínculo social.
-
----
-
 <!-- _class: exemplo -->
 
 # Como são as duas tabelas?
@@ -139,7 +115,7 @@ As duas tabelas não são equivalentes: proximidade textual não prova vínculo 
 
 <div>
 
-### `arestas_coocorrencia.csv`
+### [`arestas_coocorrencia.csv`](../unidade_06/dados/arestas_coocorrencia.csv)
 
 | origem | destino | peso |
 |---|---|---:|
@@ -154,7 +130,7 @@ direção**.
 
 <div>
 
-### `correspondencia_direta.csv`
+### [`correspondencia_direta.csv`](../unidade_06/dados/correspondencia_direta.csv)
 
 | remetente | destinatário | ano | cartas |
 |---|---|---:|---:|
@@ -175,7 +151,7 @@ correspondência.
 
 # Antes da teoria: de uma linha à coocorrência
 
-Veja uma linha de `documentos_entidades.csv`:
+Veja uma linha de [`documentos_entidades.csv`](../unidade_06/dados/documentos_entidades.csv):
 
 | Documento | Ano | Local | Entidades mencionadas |
 |---|---:|---|---|
@@ -191,33 +167,6 @@ Ao escolher o documento inteiro como janela, o método cria três pares:
 - Liga Aurora — Escola Livre.
 
 <p class="pergunta">O que esses pares permitem afirmar — e o que acrescentamos por interpretação?</p>
-
----
-
-# Fonte, operação e interpretação não são a mesma coisa
-
-<div class="duas-colunas">
-
-<div>
-
-![w:530 centralizada Documentos e entidades formam um grafo bipartido; a projeção cria ligações entre entidades mencionadas no mesmo documento.](../unidade_06/imagens/03_projecao_bipartida.svg)
-
-</div>
-
-<div>
-
-| Nível | O que sabemos? |
-|---|---|
-| fonte | D001 menciona as três entidades |
-| operação | o método forma pares porque a janela é o documento |
-| resultado | cada par compartilha um contexto documental |
-
-**Ainda não sabemos** se houve filiação, colaboração, contato ou qualquer outro
-vínculo social.
-
-</div>
-
-</div>
 
 ---
 
@@ -279,41 +228,15 @@ Cada par vira uma ligação; o peso guarda a contagem.
 
 # U06-A01 · Que relação está sendo afirmada?
 
-**Modalidade:** duplas · **Em aula:** 8 min · **Versão completa:** 12 min<br>
-**Produto:** quadro com hipótese, unidade e limite
+**Em aula:** 8 min, em duplas.
 
-**Exemplo resolvido:** “tema associado ao período”.
+Escolham uma expressão: **circulação correlacionada à extensão** ou **entidades conectadas**. Registrem:
 
-| Item | Resposta possível |
-|---|---|
-| unidade | documento |
-| evidência | comparar a proporção do tema em cada período |
-| limite | a diferença não prova que o período causou o tema |
+1. A unidade observada e a evidência necessária.
+2. Uma conclusão compatível com essa evidência.
+3. Uma afirmação que exigiria outras fontes.
 
-Agora escolham “circulação correlacionada à extensão” ou “entidades conectadas” e
-registrem:
-
-1. a unidade observada;
-2. a evidência necessária;
-3. uma conclusão permitida;
-4. uma conclusão ainda excessiva.
-
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A01 · Duas respostas possíveis
-
-| Frase | Unidade e evidência | Conclusão permitida | Conclusão excessiva |
-|---|---|---|---|
-| circulação correlacionada à extensão | documento; dispersão e coeficientes entre palavras e tiragem estimada | as duas medidas variam juntas nesta base | textos longos causam maior circulação |
-| entidades conectadas | par de entidades; documentos compartilhados segundo uma janela | o par compartilha contextos documentais | as entidades mantinham contato ou colaboração |
-
-Nos dois casos, a relação precisa ser traduzida em **unidade**, **regra observável** e
-**limite** antes de qualquer cálculo.
-
-Começaremos pelas relações entre categorias. Nesse caso, o denominador e a distribuição
-condicional vêm antes de qualquer medida de intensidade.
+[Exemplo resolvido e atividade completa](../unidade_06/00_guia_da_unidade.ipynb)
 
 ---
 
@@ -322,23 +245,6 @@ condicional vêm antes de qualquer medida de intensidade.
 # 1 · Categorias aparecem juntas?
 
 ## Primeiro, comparar distribuições com denominadores explícitos
-
----
-
-# Como investigar uma associação categórica?
-
-Duas variáveis categóricas apresentam **associação descritiva** quando a distribuição
-de uma varia entre as categorias da outra.
-
-Procedimento:
-
-1. coloque uma variável nas linhas e outra nas colunas;
-2. conte os casos em cada combinação;
-3. escolha o denominador segundo a pergunta;
-4. compare proporções condicionais;
-5. examine casos, categorias e possíveis vieses.
-
-Associação descreve uma distribuição; não demonstra causa.
 
 ---
 
@@ -371,23 +277,6 @@ distribuições são diferentes, o que constitui evidência descritiva de associ
 entre período e tema nesta base.
 
 Ainda não sabemos por que a diferença ocorreu nem se o período a causou.
-
----
-
-<!-- _class: exemplo -->
-
-# Caso 2 · Quase não há associação descritiva
-
-| Período | Carta | Editorial | Notícia |
-|---|---:|---:|---:|
-| 1890–1899 | 32,5% | 35,0% | 32,5% |
-| 1900–1909 | 32,5% | 32,5% | 35,0% |
-
-As distribuições de gênero diferem no máximo **2,5 pontos percentuais**. Nesta base,
-período informa muito pouco sobre gênero documental.
-
-“Quase não há associação” não significa provar igualdade universal: é uma descrição
-destes 80 documentos e destas categorias.
 
 ---
 
@@ -447,58 +336,15 @@ do tamanho da base. Ela não informa sozinha a importância histórica da difere
 
 # V de Cramér expressa a intensidade
 
-![bg right:40% contain Barras proporcionais mostram a associação cuja intensidade é resumida pelo V de Cramér.](imagens/unidade_06/01_proporcao_tema_periodo.svg)
+![bg right:40% contain Barras proporcionais mostram a associação entre tema e período](imagens/unidade_06/01_proporcao_tema_periodo.svg)
 
 $$
 V=\sqrt{\frac{\chi^2}{n(k-1)}}
 $$
 
-- $n$: número de observações;
-- $k$: menor número de categorias entre linhas e colunas;
-- $0\leq V\leq1$.
+Aqui, $n=80$. O menor número de categorias entre linhas e colunas é $k=2$.
 
-Aqui, $V\approx0{,}30$. A interpretação deve considerar categorias, qualidade da
-codificação e problema substantivo — não apenas um rótulo de intensidade.
-
-**Substituição:** $V=\sqrt{7{,}22/[80(2-1)]}\approx0{,}30$.
-
----
-
-<!-- _class: exemplo -->
-
-# Exemplo · V próximo de zero
-
-Na base fictícia, período e gênero documental apresentam:
-
-| Período | Carta | Editorial | Notícia |
-|---|---:|---:|---:|
-| 1890–1899 | 32,5% | 35,0% | 32,5% |
-| 1900–1909 | 32,5% | 32,5% | 35,0% |
-
-O cálculo produz $V\approx0{,}03$. As distribuições são quase iguais: conhecer o
-período oferece pouquíssima informação sobre o gênero do documento nesta base.
-
-Próximo de zero não prova ausência universal de relação; descreve estas categorias,
-estes documentos e esta forma de agrupamento.
-
----
-
-<!-- _class: exemplo -->
-
-# Exemplo hipotético · V igual a 1
-
-Imagine uma tabela construída apenas para mostrar uma correspondência perfeita:
-
-| Período | Educação: não | Educação: sim |
-|---|---:|---:|
-| 1890–1899 | 40 | 0 |
-| 1900–1909 | 0 | 40 |
-
-Aqui, $V=1$: ao conhecer o período, determinamos completamente a categoria do tema
-na tabela.
-
-Isso representa associação máxima, mas **não demonstra causalidade** nem explica por
-que o padrão existiria em uma pesquisa real.
+Com $\chi^2=7{,}22$, obtemos $V\approx0{,}30$ na escala de 0 a 1. Interprete o valor à luz das categorias e da codificação.
 
 ---
 
@@ -531,27 +377,7 @@ Um cálculo correto não repara categorias instáveis ou corpus enviesado.
 4. Calculem $\chi^2$ e $V$ quando pertinente.
 5. Escrevam uma conclusão limitada e um risco de viés.
 
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A02 · Local × ilustração
-
-| Local | Sem ilustração | Com ilustração | % com ilustração |
-|---|---:|---:|---:|
-| Capital | 20 | 20 | 50,0% |
-| Interior | 18 | 22 | 55,0% |
-
-- unidade: documento; denominador: 40 documentos dentro de cada local;
-- $\chi^2\approx0{,}20$ e $V\approx0{,}05$, sem correção de continuidade;
-- diferença descritiva: 5 pontos percentuais.
-
-**Conclusão-modelo:** as distribuições são muito semelhantes nesta base. O resultado
-não demonstra igualdade universal; classificação de ilustrações, preservação e
-composição documental continuam sendo riscos de viés.
-
-Categorias exigem proporções condicionais. Quando ambas as variáveis são numéricas,
-precisamos observar forma, ordem, estratos e valores extremos antes de resumir a relação.
+[Atividade completa no notebook](../unidade_06/01_associacao_variaveis_categoricas.ipynb)
 
 ---
 
@@ -592,19 +418,6 @@ Ele não mede tamanho de efeito em unidades originais nem prova causalidade.
 
 ---
 
-# O sinal e a magnitude dizem coisas distintas
-
-| Característica | Leitura |
-|---|---|
-| $r>0$ | valores maiores tendem a acompanhar valores maiores |
-| $r<0$ | valores maiores tendem a acompanhar valores menores |
-| $r\approx0$ | pouca associação linear |
-| $|r|$ próximo de 1 | pontos próximos de uma linha |
-
-$r=0$ ainda pode coexistir com relação curva ou estrutura por subgrupos.
-
----
-
 # Spearman observa a ordem
 
 ![bg right:43% contain A nuvem de pontos permite observar a ordem crescente usada pela correlação de Spearman.](imagens/unidade_06/02_dispersao_estratificada.svg)
@@ -624,30 +437,21 @@ Pearson e Spearman próximos não eliminam a necessidade de olhar o gráfico.
 
 ---
 
-# A associação muda entre estratos
+<!-- _class: exemplo -->
 
-| Recorte | $n$ | Pearson $r$ | Spearman $\rho_s$ |
-|---|---:|---:|---:|
-| conjunto | 80 | 0,53 | 0,51 |
-| Capital | 40 | 0,37 | 0,35 |
-| Interior | 40 | 0,61 | 0,59 |
+# Ciências Sociais · Quem vai às reuniões?
 
-A estratificação por local não “corrige” automaticamente o resultado. Ela revela
-que contexto e composição podem participar do padrão.
+Em 40 respostas fictícias, compare o comparecimento declarado por vínculo associativo.
 
----
+| Recorte | Membros | Demais moradores |
+|---|---:|---:|
+| Todos | 10/20 (50%) | 6/20 (30%) |
+| Vila da Praça | 9/15 (60%) | 3/5 (60%) |
+| Vila do Alto | 1/5 (20%) | 3/15 (20%) |
 
-# Sensibilidade pergunta “e se?”
+Com peso igual para os bairros, ambos ficam em **40%**. Que hipótese sobre composição a tabela permite investigar?
 
-Para extensão e circulação estimada:
-
-| Especificação | Pearson $r$ |
-|---|---:|
-| todos os 80 documentos | 0,745 |
-| sem o maior valor de circulação | 0,733 |
-
-O resultado pouco muda nessa decisão específica. Isso fortalece a descrição da
-estabilidade, mas ainda não transforma associação em causa.
+[Caso completo](../livro/capitulos/15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais) · [Respostas fictícias](../livro/capitulos/15-aplicacoes/dados/ciencias-sociais.csv)
 
 ---
 
@@ -657,35 +461,6 @@ estabilidade, mas ainda não transforma associação em causa.
 
 O coeficiente responde “como variam juntas nesta base?”, não “o que produziu a
 variação?”.
-
----
-
-# Escreva explicações rivais
-
-Se documentos mais extensos têm maior circulação, considere:
-
-- extensão pode favorecer circulação;
-- circulação pode incentivar formatos extensos;
-- gênero editorial pode afetar ambos;
-- preservação pode selecionar exemplares específicos;
-- tendência temporal pode elevar ambas as medidas;
-- o padrão pode depender de poucos casos.
-
-Essas alternativas orientam novas evidências e análises.
-
----
-
-<!-- _class: alerta -->
-
-# Muitos testes produzem achados ocasionais
-
-Se examinarmos dezenas de pares e divulgarmos somente a maior correlação:
-
-- a seleção ocorreu depois de observar os resultados;
-- o achado parece mais estável do que realmente é;
-- hipóteses exploratórias são apresentadas como confirmatórias.
-
-Registre quais relações foram tentadas e separe exploração de confirmação.
 
 ---
 
@@ -702,28 +477,7 @@ Registre quais relações foram tentadas e separe exploração de confirmação.
 4. Estratifiquem ou removam justificadamente um caso influente.
 5. Formulem uma conclusão e duas explicações alternativas.
 
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A03 · Extensão × circulação estimada
-
-| Especificação | Pearson | Spearman |
-|---|---:|---:|
-| 80 documentos | 0,745 | 0,747 |
-| Capital | 0,757 | 0,791 |
-| Interior | 0,779 | 0,802 |
-| sem R013, maior circulação | 0,733 | 0,737 |
-
-**Conclusão-modelo:** há associação positiva e relativamente estável neste corpus
-simulado. Isso não demonstra que textos longos aumentem a tiragem: local, período,
-gênero e a própria regra de geração podem afetar as duas medidas.
-
-R013 tem 586 palavras e tiragem estimada de 2.137 exemplares; sua retirada é uma
-análise de sensibilidade, não autorização para excluí-lo da pesquisa.
-
-Até aqui, as relações já existiam como colunas da tabela. Agora veremos uma mudança
-mais profunda: relações entre entidades serão **construídas** a partir dos documentos.
+[Atividade completa no notebook](../unidade_06/02_correlacao_variaveis_numericas.ipynb)
 
 ---
 
@@ -732,25 +486,6 @@ mais profunda: relações entre entidades serão **construídas** a partir dos d
 # 3 · Como documentos viram relações?
 
 ## Da tabela de registros à construção de arestas documentais
-
----
-
-<!-- _class: exemplo -->
-
-# Uma janela produz pares
-
-![bg right:40% contain Um grafo bipartido é projetado em pares de entidades que compartilham documentos.](../unidade_06/imagens/03_projecao_bipartida.svg)
-
-Se um documento contém $m$ entidades distintas, ele pode gerar:
-
-$$
-\binom{m}{2}=\frac{m(m-1)}{2}
-$$
-
-Com Ana F., Liga Aurora e Escola Livre, $m=3$ e surgem três pares.
-
-Com dez entidades, um único documento poderia gerar 45 pares. Documentos muito
-densamente anotados podem dominar a projeção.
 
 ---
 
@@ -787,32 +522,11 @@ apenas para simplificar o quadro.
 
 # A projeção multiplica incidências
 
-![bg right:40% contain Documentos e entidades de um grafo bipartido produzem um grafo projetado entre entidades.](../unidade_06/imagens/03_projecao_bipartida.svg)
+![bg right:40% contain Documentos e entidades produzem uma projeção entre entidades](../unidade_06/imagens/03_projecao_bipartida.svg)
 
-$$
-W=B^{\mathsf T}B
-$$
+Em $W=B^{\mathsf T}B$, a diagonal conta os documentos de cada entidade. Fora da diagonal, $W_{ij}$ conta os documentos compartilhados.
 
-- $W_{ij}$: número de documentos compartilhados por $i$ e $j$;
-- diagonal $W_{ii}$: frequência documental da entidade $i$;
-- fora da diagonal: peso da coocorrência.
-
-Para gerar arestas entre entidades, removemos a diagonal e registramos a regra.
-
-**Exemplo:** no quadro anterior, Ana F. e Liga Aurora compartilham D001 e D011;
-portanto, $W_{Ana,Liga}=2$ nesse recorte de três documentos.
-
----
-
-# Bipartida ou projetada?
-
-| Representação | Preserva | Facilita |
-|---|---|---|
-| documento–entidade | documentos que sustentam cada ligação | auditoria e retorno à fonte |
-| entidade–entidade | intensidade resumida dos pares | comparação estrutural |
-
-A projeção é útil, mas comprime os documentos intermediários. Conserve uma tabela
-que relacione cada aresta às fontes que a produziram.
+Ana F. e Liga Aurora aparecem juntas em D001 e D011, então o peso é 2. Retiramos a diagonal ao criar as arestas.
 
 ---
 
@@ -832,23 +546,6 @@ Somente depois de definir essa ontologia faz sentido calcular a estrutura do gra
 
 ---
 
-<!-- _class: alerta -->
-
-# O peso pode medir popularidade da fonte
-
-Uma entidade muito frequente tende a coocorrer com muitas outras. Antes de chamar
-um par de “forte”, considere:
-
-- frequência individual de cada entidade;
-- tamanho e gênero dos documentos;
-- duplicatas ou republicações;
-- ambiguidade e resolução de nomes;
-- concentração em uma única fonte.
-
-Peso alto não equivale automaticamente a vínculo social intenso.
-
----
-
 <!-- _class: atividade -->
 
 # U06-A04 · Matriz relacional auditável
@@ -862,26 +559,7 @@ Peso alto não equivale automaticamente a vínculo social intenso.
 4. Escolham uma aresta e recuperem os documentos que a geraram.
 5. Expliquem o que a aresta significa — e o que não significa.
 
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A04 · Projeção auditável
-
-No recorte D001, D003 e D011, a janela é o documento inteiro:
-
-| Aresta projetada | Peso | Documentos de origem |
-|---|---:|---|
-| Ana F. — Liga Aurora | 2 | D001, D011 |
-| Ana F. — Escola Livre | 2 | D001, D003 |
-| Liga Aurora — Escola Livre | 1 | D001 |
-
-**Resposta-modelo:** o peso informa em quantos documentos do recorte o par foi
-mencionado. A ligação é simétrica e documental; não comprova contato, filiação ou
-colaboração. Preservar os IDs permite retornar da aresta às fontes que a produziram.
-
-Com nós e arestas agora definidos, podemos perguntar o que grau, força,
-intermediação e comunidades revelam sobre **esse grafo modelado**.
+[Atividade completa no notebook](../unidade_06/03_coocorrencia_e_matrizes_relacionais.ipynb)
 
 ---
 
@@ -918,20 +596,6 @@ coocorrências. Nenhuma coordenada equivale a lugar ou proximidade histórica.
 
 ---
 
-# Visualização não é medida
-
-Um algoritmo de layout aproxima nós conectados para reduzir sobreposição e tornar
-o grafo legível. Alterar a inicialização pode mudar o desenho sem mudar uma aresta.
-
-Não conclua que:
-
-- distância na tela é distância social;
-- centro geométrico é centralidade;
-- aglomerado visual é comunidade histórica;
-- nó isolado foi socialmente irrelevante.
-
----
-
 # Grau: quantos vizinhos?
 
 ![bg right:40% contain O diagrama contrasta grau, força e intermediação em pequenos grafos.](../unidade_06/imagens/04_centralidades.svg)
@@ -956,52 +620,21 @@ necessariamente influência ou prestígio.
 
 # Força: quanto peso incidente?
 
-![bg right:40% contain A espessura das arestas permite comparar grau e soma dos pesos incidentes.](../unidade_06/imagens/04_centralidades.svg)
+![bg right:40% contain A espessura das arestas representa o peso](../unidade_06/imagens/04_centralidades.svg)
 
-$$
-s(v)=\sum_u w_{vu}
-$$
+A **força** é a soma dos pesos das arestas ligadas ao nó: $s(v)=\sum_u w_{vu}$. Pesos 3, 2 e 1 dão força 6.
 
-**$s(v)$ é a força do nó $v$.** Para calculá-la, somamos $w_{vu}$, o peso da
-ligação entre $v$ e cada vizinho $u$.
-
-Jornal Horizonte tem força 16; Liga Aurora, 14. A força distingue um nó com muitas
-ligações fracas de outro com ligações repetidas.
-
-**Exemplo:** pesos 3, 2 e 1 produzem força $s(v)=3+2+1=6$.
-
-Sua interpretação depende do peso: documentos compartilhados, cartas, citações ou
-outra quantidade.
+Jornal Horizonte tem força 16 e Liga Aurora, 14. Leia esses valores na unidade do peso, como documentos compartilhados ou cartas.
 
 ---
 
 # Intermediação: quantos caminhos passam pelo nó?
 
-![bg right:40% contain Um nó de ponte participa de caminhos mínimos entre diferentes partes do grafo.](../unidade_06/imagens/04_centralidades.svg)
+![bg right:40% contain Um nó faz a ponte entre partes de um grafo](../unidade_06/imagens/04_centralidades.svg)
 
-$$
-C_B(v)=\sum_{s\ne v\ne t}\frac{\sigma_{st}(v)}{\sigma_{st}}
-$$
+A **intermediação** soma, para cada par de nós, a fração dos caminhos mínimos que passa pelo nó estudado.
 
-- $s$ e $t$: nós de origem e destino de cada par considerado;
-- $v$: nó cuja centralidade de intermediação está sendo calculada;
-- $\sigma_{st}$: caminhos mínimos entre $s$ e $t$;
-- $\sigma_{st}(v)$: aqueles que passam por $v$.
-
-Intermediação alta indica posição estrutural de ponte no grafo modelado. Não prova
-que a entidade controlava fluxos históricos reais.
-
-**Exemplo da projeção:** Jornal Horizonte tem intermediação normalizada aproximada
-de 0,311; o diagrama mostra a ideia de ponte que a medida resume.
-
----
-
-# Medidas respondem a perguntas diferentes
-
-![w:1000 centralizada Grau, força e intermediação destacam diferentes sentidos de centralidade em um grafo.](../unidade_06/imagens/04_centralidades.svg)
-
-Não procure “o nó mais importante” sem declarar qual conceito de importância e
-qual evidência sustentam essa tradução.
+Na projeção, Jornal Horizonte tem intermediação normalizada de cerca de 0,311. Que documentos sustentam as arestas que lhe dão posição de ponte?
 
 ---
 
@@ -1018,20 +651,6 @@ Converter A → B em A — B apaga quem enviou, quem recebeu e possíveis assime
 
 ---
 
-# Um autorremetimento exige retorno ao registro
-
-A base fictícia contém “Fábio C. → Fábio C.”. Isso pode ser:
-
-- erro de digitação;
-- conflito na resolução de nomes;
-- documento reflexivo ou cópia para si;
-- convenção de catalogação não explicada.
-
-Excluir automaticamente o laço oculta um problema de dados; mantê-lo sem exame
-também pode distorcer medidas.
-
----
-
 # Comunidades são partições algorítmicas
 
 Algoritmos de comunidades procuram subconjuntos mais densamente conectados segundo
@@ -1044,43 +663,6 @@ um critério. O resultado pode variar com:
 - regra que construiu o grafo.
 
 “Comunidade detectada” não é sinônimo automático de grupo social autoconsciente.
-
----
-
-<!-- _class: atividade -->
-
-# U06-A05 · Estrutura e retorno aos casos
-
-**Modalidade:** grupos de 3 · **Em aula:** 8 min (itens 1–3)<br>
-**Versão completa:** 25 min no notebook · **Produto:** medidas e auditoria de um nó
-
-1. Escolham dois nós com perfis estruturais distintos.
-2. Comparem grau, força ou intermediação.
-3. Identifiquem as arestas que explicam a diferença.
-4. Retornem a pelo menos dois documentos de origem.
-5. Escrevam uma interpretação e uma ressalva.
-
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A05 · Centro e periferia do modelo
-
-| Nó | Grau | Força | Intermediação |
-|---|---:|---:|---:|
-| Jornal Horizonte | 11 | 16 | 0,311 |
-| Caio M. | 4 | 8 | 0,000 |
-
-Jornal Horizonte aparece em oito documentos, entre eles D003, D013 e D019; Caio M.
-aparece em quatro, entre eles D004 e D018.
-
-**Resposta-modelo:** Jornal Horizonte ocupa posição mais central no grafo documental
-e conecta mais vizinhos. Isso orienta a leitura dos documentos, mas não autoriza
-chamá-lo de ator dominante: sua centralidade depende da seleção, da janela e da
-projeção adotadas.
-
-As medidas só se tornam resultado quando voltam às arestas e aos documentos. A oficina
-reunirá esse princípio com as análises categórica e numérica.
 
 ---
 
@@ -1116,118 +698,7 @@ Escolham uma trilha:
 
 Não entreguem um notebook separado.
 
----
-
-# Trilha A · Associação
-
-Incluam no relatório:
-
-1. pergunta e hipótese exploratória;
-2. unidade, variáveis e denominadores;
-3. tabela/gráfico antes da medida;
-4. medida adequada e interpretação;
-5. estratificação ou análise de sensibilidade;
-6. explicação rival e limite da conclusão.
-
-O coeficiente deve responder à pergunta, não apenas estar disponível na biblioteca.
-
----
-
-# Trilha B · Grafo
-
-Incluam no relatório:
-
-1. significado histórico de nó e aresta;
-2. direção, peso, janela e regra de projeção;
-3. tabela de arestas com proveniência;
-4. visualização com legenda;
-5. uma ou duas medidas justificadas;
-6. retorno a casos e limites documentais.
-
-Uma imagem de grafo sem interpretação não constitui análise.
-
----
-
-# Trilha C · Não adoção também é resultado
-
-Uma decisão negativa pode ser metodologicamente forte quando demonstra que:
-
-- a unidade relacional não é defensável;
-- nomes não podem ser resolvidos com segurança;
-- as ausências documentais dominam a estrutura;
-- a pergunta exige sequência, espaço ou leitura qualitativa;
-- o método comprimiria diferenças substantivas importantes.
-
-Proponham uma alternativa coerente com o problema.
-
----
-
-# Sensibilidade mínima
-
-Testem pelo menos uma decisão que poderia mudar o resultado:
-
-- outro denominador ou recorte;
-- Pearson versus Spearman;
-- inclusão ou exclusão de caso influente;
-- janela de coocorrência;
-- aresta binária versus ponderada;
-- grafo bipartido versus projetado;
-- inclusão de laços ou entidades muito frequentes.
-
-Registrem o que mudou e por quê.
-
----
-
-# O produto deve combinar evidências
-
-| Elemento | Função |
-|---|---|
-| texto | formular pergunta e interpretar |
-| código | tornar transformação reproduzível |
-| tabela | mostrar valores e denominadores |
-| gráfico/grafo | tornar padrão inspecionável |
-| retorno à fonte | recuperar contexto e casos |
-| limite | restringir o alcance da afirmação |
-
-Código e imagem apoiam o argumento; não o substituem.
-
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A06 · Exemplo de percurso — 1/2
-
-**Trilha escolhida:** associação numérica.
-
-**Pergunta:** a extensão do documento e a tiragem estimada da edição variam juntas
-neste corpus fictício?
-
-| Elemento | Resolução possível |
-|---|---|
-| unidade | documento |
-| variáveis | palavras; tiragem estimada em exemplares |
-| evidência | dispersão, Pearson 0,745 e Spearman 0,747 |
-| sensibilidade | sem R013, Pearson 0,733 |
-| retorno aos casos | comparar R013 com documentos de extensão semelhante |
-
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A06 · Exemplo de percurso — 2/2
-
-**Conclusão-modelo:**
-
-> A extensão e a circulação estimada apresentam associação positiva na base
-> simulada. O resultado muda pouco sem R013 e permanece nos recortes por local.
-> Entretanto, não permite afirmar que textos longos causam maior circulação, pois
-> período, local, gênero e a regra de construção da base podem afetar ambas.
-
-A seção acrescentada ao relatório deve conservar pergunta, definição das variáveis,
-código executável, gráfico, coeficientes, sensibilidade, leitura de casos e limite.
-
-Uma resposta pela trilha B ou C também é válida se cumprir a mesma cadeia de
-justificação.
+[Atividade completa no notebook](../unidade_06/05_oficina_associacao_ou_rede.ipynb)
 
 ---
 
@@ -1246,23 +717,7 @@ Verifiquem:
 - há análise de sensibilidade e retorno a casos?
 - o limite modifica concretamente a conclusão?
 
----
-
-<!-- _class: exemplo -->
-
-# Gabarito U06-A07 · Exemplo de parecer
-
-**Força:** a unidade é o documento, e a regra de construção do resultado está
-declarada.
-
-**Revisão 1:** o gráfico diferencia Capital e Interior apenas por cor; acrescentar
-legenda clara e tabela equivalente para não depender da percepção cromática.
-
-**Revisão 2:** apresentar os coeficientes por período e explicar se a conclusão
-permanece após a estratificação.
-
-**Parecer-modelo:** “O resultado é reproduzível e a afirmação evita causalidade, mas
-a acessibilidade do gráfico e a sensibilidade temporal precisam ser demonstradas.”
+[Atividade completa no notebook](../unidade_06/05_oficina_associacao_ou_rede.ipynb)
 
 ---
 
@@ -1279,20 +734,6 @@ Não permitem, sem leitura adicional, afirmar:
 - colaboração;
 - influência;
 - concordância política.
-
----
-
-# O que entra no projeto cumulativo?
-
-Ao fim da unidade, o relatório-notebook deve registrar:
-
-- a pergunta relacional escolhida;
-- a forma como a base produziu a relação;
-- uma visualização ou tabela interpretada;
-- uma medida pertinente;
-- um teste de sensibilidade;
-- casos documentais e limites;
-- a decisão de manter, revisar ou abandonar o método.
 
 ---
 

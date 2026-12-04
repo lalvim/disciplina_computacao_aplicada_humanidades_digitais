@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 11
 
 ## Tempo e espaço
 
-**Problema orientador:** como visualizar transformações temporais e distribuições
-espaciais sem naturalizar períodos, denominadores e fronteiras?
+**Problema orientador:** como visualizar transformações temporais e distribuições espaciais sem naturalizar períodos, denominadores e fronteiras?
+
+[Capítulo no livro](../livro/capitulos/11-tempo-espaco/capitulo.qmd) · [Guia e notebooks](../unidade_11/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ espaciais sem naturalizar períodos, denominadores e fronteiras?
 4. Ler mapas com denominadores explícitos
 5. Discutir falácia ecológica e MAUP
 6. Integrar um percurso ao projeto cumulativo
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -56,9 +59,9 @@ Comparabilidade vem antes de interpretação.
 
 # Séries fictícias usadas na unidade
 
-- `serie_cultural.csv`: 61 anos, de 1960 a 2020, com população, eventos e taxa.
+- [`serie_cultural.csv`](../unidade_11/dados/serie_cultural.csv): 61 anos, de 1960 a 2020, com população, eventos e taxa.
 - Em 1990, a definição de evento é ampliada deliberadamente.
-- `termos_por_ano.csv`: documentos e menções de “patrimônio” e “digital”.
+- [`termos_por_ano.csv`](../unidade_11/dados/termos_por_ano.csv): documentos e menções de “patrimônio” e “digital”.
 - **Finalidade:** estudar crescimento, janelas, rupturas e normalização textual.
 
 As curvas foram construídas para ensino e não descrevem transformação cultural real.
@@ -73,7 +76,7 @@ As curvas foram construídas para ensino e não descrevem transformação cultur
 
 <div>
 
-### `serie_cultural.csv`
+### [`serie_cultural.csv`](../unidade_11/dados/serie_cultural.csv)
 
 | ano | população | eventos | taxa_100mil | definição |
 |---:|---:|---:|---:|---|
@@ -87,7 +90,7 @@ Cada linha representa um ano da série.
 
 <div>
 
-### `termos_por_ano.csv`
+### [`termos_por_ano.csv`](../unidade_11/dados/termos_por_ano.csv)
 
 | ano | documentos | menções patrimônio | menções digital |
 |---:|---:|---:|---:|
@@ -105,7 +108,7 @@ Cada linha agrega o corpus documental de um ano.
 
 # Geografia fictícia usada nos mapas
 
-- **Arquivo:** `territorios.csv`.
+- **Arquivo:** [`territorios.csv`](../unidade_11/dados/territorios.csv).
 - **Unidade de observação:** 16 territórios organizados em grade abstrata 4 × 4.
 - **Campos:** população, composição etária, ocorrências e equipamentos.
 - **Finalidade:** comparar contagem, taxa, padronização e agregações alternativas.
@@ -120,7 +123,7 @@ ecológica e MAUP.
 
 # Como é o arquivo espacial?
 
-### `territorios.csv`
+### [`territorios.csv`](../unidade_11/dados/territorios.csv)
 
 | código | território | x | y | população | ocorrências | equipamentos |
 |---|---|---:|---:|---:|---:|---:|
@@ -158,27 +161,11 @@ uma causa substantiva.
 
 ---
 
-# Tempo e espaço são construídos
-
-Uma coluna `ano` depende de escolhas:
-
-- data do acontecimento, documento ou publicação?
-- calendário e precisão?
-- ano, década ou período historiográfico?
-
-Uma coluna `território` também:
-
-- qual fronteira e versão?
-- lugar mencionado, produzido ou arquivado?
-- área administrativa ou recorte analítico?
-
----
-
 <!-- _class: atividade -->
 
 # U11-A01 · Coluna ou construção?
 
-**Modalidade:** duplas · **Tempo:** 15 minutos  
+**Modalidade:** duplas · **Em aula:** 8 min
 **Produto:** afirmação reescrita de modo testável
 
 Para “eventos aumentaram após 1990”, identifiquem:
@@ -188,6 +175,8 @@ Para “eventos aumentaram após 1990”, identifiquem:
 3. cobertura documental;
 4. ruptura de definição;
 5. duas periodizações plausíveis.
+
+[Guia e notebooks da unidade](../unidade_11/README.md)
 
 ---
 
@@ -235,18 +224,6 @@ resultado por 100 mil habitantes.
 
 ---
 
-# “Por 100 mil” é uma escala de comunicação
-
-A taxa de 1990 não significa que existam exatamente 57,16 eventos.
-
-Ela diz que a razão observada equivale a aproximadamente:
-
-> 57 eventos para cada 100 mil habitantes.
-
-O multiplicador facilita a leitura; o denominador real continua sendo 71.727.
-
----
-
 # Crescimento compara dois momentos
 
 ![bg right:43% contain A curva de contagens mostra a passagem de 35 eventos em 1989 para 41 em 1990.](imagens/unidade_11/01_contagem_taxa_ruptura.svg)
@@ -258,19 +235,6 @@ $$
 **Em linguagem comum:** compare a diferença com o valor do ano anterior.
 
 **Exemplo:** $(41-35)/35\times100=17{,}14\%$ em 1990.
-
----
-
-# Crescimento alto pode vir de uma base pequena
-
-Passar de:
-
-- 2 para 4 ocorrências = crescimento de 100%;
-- 200 para 240 ocorrências = crescimento de 20%.
-
-O primeiro percentual é maior, mas envolve apenas duas ocorrências adicionais.
-
-Apresente crescimento junto com níveis absolutos e tamanho da base.
 
 ---
 
@@ -305,27 +269,13 @@ Escolha a coluna segundo a pergunta e preserve as demais quando relevantes.
 
 # U11-A02 · Três leituras da mudança
 
-**Modalidade:** cálculo individual e crítica em dupla · **Tempo:** 25 minutos  
+**Modalidade:** cálculo individual e crítica em dupla · **Em aula:** 10 min
 **Produto:** leitura de contagem, taxa, crescimento e ruptura
 
 Escolha dois anos, interprete as três medidas e investigue 1990 no arquivo de
 proveniência. Diga qual conclusão deixa de ser defensável após ler os metadados.
 
-Use o notebook `01_datas_taxas_e_series.ipynb`.
-
----
-
-# Oscilação não é o mesmo que tendência
-
-A série anual contém:
-
-- variação aleatória;
-- efeitos de coleta;
-- mudanças substantivas;
-- alterações administrativas;
-- possíveis ciclos.
-
-Uma média móvel ajuda a ver padrões lentos, mas também remove detalhes.
+Use o notebook [Notebook da atividade](../unidade_11/01_datas_taxas_e_series.ipynb).
 
 ---
 
@@ -334,15 +284,6 @@ Uma média móvel ajuda a ver padrões lentos, mas também remove detalhes.
 # 2 · O que a suavização revela — e apaga?
 
 ## Tendência, janelas e rupturas
-
----
-
-# Suavizar é escolher uma vizinhança temporal
-
-![w:1030 centralizada Série, janela e tendência conduzem à inspeção de rupturas; a curva não explica causas.](../unidade_11/imagens/02_janelas.svg)
-
-Uma janela curta acompanha oscilações; uma janela longa destaca mudanças lentas e
-desloca a atenção dos episódios locais.
 
 ---
 
@@ -396,59 +337,17 @@ Com os metadados, surgem alternativas:
 
 ---
 
-# Períodos também são hipóteses
-
-| Período | Média da taxa |
-|---|---:|
-| 1960–1979 | 52,58 |
-| 1980–1989 | 44,07 |
-| 1990–2004 | 64,93 |
-| 2005–2020 | 53,37 |
-
-Os intervalos resumem a série, mas dois deles também coincidem com definições
-diferentes. O recorte participa do argumento.
-
----
-
-# Sensibilidade compara decisões plausíveis
-
-Uma análise de sensibilidade pode variar:
-
-- janela 3, 5 ou 9;
-- média ou mediana por período;
-- série completa ou definições separadas;
-- ano, quinquênio ou década;
-- inclusão ou exclusão de anos incompletos.
-
-O objetivo é descobrir quais conclusões dependem da escolha.
-
----
-
 <!-- _class: atividade -->
 
 # U11-A03 · Janela e definição
 
-**Modalidade:** trios com posições distintas · **Tempo:** 30 minutos  
+**Modalidade:** trios com posições distintas · **Em aula:** 10 min
 **Produto:** comparação de janelas e decisão sobre 1990
 
 Comparem janelas 3 e 9. Descrevam o que cada uma apaga. Proponham duas formas de
 tratar a ruptura, defendam opções diferentes e registrem a divergência.
 
-Use o notebook `02_tendencias_medias_moveis_e_rupturas.ipynb`.
-
----
-
-# Em textos, o volume do corpus também muda
-
-Se um ano contém o dobro de documentos, tende a conter mais palavras e menções.
-
-Antes de interpretar uma curva lexical, precisamos distinguir:
-
-- aumento de documentos;
-- aumento proporcional do termo;
-- mudança de gêneros ou fontes;
-- mudança semântica;
-- mudança no OCR ou na busca.
+Use o notebook [Notebook da atividade](../unidade_11/02_tendencias_medias_moveis_e_rupturas.ipynb).
 
 ---
 
@@ -508,33 +407,20 @@ A curva escolhe casos para leitura; não a substitui.
 
 ---
 
-# A unidade “documento” também pode ser desigual
+<!-- _class: exemplo -->
 
-Um documento pode ter uma página ou cem.
+# Turismo · O calendário regional serve ao Museu?
 
-Alternativas de denominador:
+No caso fictício, comparamos as médias mensais de 2024 nos meses com registro comum. Janeiro sai porque falta o registro do Museu.
 
-- documentos disponíveis;
-- páginas;
-- palavras ou tokens;
-- edições publicadas;
-- unidades de amostragem equivalentes.
+| Unidade | Fevereiro e dezembro | Março a novembro |
+|---|---:|---:|
+| Total regional | 215,0 | 136,8 |
+| Museu | 44,0 | 50,0 |
 
-Escolha o denominador que representa a oportunidade relevante para a pergunta.
+**Decida:** que série orienta a escala de funcionários do Museu?
 
----
-
-# Mudança lexical não garante mudança conceitual
-
-O mesmo conceito pode receber novas palavras; a mesma palavra pode mudar de sentido.
-
-Portanto:
-
-1. explicite a expressão buscada;
-2. procure variantes históricas;
-3. examine concordâncias;
-4. compare gêneros e períodos;
-5. limite a conclusão ao que foi medido.
+[Caso completo](../livro/capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo) · [Registros de visitação](../livro/capitulos/15-aplicacoes/dados/turismo.csv)
 
 ---
 
@@ -542,26 +428,13 @@ Portanto:
 
 # U11-A04 · Curva e corpus
 
-**Modalidade:** duplas alternando gráfico e metadados · **Tempo:** 25 minutos  
+**Modalidade:** duplas alternando gráfico e metadados · **Em aula:** 10 min
 **Produto:** duas explicações rivais e casos para leitura
 
 Escolham uma curva, identifiquem denominador e bordas sem média, leiam anos
 extremos e formulem duas explicações que exigem evidências diferentes.
 
-Use o notebook `03_temas_e_palavras_no_tempo.ipynb`.
-
----
-
-# A mesma lógica chega ao espaço
-
-No tempo, perguntamos se períodos e cobertura são comparáveis.
-
-No espaço, perguntaremos:
-
-- as populações expostas são comparáveis?
-- as fronteiras representam o fenômeno?
-- taxas pequenas são estáveis?
-- a associação entre áreas vale para indivíduos?
+Use o notebook [Notebook da atividade](../unidade_11/03_temas_e_palavras_no_tempo.ipynb).
 
 ---
 
@@ -570,15 +443,6 @@ No espaço, perguntaremos:
 # 4 · O que um mapa permite afirmar?
 
 ## Taxas, padronização e unidades geográficas
-
----
-
-# Um mapa começa antes do desenho
-
-![w:1030 centralizada Código territorial e taxa são associados a uma área, cuja interpretação exige crítica das fronteiras.](../unidade_11/imagens/04_mapa_critico.svg)
-
-O código integra tabelas; o denominador torna valores comparáveis; a geometria
-materializa uma divisão administrativa ou analítica.
 
 ---
 
@@ -632,18 +496,6 @@ faixa $a$.
 
 ---
 
-# Padronizar responde a uma pergunta específica
-
-Na base didática, a população-padrão tem:
-
-- 70% de peso para jovens;
-- 30% para idosos.
-
-A taxa padronizada pergunta como os territórios se comparariam sob essa mesma
-composição. Ela não substitui a taxa bruta nem elimina todas as diferenças.
-
----
-
 # Falácia ecológica troca o nível da afirmação
 
 Se territórios com mais equipamentos têm taxas maiores, não podemos concluir que:
@@ -657,45 +509,15 @@ de pesquisa no nível individual.
 
 ---
 
-# MAUP: fronteiras alteram o padrão
+<!-- _class: exemplo -->
 
-![w:1040 centralizada As mesmas dezesseis células são agregadas por linhas e quadrantes, produzindo contrastes diferentes.](imagens/unidade_11/05_agregacoes_maup.svg)
+# Geografia Política · Se a fronteira mudar, o resultado muda?
 
-O **problema das unidades espaciais modificáveis (MAUP)** lembra que escala e
-zoneamento condicionam estatísticas calculadas sobre áreas.
+![centralizada w:930 Mapas dos mesmos seis municípios com duas divisões regionais](../livro/capitulos/15-aplicacoes/imagens/mapas-eleitorais.png)
 
-*(Openshaw, 1984)*
+Os mesmos votos dão **2,08 p.p.** de diferença entre Oeste e Leste e **15,91 p.p.** entre Norte e Sul. Que recorte responde à pergunta da pesquisa?
 
----
-
-# Duas dimensões do MAUP
-
-- **efeito de escala:** resultados mudam ao agregar células em áreas maiores;
-- **efeito de zoneamento:** resultados mudam ao redesenhar áreas no mesmo nível.
-
-Na grade fictícia:
-
-- linhas sugerem gradiente contínuo de 245,0 a 321,7;
-- quadrantes destacam contraste norte–sul de outra forma.
-
-Nenhuma agregação é simplesmente “o espaço natural”.
-
----
-
-# Um mapa também é um argumento gráfico
-
-Classificação, cores e extensão territorial podem ampliar ou suavizar contrastes.
-
-Verifique:
-
-- método e número de classes;
-- paleta e acessibilidade;
-- legenda e unidades;
-- projeção e geometria;
-- fonte e data das fronteiras;
-- áreas sem observação.
-
-*(Monmonier, 2018)*
+[Caso e dados eleitorais fictícios](../livro/capitulos/15-aplicacoes/capitulo.qmd#aplicacao-geografia-politica)
 
 ---
 
@@ -703,27 +525,13 @@ Verifique:
 
 # U11-A05 · Dois mapas, duas histórias
 
-**Modalidade:** trios — cartógrafo, demógrafo e crítico · **Tempo:** 35 minutos  
+**Modalidade:** trios — cartógrafo, demógrafo e crítico · **Em aula:** 10 min
 **Produto:** comparação de dois territórios e conclusão revisada
 
 Comparem contagem e taxa, expliquem por que T16 e T13 trocam a liderança e
 reagrupem mentalmente a grade. Redijam uma conclusão sem falácia ecológica.
 
-Use o notebook `04_distribuicao_espacial_e_taxas.ipynb`.
-
----
-
-# Tempo e espaço compartilham um princípio
-
-| Tempo | Espaço |
-|---|---|
-| período | território |
-| população do ano | população da área |
-| ruptura de definição | mudança de fronteira |
-| janela temporal | escala/zoneamento |
-| ano extremo | território extremo |
-
-Em ambos, compare decisões e retorne aos casos.
+Use o notebook [Notebook da atividade](../unidade_11/04_distribuicao_espacial_e_taxas.ipynb).
 
 ---
 
@@ -732,15 +540,6 @@ Em ambos, compare decisões e retorne aos casos.
 # 5 · Oficina
 
 ## Transformação temporal ou distribuição espacial
-
----
-
-# Escolha um percurso pertinente
-
-![w:1060 centralizada Pergunta, figura, análise de sensibilidade e limite formam uma evidência situada.](../unidade_11/imagens/05_entrega.svg)
-
-Não é obrigatório produzir série e mapa. Escolha **tempo**, **espaço** ou uma
-**não adoção fundamentada**, conforme o problema e o corpus.
 
 ---
 
@@ -758,86 +557,17 @@ Inclua:
 
 ---
 
-# Uma figura autônoma informa como foi construída
-
-Ela precisa apresentar:
-
-- título que expresse a pergunta;
-- eixos ou legenda com unidades;
-- denominador;
-- período ou versão territorial;
-- marca de ruptura ou ausência;
-- fonte e natureza dos dados;
-- nota sobre transformação relevante.
-
-O leitor não deveria depender do código para compreender a medida.
-
----
-
-# Roteiro dos 75 minutos
-
-| Tempo | Ação | Evidência |
-|---:|---|---|
-| 0–15 | definir unidade e pergunta | contrato |
-| 15–30 | auditar cobertura e definições | diagnóstico |
-| 30–48 | calcular e visualizar | código + figura |
-| 48–60 | variar janela/recorte/agregação | sensibilidade |
-| 60–68 | inspecionar casos/fontes | notas qualitativas |
-| 68–75 | redigir limites | conclusão |
-
----
-
 <!-- _class: atividade -->
 
 # U11-A06 · Incremento cumulativo
 
-**Modalidade:** projeto individual ou grupo do projeto · **Tempo:** 75 minutos  
+**Modalidade:** projeto individual ou grupo do projeto · **Em aula:** 40 min
 **Produto:** seção temporal, espacial ou não adoção fundamentada
 
 Atualize o mesmo relatório-notebook. Inclua decisões, figura, sensibilidade,
 casos e limites; mantenha a ligação com problema e corpus das unidades anteriores.
 
----
-
-<!-- _class: atividade -->
-
-# U11-A07 · Reconstruir tempo ou espaço
-
-**Modalidade:** revisão por pares · **Tempo:** 20 minutos  
-**Produto:** um ponto claro, uma dúvida e uma mudança proposta
-
-O colega deverá localizar:
-
-- unidade e denominador;
-- cobertura;
-- ruptura ou fronteira;
-- caso examinado;
-- limite da conclusão.
-
----
-
-# Não adoção é adequada quando…
-
-- datas são imprecisas demais para a granularidade desejada;
-- cobertura varia sem documentação suficiente;
-- códigos territoriais não podem ser harmonizados;
-- denominadores relevantes não existem;
-- mapear exporia pessoas ou comunidades;
-- a visualização não responde à pergunta.
-
-Registre a alternativa analítica escolhida.
-
----
-
-# Checklist de interpretação temporal
-
-- [ ] qual tempo está representado?
-- [ ] a granularidade respeita a fonte?
-- [ ] o denominador permanece comparável?
-- [ ] rupturas estão visíveis?
-- [ ] a janela e as bordas foram explicadas?
-- [ ] períodos alternativos foram comparados?
-- [ ] anos extremos retornaram às fontes?
+[Guia e notebooks da unidade](../unidade_11/README.md)
 
 ---
 
@@ -853,48 +583,12 @@ Registre a alternativa analítica escolhida.
 
 ---
 
-# Linguagem que preserva as condições
-
-| Evite | Prefira |
-|---|---|
-| “os eventos cresceram em 1990” | “a série registrada aumenta quando a definição é ampliada” |
-| “a tendência prova…” | “a suavização descreve…” |
-| “o tema digital surgiu” | “as menções buscadas tornam-se mais frequentes…” |
-| “T13 tem mais ocorrências” | “T13 tem maior taxa; T16, maior contagem” |
-| “as pessoas do norte…” | “os territórios agregados ao norte…” |
-
----
-
 # Retorno ao exemplo inicial
 
 ![w:1010 centralizada A série de contagem e taxa mostra uma elevação perto de 1990 marcada por mudança de definição.](imagens/unidade_11/01_contagem_taxa_ruptura.svg)
 
 Podemos descrever a elevação registrada e comparar alternativas. Não podemos
 separar sua causa cultural da causa administrativa apenas com esta série.
-
----
-
-# O que entra no projeto cumulativo?
-
-```text
-problema + corpus + documentação + exploração + comparação
-        + relações + modelos + padrões + extração
-        + transformação temporal ou distribuição espacial situada
-```
-
-A figura deve ampliar a mesma investigação, preservando as condições de comparação.
-
----
-
-# Síntese
-
-- Contagem, taxa e crescimento respondem a perguntas diferentes.
-- Janelas suavizam e também apagam.
-- Rupturas documentais precisam aparecer na figura e na conclusão.
-- Frequência lexical depende do volume e da composição do corpus.
-- Mapas de áreas exigem denominadores e fronteiras documentados.
-- Falácia ecológica troca indevidamente o nível de análise.
-- MAUP torna a agregação parte do argumento.
 
 ---
 

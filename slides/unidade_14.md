@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 14
 
 ## Documentar e comunicar
 
-**Problema orientador:** como transformar o relatório-notebook cumulativo em um
-projeto compreensível, verificável, compartilhável e intelectualmente honesto?
+**Problema orientador:** como transformar o relatório-notebook cumulativo em um projeto compreensível, verificável, compartilhável e intelectualmente honesto?
+
+[Capítulo no livro](../livro/capitulos/14-comunicacao/capitulo.qmd) · [Guia e notebooks](../unidade_14/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ projeto compreensível, verificável, compartilhável e intelectualmente honesto
 4. Definir acesso, direitos e proteção
 5. Consolidar o relatório-notebook e o pacote
 6. Ensaiar a apresentação final do projeto
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -64,8 +67,8 @@ Não é um projeto novo: é a versão consolidada do mesmo percurso.
 
 # Projeto fictício usado no fechamento
 
-- `manifesto_projeto.csv`: sete artefatos, seus papéis e níveis de acesso.
-- `resultados_comunicacao.csv`: três estimativas acompanhadas por intervalos.
+- [`manifesto_projeto.csv`](../unidade_14/dados/manifesto_projeto.csv): sete artefatos, seus papéis e níveis de acesso.
+- [`resultados_comunicacao.csv`](../unidade_14/dados/resultados_comunicacao.csv): três estimativas acompanhadas por intervalos.
 - **Finalidade:** testar documentação, execução, checks e comunicação visual.
 
 O projeto e seus resultados foram criados para ensino. Não correspondem a pesquisa,
@@ -81,7 +84,7 @@ participantes ou desempenho reais.
 
 <div>
 
-### `manifesto_projeto.csv`
+### [`manifesto_projeto.csv`](../unidade_14/dados/manifesto_projeto.csv)
 
 | caminho | papel | acesso |
 |---|---|---|
@@ -95,7 +98,7 @@ Cada linha representa um artefato; a justificativa foi omitida no quadro.
 
 <div>
 
-### `resultados_comunicacao.csv`
+### [`resultados_comunicacao.csv`](../unidade_14/dados/resultados_comunicacao.csv)
 
 | análise | estimativa | intervalo | alcance |
 |---|---:|---|---|
@@ -113,7 +116,7 @@ Cada linha representa um resultado que deverá ser comunicado com limites.
 
 # Registros fictícios de compartilhamento
 
-- **Arquivo:** `registros_compartilhamento.csv`.
+- **Arquivo:** [`registros_compartilhamento.csv`](../unidade_14/dados/registros_compartilhamento.csv).
 - **Unidade de observação:** oito registros com faixa etária, local, tema e documentos.
 - Seis registros têm combinação única de quase-identificadores no exemplo.
 - **Finalidade:** demonstrar risco de ligação e limites do k-anonimato.
@@ -127,7 +130,7 @@ As decisões de proteção são exemplos pedagógicos, não parecer jurídico ou
 
 # Como são os registros de compartilhamento?
 
-### `registros_compartilhamento.csv`
+### [`registros_compartilhamento.csv`](../unidade_14/dados/registros_compartilhamento.csv)
 
 | id_pesquisa | faixa etária | local | tema | documentos |
 |---|---|---|---|---:|
@@ -174,19 +177,11 @@ Se um elo não pode ser compreendido ou verificado, a pessoa leitora não sabe:
 
 ---
 
-# Um projeto reprodutível é mais que código
-
-![w:1070 centralizada Pergunta, dados, código, ambiente, resultados e limites formam o projeto reprodutível.](../unidade_14/imagens/00_projeto_reprodutivel.svg)
-
-Reprodutibilidade combina materiais, instruções, decisões, verificações e limites.
-
----
-
 <!-- _class: atividade -->
 
 # U14-A01 · Reproduzir, replicar ou reutilizar?
 
-**Modalidade:** duplas · **Tempo:** 15 minutos  
+**Modalidade:** duplas · **Em aula:** 8 min
 **Produto:** três objetivos e seus requisitos documentais
 
 Comparem:
@@ -196,6 +191,8 @@ Comparem:
 3. adaptar um componente para outra pesquisa.
 
 Indiquem o que precisa ser compartilhado e o que pode permanecer restrito.
+
+[Guia e notebooks da unidade](../unidade_14/README.md)
 
 ---
 
@@ -217,15 +214,6 @@ Indiquem o que precisa ser compartilhado e o que pode permanecer restrito.
 | proveniência | registrar origem, seleção e transformações |
 | ambiente | declarar dependências e versões |
 | licença/acesso | informar usos permitidos e restrições |
-
----
-
-# Documentação distribui responsabilidades
-
-![w:1040 centralizada README, notebook, dados e ambiente cumprem funções complementares na documentação.](../unidade_14/imagens/01_documentacao.svg)
-
-Duplicar tudo em todos os arquivos cria inconsistência; omitir papéis cria dependência
-de explicação oral.
 
 ---
 
@@ -296,45 +284,17 @@ Use mecanismos apropriados de segredo e ignore arquivos locais sensíveis.
 
 ---
 
-# FAIR e CARE fazem perguntas complementares
-
-**FAIR:** materiais localizáveis, acessíveis sob condições, interoperáveis e
-reutilizáveis. *(Wilkinson et al., 2016)*
-
-**CARE:** benefício coletivo, autoridade para controlar, responsabilidade e ética.
-*(Carroll et al., 2020)*
-
-“Acessível” pode significar procedimento de acesso, não download irrestrito.
-
----
-
 <!-- _class: atividade -->
 
 # U14-A02 · Manifesto e registro de decisão
 
-**Modalidade:** dupla com teste sem explicação oral · **Tempo:** 30 minutos  
+**Modalidade:** dupla com teste sem explicação oral · **Em aula:** 12 min
 **Produto:** manifesto real e três decisões documentadas
 
 Uma pessoa tenta localizar cada artefato e reconstruir as decisões apenas pelos
 arquivos. Tudo que exigir memória do autor deve ser revisado.
 
-Use o notebook `01_documentacao_e_versionamento.ipynb`.
-
----
-
-# Arquivos presentes ainda podem não executar
-
-Problemas comuns:
-
-- ordem de células implícita;
-- variável criada em execução anterior;
-- pacote sem versão compatível;
-- caminho absoluto;
-- arquivo produzido manualmente;
-- aleatoriedade sem controle;
-- entrada alterada silenciosamente.
-
-Reprodução precisa virar um teste observável.
+Use o notebook [Notebook da atividade](../unidade_14/01_documentacao_e_versionamento.ipynb).
 
 ---
 
@@ -410,32 +370,19 @@ O projeto não deve depender do nome do usuário ou da pasta pessoal.
 
 ---
 
-# Semente controla uma parte da aleatoriedade
+<!-- _class: exemplo -->
 
-Registrar a semente ajuda a repetir:
+# O arquivo mudou. E a análise?
 
-- amostragens;
-- divisões treino/teste;
-- inicializações;
-- permutações;
-- reamostragens.
+No livro, o CSV original confere com o **SHA-256** publicado. Ao acrescentar um espaço ao fim da cópia em memória, o resumo muda.
 
-Ela não garante identidade entre bibliotecas, versões, hardware ou algoritmos
-intrinsecamente não determinísticos.
+- O resumo responde se os bytes conferem com a referência.
+- Os testes conferem propriedades da tabela e resultados esperados.
+- A leitura do relatório confere se a interpretação continua sustentada.
 
----
+**Discuta:** como distinguir uma reexportação de uma alteração que afeta o resultado?
 
-# Hash identifica o conteúdo em bytes
-
-O SHA-256 do arquivo de resultados do exemplo começa por:
-
-```text
-5da4bf2466f4e2482433e095862500c7a...
-```
-
-Se um byte mudar, o hash tende a mudar.
-
-Ele detecta diferença; não demonstra que o arquivo é correto, autêntico ou ético.
+[Código e saída das verificações](../livro/capitulos/14-comunicacao/capitulo.qmd#integridade-e-testes) · [CSV usado no teste](../livro/capitulos/14-comunicacao/dados/resultados_comunicacao.csv)
 
 ---
 
@@ -463,46 +410,17 @@ Passar nos checks confirma expectativas declaradas; não substitui revisão subs
 
 ---
 
-# Reproduzir inclui interpretar diferenças
-
-Quando a saída muda, pergunte:
-
-- entrada diferente?
-- versão diferente?
-- aleatoriedade?
-- ordem de execução?
-- plataforma?
-- correção deliberada?
-- erro oculto anteriormente?
-
-Uma diferença documentada pode representar melhoria, não fracasso.
-
----
-
 <!-- _class: atividade -->
 
 # U14-A03 · Teste de execução limpa
 
-**Modalidade:** troca de notebooks entre duplas · **Tempo:** 30 minutos  
+**Modalidade:** troca de notebooks entre duplas · **Em aula:** 12 min
 **Produto:** log, primeiro erro, correção e três checks
 
 Reinicie e execute tudo sem instrução oral. Registre tempo, ambiente, falha e
 correção. Converta três suposições importantes em verificações automáticas.
 
-Use o notebook `02_execucao_e_verificacoes.ipynb`.
-
----
-
-# Reproduzir números não garante comunicar bem
-
-Uma figura pode ser produzida corretamente e ainda:
-
-- omitir unidade ou denominador;
-- esconder incerteza;
-- exagerar diferença por escala;
-- usar cores inacessíveis;
-- sugerir causalidade indevida;
-- ocultar casos que contradizem a média.
+Use o notebook [Notebook da atividade](../unidade_14/02_execucao_e_verificacoes.ipynb).
 
 ---
 
@@ -537,41 +455,12 @@ O resultado principal é 0,71 com intervalo 0,64–0,77; a análise de sensibili
 
 ---
 
-# Leia também o que a figura não mostra
-
-A figura permite comparar estimativas e faixas nos dados fictícios.
-
-Ela não informa, sozinha:
-
-- como os intervalos foram produzidos;
-- se o desenho sustenta causalidade;
-- se os casos são representativos;
-- por que a sensibilidade é maior;
-- quais erros têm maior consequência.
-
----
-
 # O eixo altera a ênfase
 
 ![w:1040 centralizada Os mesmos valores 0,71 e 0,68 parecem próximos em escala completa e muito diferentes em eixo truncado.](imagens/unidade_14/04_eixo_truncado.svg)
 
 A diferença continua sendo 0,03. Um eixo truncado pode mostrar detalhe, mas precisa
 ser explícito, justificado e acompanhado da magnitude numérica.
-
----
-
-# Escolhas visuais também são analíticas
-
-Prefira:
-
-- posição em escala comum para comparar valores;
-- paleta com contraste e acessibilidade;
-- rótulos diretos quando possível;
-- intervalos e denominadores visíveis;
-- ordem substantiva, não decorativa;
-- texto alternativo que descreva a relação principal.
-
-Evite efeitos tridimensionais e áreas sem necessidade.
 
 ---
 
@@ -603,45 +492,17 @@ O segundo título descreve evidência e condição sem inventar mecanismo causal
 
 ---
 
-# Casos mantêm a comunicação ligada às fontes
-
-Uma apresentação quantitativa também pode incluir:
-
-- caso típico;
-- falso positivo ou negativo;
-- caso limítrofe;
-- documento que revela mudança de definição;
-- exemplo que explica uma decisão de modelagem.
-
-O caso não substitui a distribuição; torna seu mecanismo discutível.
-
----
-
 <!-- _class: atividade -->
 
 # U14-A04 · Figura, legenda e alegação
 
-**Modalidade:** teste de leitura em dupla · **Tempo:** 30 minutos  
+**Modalidade:** teste de leitura em dupla · **Em aula:** 10 min
 **Produto:** figura revisada, legenda autônoma e conclusão calibrada
 
 Uma pessoa vê apenas a figura e tenta reconstruir unidade, denominador, incerteza,
 referência e alcance. O autor revisa tudo que não pôde ser inferido corretamente.
 
-Use o notebook `03_visualizacao_incerteza_e_linguagem.ipynb`.
-
----
-
-# Clareza não autoriza abertura irrestrita
-
-Antes de compartilhar, avalie:
-
-- necessidade e finalidade;
-- consentimento e expectativas;
-- base ética e jurídica;
-- direitos autorais e licença;
-- risco de ligação com outras bases;
-- grupos e comunidades afetados;
-- acesso, retenção e governança.
+Use o notebook [Notebook da atividade](../unidade_14/03_visualizacao_incerteza_e_linguagem.ipynb).
 
 ---
 
@@ -650,15 +511,6 @@ Antes de compartilhar, avalie:
 # 4 · O que pode ser compartilhado?
 
 ## Proteção, direitos e acesso responsável
-
----
-
-# Classifique antes de transformar
-
-![w:1040 centralizada Risco e direitos são avaliados antes da transformação, definição de acesso e compartilhamento.](../unidade_14/imagens/04_compartilhamento.svg)
-
-Não escolha anonimização ou licença antes de compreender pessoas, materiais,
-finalidades e ameaças.
 
 ---
 
@@ -684,21 +536,6 @@ plausíveis, fontes auxiliares e consequências.
 
 ---
 
-# k descreve o tamanho do grupo equivalente
-
-![bg right:44% contain A tabela visual diferencia combinações únicas com k igual a um e combinação repetida com k igual a dois.](imagens/unidade_14/05_combinacoes_raras.svg)
-
-$$
-k(\mathbf{q})=\left|\{i:Q_i=\mathbf{q}\}\right|
-$$
-
-**Em linguagem comum:** conte quantos registros compartilham a mesma combinação
-$\mathbf q$ de quase-identificadores.
-
-**Exemplo:** `40–49 + Capital + tema A` aparece 2 vezes: $k=2$.
-
----
-
 # k-anonimato tem limites importantes
 
 Mesmo com $k$ maior, ainda pode haver:
@@ -711,19 +548,6 @@ Mesmo com $k$ maior, ainda pode haver:
 - reidentificação por variáveis não consideradas.
 
 É um diagnóstico parcial, não selo de anonimização.
-
----
-
-# Estratégias alteram risco e utilidade
-
-| Estratégia | Exemplo | Perda possível |
-|---|---|---|
-| minimizar | remover campo desnecessário | menos detalhe |
-| generalizar | idade → faixa | menor precisão |
-| agregar | publicar contagens | perde casos |
-| controlar acesso | ambiente seguro | menor conveniência |
-| substituir | dados sintéticos | não reproduz todos os padrões |
-| não compartilhar | documentar restrição | verificação limitada |
 
 ---
 
@@ -744,58 +568,17 @@ Possuir acesso não significa possuir direito de redistribuição.
 
 ---
 
-# Dados restritos ainda permitem transparência
-
-Compartilhe, quando permitido:
-
-- README e procedimento de acesso;
-- dicionário e esquema;
-- código e ambiente;
-- proveniência sem informação sensível;
-- dados sintéticos ou amostra licenciada;
-- checks e resultados agregados;
-- justificativa das restrições.
-
-Assim, outras pessoas podem compreender e testar partes do processo.
-
----
-
-# FAIR não substitui governança
-
-FAIR enfatiza capacidade de localizar, acessar sob condições, interoperar e reutilizar.
-
-CARE pergunta também:
-
-- quem se beneficia?
-- quem tem autoridade para controlar?
-- quais responsabilidades acompanham o dado?
-- o uso é eticamente legítimo?
-
-A abertura máxima não é automaticamente o resultado mais responsável.
-
----
-
 <!-- _class: atividade -->
 
 # U14-A05 · Plano de compartilhamento
 
-**Modalidade:** trio — pesquisador, participante e curador · **Tempo:** 35 minutos  
+**Modalidade:** trio — pesquisador, participante e curador · **Em aula:** 12 min
 **Produto:** matriz de acesso e substitutos reproduzíveis
 
 Classifiquem cada artefato como aberto, restrito ou não compartilhável. Registrem
 direito, risco, transformação, acesso e alternativa possível.
 
-Use o notebook `04_protecao_direitos_e_compartilhamento.ipynb`.
-
----
-
-# O fechamento tem três produtos articulados
-
-1. **relatório-notebook:** argumento completo e executável;
-2. **pacote:** materiais, documentação, acesso e ambiente;
-3. **apresentação:** problema, evidência, contribuição e limite.
-
-Os três devem corresponder à mesma versão e à mesma conclusão.
+Use o notebook [Notebook da atividade](../unidade_14/04_protecao_direitos_e_compartilhamento.ipynb).
 
 ---
 
@@ -820,47 +603,6 @@ Os três devem corresponder à mesma versão e à mesma conclusão.
 
 ---
 
-# O pacote precisa permitir orientação e verificação
-
-![w:1060 centralizada Pergunta, evidência, método, avaliação e contribuição fecham o mesmo projeto cumulativo.](../unidade_14/imagens/05_fechamento.svg)
-
-Inclua apenas artefatos autorizados e substitutos documentados para o que permanece
-restrito.
-
----
-
-# README final: percurso mínimo
-
-- título e pergunta;
-- contribuição esperada;
-- estrutura de pastas;
-- requisitos;
-- instruções de execução;
-- entradas e saídas;
-- tempo ou recursos esperados;
-- acesso e licenças;
-- limitações e contato.
-
-Teste o README com alguém que não acompanhou o desenvolvimento.
-
----
-
-# Notebook final: explique antes e interprete depois
-
-Cada bloco importante deve conter:
-
-1. pergunta local;
-2. entrada utilizada;
-3. operação e justificativa;
-4. código necessário;
-5. saída legível;
-6. interpretação;
-7. limite e passagem à próxima etapa.
-
-Evite sequências de células sem texto ou saídas sem leitura.
-
----
-
 # Verificação final em ambiente limpo
 
 - execute do início ao fim;
@@ -874,28 +616,17 @@ Evite sequências de células sem texto ou saídas sem leitura.
 
 ---
 
-# Roteiro dos 90 minutos
-
-| Tempo | Ação | Evidência |
-|---:|---|---|
-| 0–15 | executar do início | log e checks |
-| 15–30 | conferir manifesto e acesso | pacote |
-| 30–48 | revisar cadeia argumentativa | mapa |
-| 48–63 | revisar figuras e casos | comunicação |
-| 63–75 | ensaiar apresentação de 7 min | roteiro |
-| 75–90 | implementar parecer | registro |
-
----
-
 <!-- _class: atividade -->
 
 # U14-A06 · Versão final cumulativa
 
-**Modalidade:** projeto individual ou grupo do projeto · **Tempo:** 90 minutos  
+**Modalidade:** projeto individual ou grupo do projeto · **Em aula:** 45 min
 **Produto:** versão final do mesmo relatório-notebook e pacote autorizado
 
 Entregue notebook evoluído, dados compartilháveis ou substitutos, dicionário,
 proveniência, requisitos, README, licença e identificador de versão.
+
+[Guia e notebooks da unidade](../unidade_14/README.md)
 
 ---
 
@@ -918,50 +649,13 @@ Não tente narrar todas as células do notebook.
 
 # U14-A07 · Banca simulada
 
-**Modalidade:** apresentação de 7 minutos + perguntas · **Tempo:** 20 minutos  
+**Modalidade:** apresentação de 7 minutos + perguntas · **Em aula:** 20 min
 **Produto:** respostas registradas e ajuste final
 
 Apresente problema, dados, método, resultado, caso, validade, limite e contribuição.
 Os pares fazem duas perguntas; o autor registra resposta e mudança implementada.
 
----
-
-# Critérios finais
-
-- coerência entre pergunta, dados e método;
-- contribuição às Humanidades;
-- documentação e reprodutibilidade;
-- avaliação quantitativa e qualitativa;
-- sensibilidade, vieses e incerteza;
-- ética, direitos e acesso;
-- comunicação visual;
-- honestidade sobre limites.
-
----
-
-# Falhas finais frequentes
-
-- criar um notebook novo sem histórico;
-- entregar código sem narrativa;
-- apresentar resultado sem caso ou fonte;
-- esconder resultado negativo;
-- citar limitação sem mudar a conclusão;
-- publicar dados porque “estão no Git”;
-- omitir ambiente e instruções;
-- tratar apresentação como resumo de todas as etapas.
-
----
-
-# Checklist antes da entrega
-
-- [ ] outra pessoa executou o projeto;
-- [ ] o manifesto corresponde aos arquivos;
-- [ ] dados restritos estão protegidos;
-- [ ] hashes e checks foram atualizados;
-- [ ] figuras têm unidade, escala e incerteza;
-- [ ] conclusões correspondem às análises;
-- [ ] referências e licenças estão completas;
-- [ ] apresentação e relatório usam a mesma versão.
+[Guia e notebooks da unidade](../unidade_14/README.md)
 
 ---
 
@@ -979,49 +673,6 @@ O caminho absoluto foi substituído por estrutura relativa; agora há:
 - conclusão com limites.
 
 “Aqui funciona” torna-se “outra pessoa consegue compreender e verificar”.
-
----
-
-# O percurso da disciplina
-
-```text
-pergunta → corpus → dados → exploração → comparação
-→ associações → modelos → padrões → extração
-→ tempo/espaço → uso responsável → validade
-→ documentação e comunicação
-```
-
-Computação aplicada às Humanidades é uma cadeia de decisões argumentadas, não uma
-coleção de ferramentas.
-
----
-
-# Produto cumulativo final
-
-O mesmo relatório-notebook agora contém:
-
-- uma pergunta humanística clara;
-- corpus e proveniência;
-- operações reproduzíveis;
-- resultados quantitativos e qualitativos;
-- comparação e sensibilidade;
-- exemplos ligados às fontes;
-- ameaças à validade;
-- decisão ética de acesso;
-- contribuição e limites.
-
----
-
-# Síntese
-
-- Documentação distribui funções entre artefatos.
-- Versionamento registra decisões, mas não autoriza publicação.
-- Reprodução exige ambiente limpo e verificações observáveis.
-- Hash detecta mudança de bytes, não qualidade.
-- Figuras comunicam valores, incerteza e condições.
-- Remover nomes não garante anonimização.
-- Reprodutibilidade é compatível com acesso responsável.
-- A entrega final consolida o mesmo projeto cumulativo.
 
 ---
 

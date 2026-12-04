@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 12
 
 ## Modelos de linguagem responsáveis
 
-**Problema orientador:** como usar modelos de linguagem como instrumentos de
-pesquisa sem confundir fluência com evidência, fidelidade ou decisão ética?
+**Problema orientador:** como usar modelos de linguagem como instrumentos de pesquisa sem confundir fluência com evidência, fidelidade ou decisão ética?
+
+[Capítulo no livro](../livro/capitulos/12-modelos-linguagem/capitulo.qmd) · [Guia e notebooks](../unidade_12/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ pesquisa sem confundir fluência com evidência, fidelidade ou decisão ética?
 4. Auditar erros, citações e abstinência
 5. Avaliar privacidade, risco e baselines
 6. Realizar um experimento controlado
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -97,23 +100,11 @@ Uma citação presente pode não sustentar a afirmação.
 
 ---
 
-# Ambiente controlado da unidade
-
-- corpus com dez documentos inteiramente fictícios;
-- seis respostas atribuídas a um modelo hipotético;
-- nenhuma chamada a API;
-- nenhum documento enviado a serviço externo;
-- nenhum resultado usado para comparar modelos ou fornecedores reais.
-
-O objetivo é aprender a desenhar e auditar experimentos.
-
----
-
 <!-- _class: atividade -->
 
 # U12-A01 · Assistência ou delegação?
 
-**Modalidade:** duplas · **Tempo:** 15 minutos  
+**Modalidade:** duplas · **Em aula:** 8 min
 **Produto:** classificação com evidência e revisão humana
 
 Classifiquem como assistência possível, tarefa condicionada ou delegação
@@ -123,6 +114,8 @@ inadequada:
 2. resumo;
 3. interpretação histórica;
 4. decisão ética.
+
+[Guia e notebooks da unidade](../unidade_12/README.md)
 
 ---
 
@@ -163,18 +156,6 @@ equivalência semântica.
 
 No TF-IDF, F005 fica em primeiro porque contém “escola noturna”; na projeção local,
 F002 e F006 ganham proximidade por padrões compartilhados.
-
----
-
-# O primeiro resultado pode ser enganoso
-
-**Consulta:** “matrículas na escola noturna”
-
-**F005:** orçamento da biblioteca e da escola noturna — sem matrículas.  
-**F002:** 84 matrículas, 31 de trabalhadoras — responde parcialmente.
-
-O ranking mede correspondência segundo a representação. A leitura decide a utilidade
-para a pergunta.
 
 ---
 
@@ -224,58 +205,17 @@ $$
 
 ---
 
-# O exemplo simplifica, não reproduz uma camada real
-
-![w:1010 centralizada Linhas de espessuras diferentes representam pesos didáticos que convergem para uma representação contextual.](imagens/unidade_12/02_atencao_didatica.svg)
-
-Em um modelo real, pesos variam por cabeça, camada, token e entrada. Atenção também
-não deve ser tratada automaticamente como explicação causal da saída.
-
----
-
-# Versão e domínio importam
-
-Ao usar representação pré-treinada, registre:
-
-- nome e versão exatos;
-- data de acesso;
-- idioma e domínio esperados;
-- licença e condições de uso;
-- transformação aplicada ao texto;
-- dados enviados e local de processamento.
-
-Sem esse contexto, o experimento não é reproduzível.
-
----
-
 <!-- _class: atividade -->
 
 # U12-A02 · Proximidade não é resposta
 
-**Modalidade:** duplas alternando ranking e leitura · **Tempo:** 25 minutos  
+**Modalidade:** duplas alternando ranking e leitura · **Em aula:** 10 min
 **Produto:** um acerto e um vizinho enganoso explicados
 
 Altere a consulta, compare TF-IDF e projeção SVD, leia os documentos recuperados e
 explique por que proximidade não garante resposta.
 
-Use o notebook `01_representacoes_e_transformers.ipynb`.
-
----
-
-# Representação seleciona contexto; prompt seleciona tarefa
-
-O vetor ajuda a localizar textos próximos.
-
-O prompt especifica o que fazer com eles:
-
-- resumir;
-- classificar;
-- extrair;
-- comparar;
-- responder;
-- reconhecer ausência.
-
-Uma tarefa vaga dificulta tanto a execução quanto a avaliação.
+Use o notebook [Notebook da atividade](../unidade_12/01_representacoes_e_transformers.ipynb).
 
 ---
 
@@ -323,19 +263,6 @@ A segunda formulação torna uma abstinência observável e avaliável.
 
 ---
 
-# Formato reduz ambiguidade operacional
-
-```text
-resposta: <afirmação ou “não consta”>
-fontes: <IDs dos documentos>
-evidência: <trecho exato>
-confiança: <alta, média ou baixa>
-```
-
-O formato não garante fidelidade. Ele torna mais fácil conferir onde ela falhou.
-
----
-
 # Ausência precisa virar instrução
 
 Sem regra de recusa, uma pergunta pressupõe que a resposta exista.
@@ -349,21 +276,6 @@ Inclua:
 - tratamento de conflito entre fontes.
 
 Abster-se adequadamente é desempenho, não fracasso.
-
----
-
-# Pequenas mudanças podem alterar a resposta
-
-Teste variantes pré-definidas:
-
-- ordem das instruções;
-- presença de exemplo;
-- quantidade de contexto;
-- formato aberto ou estruturado;
-- regra de citação;
-- regra de abstinência.
-
-Não escolha apenas a tentativa mais favorável depois de observar as saídas.
 
 ---
 
@@ -386,27 +298,13 @@ Mude uma dimensão principal por vez.
 
 # U12-A03 · Protocolo de prompt
 
-**Modalidade:** trio — autor, adversário e avaliador cego · **Tempo:** 30 minutos  
+**Modalidade:** trio — autor, adversário e avaliador cego · **Em aula:** 10 min
 **Produto:** prompt revisado e rubrica
 
 Reescreva P02 com corpus permitido, citação e “se ausente, diga não consta”. Crie
 critérios separados de fidelidade, cobertura, citação e abstinência.
 
-Use o notebook `02_tarefas_prompting_e_sensibilidade.ipynb`.
-
----
-
-# Fornecer fontes reduz um risco, não todos
-
-Mesmo com documentos no contexto, o sistema pode:
-
-- recuperar o trecho errado;
-- ignorar o trecho relevante;
-- combinar documentos indevidamente;
-- citar uma fonte que não sustenta a frase;
-- extrapolar além do corpus.
-
-Por isso, separar recuperação e resposta melhora o diagnóstico.
+Use o notebook [Notebook da atividade](../unidade_12/02_tarefas_prompting_e_sensibilidade.ipynb).
 
 ---
 
@@ -452,16 +350,20 @@ ausência universal do fato.
 
 ---
 
-# Exemplo de resposta extrativa verificável
+<!-- _class: exemplo -->
 
-**Pergunta:** Quantas matrículas foram registradas e quantas presenças eram regulares?
+# Direito · Compare respostas com a mesma evidência
 
-**Resposta de referência:**
+**Pergunta:** qual excerto menciona risco de despejo ao deferir o pedido? Os dois procedimentos recebem D01 e D03.
 
-> F002 registra 84 matrículas. F009 registra 97 matrículas e 68 presenças
-> regulares.
+| Procedimento | Resultado | Conferência |
+|---|---|---|
+| Extração | Recupera a passagem D03 | A ameaça fundamenta a concessão |
+| Geração | Responde D01 | O risco é alegado pela parte e o pedido fica pendente |
 
-Cada número pode ser reencontrado em um documento identificado.
+**Discuta:** o sistema achou uma fonte relevante. Em que ponto da avaliação a resposta deve ser reprovada?
+
+[Respostas e rubrica para as quatro perguntas](../livro/capitulos/15-aplicacoes/capitulo.qmd#direito-comparar-respostas)
 
 ---
 
@@ -475,16 +377,6 @@ Verifique afirmação por afirmação:
 2. qual trecho é citado?
 3. o trecho confirma, contradiz ou não aborda a proposição?
 4. há qualificador ou negação omitida?
-
----
-
-# Três tipos de pergunta testam o sistema
-
-- **respondível:** evidência suficiente no corpus;
-- **ambígua:** documentos sustentam leituras ou referentes distintos;
-- **ausente:** corpus não oferece apoio.
-
-Uma avaliação só com perguntas respondíveis não testa a capacidade de recusa.
 
 ---
 
@@ -504,28 +396,13 @@ o resultado.
 
 # U12-A04 · Falhas do RAG
 
-**Modalidade:** dupla — recuperador e verificador · **Tempo:** 30 minutos  
+**Modalidade:** dupla — recuperador e verificador · **Em aula:** 10 min
 **Produto:** três consultas, evidências e decisões
 
 Teste uma pergunta respondível, uma ambígua e uma ausente. Escreva resposta
 extrativa ou abstinência e confira cada afirmação contra os trechos.
 
-Use o notebook `03_recuperacao_aumentada_por_documentos.ipynb`.
-
----
-
-# Rastreabilidade não elimina outros riscos
-
-Uma saída citada ainda pode:
-
-- contradizer a fonte;
-- retirar uma frase do contexto;
-- reproduzir viés do corpus;
-- revelar conteúdo sensível;
-- ser instável a pequenas mudanças;
-- custar mais do que um método simples.
-
-É hora de auditar casos, riscos e alternativas.
+Use o notebook [Notebook da atividade](../unidade_12/03_recuperacao_aumentada_por_documentos.ipynb).
 
 ---
 
@@ -574,37 +451,6 @@ pelo total avaliado.
 
 ---
 
-# A média não substitui os casos
-
-Uma taxa de 50% não informa:
-
-- se o erro inventou um número ou pessoa;
-- se contradisse uma negação;
-- se ocorreu em tarefa de baixo ou alto risco;
-- se afetou grupos de forma desigual;
-- se uma revisão humana o detectaria.
-
-Sempre associe resumo agregado a exemplos e gravidade.
-
----
-
-# A unidade de avaliação pode ser a afirmação
-
-Uma resposta longa contém várias proposições.
-
-Para cada afirmação, registre:
-
-- texto da afirmação;
-- fonte declarada;
-- trecho de apoio;
-- julgamento;
-- tipo e gravidade do erro;
-- decisão do revisor.
-
-Avaliar apenas a resposta inteira pode ocultar mistura de acertos e invenções.
-
----
-
 # Uma rubrica separa dimensões
 
 | Dimensão | Pergunta |
@@ -617,21 +463,6 @@ Avaliar apenas a resposta inteira pode ocultar mistura de acertos e invenções.
 | dano | qual consequência teria o erro? |
 
 Evite uma única nota de “qualidade”.
-
----
-
-# Baseline simples torna o ganho demonstrável
-
-Compare com uma alternativa apropriada:
-
-- busca lexical;
-- regra ou dicionário;
-- TF-IDF;
-- resposta extrativa;
-- amostra de trabalho humano;
-- não realizar a tarefa.
-
-Uma solução mais complexa precisa justificar ganho, custo e risco adicionais.
 
 ---
 
@@ -660,22 +491,6 @@ Anonimização não é automática nem garantia absoluta.
 
 ---
 
-# Risco vai além de alucinação
-
-Inclua no protocolo:
-
-- privacidade e confidencialidade;
-- direitos autorais e licenças;
-- vieses e desempenho desigual;
-- dependência de fornecedor;
-- custo e impacto ambiental;
-- possibilidade de contestação;
-- reversibilidade da adoção.
-
-*(Bender et al., 2021; NIST, 2024)*
-
----
-
 # Documentação acompanha o sistema
 
 Registre, quando aplicável:
@@ -696,28 +511,13 @@ Model cards são uma referência para estruturar esse relato. *(Mitchell et al.,
 
 # U12-A05 · Auditoria de seis saídas
 
-**Modalidade:** avaliação independente e adjudicação em trio · **Tempo:** 35 minutos  
+**Modalidade:** avaliação independente e adjudicação em trio · **Em aula:** 12 min
 **Produto:** rótulos revisados, taxa apoiada e matriz de risco
 
 Confiram cada saída no corpus, identifiquem o erro de maior dano e preencham a
 matriz de risco antes de qualquer envio.
 
-Use o notebook `04_avaliacao_alucinacao_e_privacidade.ipynb`.
-
----
-
-# Do diagnóstico à decisão
-
-O resultado do experimento pode ser:
-
-- adoção para tarefa delimitada;
-- uso apenas como triagem;
-- uso com revisão obrigatória;
-- nova rodada após correções;
-- preferência pelo baseline;
-- não adoção.
-
-A decisão deve ser comparativa, documentada e revogável.
+Use o notebook [Notebook da atividade](../unidade_12/04_avaliacao_alucinacao_e_privacidade.ipynb).
 
 ---
 
@@ -726,15 +526,6 @@ A decisão deve ser comparativa, documentada e revogável.
 # 5 · Oficina
 
 ## Experimento controlado com modelo de linguagem
-
----
-
-# Produto: seção no mesmo relatório-notebook
-
-![w:1060 centralizada Baseline, protocolo e inspeção de casos conduzem a uma decisão de uso ou não adoção.](../unidade_12/imagens/05_entrega.svg)
-
-Serviço externo não é obrigatório. É possível trabalhar apenas com as saídas
-simuladas ou justificar que o corpus não pode ser enviado.
 
 ---
 
@@ -753,54 +544,17 @@ Pré-registro reduz a tentação de escolher apenas bons exemplos.
 
 ---
 
-# Resultado simulado não avalia fornecedor real
-
-Os arquivos desta unidade permitem aprender a:
-
-- aplicar uma rubrica;
-- separar tipos de erro;
-- calcular uma taxa;
-- comparar com fonte;
-- decidir com base em risco.
-
-Eles não permitem concluir que um produto comercial tem 50% de desempenho.
-
----
-
-# Roteiro dos 75 minutos
-
-| Tempo | Ação | Evidência |
-|---:|---|---|
-| 0–12 | definir tarefa e risco | contrato |
-| 12–25 | criar referência simples | baseline |
-| 25–38 | congelar prompts e amostra | protocolo |
-| 38–55 | produzir/importar saídas autorizadas | registro |
-| 55–67 | avaliar afirmações e casos | rubrica |
-| 67–75 | decidir adoção, revisão ou recusa | conclusão |
-
----
-
 <!-- _class: atividade -->
 
 # U12-A06 · Incremento cumulativo
 
-**Modalidade:** projeto individual ou grupo do projeto · **Tempo:** 75 minutos  
+**Modalidade:** projeto individual ou grupo do projeto · **Em aula:** 40 min
 **Produto:** seção de experimento ou não adoção fundamentada
 
 Registre modelo e versão quando houver, prompts, dados enviados, baseline, amostra,
 erros, custos e decisão. Atualize o mesmo relatório-notebook.
 
----
-
-<!-- _class: atividade -->
-
-# U12-A07 · Reproduzir e contestar
-
-**Modalidade:** revisão por pares · **Tempo:** 20 minutos  
-**Produto:** ponto claro, dúvida e mudança proposta
-
-O colega reconstrói tarefa, dados, prompt, fonte e julgamento de três respostas.
-Qualquer elemento ausente torna-se uma limitação explícita.
+[Guia e notebooks da unidade](../unidade_12/README.md)
 
 ---
 
@@ -819,31 +573,6 @@ Registre a alternativa adotada.
 
 ---
 
-# Checklist antes de concluir
-
-- [ ] tarefa e população de casos estão definidas;
-- [ ] baseline e protocolo foram congelados;
-- [ ] versão, data e configuração estão registradas;
-- [ ] toda afirmação retorna a uma fonte;
-- [ ] perguntas ausentes testam abstinência;
-- [ ] tipos e gravidades de erro foram examinados;
-- [ ] dados enviados e riscos estão documentados;
-- [ ] a decisão pode ser revista.
-
----
-
-# Linguagem que não exagera a evidência
-
-| Evite | Prefira |
-|---|---|
-| “o modelo compreendeu o documento” | “a saída correspondeu à referência neste caso” |
-| “a citação prova a resposta” | “o trecho citado sustenta esta afirmação” |
-| “RAG eliminou alucinações” | “a recuperação aumentou rastreabilidade, mas houve…” |
-| “o modelo tem 50% de acerto” | “3 de 6 saídas simuladas atenderam ao critério” |
-| “a IA decidiu” | “a equipe decidiu após avaliar…” |
-
----
-
 # Retorno ao exemplo inicial
 
 **Saída simulada:** “a escola foi fechada.”  
@@ -857,30 +586,6 @@ O caso passa por todo o protocolo:
 4. avaliar gravidade;
 5. corrigir tarefa e regra de evidência;
 6. decidir se o uso permanece aceitável.
-
----
-
-# O que entra no projeto cumulativo?
-
-```text
-problema + corpus + documentação + exploração + comparação
-        + relações + modelos + padrões + extração + tempo/espaço
-        + experimento controlado ou não adoção fundamentada
-```
-
-O modelo deve servir à investigação já construída, não redefini-la por conveniência.
-
----
-
-# Síntese
-
-- Representações preservam sinais diferentes.
-- Atenção combina contexto, mas não garante compreensão ou verdade.
-- Prompt é parte de um protocolo reproduzível.
-- RAG separa recuperação, resposta e verificação.
-- Citação precisa sustentar cada afirmação.
-- Métricas agregadas precisam de casos e gravidade.
-- Baseline, privacidade e reversibilidade participam da decisão.
 
 ---
 

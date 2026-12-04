@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 9"
 
 ## Agrupamentos e temas
 
-**Problema orientador:** como explorar padrões sem transformar resultados
-algorítmicos em grupos naturais ou temas autoevidentes?
+**Problema orientador:** como explorar padrões sem transformar resultados algorítmicos em grupos naturais ou temas autoevidentes?
+
+[Capítulo no livro](../livro/capitulos/09-agrupamentos/capitulo.qmd) · [Guia e notebooks](../unidade_09/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ algorítmicos em grupos naturais ou temas autoevidentes?
 4. Agrupar documentos por vocabulário
 5. Interpretar tópicos como misturas probabilísticas
 6. Integrar uma exploração prudente ao projeto
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -102,23 +105,11 @@ semelhança.
 
 ---
 
-# Entre casos e grupos há decisões
-
-```text
-casos → variáveis → escala → distância → algoritmo → número de grupos
-      → caracterização → nomeação → interpretação histórica
-```
-
-O algoritmo organiza padrões segundo essa cadeia. Ele não elimina as escolhas
-anteriores nem produz sozinho uma explicação.
-
----
-
 <!-- _class: atividade -->
 
 # U09-A01 · Padrão, grupo ou hipótese?
 
-**Modalidade:** duplas · **Tempo:** 15 minutos  
+**Modalidade:** duplas · **Em aula:** 8 min
 **Produto:** afirmação exploratória revisada
 
 Comparem:
@@ -129,6 +120,8 @@ Comparem:
 Listem as decisões intermediárias e reescrevam a segunda frase como hipótese que
 possa ser confrontada com casos e fontes.
 
+[Guia e notebooks da unidade](../unidade_09/README.md)
+
 ---
 
 <!-- _class: divisor -->
@@ -136,20 +129,6 @@ possa ser confrontada com casos e fontes.
 # 1 · O que significa estar perto?
 
 ## Escala, distância e K-means
-
----
-
-# Distância é uma escolha teórica
-
-Para duas instituições, “parecidas” pode significar proximidade em:
-
-- tamanho do acervo;
-- frequência de eventos;
-- público anual;
-- orçamento;
-- combinação dessas dimensões.
-
-Escolher variáveis e distância define quais diferenças serão visíveis.
 
 ---
 
@@ -183,20 +162,6 @@ Leitura: o caso está um desvio-padrão acima da média.
 
 ---
 
-# Padronizar não torna a análise neutra
-
-Depois da padronização:
-
-- cada variável tem média 0 e desvio-padrão 1;
-- uma diferença típica em eventos pesa como uma diferença típica em orçamento;
-- extremos continuam influentes;
-- variáveis redundantes ainda podem receber peso duplicado;
-- o significado substantivo das dimensões não desaparece.
-
-É uma nova pergunta, não uma correção universal.
-
----
-
 # Distância euclidiana: uma linha reta
 
 ![bg right:42% contain Pontos em duas dimensões mostram que escalas diferentes modificam a distância e a vizinhança.](../unidade_09/imagens/01_escala_distancia.svg)
@@ -212,21 +177,6 @@ Cada dimensão contribui pela diferença ao quadrado.
 
 ---
 
-# Quadrados dão peso a diferenças grandes
-
-Se uma dimensão difere 2 unidades, sua contribuição é $2^2=4$.
-
-Se difere 10 unidades, contribui $10^2=100$.
-
-Consequências:
-
-- variáveis de grande escala dominam sem padronização;
-- valores extremos podem deslocar distâncias;
-- muitas variáveis pouco informativas podem diluir o padrão;
-- distância geométrica não equivale automaticamente a proximidade histórica.
-
----
-
 # Como o K-means organiza os casos
 
 1. escolhe $k$ centros iniciais;
@@ -236,21 +186,6 @@ Consequências:
 5. para quando a solução deixa de mudar suficientemente.
 
 O resultado favorece grupos compactos em torno de médias.
-
----
-
-# O centro é um resumo matemático
-
-Um centroide pode não corresponder a nenhuma instituição real.
-
-Ele representa o perfil médio do grupo nas variáveis usadas. Por isso:
-
-- não o trate como instituição “típica” sem verificar casos;
-- examine distâncias ao centro;
-- leia casos próximos e distantes;
-- não atribua essência ao número do cluster.
-
-Cluster 0 não vem “antes” do cluster 1.
 
 ---
 
@@ -289,25 +224,11 @@ grupos; não demonstra que existem três tipos naturais.
 
 ---
 
-# Escolha soluções plausíveis, não um número mágico
-
-Compare pelo menos duas possibilidades:
-
-| Pergunta | Evidência |
-|---|---|
-| os casos ficam coesos? | silhueta e distâncias |
-| os perfis diferem de modo legível? | médias, medianas e gráficos |
-| a solução resiste a pequenas mudanças? | estabilidade |
-| os nomes sobrevivem à leitura? | casos típicos e exceções |
-| a divisão serve à pergunta? | argumento humanístico |
-
----
-
 <!-- _class: atividade -->
 
 # U09-A02 · Escala e número de grupos
 
-**Modalidade:** individual e decisão em dupla · **Tempo:** 30 minutos  
+**Modalidade:** individual e decisão em dupla · **Em aula:** 10 min
 **Produto:** duas soluções comparadas
 
 1. Comparem rótulos com e sem padronização.
@@ -315,6 +236,8 @@ Compare pelo menos duas possibilidades:
 3. Escolham duas soluções plausíveis.
 4. Expliquem o que cada métrica favorece.
 5. Registrem a pergunta substantiva ainda sem resposta.
+
+[Guia e notebooks da unidade](../unidade_09/README.md)
 
 ---
 
@@ -349,21 +272,6 @@ não é uma cronologia nem uma classificação histórica.
 
 ---
 
-# Cortar a árvore é uma decisão
-
-O dendrograma não chega com uma linha de corte obrigatória.
-
-Um corte mais baixo produz mais grupos; um corte mais alto, menos grupos.
-
-Pergunte:
-
-- quais fusões parecem substantivamente heterogêneas?
-- a solução é comparável ao K-means?
-- casos próximos possuem fontes ou contextos compatíveis?
-- o corte é estável a outras variáveis e distâncias?
-
----
-
 # Caracterize antes de nomear
 
 ![w:1010 centralizada Mapa de calor mostra médias padronizadas de acervo, eventos, público e orçamento nos três grupos.](imagens/unidade_09/03_perfis_grupos.svg)
@@ -383,30 +291,6 @@ média”. Evite saltar diretamente para “modernas”, “precárias” ou “
 
 Os números descrevem dimensões simuladas. Nomes interpretativos exigiriam contexto
 institucional e documentação externa.
-
----
-
-# Casos próximos e distantes cumprem papéis distintos
-
-- próximo do centro: exemplifica o perfil matemático médio;
-- distante do centro: testa a capacidade do nome de acomodar exceções;
-- entre grupos: revela fronteira sensível;
-- extremo: pode deslocar o centro ou indicar outro processo;
-- documentalmente semelhante, mas geometricamente distante: questiona a representação.
-
-Não leia apenas os exemplares convenientes.
-
----
-
-# Dois algoritmos coincidem nesta simulação
-
-K-means com $k=3$ e hierarquia de Ward cortada em três grupos produzem a mesma
-partição, medida por ARI igual a 1.
-
-Isso ocorre porque a base foi construída com três perfis bem separados.
-
-Em dados históricos reais, concordância entre algoritmos pode ser parcial — e a
-discordância pode ser analiticamente informativa.
 
 ---
 
@@ -433,27 +317,11 @@ nítidos; não valida os nomes, as variáveis ou a generalização externa.
 
 ---
 
-<!-- _class: alerta -->
-
-# Estável não significa verdadeiro
-
-Uma solução pode ser estável e ainda:
-
-- usar variáveis inadequadas;
-- reproduzir estrutura criada pela coleta;
-- separar períodos ou acervos por artefatos;
-- sustentar nomes normativos;
-- não responder à pergunta humanística.
-
-Estabilidade avalia dependência a perturbações específicas, não realidade ontológica.
-
----
-
 <!-- _class: atividade -->
 
 # U09-A03 · Perfil, casos e estabilidade
 
-**Modalidade:** trios · **Tempo:** 35 minutos  
+**Modalidade:** trios · **Em aula:** 12 min
 **Produto:** perfil neutro, casos e teste de estabilidade
 
 1. Descrevam os três grupos sem adjetivos valorativos.
@@ -461,6 +329,8 @@ Estabilidade avalia dependência a perturbações específicas, não realidade o
 3. Comparem hierarquia e K-means.
 4. Interpretem mínimo, mediana e máximo do ARI.
 5. Proponham nomes somente ao final, marcados como hipóteses.
+
+[Guia e notebooks da unidade](../unidade_09/README.md)
 
 ---
 
@@ -472,22 +342,6 @@ Estabilidade avalia dependência a perturbações específicas, não realidade o
 
 ---
 
-# Em textos, a representação cria o espaço
-
-Decisões que alteram vizinhanças:
-
-- tokenização e caixa;
-- stopwords;
-- unigramas ou bigramas;
-- frequência mínima;
-- TF-IDF ou contagem;
-- normalização;
-- distância usada.
-
-Os documentos não chegam naturalmente como pontos.
-
----
-
 # Do texto ao grupo — e de volta ao texto
 
 ![w:1050 centralizada Textos tornam-se vetores, recebem grupos e retornam à leitura de termos e documentos.](../unidade_09/imagens/03_textos_clusters.svg)
@@ -496,17 +350,19 @@ Uma projeção colorida pode ajudar, mas termos e documentos sustentam a interpr
 
 ---
 
-# TF-IDF e cosseno retomam a Unidade 5
+<!-- _class: exemplo -->
 
-Nesta unidade:
+# De embeddings a uma hierarquia de textos
 
-- TF-IDF representa frequência e raridade lexical;
-- vetores são normalizados;
-- K-means organiza proximidade entre vetores;
-- silhueta usa distância cosseno para avaliação;
-- termos centrais e documentos permitem nomeação crítica.
+1. Represente cada trecho com um **embedding**.
+2. Agrupe os vetores com **Ward**, que trabalha com distância euclidiana e escolhe fusões pelo aumento de dispersão interna.
+3. Corte o dendrograma, descreva os grupos com **c-TF-IDF** e confira trechos centrais e de fronteira.
 
-Semelhança lexical não é equivalência de argumento ou contexto.
+**Leitura do perfil:** o c-TF-IDF destaca termos mais característicos do texto reunido de um grupo.
+
+O grupo **Educação escolar** reúne 60 excertos. Seu caso típico é T005. O trecho de fronteira, T022, também traz *teatro* e *música*.
+
+[Hierarquia, perfis e trechos no mesmo experimento](../livro/capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings)
 
 ---
 
@@ -516,19 +372,6 @@ Semelhança lexical não é equivalência de argumento ou contexto.
 
 Os grupos têm 60, 66 e 54 documentos; a silhueta cosseno é 0,434. Os nomes são
 hipóteses apoiadas em termos — ainda precisam sobreviver aos casos.
-
----
-
-<!-- _class: exemplo -->
-
-# Um documento próximo do centro
-
-T005 está próximo do centro do grupo provisoriamente chamado “educação”:
-
-> “educação escolar ensino biblioteca leitura curso matrícula educação…”
-
-Ele exemplifica o vocabulário dominante, mas não é o documento historicamente mais
-importante. “Representativo” significa apenas próximo do centro vetorial.
 
 ---
 
@@ -545,33 +388,15 @@ mostra que a fronteira temática é graduada.
 
 ---
 
-<!-- _class: alerta -->
+<!-- _class: exemplo -->
 
-# Projeção em duas dimensões pode enganar
+# PCA e t-SNE · A vizinhança é uma evidência?
 
-Reduzir milhares de termos a dois eixos:
+A **PCA** projeta as direções de maior variância. O **t-SNE** procura preservar relações locais e pode mudar de desenho com a inicialização e os parâmetros.
 
-- perde informação;
-- depende do método e dos parâmetros;
-- pode ampliar ou comprimir separações;
-- serve para explorar, não para provar grupos;
-- não substitui métricas no espaço original nem leitura documental.
+Escolha três documentos próximos no mapa. Compare seus vizinhos na projeção e nos vetores originais antes de interpretar a separação.
 
-Posição no gráfico não é posição histórica.
-
----
-
-# Período pode explicar o padrão lexical
-
-Antes de afirmar que um cluster “cresceu”, examine:
-
-- quantos documentos existem em cada período;
-- se o vocabulário mudou;
-- se gêneros e fontes têm composições diferentes;
-- se OCR e transcrição variam;
-- se documentos mistos foram distribuídos de outra forma.
-
-Contagem de rótulos combina fenômeno, corpus e representação.
+[Compare as duas projeções com os mesmos documentos](../livro/capitulos/09-agrupamentos/capitulo.qmd#tsne-vizinhancas)
 
 ---
 
@@ -579,7 +404,7 @@ Contagem de rótulos combina fenômeno, corpus e representação.
 
 # U09-A04 · Do vetor ao documento
 
-**Modalidade:** duplas · **Tempo:** 30 minutos  
+**Modalidade:** duplas · **Em aula:** 10 min
 **Produto:** nome provisório, evidência e exceção
 
 Para cada grupo:
@@ -589,6 +414,8 @@ Para cada grupo:
 3. classifiquem-nos como híbridos, ruidosos ou mal representados;
 4. comparem períodos sem afirmar crescimento automático;
 5. tentem refutar o próprio nome.
+
+[Guia e notebooks da unidade](../unidade_09/README.md)
 
 ---
 
@@ -637,31 +464,6 @@ $\theta_{d,k}$ é a proporção do componente $k$ no documento $d$.
 
 ---
 
-# As palavras sugerem, mas não nomeiam sozinhas
-
-| Tópico | Palavras de maior peso |
-|---:|---|
-| 0 | sanitária, cuidado, saúde, médico, posto, remédio |
-| 1 | ensino, professor, escola, patrimônio, música, teatro |
-| 2 | educação, escolar, ensino, patrimônio, cultura, leitura |
-
-Os tópicos 1 e 2 misturam vocabulários. Nomes excessivamente curtos apagariam essa
-estrutura.
-
----
-
-# Documentos de alta proporção podem surpreender
-
-T099 recebe alta proporção no tópico 0, embora comece por cultura:
-
-> “cultura artística patrimônio poesia espetáculo associação literária palco
-> médico posto…”
-
-As palavras “médico” e “posto” ajudam a explicar o resultado. O caso mostra por que
-listas de palavras e documentos precisam ser lidos conjuntamente.
-
----
-
 # Nomear é produzir uma hipótese interpretativa
 
 Um bom registro preserva:
@@ -677,6 +479,26 @@ Outra pessoa deve conseguir discordar do nome sem perder o resultado estatístic
 
 ---
 
+<!-- _class: exemplo -->
+
+# Do perfil do grupo aos tópicos
+
+O **c-TF-IDF** ajuda a descrever o vocabulário que distingue o grupo. O **LDA** estima misturas de tópicos em cada documento.
+
+No livro, ajustamos um LDA para toda a coleção e comparamos os pesos dos mesmos tópicos por grupo de Ward.
+
+| Grupo de Ward | Tópico 0 | Tópico 1 | Tópico 2 |
+|---|---:|---:|---:|
+| Saúde e atendimento | 0,721 | 0,029 | 0,250 |
+| Educação escolar | 0,015 | 0,671 | 0,314 |
+| Cultura e patrimônio | 0,675 | 0,012 | 0,314 |
+
+**Discuta:** o que os trechos ajudam a explicar sobre os grupos de Saúde e Cultura, ambos próximos do tópico 0?
+
+[Comparação de tópicos por grupo](../livro/capitulos/09-agrupamentos/capitulo.qmd#hierarquia-textual-embeddings)
+
+---
+
 # A média temporal descreve a composição
 
 ![w:1030 centralizada Linhas mostram proporções médias de três tópicos em três períodos da base fictícia.](imagens/unidade_09/06_evolucao_topicos.svg)
@@ -686,36 +508,11 @@ explica sozinha mudança histórica.
 
 ---
 
-# Duas explicações devem acompanhar a curva
-
-**Hipótese substantiva:** instituições sanitárias ganharam centralidade no terceiro
-período.
-
-**Hipótese de corpus:** mudou a composição de documentos, fontes ou vocabulário.
-
-Para distingui-las, precisamos retornar a documentos, metadados, critérios de
-inclusão e estabilidade da solução.
-
----
-
-# Como validar um tópico?
-
-- palavras formam padrão interpretável?
-- documentos de alta proporção sustentam o nome?
-- documentos mistos revelam fronteiras coerentes?
-- solução reaparece com outra semente ou número de tópicos?
-- especialistas reconhecem utilidade sem reificar?
-- o padrão ajuda a formular perguntas que retornam às fontes?
-
-Coerência estatística não substitui validade interpretativa.
-
----
-
 <!-- _class: atividade -->
 
 # U09-A05 · Tópicos como hipóteses
 
-**Modalidade:** grupos de 3 · **Tempo:** 35 minutos  
+**Modalidade:** grupos de 3 · **Em aula:** 10 min
 **Produto:** nomes concorrentes e explicações alternativas
 
 1. Nomeiem cada tópico com palavras e três documentos.
@@ -723,6 +520,8 @@ Coerência estatística não substitui validade interpretativa.
 3. Escolham uma mudança temporal.
 4. Formulem uma explicação substantiva e outra ligada ao corpus.
 5. Preservem divergências entre os nomes propostos.
+
+[Guia e notebooks da unidade](../unidade_09/README.md)
 
 ---
 
@@ -734,49 +533,11 @@ Coerência estatística não substitui validade interpretativa.
 
 ---
 
-# A entrega conecta escolhas e casos
-
-![w:1070 centralizada Representação, distância, comparação, estabilidade, casos e interpretação limitada formam a cadeia da entrega.](../unidade_09/imagens/05_cadeia_entrega.svg)
-
-Mais algoritmos não produzem automaticamente mais evidência. Escolha um percurso
-coerente e teste suas decisões.
-
----
-
-# Escolha apenas um percurso principal
-
-<div class="tres-colunas">
-
-<div class="cartao"><strong>Perfis numéricos</strong><br><br>Variáveis, escala, distância, K-means ou hierarquia.</div>
-
-<div class="cartao"><strong>Textos ou tópicos</strong><br><br>Representação lexical, clusters ou misturas de tópicos.</div>
-
-<div class="cartao"><strong>Não adoção</strong><br><br>Padrão sem utilidade para a pergunta, com alternativa descritiva.</div>
-
-</div>
-
----
-
-# Antes de agrupar, verifique a pertinência
-
-O projeto precisa de:
-
-- pergunta exploratória aberta a padrões não previstos;
-- unidades comparáveis;
-- representação justificável;
-- número de casos compatível;
-- condições para leitura de perfis e exceções;
-- benefício analítico que supere a complexidade adicionada.
-
-Não crie grupos apenas porque o algoritmo está disponível.
-
----
-
 <!-- _class: atividade -->
 
 # U09-A06 · Incremento do relatório-notebook
 
-**Modalidade:** equipes do projeto · **Tempo:** 75 minutos  
+**Modalidade:** equipes do projeto · **Em aula:** 40 min
 **Produto:** nova seção no mesmo relatório-notebook cumulativo
 
 Incluam:
@@ -787,32 +548,7 @@ Incluam:
 4. caracterização e estabilidade;
 5. casos típicos, exceções, nomes provisórios e limites.
 
----
-
-# Compare decisões que poderiam mudar o resultado
-
-| Percurso | Comparação mínima |
-|---|---|
-| perfis numéricos | com/sem padronização ou dois valores de $k$ |
-| hierarquia | dois cortes ou métodos de ligação |
-| agrupamento textual | duas representações ou números de grupos |
-| tópicos | dois números de tópicos ou sementes |
-| não adoção | método proposto e alternativa mais coerente |
-
-Registre o que permaneceu e o que mudou.
-
----
-
-# Roteiro dos 75 minutos
-
-| Tempo | Ação | Evidência |
-|---:|---|---|
-| 0–12 | justificar pergunta | pergunta e unidade |
-| 12–25 | definir representação | quadro de decisões |
-| 25–42 | comparar especificações | tabela ou gráfico |
-| 42–55 | caracterizar e testar | perfis e estabilidade |
-| 55–66 | retornar aos casos | amostra comentada |
-| 66–75 | limitar e integrar | parágrafo no projeto |
+[Guia e notebooks da unidade](../unidade_09/README.md)
 
 ---
 
@@ -829,23 +565,6 @@ Nomear é argumentar, não apenas rotular.
 
 ---
 
-<!-- _class: atividade -->
-
-# U09-A07 · Desfazer a reificação
-
-**Modalidade:** revisão por pares · **Tempo:** 20 minutos  
-**Produto:** ponto claro, dúvida e mudança prioritária
-
-O colega:
-
-1. sublinha frases que naturalizam cluster ou tópico;
-2. tenta reconstruir os nomes a partir dos casos;
-3. propõe uma especificação alternativa;
-4. identifica uma exceção omitida;
-5. verifica se o limite modifica a conclusão.
-
----
-
 # Retorno ao exemplo inicial
 
 As 18 instituições que mudaram de grupo não demonstram que uma partição está
@@ -856,34 +575,6 @@ As 18 instituições que mudaram de grupo não demonstram que uma partição est
 - nomes precisam declarar a especificação;
 - conclusões robustas devem sobreviver a alternativas plausíveis;
 - os casos são a evidência que permite interpretar a mudança.
-
----
-
-# O que entra no projeto cumulativo?
-
-Ao fim da unidade, o relatório-notebook registra:
-
-- pergunta exploratória e unidade;
-- representação e distância;
-- especificações comparadas;
-- diagnóstico de qualidade e estabilidade;
-- perfis, termos ou palavras de tópicos;
-- casos típicos, mistos e excepcionais;
-- nomes provisórios e explicações alternativas;
-- decisão de usar, revisar ou abandonar o percurso.
-
----
-
-# Síntese
-
-1. Semelhança depende da representação.
-2. Padronizar muda o peso relativo das variáveis.
-3. Inércia e silhueta não escolhem significado.
-4. Dendrogramas exigem um corte interpretado.
-5. Estabilidade não demonstra realidade natural.
-6. Clusters textuais exigem retorno aos documentos.
-7. Tópicos são misturas probabilísticas.
-8. Nomes são hipóteses contestáveis.
 
 ---
 

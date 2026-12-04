@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 10
 
 ## Extração estruturada de textos
 
-**Problema orientador:** como transformar passagens textuais em registros
-analisáveis sem apagar ambiguidade, contexto e proveniência?
+**Problema orientador:** como transformar passagens textuais em registros analisáveis sem apagar ambiguidade, contexto e proveniência?
+
+[Capítulo no livro](../livro/capitulos/10-extracao/capitulo.qmd) · [Guia e notebooks](../unidade_10/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ analisáveis sem apagar ambiguidade, contexto e proveniência?
 4. Avaliar extrações e examinar erros
 5. Observar a propagação de erros até um grafo
 6. Integrar uma base derivada ao projeto
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -89,23 +92,11 @@ permitiu rejeitar esse candidato.
 
 ---
 
-# Três camadas não devem ser colapsadas
-
-| Camada | Exemplo | O que representa |
-|---|---|---|
-| menção | `Santa Rita` | caracteres presentes em D008 |
-| entidade proposta | embarcação não cadastrada | referente interpretado no contexto |
-| registro | `D008`, posição, tipo `OUTRO` | representação criada pela pesquisa |
-
-O texto não entrega uma tabela pronta. A tabela materializa decisões.
-
----
-
 <!-- _class: atividade -->
 
 # U10-A01 · Menção, entidade ou alegação?
 
-**Modalidade:** duplas · **Tempo:** 15 minutos  
+**Modalidade:** duplas · **Em aula:** 8 min
 **Produto:** classificação acompanhada de evidência e incerteza
 
 Classifiquem:
@@ -115,6 +106,8 @@ Classifiquem:
 3. “Ana fundou a Liga”.
 
 Expliquem o que cada registro afirma e o que ainda precisa ser verificado.
+
+[Guia e notebooks da unidade](../unidade_10/README.md)
 
 ---
 
@@ -181,18 +174,6 @@ Guardar documento, início e fim permite:
 
 ---
 
-# A saída é uma tabela de propostas
-
-| documento | menção | início | fim | tipo | método |
-|---|---|---:|---:|---|---|
-| D001 | Ana Ferreira | 27 | 39 | PESSOA | dicionário |
-| D001 | Liga Aurora | 49 | 60 | ORGANIZAÇÃO | dicionário |
-| D001 | 12 de março de 1901 | 3 | 22 | DATA | regex |
-
-As linhas são resultados de regras documentadas, não fatos automaticamente validados.
-
----
-
 # Cobertura aparente pode esconder erro
 
 ![w:1040 centralizada Barras mostram onze menções de pessoas, dezesseis de organizações e oito de lugares encontradas pelo dicionário.](imagens/unidade_10/02_extracoes_por_tipo.svg)
@@ -230,35 +211,6 @@ Ela não sabe:
 Por isso, uma amostra anotada no próprio corpus é indispensável.
 
 *(Ehrmann et al., 2023)*
-
----
-
-<!-- _class: atividade -->
-
-# U10-A02 · Cobertura e falsos positivos
-
-**Modalidade:** duplas com papéis adversariais · **Tempo:** 25 minutos  
-**Produto:** uma revisão de regra e um caso que a desafia
-
-1. Uma pessoa amplia a cobertura do dicionário ou da regex.
-2. A outra procura um falso positivo criado pela mudança.
-3. A dupla registra ganho, novo risco e evidência textual.
-
-Use o notebook `01_reconhecimento_de_entidades.ipynb`.
-
----
-
-# Localizar não é identificar
-
-O reconhecimento responde:
-
-> “onde há uma possível menção e de qual tipo?”
-
-A etapa seguinte pergunta:
-
-> “a qual referente essa forma corresponde neste contexto?”
-
-Essa mudança exige separar semelhança gráfica de identidade.
 
 ---
 
@@ -315,21 +267,6 @@ A mesma cadeia recebe decisões diferentes porque o contexto participa da evidê
 
 ---
 
-# Uma ficha torna a decisão auditável
-
-| Campo | Exemplo para D008 |
-|---|---|
-| menção | Santa Rita |
-| candidato | L002 — lugar |
-| contexto | “vapor”; negação da cidade |
-| decisão | não vincular a L002 |
-| confiança | alta |
-| justificativa | tipo incompatível e negação explícita |
-
-Sem justificativa, confiança é apenas um número sem uso crítico.
-
----
-
 # “Não resolvido” é um resultado informativo
 
 Use-o quando:
@@ -347,29 +284,14 @@ Forçar um ID melhora artificialmente a completude e pode fabricar conexões.
 
 # U10-A03 · Ficha de vinculação
 
-**Modalidade:** decisão individual e adjudicação em trio · **Tempo:** 25 minutos  
+**Modalidade:** decisão individual e adjudicação em trio · **Em aula:** 12 min
 **Produto:** quatro fichas com evidência, decisão e confiança
 
 Incluam D008 e registrem explicitamente: `não vincular a L002`.
 
 Na adjudicação, comparem a justificativa — não apenas o ID final.
 
-Use o notebook `02_desambiguacao_e_vinculacao.ipynb`.
-
----
-
-# Entidades vinculadas ainda não formam relações
-
-Encontrar “Ana Ferreira” e “Liga Aurora” na mesma passagem demonstra
-**coocorrência**.
-
-Para representar “Ana fundou a Liga”, ainda precisamos identificar:
-
-- ação ou vínculo;
-- papéis dos participantes;
-- tempo;
-- polaridade e modalidade;
-- trecho que sustenta a alegação.
+Use o notebook [Notebook da atividade](../unidade_10/02_desambiguacao_e_vinculacao.ipynb).
 
 ---
 
@@ -437,46 +359,17 @@ Uma regra que procura apenas `Ana + fundou + Liga` colapsa quatro situações.
 
 ---
 
-# Proximidade não prova relação
-
-> “Caio Martins falou com Dora Silva na Biblioteca Popular.”
-
-A passagem sustenta um evento de fala, mas não permite concluir automaticamente:
-
-- amizade;
-- colaboração institucional;
-- filiação de ambos à biblioteca;
-- relação duradoura.
-
-Modelar menos pode ser metodologicamente mais correto.
-
----
-
 <!-- _class: atividade -->
 
 # U10-A04 · Do trecho ao registro
 
-**Modalidade:** trios — modelador, crítico e documentador · **Tempo:** 30 minutos  
+**Modalidade:** trios — modelador, crítico e documentador · **Em aula:** 12 min
 **Produto:** tabela de eventos/relações e uma perda documentada
 
 Modelem D003, D009 e D010. Para cada passagem, registrem papéis, tempo,
 evidência e incerteza; depois comparem com a regra automática.
 
-Use o notebook `03_relacoes_eventos_e_tabelas.ipynb`.
-
----
-
-# Uma tabela legível ainda pode estar errada
-
-Antes de produzir gráficos ou grafos, pergunte:
-
-- quais menções foram perdidas?
-- quais foram incluídas indevidamente?
-- as fronteiras e os tipos coincidem?
-- a identidade atribuída está correta?
-- os erros se concentram em algum período ou fonte?
-
-É hora de comparar o sistema a uma anotação de referência.
+Use o notebook [Notebook da atividade](../unidade_10/03_relacoes_eventos_e_tabelas.ipynb).
 
 ---
 
@@ -571,40 +464,18 @@ Leitura: nesta amostra, as duas dimensões têm o mesmo desempenho.
 
 ---
 
-# A nota não substitui a leitura do erro
+<!-- _class: exemplo -->
 
-| Caso | Sistema | Referência | Diagnóstico |
-|---|---|---|---|
-| D008 | Santa Rita → L002/LUGAR | Santa Rita → OUTRO, sem ID | homônimo mal vinculado |
+# Catálogo ou spaCy? Leia o erro antes de escolher
 
-O mesmo erro aparece como:
+Em **12 excertos fictícios**, exigindo posições e tipo corretos, o catálogo obteve **F1 = 0,986** e o spaCy **0,708**.
 
-- falso positivo da representação `L002/LUGAR`;
-- falso negativo da representação `OUTRO`.
+- Em **D004**, o spaCy marcou todo *Hospital Central de Santa Rita* como lugar. O guia separa a organização do lugar.
+- Em **D008**, ambos trataram o nome de um vapor como lugar.
 
-Uma métrica agregada não mostra esse mecanismo.
+**Decida:** qual intervenção ajuda em cada erro? Que textos você acrescentaria para testar a escolha?
 
----
-
-# Avalie também por estratos
-
-Uma média geral pode esconder diferenças por:
-
-- tipo de entidade;
-- fonte ou coleção;
-- período histórico;
-- qualidade do OCR;
-- comprimento e gênero documental.
-
-Se um grupo tem poucos casos, mostre também as contagens e os exemplos.
-
----
-
-# Um erro percorre toda a cadeia
-
-![w:1040 centralizada Dois painéis mostram que vincular uma embarcação como cidade cria um nó e uma conexão espacial espúrios no grafo.](imagens/unidade_10/05_erro_em_cascata.svg)
-
-O grafo herda as decisões de reconhecimento, vinculação e extração de relações.
+[Experimento completo](../livro/capitulos/10-extracao/capitulo.qmd#ner-modelo-treinado) · [Excertos D004 e D008](../livro/capitulos/10-extracao/dados/documentos.csv)
 
 ---
 
@@ -621,25 +492,11 @@ Sem o documento e o trecho, a aresta fica difícil de contestar ou corrigir.
 
 ---
 
-# Centralidade não corrige extração
-
-Um nó pode parecer importante porque:
-
-- seu nome é mais fácil de reconhecer;
-- o catálogo tem mais variantes para ele;
-- determinada fonte foi super-representada;
-- homônimos foram indevidamente reunidos;
-- relações incertas foram tratadas como confirmadas.
-
-Antes da medida estrutural, audite a construção das arestas.
-
----
-
 <!-- _class: atividade -->
 
 # U10-A05 · Erro em cascata
 
-**Modalidade:** duplas · **Tempo:** 30 minutos  
+**Modalidade:** duplas · **Em aula:** 12 min
 **Produto:** duas linhas de auditoria e comparação antes/depois
 
 1. Expliquem um falso positivo e um falso negativo.
@@ -647,21 +504,7 @@ Antes da medida estrutural, audite a construção das arestas.
 3. Proponham uma correção.
 4. Reavaliem exatamente a mesma amostra.
 
-Use o notebook `04_avaliacao_validacao_e_rede.ipynb`.
-
----
-
-# Da avaliação ao projeto
-
-A pergunta final não é apenas “a métrica é alta?”.
-
-Pergunte também:
-
-- os tipos extraídos respondem ao problema de pesquisa?
-- os erros ameaçam a interpretação substantiva?
-- há recursos para validar e corrigir?
-- a tabela permanece ligada às fontes?
-- uma solução manual seria mais adequada à escala do corpus?
+Use o notebook [Notebook da atividade](../unidade_10/04_avaliacao_validacao_e_rede.ipynb).
 
 ---
 
@@ -682,53 +525,11 @@ decisões documentadas nas unidades anteriores.
 
 ---
 
-# O incremento precisa mostrar processo e resultado
-
-Inclua:
-
-1. entidade, relação ou evento de interesse;
-2. esquema e regras de representação;
-3. amostra anotada e protocolo;
-4. tabela extraída com ligação à fonte;
-5. métricas, contagens e exemplos de erro;
-6. interpretação e limites.
-
-Código sem análise não constitui a entrega.
-
----
-
-# Não adoção também pode ser o produto correto
-
-Justifique não usar extração estruturada quando:
-
-- o corpus é pequeno e a leitura manual é suficiente;
-- as categorias destroem distinções relevantes;
-- o OCR inviabiliza a localização confiável;
-- a validação necessária excede os recursos;
-- as entidades não respondem à pergunta do projeto.
-
-Registre a alternativa metodológica escolhida.
-
----
-
-# Roteiro dos 75 minutos
-
-| Tempo | Ação | Evidência produzida |
-|---:|---|---|
-| 0–15 | definir entidade/relação/evento | esquema |
-| 15–30 | criar amostra anotada | ouro local |
-| 30–48 | extrair e vincular | tabela rastreável |
-| 48–60 | calcular e ler erros | métricas + casos |
-| 60–68 | revisar regras | antes/depois |
-| 68–75 | integrar limites | conclusão |
-
----
-
 <!-- _class: atividade -->
 
 # U10-A06 · Incremento do relatório-notebook
 
-**Modalidade:** projeto individual ou grupo do projeto · **Tempo:** 75 minutos  
+**Modalidade:** projeto individual ou grupo do projeto · **Em aula:** 45 min
 **Produto:** seção cumulativa com esquema, extração e validação
 
 Trabalhe no próprio corpus. Preserve texto original, identificadores, método,
@@ -736,22 +537,7 @@ incerteza e decisões de exclusão.
 
 Se não adotar o método, apresente diagnóstico e alternativa.
 
----
-
-<!-- _class: atividade -->
-
-# U10-A07 · Rastrear até a fonte
-
-**Modalidade:** revisão por pares · **Tempo:** 20 minutos  
-**Produto:** parecer breve e decisão do autor
-
-O colega deverá:
-
-1. escolher três linhas da tabela;
-2. retornar aos trechos originais;
-3. questionar uma vinculação e um evento;
-4. propor uma correção;
-5. receber resposta fundamentada do autor.
+[Guia e notebooks da unidade](../unidade_10/README.md)
 
 ---
 
@@ -767,49 +553,12 @@ O colega deverá:
 
 ---
 
-# A linguagem deve preservar o estatuto da evidência
-
-| Evite | Prefira |
-|---|---|
-| “o texto prova que…” | “a passagem afirma que…” |
-| “P001 é Ana F.” | “Ana F. foi vinculada a P001 porque…” |
-| “o sistema descobriu fatos” | “as regras produziram alegações candidatas” |
-| “a precisão é 91,7%” | “na amostra e no critério definidos, foi 91,7%” |
-| “o grafo mostra a realidade” | “o grafo representa as extrações validadas” |
-
----
-
 # Retorno ao exemplo inicial
 
 ![w:1010 centralizada A menção Santa Rita conduz a cidade ou embarcação; o contexto sustenta a rejeição do identificador de lugar.](imagens/unidade_10/01_ambiguidade_santa_rita.svg)
 
 O caso D008 ensina o percurso inteiro: reconhecer a menção, propor candidato,
 ler o contexto, rejeitar a ligação inadequada e impedir um erro no grafo.
-
----
-
-# O que entra no projeto cumulativo?
-
-```text
-problema + corpus + documentação + exploração + comparação
-        + relações + modelos + padrões
-        + extração rastreável e validada
-```
-
-A nova camada deve ampliar a resposta ao mesmo problema — não iniciar um projeto
-desconectado.
-
----
-
-# Síntese
-
-- NER localiza e tipifica menções.
-- Vinculação propõe referentes; contexto pode rejeitá-los.
-- Relações e eventos são alegações estruturadas.
-- Documento, posição e trecho preservam rastreabilidade.
-- Precisão, revocação e F1 resumem uma amostra definida.
-- Exemplos de erro explicam o mecanismo por trás da nota.
-- Todo grafo derivado herda escolhas e falhas anteriores.
 
 ---
 

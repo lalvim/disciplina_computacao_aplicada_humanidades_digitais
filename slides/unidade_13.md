@@ -15,8 +15,9 @@ footer: "Computação Aplicada a Problemas em Humanidades Digitais · Unidade 13
 
 ## Validade, robustez e vieses
 
-**Problema orientador:** que evidências permitem sustentar uma conclusão — e como
-seu alcance muda diante de outras medidas, especificações, grupos e contextos?
+**Problema orientador:** que evidências permitem sustentar uma conclusão — e como seu alcance muda diante de outras medidas, especificações, grupos e contextos?
+
+[Capítulo no livro](../livro/capitulos/13-validade/capitulo.qmd) · [Guia e notebooks](../unidade_13/README.md)
 
 ---
 
@@ -28,6 +29,8 @@ seu alcance muda diante de outras medidas, especificações, grupos e contextos?
 4. Investigar diferenças entre grupos e contextos
 5. Transformar ameaças em verificações e ações
 6. Reescrever o alcance das conclusões
+
+**Em aula:** exemplos guiados, atividades breves e oficina final. Use o capítulo e os notebooks para retomar os procedimentos.
 
 ---
 
@@ -105,23 +108,11 @@ uma inferência específica, apoiada por evidências específicas.
 
 ---
 
-# Vocabulário da unidade
-
-| Termo | Pergunta central |
-|---|---|
-| validade | a evidência sustenta esta inferência? |
-| robustez | a conclusão muda sob escolhas defensáveis? |
-| incerteza | quais valores ou decisões seguem compatíveis? |
-| generalização | até onde a conclusão pode ser transportada? |
-| viés | há desvio sistemático na produção do resultado? |
-
----
-
 <!-- _class: atividade -->
 
 # U13-A01 · Localizar a ameaça
 
-**Modalidade:** duplas · **Tempo:** 15 minutos  
+**Modalidade:** duplas · **Em aula:** 8 min
 **Produto:** três ameaças e uma evidência para cada uma
 
 Para “o classificador mostra que o discurso cresceu”, identifiquem ameaças de:
@@ -129,6 +120,8 @@ Para “o classificador mostra que o discurso cresceu”, identifiquem ameaças 
 1. construto;
 2. inferência dentro do estudo;
 3. alcance fora do corpus.
+
+[Guia e notebooks da unidade](../unidade_13/README.md)
 
 ---
 
@@ -210,32 +203,6 @@ Elas não competem; apontam partes diferentes do argumento.
 
 ---
 
-# Exemplo: “o tema aumentou”
-
-| Dimensão | Ameaça | Evidência útil |
-|---|---|---|
-| construto | palavra não equivale a tema | concordâncias e variantes |
-| interna | cobertura aumentou | metadados por período |
-| externa | um acervo não representa todos | replicação em outro corpus |
-
-A conclusão deve mudar quando a evidência não resolve a ameaça.
-
----
-
-# Validade não é apenas precisão técnica
-
-Um classificador pode ter desempenho alto e ainda:
-
-- operacionalizar a categoria errada;
-- aprender marcas do acervo;
-- falhar no período relevante;
-- excluir casos não digitalizados;
-- sustentar uma inferência mais forte do que os dados permitem.
-
-“Funciona” sempre exige completar: para qual tarefa, população e uso?
-
----
-
 # Uma matriz liga ameaça a ação
 
 | Alegação | Ameaça | Evidência | Efeito possível |
@@ -252,27 +219,13 @@ Uma lista genérica de limitações não altera o estudo.
 
 # U13-A02 · Cadeia de uma alegação
 
-**Modalidade:** individual e revisão em dupla · **Tempo:** 30 minutos  
+**Modalidade:** individual e revisão em dupla · **Em aula:** 10 min
 **Produto:** cadeia completa e três ameaças priorizadas
 
 Escolha uma conclusão do projeto e registre conceito, indicador, transformação,
 resultado e inferência. O colega deverá tentar quebrar um elo e pedir evidência.
 
-Use o notebook `01_validade_de_construto_interna_e_externa.ipynb`.
-
----
-
-# O mapa define o que precisa ser avaliado
-
-Agora passamos da cadeia conceitual para evidências empíricas:
-
-- um baseline fornece escala;
-- métricas resumem padrões;
-- uma matriz localiza tipos de erro;
-- casos revelam mecanismos;
-- estratos mostram onde a média falha.
-
-Nenhum desses componentes basta isoladamente.
+Use o notebook [Notebook da atividade](../unidade_13/01_validade_de_construto_interna_e_externa.ipynb).
 
 ---
 
@@ -328,18 +281,6 @@ Leia ambos em seus documentos e contextos.
 
 ---
 
-# Métricas agregam; casos explicam mecanismos
-
-| Caso | Erro observado | Hipótese inicial |
-|---|---|---|
-| C008 | grafia histórica não reconhecida | mudança linguística |
-| C121 | novo vocabulário institucional | mudança temporal |
-| C180 | metadado de origem incorreto | qualidade da base |
-
-A hipótese organiza investigação; ainda precisa ser testada.
-
----
-
 # Confiança alta não garante acerto
 
 Na base fictícia:
@@ -375,46 +316,17 @@ Quantificar mostra extensão; ler casos ajuda a formular o mecanismo que produz 
 
 ---
 
-# Correção deve responder ao mecanismo
-
-| Mecanismo provável | Ação coerente |
-|---|---|
-| variantes históricas ausentes | ampliar léxico e testar novo período |
-| OCR degradado | melhorar transcrição ou restringir uso |
-| categoria incoerente | revisar protocolo de anotação |
-| cobertura desigual | buscar novas fontes ou limitar inferência |
-| confiança mal calibrada | calibrar e rever limiar |
-
-Ajustar o algoritmo não resolve todo problema de dados ou conceito.
-
----
-
 <!-- _class: atividade -->
 
 # U13-A03 · Amostra que desafia a média
 
-**Modalidade:** trio — analista, leitor e crítico · **Tempo:** 30 minutos  
+**Modalidade:** trio — analista, leitor e crítico · **Em aula:** 12 min
 **Produto:** baseline, amostra de 12 casos e hipóteses de erro
 
 Comparem modelo e baseline; estratifiquem a amostra; agrupem erros por hipótese e
 digam qual correção mudaria a interpretação do estudo.
 
-Use o notebook `02_avaliacao_quantitativa_e_qualitativa.ipynb`.
-
----
-
-# Uma avaliação ainda depende de escolhas
-
-O resultado observado muda com:
-
-- representação textual;
-- semente aleatória;
-- inclusão de casos ambíguos;
-- divisão entre treino e teste;
-- período usado para generalização;
-- métrica e limiar decisório.
-
-Sensibilidade torna essa dependência visível.
+Use o notebook [Notebook da atividade](../unidade_13/02_avaliacao_quantitativa_e_qualitativa.ipynb).
 
 ---
 
@@ -454,21 +366,6 @@ especificação deve representar uma decisão metodológica plausível.
 
 Retirar casos ambíguos melhora a nota, mas também muda a população de interesse.
 O teste temporal é mais difícil e mais informativo sobre generalização.
-
----
-
-# Defina o limiar antes de olhar
-
-Suponha que a tarefa exija **F1 ≥ 0,70**.
-
-| Especificação | F1 | Decisão |
-|---|---:|---|
-| principal | 0,742 | atende |
-| sem bigramas | 0,721 | atende |
-| outra semente | 0,713 | atende |
-| teste temporal | 0,648 | não atende |
-
-A decisão muda quando o contexto de teste se aproxima do uso pretendido.
 
 ---
 
@@ -530,25 +427,13 @@ Incerteza explícita é mais informativa que certeza fabricada.
 
 # U13-A04 · O que permanece?
 
-**Modalidade:** dupla — posição favorável e posição cética · **Tempo:** 30 minutos  
+**Modalidade:** dupla — posição favorável e posição cética · **Em aula:** 12 min
 **Produto:** conclusão robusta e conclusão forte demais
 
 Ordenem as especificações, definam um limiar, interpretem o bootstrap e indiquem
 qual afirmação resiste e qual excede a evidência.
 
-Use o notebook `03_robustez_incerteza_e_sensibilidade.ipynb`.
-
----
-
-# A média global pode esconder contextos
-
-Mesmo que a conclusão seja estável em várias especificações, pergunte:
-
-- quem entrou na amostra?
-- quem ficou invisível?
-- em quais períodos o método falha?
-- que origem ou gênero tem menos cobertura?
-- o erro tem a mesma consequência para todos?
+Use o notebook [Notebook da atividade](../unidade_13/03_robustez_incerteza_e_sensibilidade.ipynb).
 
 ---
 
@@ -566,19 +451,6 @@ Mesmo que a conclusão seja estável em várias especificações, pergunte:
 
 Concentrar toda a crítica no algoritmo deixa invisíveis decisões anteriores e
 consequências posteriores.
-
----
-
-# Quatro locais para investigar
-
-| Etapa | Pergunta |
-|---|---|
-| amostra | quais casos foram preservados, digitalizados e escolhidos? |
-| corpus | quais gêneros, períodos e vozes predominam? |
-| representação/modelo | quais sinais são favorecidos ou perdidos? |
-| uso | quem recebe a decisão e qual é a consequência? |
-
-Uma diferença de desempenho é pista, não diagnóstico de causa.
 
 ---
 
@@ -620,45 +492,20 @@ Cada hipótese pede um teste diferente.
 
 ---
 
-# Mudança temporal desafia generalização
+<!-- _class: exemplo -->
 
-O período antigo tem F1 0,650; o recente, 0,741.
+# História · Mudou o vocabulário ou a coleção?
 
-Antes de concluir “o modelo é enviesado contra textos antigos”, examine:
+No acervo fictício, a frequência de **moradia** muda conforme os jornais comparados.
 
-- qualidade e composição das fontes;
-- grafia e vocabulário;
-- critérios de anotação;
-- distribuição das classes;
-- processo de treinamento.
+| Recorte | Primeiro período | Segundo período |
+|---|---:|---:|
+| Toda a coleção | 37,7 | 56,2 |
+| Só jornais presentes nos dois períodos | 37,7 | 17,5 |
 
----
+Valores por mil palavras. **Tarefa:** escreva uma conclusão que explique a inversão e indique quais textos conferiria.
 
-# Diferença de desempenho não resume justiça
-
-Avaliação responsável inclui:
-
-- qualidade da representação;
-- distribuição de benefícios e danos;
-- possibilidade de contestação;
-- participação dos grupos afetados;
-- finalidade do sistema;
-- alternativas não algorítmicas.
-
-Paridade métrica pode ser insuficiente ou incompatível com outros objetivos.
-
----
-
-# Mitigação deve corresponder ao mecanismo
-
-| Hipótese | Teste | Mitigação possível |
-|---|---|---|
-| OCR pior no período antigo | auditar CER por período | corrigir OCR ou excluir uso |
-| léxico regional ausente | ler falsos negativos | ampliar recursos e reavaliar |
-| cobertura desigual | comparar metadados | incorporar novas fontes |
-| rótulo incoerente | dupla anotação | revisar definição |
-
-Não prometa correção antes de identificar a causa.
+[Caso completo](../livro/capitulos/15-aplicacoes/capitulo.qmd#aplicacao-historia) · [Textos do exercício](../livro/capitulos/15-aplicacoes/dados/historia.csv)
 
 ---
 
@@ -666,26 +513,13 @@ Não prometa correção antes de identificar a causa.
 
 # U13-A05 · Diferença, mecanismo e mitigação
 
-**Modalidade:** trios · **Tempo:** 35 minutos  
+**Modalidade:** trios · **Em aula:** 12 min
 **Produto:** lacuna quantificada, três mecanismos e respectivos testes
 
 Escolham período ou origem, leiam casos e preservem ao menos duas explicações
 rivais. Para cada uma, proponham evidência e ação coerente.
 
-Use o notebook `04_vieses_e_mudanca_de_contexto.ipynb`.
-
----
-
-# Da ameaça genérica à decisão
-
-Uma ameaça útil informa:
-
-1. qual alegação afeta;
-2. qual mecanismo é plausível;
-3. que evidência já existe;
-4. probabilidade e impacto;
-5. que verificação falta;
-6. como a conclusão deve mudar agora.
+Use o notebook [Notebook da atividade](../unidade_13/04_vieses_e_mudanca_de_contexto.ipynb).
 
 ---
 
@@ -706,108 +540,17 @@ testes do relatório-notebook.
 
 ---
 
-# Priorize em vez de listar tudo
-
-| Ameaça | Probabilidade | Impacto | Prioridade |
-|---|---|---|---|
-| medida não captura conceito | alta | alto | imediata |
-| semente altera poucos casos | média | baixo | monitorar |
-| transporte temporal falha | alta | alto | restringir uso |
-
-Uma matriz simples ajuda a concentrar recursos nas ameaças decisivas.
-
----
-
-# Cada ameaça precisa de ação
-
-Exemplos:
-
-- **construto:** ler concordâncias e revisar indicador;
-- **interna:** comparar composição e cobertura;
-- **externa:** testar outro período ou corpus;
-- **robustez:** variar duas especificações justificadas;
-- **viés:** estratificar métricas e examinar casos;
-- **incerteza:** mostrar faixa e decisão condicionada.
-
----
-
-# Reescreva a conclusão depois da auditoria
-
-**Forte demais:**
-
-> O classificador mede o discurso com desempenho satisfatório.
-
-**Condicionada:**
-
-> Na amostra fictícia, o modelo supera o baseline, mas a queda no teste temporal
-> limita seu uso comparativo entre períodos até que grafia, OCR e cobertura sejam
-> auditados.
-
----
-
-# Roteiro dos 75 minutos
-
-| Tempo | Ação | Evidência |
-|---:|---|---|
-| 0–12 | selecionar três alegações | mapa |
-| 12–27 | auditar três tipos de validade | matriz |
-| 27–42 | comparar baseline, métricas e casos | avaliação mista |
-| 42–55 | testar duas especificações | sensibilidade |
-| 55–65 | examinar período/grupo | auditoria de viés |
-| 65–75 | priorizar e reescrever | seção final |
-
----
-
 <!-- _class: atividade -->
 
 # U13-A06 · Incremento cumulativo
 
-**Modalidade:** projeto individual ou grupo do projeto · **Tempo:** 75 minutos  
+**Modalidade:** projeto individual ou grupo do projeto · **Em aula:** 40 min
 **Produto:** seção priorizada de validade e limitações
 
 Para cada ameaça, registre evidência, probabilidade, impacto, ação e efeito na
 conclusão. Atualize o mesmo relatório-notebook.
 
----
-
-<!-- _class: atividade -->
-
-# U13-A07 · Testar a conclusão
-
-**Modalidade:** revisão por pares · **Tempo:** 20 minutos  
-**Produto:** ponto claro, dúvida e mudança proposta
-
-O colega escolhe a alegação mais forte e procura:
-
-- um elo frágil;
-- uma especificação alternativa;
-- um grupo ou contexto omitido;
-- uma conclusão mais proporcional à evidência.
-
----
-
-# Checklist de validade
-
-- [ ] conceito e indicador estão ligados por argumento;
-- [ ] explicações rivais foram examinadas;
-- [ ] alcance temporal, documental e territorial está declarado;
-- [ ] baseline e métricas respondem à tarefa;
-- [ ] casos de erro foram lidos;
-- [ ] especificações plausíveis foram comparadas;
-- [ ] grupos incluem métricas e tamanhos;
-- [ ] ameaças alteram ações e conclusões.
-
----
-
-# Linguagem proporcional à evidência
-
-| Evite | Prefira |
-|---|---|
-| “o método é válido” | “esta inferência é sustentada sob…” |
-| “o resultado é robusto” | “a direção se mantém em 4 de 5 especificações…” |
-| “o modelo é enviesado” | “há lacuna que requer testar estes mecanismos…” |
-| “o bootstrap prova generalização” | “a faixa descreve reamostragem destes casos” |
-| “a limitação não afeta o resultado” | “a conclusão foi restringida a…” |
+[Guia e notebooks da unidade](../unidade_13/README.md)
 
 ---
 
@@ -817,30 +560,6 @@ O colega escolhe a alegação mais forte e procura:
 
 Não existe um único número descontextualizado. Existe uma conclusão sobre tarefa,
 amostra, medida e contexto — e ela enfraquece quando o uso exige transporte temporal.
-
----
-
-# O que entra no projeto cumulativo?
-
-```text
-problema + corpus + documentação + análises e modelos
-        + resultados rastreáveis
-        + validade, robustez, incerteza, vieses e ações
-```
-
-A Unidade 13 revisa toda a cadeia construída, não adiciona apenas outra técnica.
-
----
-
-# Síntese
-
-- Validade é propriedade de uma inferência apoiada por evidências.
-- Construto, interna e externa fazem perguntas diferentes.
-- Baseline e métricas precisam de leitura de casos.
-- Robustez compara escolhas defensáveis, não exige identidade.
-- Bootstrap não corrige seleção ou mudança de contexto.
-- Lacunas entre grupos orientam investigação; não provam causa.
-- Ameaças úteis mudam ações e alcance da conclusão.
 
 ---
 

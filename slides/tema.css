@@ -18,8 +18,8 @@ section {
   color: #202a33;
   font-family: "Aptos", "Source Sans 3", "Noto Sans", sans-serif;
   font-size: 28px;
-  line-height: 1.28;
-  padding: 54px 66px 46px;
+  line-height: 1.24;
+  padding: 40px 62px 48px;
 }
 
 h1,
@@ -31,13 +31,19 @@ h3 {
 
 h1 {
   border-bottom: 4px solid var(--teal);
-  font-size: 1.55em;
-  margin-bottom: 0.55em;
+  font-size: 1.48em;
+  margin: 0 0 0.46em;
   padding-bottom: 0.16em;
 }
 
 h2 {
   color: var(--teal);
+}
+
+p,
+ul,
+ol {
+  margin-block: 0.55em;
 }
 
 strong {
@@ -127,19 +133,24 @@ section.referencias {
 .duas-colunas {
   display: grid;
   gap: 34px;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .tres-colunas {
   display: grid;
   gap: 24px;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.duas-colunas :is(th, td),
+.tres-colunas :is(th, td) {
+  overflow-wrap: anywhere;
 }
 
 .cartao {
   background: #f2eee5;
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 12px 16px;
 }
 
 .pergunta {
@@ -155,6 +166,12 @@ section.referencias {
 
 .menor {
   font-size: 0.76em;
+}
+
+section p > img {
+  max-height: 385px;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 img[alt~="centralizada"] {

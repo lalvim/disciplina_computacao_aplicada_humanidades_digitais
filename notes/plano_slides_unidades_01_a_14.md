@@ -106,25 +106,28 @@ O arquivo `slides/README.md` explicará como visualizar ou exportar as apresenta
   centralidade.
 - **Fechamento:** associação ou rede pertinente ao projeto.
 
-### Unidade 7 — Modelos de associação condicionada
+### Unidade 7 — O que queremos prever?
 
-- **Exemplo inicial:** associação entre renda e equipamentos que muda ao considerar
-  urbanização e escolaridade.
-- **Núcleo:** regressão simples/múltipla, categorias de referência, controle,
-  interações, resíduos, diagnóstico e regressão logística.
-- **Fórmulas:** modelo linear, interação, probabilidade, chance e logito.
-- **Ilustrações:** reta e resíduos; controle; curvas de interação e logística.
-- **Fechamento:** modelo associativo ou não adoção fundamentada.
+- **Exemplo inicial.** Um acervo precisa estimar o tempo de revisão e encaminhar os
+  documentos que exigem revisão especializada.
+- **Núcleo.** Finalidade, horizonte, campos disponíveis, resposta numérica ou
+  categórica, regra de decisão e consequências do erro.
+- **Aplicação.** Uma base municipal sustenta duas tarefas, estimar uma taxa de
+  equipamentos culturais e classificar a presença de biblioteca.
+- **Fechamento.** Ficha de especificação da tarefa.
 
-### Unidade 8 — Classificação
+### Unidade 8 — Como ajustar modelos e avaliar seus erros em casos novos?
 
-- **Exemplo inicial:** documento tematicamente ambíguo classificado com consequências
-  diferentes para falso positivo e falso negativo.
-- **Núcleo:** anotação, concordância, treino/teste, baseline, logística, árvore,
-  TF-IDF, métricas, matriz de confusão e viés entre grupos.
-- **Fórmulas:** precisão, revocação, F1 e kappa.
-- **Ilustrações:** fluxo de anotação; divisão dos dados; matriz de confusão.
-- **Fechamento:** protótipo e análise de erros.
+- **Exemplo inicial.** Duas tarefas na mesma base municipal e um teste reservado
+  para comparar as previsões com as linhas de base.
+- **Núcleo.** Regressão linear simples e múltipla, resíduos, regressão logística,
+  treino, validação e teste, custo de erros e explicabilidade global e local.
+- **Métricas.** Erro assinado, MAE e RMSE na regressão. Matriz de confusão,
+  acurácia, precisão, revocação, F1 e calibração na classificação.
+- **Aplicação textual.** Guia de anotação, concordância, árvores, TF-IDF,
+  embeddings e avaliação por grupos ou períodos.
+- **Fechamento.** Protótipo comparado à linha de base, com inspeção de erros e
+  justificativa de uso ou revisão.
 
 ### Unidade 9 — Agrupamentos e temas
 

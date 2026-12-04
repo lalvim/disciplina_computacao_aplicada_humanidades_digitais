@@ -138,7 +138,7 @@ A pergunta sobre cobertura volta quando a série vem de textos. Uma palavra pode
 
 Na @fig-u11-lexico, o denominador representa a oportunidade de ocorrência. Dividir menções pelo número de documentos e multiplicar por 100 produz **menções por 100 documentos**. A medida pode ultrapassar 100 se houver repetições suficientes em cada documento. Em um corpus real, escolha o denominador a partir da pergunta. Número de documentos com menção, total de palavras e extensão das edições respondem a questões diferentes. Para comparar temas como no [Capítulo 9](../09-agrupamentos/capitulo.qmd#topicos-ao-longo-do-tempo), mantenha também uma representação comparável entre períodos.
 
-![Do volume do corpus às taxas lexicais e à releitura dos trechos. Esquema do terceiro laboratório.](imagens/03_tempo_textual.svg){#fig-u11-lexico fig-alt="Em cada período, a contagem do termo e o volume de palavras do corpus entram juntos no cálculo da taxa lexical. A curva orienta a seleção de trechos para releitura."}
+![Do volume do corpus às taxas lexicais e à releitura dos trechos. Esquema do terceiro laboratório.](imagens/03_tempo_textual.svg){#fig-u11-lexico fig-alt="Em cada período, o número de vezes que o termo aparece é dividido pelo total de documentos analisados. O resultado é expresso em menções por 100 documentos. A curva orienta a releitura dos trechos."}
 
 O @lst-u11-termos calcula as taxas anuais e aplica uma média centrada de cinco anos. Na @tbl-u11-termos, [2000](#lexico-2000) tem zero menções de *digital*, mas média móvel de 0,94. Ela incorpora duas menções em 2001 e duas em 2002. Na @fig-u11-termos, a curva começa a subir antes de alguns valores anuais que a compõem. Para datar a primeira ocorrência, volte à contagem anual e ao documento que sustenta a data.
 

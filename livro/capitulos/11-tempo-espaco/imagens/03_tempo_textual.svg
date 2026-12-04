@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img" aria-labelledby="title desc">
   <title id="title">Mesmo corpus, dividido por período</title>
-  <desc id="desc">Em cada período, a contagem do termo e o volume de palavras do corpus entram juntos no cálculo da taxa lexical. A curva orienta a seleção de trechos para releitura.</desc>
+  <desc id="desc">Em cada período, o número de vezes que o termo aparece é dividido pelo total de documentos analisados. O resultado é expresso em menções por 100 documentos. A curva orienta a releitura dos trechos.</desc>
   <defs>
     <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
   </defs>
@@ -15,11 +15,11 @@
   <rect x="76" y="229" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
   <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
   <text x="500" y="47" font-size="22" font-weight="bold">Mesmo corpus, dividido por período</text>
-  <text x="280" y="136.5" font-size="19" font-weight="bold">Contagem do termo</text>
-  <text x="280" y="156.5" font-size="17">Quantas ocorrências no período?</text>
-  <text x="720" y="136.5" font-size="19" font-weight="bold">Volume de texto</text>
-  <text x="720" y="156.5" font-size="17">Quantas palavras no mesmo período?</text>
-  <text x="500" y="258" font-size="21" font-weight="bold">Taxa lexical por período</text>
+  <text x="280" y="136.5" font-size="19" font-weight="bold">Menções ao termo</text>
+  <text x="280" y="156.5" font-size="17">Quantas vezes o termo aparece?</text>
+  <text x="720" y="136.5" font-size="19" font-weight="bold">Documentos analisados</text>
+  <text x="720" y="156.5" font-size="17">Quantos documentos há nesse período?</text>
+  <text x="500" y="258" font-size="21" font-weight="bold">Menções por 100 documentos</text>
   <text x="500" y="279" font-size="17">Localize mudanças na curva e volte aos trechos para interpretá-las.</text>
   </g>
 </svg>

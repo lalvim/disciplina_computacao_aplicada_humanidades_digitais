@@ -204,7 +204,7 @@ def textual():return [md('''# Temas e palavras ao longo do tempo
 Contagem lexical depende do volume do corpus. Usaremos menções por 100 documentos e
 uma média móvel, preservando a diferença entre palavra, tema e conceito.
 
-![Em cada período, a contagem do termo e o volume de palavras do corpus entram juntos no cálculo da taxa lexical. A curva orienta a seleção de trechos para releitura.](imagens/03_tempo_textual.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
+![Em cada período, o número de vezes que o termo aparece é dividido pelo total de documentos analisados. O resultado é expresso em menções por 100 documentos. A curva orienta a releitura dos trechos.](imagens/03_tempo_textual.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
 d=pd.read_csv("dados/termos_por_ano.csv")
 for termo in ["patrimonio","digital"]:
  d[f"taxa_{termo}"]=100*d[f"mencoes_{termo}"]/d.documentos

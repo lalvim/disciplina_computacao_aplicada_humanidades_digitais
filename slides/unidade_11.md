@@ -396,12 +396,11 @@ Use o notebook [Notebook da atividade](../unidade_11/02_tendencias_medias_moveis
 
 ---
 
-# Do corpus à releitura
+# Da contagem do termo à taxa
 
-![w:1030 centralizada Corpus, contagem e normalização produzem uma curva que deve retornar aos casos textuais.](../unidade_11/imagens/03_tempo_textual.svg)
+![w:1030 centralizada Em cada período, dividimos as menções ao termo pelo número de documentos e expressamos o resultado por 100 documentos.](../unidade_11/imagens/03_tempo_textual.svg)
 
-Uma palavra não equivale automaticamente a um tema; um tema não equivale a um
-conceito historicamente estável.
+Em 2020, a base registra **80 documentos** e **7 ocorrências de “digital”**. Cada documento conta uma vez no total de 80. Se uma notícia usa “digital” duas vezes, ela contribui com duas menções.
 
 ---
 

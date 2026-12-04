@@ -161,6 +161,12 @@ Depois de conferir os casos, podemos perguntar se a conclusão mudaria diante de
 
 ![Comparação de resultados sob decisões analíticas alternativas. Esquema do terceiro laboratório.](imagens/03_robustez.svg){#fig-u13-robustez fig-alt="Resultados da especificação de referência e de alternativas são comparados na análise de sensibilidade. A incerteza amostral responde a uma pergunta separada."}
 
+A análise de sensibilidade variou escolhas. Para examinar a variação da acurácia quando reamostramos os casos, acompanhe o erro D na @fig-u13-bootstrap-pares.
+
+![Duas reamostras de casos inteiros com acurácias diferentes.](imagens/06_bootstrap_pares.svg){#fig-u13-bootstrap-pares fig-alt="Três dos quatro casos são acertos e D é um erro. A reamostra A A B C tem quatro acertos. A reamostra A B D D tem dois."}
+
+A, B e C são acertos, e D é um erro. Quando D fica fora da reamostra, a acurácia pode chegar a 100%. Quando D aparece duas vezes e os outros dois sorteios são acertos, ela fica em 50%. Cada vez que uma linha é sorteada, preservamos juntos seu rótulo de referência e a previsão. As acurácias variam com os casos sorteados e o classificador permanece fixo.
+
 O @lst-u13-robustez lê os cinco cenários hipotéticos da @tbl-u13-sensibilidade. Em seguida, usa os 240 pares de referência e previsão do outro arquivo para fazer um **bootstrap**. A cada repetição, sorteia 240 linhas com reposição e recalcula a acurácia. Como a unidade é a linha, a referência e a previsão continuam juntas. Ao fim, usamos os percentis de 2,5% e 97,5% das 1.000 repetições. O intervalo descreve a variação sob esse procedimento e com o classificador fixo. Para dados dependentes, por exemplo várias notícias da mesma edição, a unidade de reamostragem deve acompanhar a dependência e o desenho. [Efron, artigo original sobre bootstrap](https://doi.org/10.1214/aos/1176344552)
 
 ~~~{#lst-u13-robustez .python lst-cap="Leitura das especificações hipotéticas e bootstrap da acurácia na base de predições."}

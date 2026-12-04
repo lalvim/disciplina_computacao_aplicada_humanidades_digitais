@@ -218,6 +218,12 @@ O **reconhecimento óptico de caracteres (OCR)** estima quais caracteres corresp
 
 ![A mesma linha sintética após degradação controlada da imagem.](dados/brutos/pagina_digitalizada_degradada.png){#fig-u03-ocr-degradada fig-alt="A linha ESCOLA NOTURNA E TRABALHO — 1890 aparece inclinada, com letras desfocadas e marcas sobre a imagem."}
 
+Depois de comparar as duas imagens, acompanhe a troca de um único caractere na @fig-u03-ocr-alinhamento.
+
+![Alinhamento de caracteres para localizar uma substituição em uma saída de OCR.](imagens/05_alinhar_ocr.svg){#fig-u03-ocr-alinhamento fig-alt="O zero na leitura ESC0LA ocupa o lugar da letra O em ESCOLA. Uma substituição em seis caracteres dá aproximadamente 16,7%."}
+
+Alinhe as duas formas. Os caracteres coincidem, exceto na posição em que o zero tomou o lugar da letra O. Dividir essa substituição pelos seis caracteres da referência dá cerca de 16,7% de erro no exemplo curto. A comparação da linha inteira segue a mesma ideia, com espaço para inserções e exclusões.
+
 Para medir os erros, precisamos de uma [transcrição de referência](dados/brutos/ocr_referencia.txt) conferida contra a imagem. Compare-a com a [saída fornecida para a imagem limpa](dados/brutos/ocr_precomputado.txt) e com a [saída didática para a imagem degradada](dados/brutos/ocr_precomputado_degradado.txt), que contém trocas preparadas para o exercício. A **distância de edição** conta o menor número de inserções, remoções e substituições para igualar duas sequências. Dividimos esse número pelo comprimento da referência para obter a taxa de erro por caractere (*character error rate*, CER) ou por palavra (*word error rate*, WER). Neste teste, a divisão por espaços trata o travessão como uma unidade na WER. Os espaços entram na contagem de caracteres.
 
 O @lst-u03-ocr calcula as taxas com os arquivos distribuídos, de modo que o leitor pode reconstruir a @tbl-u03-ocr sem instalar Tesseract. O laboratório também permite rodar o reconhecedor nas imagens e comparar uma nova saída com a mesma referência.
@@ -460,6 +466,12 @@ Com os identificadores preservados, podemos acrescentar o nome oficial do munic�
 
 ### Uma referência de município para cada ficha {#auditar-juncao-municipal}
 
+Na @fig-u03-juncao-passos, acompanhe as fichas [D001](#u03-ficha-d001) e [D007](dados/intermediarios/catalogo_normalizado.csv) numa junção em que simulamos a falta de Recife no extrato.
+
+![Correspondência pelo código municipal e preservação das fichas sem par.](imagens/06_juncao_por_chave.svg){#fig-u03-juncao-passos fig-alt="D001, cujo código é 3550308, encontra São Paulo. D007 tem o código 2611606 e fica sem par quando retiramos Recife do extrato municipal."}
+
+A busca encontra São Paulo para D001 pelo código 3550308. No recorte de teste, o código 2611606 de D007 fica sem par porque retiramos Recife. As duas fichas continuam no resultado porque a tabela de documentos define quais linhas precisamos conservar. O município ausente sinaliza um caso a investigar.
+
 Se o código de São Paulo aparecer duplicado na referência, cada ficha com esse código encontraria duas linhas. Já se um código faltar no extrato, uma junção interna manteria só as fichas com correspondência. Neste exercício, escolhemos uma **junção à esquerda**, pois queremos preservar também as fichas sem município de referência. A auditoria registra onde o vínculo faltou. Chaves ausentes merecem atenção. O pandas pode fazer dois nulos corresponderem, por isso exigimos que a chave municipal da referência venha preenchida. [Documentação de junções do pandas](https://pandas.pydata.org/docs/reference/api/pandas.merge.html)
 
 O @lst-u03-juncao lê o [extrato municipal](dados/brutos/extrato_codigos_municipios_ibge.csv), valida a relação esperada e cria uma coluna de diagnóstico. A @tbl-u03-juncao registra o que aconteceu com as fichas neste exemplo.
@@ -540,6 +552,12 @@ Repare na @tbl-u03-sql que tanto o catálogo completo quanto o teste sem Recife 
 A junção municipal preservou uma linha por ficha. O mesmo vale para o texto quando existe até um arquivo textual por ficha, como neste material. Já os temas exigem outra unidade. Na @fig-u03-modelo, siga a ficha até a relação documento–tema. Se trouxéssemos todos os temas para a tabela central por uma junção direta, [D001](#u03-ficha-d001) apareceria duas vezes. Se cruzássemos esses temas com os quatro indicadores de D001 usando somente o ID, teríamos oito combinações. Elas seriam produto da junção, sem evidência de oito ocorrências ou oito documentos.
 
 ![Tabelas derivadas e chaves do modelo documental.](imagens/03_modelo_relacional_base.svg){#fig-u03-modelo fig-alt="Uma tabela central de documentos se liga a municípios pelo código municipal e a textos, relações de tema e indicadores pelo identificador documental. Textos têm até uma linha por ficha. Temas e indicadores podem ter várias."}
+
+Na @fig-u03-lista-temas-passos, siga os dois temas de D001 até a tabela de relações.
+
+![Expansão de listas temáticas em pares documento–tema.](imagens/07_lista_de_temas.svg){#fig-u03-lista-temas-passos fig-alt="D001 gera duas linhas, uma para educação e outra para progresso. D002 gera uma linha para trabalho. Cada par continua ligado ao documento pelo ID."}
+
+Cada passagem pela lista de D001 produz um par: primeiro documento e educação, depois documento e progresso. D002 tem apenas trabalho e gera uma linha. A unidade da tabela derivada é o par. Na tabela central, cada ficha continua ocupando uma única linha.
 
 O @lst-u03-integracao lê o [JSON de metadados](dados/brutos/metadados.json) trabalhado no @lst-u03-metadados. Ele percorre cada ficha, registra cada associação temática em uma linha e lê os textos indicados para [D001](dados/brutos/D001.txt) e [D002](dados/brutos/D002.txt). Para marcar a origem, o nome do arquivo acompanha o conteúdo. O vínculo textual usa a mesma junção à esquerda, agora com validação um para um.
 

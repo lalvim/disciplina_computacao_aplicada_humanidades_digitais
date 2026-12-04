@@ -51,7 +51,13 @@ Padronizar torna a dispersão de cada variável comparável e deixa em aberto qu
 
 ### Da vizinhança ao K-means {#kmeans-e-silhueta}
 
-Com as variáveis padronizadas, podemos aplicar **K-means**. Escolhemos o número de grupos, $k$. O algoritmo atribui cada observação ao centro mais próximo e atualiza cada centro pela média dos casos do grupo. Ele repete essas etapas para reduzir a **inércia**, a soma dos quadrados das distâncias dos casos a seus centros. Como a solução depende da inicialização, o código usa várias inicializações e fixa a semente para reprodução.
+Com as variáveis padronizadas, podemos perguntar como os grupos se formam. Na @fig-u09-kmeans-passos, acompanhe o caso 4 enquanto os centros mudam de lugar.
+
+![Atribuição a centros, recálculo das médias e nova atribuição no K-means.](imagens/07_kmeans_passos.svg){#fig-u09-kmeans-passos fig-alt="Os casos 1, 2, 4 e 10 são atribuídos a centros iniciais 1 e 4. Os centros mudam para 1,5 e 7. O caso 4 passa ao primeiro grupo na segunda atribuição."}
+
+Numa reta com quatro casos, começamos com centros em 1 e 4. A primeira atribuição reúne 1 e 2 de um lado, e 4 e 10 do outro. Ao recalcular as médias, os centros passam a 1,5 e 7. Agora o caso 4 está a 2,5 do primeiro e a 3 do segundo, então muda de grupo. Essa troca leva a outro cálculo das médias.
+
+Esse é o ciclo do **K-means**. Escolhemos o número de grupos, $k$, atribuímos cada observação ao centro mais próximo e atualizamos os centros com as médias dos casos. O algoritmo repete essas operações para reduzir a **inércia**, a soma dos quadrados das distâncias dos casos aos centros. Como a solução depende da inicialização, o código usa várias inicializações e fixa a semente para reprodução.
 
 O @lst-u09-kmeans calcula as distâncias da @tbl-u09-vizinhos e ajusta K-means antes e depois da padronização. Execute os quatro blocos em ordem com Python, NumPy, pandas, SciPy e scikit-learn. Coloque os dois CSVs da unidade na subpasta `dados` da pasta de trabalho. [Instituições culturais](dados/instituicoes_culturais.csv) · [Coleção de excertos](dados/documentos_temas.csv).
 
@@ -119,9 +125,11 @@ Para investigar $k$, compare a @tbl-u09-k com a @fig-u09-k. A inércia cai quand
 
 ## Da hierarquia aos perfis {#hierarquia-e-perfis}
 
-Três grupos dão uma primeira solução. Vale perguntar se eles reaparecem com outra maneira de construí-los. No **agrupamento hierárquico aglomerativo**, começamos com um grupo por caso e fundimos grupos sucessivamente. O critério de **Ward** escolhe a fusão que produz o menor aumento da soma de quadrados dentro dos grupos. Como o K-means, usa a geometria euclidiana. A @fig-u09-hierarquia resume as fusões e a @fig-u09-dendrograma mostra o resultado. Leia de baixo para cima. A altura de uma junção informa a distância de fusão calculada pelo método, e um corte horizontal define quais ramos permanecem separados.
+Depois de ver os centros se moverem, podemos formar grupos de outra maneira. Na @fig-u09-hierarquia, leia de baixo para cima e acompanhe quem se une primeiro.
 
-![Construção de uma hierarquia por fusões sucessivas. Esquema do segundo laboratório.](imagens/02_hierarquia.svg){#fig-u09-hierarquia fig-alt="Casos são reunidos sucessivamente. Cortar a hierarquia produz uma partição."}
+![Fusões sucessivas de quatro casos e leitura de um corte com dois grupos.](imagens/08_ward_passos.svg){#fig-u09-hierarquia fig-alt="A, B, C e D começam separados. A e B se unem primeiro, depois C e D. Nesse ponto um corte produz dois grupos."}
+
+A e B formam o primeiro grupo. Na rodada seguinte, comparamos A–B, C e D, e C se une a D. Um corte antes da união final deixa dois grupos. No **agrupamento hierárquico aglomerativo**, começamos com um grupo por caso, escolhemos uma fusão e atualizamos as distâncias entre os grupos restantes. O critério de **Ward** escolhe o par que menos aumenta a soma de quadrados dentro dos grupos e usa a geometria euclidiana. No dendrograma das instituições, a @fig-u09-dendrograma, a altura de cada junção representa a distância de fusão e os ramos cruzados por um corte horizontal formam os grupos.
 
 ![Dendrograma de Ward das 120 instituições padronizadas. Gráfico do segundo laboratório.](imagens/02-resultado.png){#fig-u09-dendrograma fig-alt="As últimas fusões aparecem bem acima das junções dentro dos três ramos principais. A altura do corte define quais ramos entram juntos."}
 

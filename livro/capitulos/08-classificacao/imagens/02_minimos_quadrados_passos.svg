@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="342" viewBox="0 0 1120 342" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Qual reta deixa os pontos mais perto?</title>
+<desc id="descricao">Os mesmos pontos observados, com valores 1, 2 e 4, são comparados a duas retas. A primeira prevê 1, 2, 3 e soma 1 nos resíduos ao quadrado. A segunda prevê 2, 2, 2 e soma 5.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="342" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="35" y="18" width="510" height="263" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="290" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Reta A</text>
+<path d="M130 220 L452 220" fill="none" stroke="#d8cdbb" stroke-width="2"/>
+<path d="M130 220 L130 65" fill="none" stroke="#d8cdbb" stroke-width="2"/>
+<path d="M165 183 L405 113" fill="none" stroke="#176b68" stroke-width="3"/>
+<circle cx="165" cy="183" r="7" fill="#17324d" stroke="#fffdf8" stroke-width="2"/>
+<text x="178" y="175" text-anchor="start" font-size="15" font-weight="700" fill="#17324d">1</text>
+<circle cx="285" cy="148" r="7" fill="#17324d" stroke="#fffdf8" stroke-width="2"/>
+<text x="298" y="140" text-anchor="start" font-size="15" font-weight="700" fill="#17324d">2</text>
+<path d="M405 78 L405 113" fill="none" stroke="#a84f2a" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="405" cy="78" r="7" fill="#17324d" stroke="#fffdf8" stroke-width="2"/>
+<text x="418" y="70" text-anchor="start" font-size="15" font-weight="700" fill="#17324d">4</text>
+<text x="290" y="255" text-anchor="middle" font-size="21" font-weight="700" fill="#a84f2a">0² + 0² + 1² = 1</text>
+<rect x="570" y="18" width="510" height="263" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="825" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Reta B</text>
+<path d="M665 220 L987 220" fill="none" stroke="#d8cdbb" stroke-width="2"/>
+<path d="M665 220 L665 65" fill="none" stroke="#d8cdbb" stroke-width="2"/>
+<path d="M700 148 L940 148" fill="none" stroke="#176b68" stroke-width="3"/>
+<path d="M700 183 L700 148" fill="none" stroke="#a84f2a" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="700" cy="183" r="7" fill="#17324d" stroke="#fffdf8" stroke-width="2"/>
+<text x="713" y="175" text-anchor="start" font-size="15" font-weight="700" fill="#17324d">1</text>
+<circle cx="820" cy="148" r="7" fill="#17324d" stroke="#fffdf8" stroke-width="2"/>
+<text x="833" y="140" text-anchor="start" font-size="15" font-weight="700" fill="#17324d">2</text>
+<path d="M940 78 L940 148" fill="none" stroke="#a84f2a" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="940" cy="78" r="7" fill="#17324d" stroke="#fffdf8" stroke-width="2"/>
+<text x="953" y="70" text-anchor="start" font-size="15" font-weight="700" fill="#17324d">4</text>
+<text x="825" y="255" text-anchor="middle" font-size="21" font-weight="700" fill="#a84f2a">(−1)² + 0² + 2² = 5</text>
+<text x="560" y="318" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Ponto = observado   ·   Linha = previsão   ·   Tracejado vertical = resíduo</text>
+</g>
+</svg>

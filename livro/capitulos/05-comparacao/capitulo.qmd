@@ -194,9 +194,11 @@ O [caso de Educação](../15-aplicacoes/capitulo.qmd#educacao-sorteio) reúne as
 
 ### Reamostrar para examinar a variação da estimativa {#bootstrap-e-intervalo}
 
-O *bootstrap* começa pela amostra observada. Na @fig-u05-bootstrap, veja que o sorteio tem **reposição**. Uma ficha pode aparecer mais de uma vez ou ficar fora em uma repetição. Para manter os tamanhos de cada grupo, sorteamos 12 fichas da Capital e 12 do Interior, cada lista a partir do seu grupo, e recalculamos a diferença. Esse é um esquema para unidades tratadas como independentes em cada grupo. Com documentos agrupados por periódico, aplicaríamos reamostragem de unidades adequadas ao desenho, como periódicos inteiros.
+O *bootstrap* começa pela amostra observada. Na @fig-u05-bootstrap, acompanhe o que acontece com o documento A quando ele sai no primeiro sorteio.
 
-![Reamostragem com reposição dentro dos grupos e distribuição das estimativas.](imagens/02_fluxo_bootstrap.svg){#fig-u05-bootstrap fig-alt="Reamostras do mesmo tamanho, sorteadas com reposição, geram estimativas diferentes. O desenho de reamostragem herda estrutura e vieses da base."}
+![Duas reamostras com reposição a partir dos mesmos três documentos.](imagens/07_bootstrap_com_reposicao.svg){#fig-u05-bootstrap fig-alt="A amostra de 400, 600 e 800 palavras gera duas reamostras de três posições. A primeira repete 400 e tem média de cerca de 533. A segunda repete 800 e tem média de cerca de 733."}
+
+A volta a poder ser escolhido logo após o sorteio. Por isso, as suas 400 palavras entram duas vezes na primeira reamostra, junto com as 800 de C, produzindo uma média perto de 533. Na segunda, C aparece duas vezes e a média fica perto de 733. Em ambas, há três posições. Para comparar Capital e Interior, fazemos o mesmo dentro de cada grupo: sorteamos 12 fichas com reposição de cada lado e recalculamos a diferença de médias. Esse esquema trata as unidades como independentes dentro de cada grupo. Com documentos agrupados por periódico, o desenho pode exigir sortear periódicos inteiros.
 
 O @lst-u05-bootstrap repete o procedimento 4.000 vezes com semente fixa. Ordenamos os resultados e tomamos os quantis 0,025 e 0,975 para formar um **intervalo percentil** com nível nominal de 95%. Na @fig-u05-bootstrap-dados, a linha marca a estimativa observada e a faixa indica os limites da @tbl-u05-bootstrap.
 
@@ -231,7 +233,11 @@ O intervalo da @tbl-u05-bootstrap inclui zero e contrasta valores negativos bast
 
 ### Permutar para avaliar uma referência nula {#teste-de-permutacao}
 
-O bootstrap preservou o rótulo das fichas ao reamostrar. Para um **teste de permutação**, perguntamos que diferenças seriam esperadas se os rótulos fossem intercambiáveis sob a hipótese nula do exercício. Reunimos os valores, embaralhamos a atribuição aos grupos, preservamos os tamanhos 12 e 12 e recalculamos a diferença. A intercambiabilidade é mais forte que a igualdade das médias. Se os grupos tiverem distribuições diferentes mesmo com médias iguais, a troca livre de rótulos pode produzir outra referência. Os desvios-padrão da @tbl-u05-estimativas e o desenho da coleta ajudam a avaliar essa hipótese.
+O bootstrap preservou o rótulo das fichas ao reamostrar. Na @fig-u05-permutacao-passos, veja o que muda quando redistribuímos os rótulos dos mesmos quatro documentos.
+
+![Permutação dos rótulos de local com os mesmos documentos e tamanhos de grupo.](imagens/08_permutar_rotulos.svg){#fig-u05-permutacao-passos fig-alt="Capital começa com 400 e 600 palavras e Interior com 800 e 1.000. Trocando os rótulos dos documentos de 600 e 800 palavras, a diferença passa de menos 400 para menos 200 palavras."}
+
+No arranjo observado, as médias são 500 palavras na Capital e 900 no Interior, com diferença de −400. Depois da troca entre os documentos de 600 e 800 palavras, as médias ficam em 600 e 800 e a diferença passa a −200. Cada documento continua entrando uma vez e cada grupo mantém dois casos. No **teste de permutação**, repetimos essa redistribuição para saber que diferenças seriam esperadas sob a hipótese de rótulos intercambiáveis. No corpus completo, preservamos os tamanhos 12 e 12. A intercambiabilidade é mais forte que a igualdade das médias. Distribuições diferentes com médias iguais podem fazer a troca livre produzir outra referência. Os desvios-padrão da @tbl-u05-estimativas e o desenho da coleta ajudam a avaliar a hipótese.
 
 Suponha que cada periódico pertença a uma única localidade e compartilhe práticas editoriais entre seus documentos. Embaralhar fichas isoladas romperia essa estrutura. Seria preciso justificar trocas de periódicos inteiros ou outra regra compatível com o desenho. Se local e periódico estiverem inseparáveis, informe o limite e apresente o contraste descritivo.
 
@@ -639,7 +645,9 @@ Para testar se um embedding aproxima paráfrases no seu corpus, inclua também p
 
 As representações anteriores ajudam a localizar vizinhos por vocabulário ou por afinidade temática. Para verificar o que mudou entre duas transcrições, precisamos preservar ordem, acentos e pontuação quando esses detalhes importam. A **distância de edição de Levenshtein** conta o menor número de inserções, exclusões e substituições que transforma uma sequência em outra. Na @fig-u05-edicao, observe como o alinhamento distingue operações. A distância é o custo total mínimo, e a mudança de sentido depende do que cada operação alterou.
 
-![Operações elementares num alinhamento de sequências.](imagens/04_distancia_edicao.svg){#fig-u05-edicao fig-alt="Duas sequências são alinhadas. O diagrama distingue manter, substituir, inserir ou excluir elementos."}
+![Substituição e inserção na transformação de uma sequência de palavras em outra.](imagens/09_distancia_edicao_passos.svg){#fig-u05-edicao fig-alt="A escola abre vira a escola reabre depois de uma substituição. Inserir hoje completa a versão desejada, com duas operações em tokens."}
+
+“A escola abre” já coincide com “a escola reabre hoje” nas duas primeiras posições. Para obter a segunda versão, trocamos “abre” por “reabre” e acrescentamos “hoje”. A inserção sozinha deixaria “abre” no texto. A substituição sozinha deixaria a frase sem “hoje”. O custo mínimo é dois neste exemplo com um custo unitário por operação.
 
 Se $D_{i,j}$ é o custo para transformar os primeiros $i$ elementos de uma sequência nos primeiros $j$ da outra, zerar uma sequência exige excluir ou inserir todos os elementos da restante. Por isso $D_{i,0}=i$ e $D_{0,j}=j$. Para avançar, escolhemos o menor custo entre exclusão $D_{i-1,j}+1$, inserção $D_{i,j-1}+1$ e correspondência ou substituição $D_{i-1,j-1}+\mathbf{1}(a_i\ne b_j)$. É a mesma regra usada para avaliar a saída de OCR no Capítulo 3. Podemos dividir a distância pelo maior comprimento das duas sequências para comparar escalas, declarando a unidade.
 

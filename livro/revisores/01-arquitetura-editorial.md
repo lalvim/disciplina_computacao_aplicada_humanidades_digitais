@@ -15,6 +15,8 @@ Mapeie o problema, os pré-requisitos e o produto do capítulo no conteúdo prog
 
 Na releitura, verifique se a pergunta feita ao leitor nasce do caso que acabou de ser apresentado e se a resposta conduz ao próximo passo. Leia em voz alta as aberturas e as passagens entre prosa, tabelas e código para localizar frases de convite repetidas ou desligadas da explicação. Use a [diretriz de voz autoral](../diretrizes-editoriais.md#voz-autoral-e-conversa-com-o-leitor).
 
+Quando houver uma descrição passo a passo de um algoritmo, confira se ela é precedida de um exemplo ilustrado e se logo após a legenda há uma explicação que percorra o mesmo caso. Verifique a correspondência entre entradas, estados intermediários, saídas, unidades e código. Consulte a [diretriz sobre intuição visual](../diretrizes-editoriais.md#intuição-visual-antes-do-algoritmo).
+
 ## Entrega
 
 Entregue um mapa da sequência e indique pelo menos uma decisão sobre encadeamento, distribuição de tópicos ou ligação com o projeto cumulativo. Use o [modelo de parecer](modelo-de-parecer.md) e vincule cada achado à seção examinada. Consulte a matriz do [revisor de cobertura curricular e dos notebooks](08-cobertura-curricular-e-notebooks.md) para examinar a distribuição dos itens entre capítulos.

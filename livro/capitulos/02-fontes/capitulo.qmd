@@ -68,7 +68,13 @@ Vamos traduzir essa distinção em filtros. O primeiro delimita o período, de *
 
 : Efeito dos critérios de seleção sobre o catálogo fictício. Cada linha aplica os critérios acumulados da anterior. {#tbl-etapas-fontes}
 
-[B001](#ficha-fontes-b001) e [B002](#ficha-fontes-b002) são cartas localizadas e digitalizadas. Elas integram a lista de candidatos, mas, sem decisão registrada, continuam pendentes. [B003](#ficha-fontes-b003), uma fotografia, precisa também de uma cópia digital para entrar nessa etapa. [A003](#ficha-fontes-a003) tem ao menos duas barreiras, pois ainda não foi digitalizado e seu acesso está marcado como restrito. Atribua um campo a cada critério. Se uma barreira for resolvida, as demais continuam visíveis.
+[B001](#ficha-fontes-b001) e [B002](#ficha-fontes-b002) são cartas localizadas e digitalizadas. Elas integram a lista de candidatos, mas, sem decisão registrada, continuam pendentes. [B003](#ficha-fontes-b003), uma fotografia, precisa também de uma cópia digital para entrar nessa etapa.
+
+Antes de rodar o filtro, compare as duas fichas na @fig-u02-filtro-passos.
+
+![Aplicação de quatro critérios a duas fichas do catálogo fictício.](imagens/06_selecao_fichas.svg){#fig-u02-filtro-passos fig-alt="A001 atende aos critérios de período, localização, digitalização e acesso. A003 fica fora da seleção por falta de digitalização e por acesso restrito."}
+
+A ata [A001](#ficha-fontes-a001) atende às quatro condições e pode ser consultada. O requerimento [A003](#ficha-fontes-a003) é do período e foi localizado, mas deixa de entrar por duas razões. Digitalizar o requerimento resolveria uma delas. A condição de acesso ainda precisaria ser revista. A tabela de auditoria que construiremos em seguida preserva os dois motivos.
 
 O @lst-u02-selecao aplica os critérios ao [catálogo didático](#catalogo-didatico-de-fontes) e separa os itens públicos e os condicionados. A @tbl-etapas-fontes mostra as contagens dessa execução. Para testar outro recorte ou outra condição de acesso, execute o exemplo na pasta da Unidade 2, que contém `dados/`.
 

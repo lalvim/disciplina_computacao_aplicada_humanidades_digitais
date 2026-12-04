@@ -189,9 +189,11 @@ A tabela anterior diz quais fichas receberam o tema trabalho. Para saber como �
 
 ### Segmentar, normalizar e declarar o denominador {#tokenizacao-e-frequencias}
 
-Na @fig-u04-tokenizacao, siga o texto preservado até a lista de tokens. O exercício converte as letras para minúsculas e reconhece sequências de letras, com acentos previstos para o exemplo em português. Pontuação, algarismos e hífen quebram sequências. Os acentos são preservados, mas “Escola” e “escola” contam como a mesma forma. Uma pesquisa sobre grafias históricas, números ou abreviaturas precisaria de outra regra. O texto de origem fica guardado e as operações são feitas separadamente em cada documento.
+Na @fig-u04-tokenizacao, acompanhe uma frase curta até a lista de tokens. Qual operação faz a contagem passar de quatro para três?
 
-![Etapas de normalização, tokenização, filtragem e contagem.](imagens/02_fluxo_tokenizacao.svg){#fig-u04-tokenizacao fig-alt="O texto preservado passa por normalização, segmentação, filtro de palavras funcionais e contagem. Cada transformação pode retirar distinções úteis para alguma pergunta."}
+![Segmentação de uma frase curta e retirada de uma palavra funcional.](imagens/08_tokenizacao_exemplo.svg){#fig-u04-tokenizacao fig-alt="A escola noturna abre vira quatro tokens em minúsculas e sem pontuação. Retirar a palavra funcional a deixa três tokens de conteúdo."}
+
+Ao converter as letras para minúsculas e separar as palavras, obtemos “a”, “escola”, “noturna” e “abre”. Até aqui há quatro tokens. O filtro produz três ao retirar “a” da lista de termos de conteúdo. No corpus, a regra reconhece sequências de letras com os acentos previstos para o exercício. Pontuação, algarismos e hífen quebram sequências. “Escola” e “escola” passam a contar como a mesma forma. Uma pesquisa sobre grafias históricas, números ou abreviaturas precisaria de outra regra. Preserve o texto de origem e faça essas operações separadamente em cada documento.
 
 O @lst-u04-tokens usa os [trechos do corpus](dados/documentos.csv). Para exibir termos de conteúdo, retiramos uma lista curta de palavras funcionais, ou *stopwords*. Essa lista é uma decisão da análise. Uma pesquisa sobre negação ou formas de tratamento precisaria ter cuidado com filtros parecidos. Se $f(w)$ conta as ocorrências de um termo, a frequência relativa é $f(w)/N$ entre todos os tokens, ou $f(w)/N_c$ entre os tokens retidos. Na @tbl-u04-tokens, as 24 ocorrências de “trabalho” são divididas primeiro por 936 e depois por 600. A contagem permanece e o denominador muda.
 
@@ -292,6 +294,12 @@ Na @tbl-u04-lemas, procurar apenas a forma `assembleia` recupera duas ocorrênci
 Se a pergunta for quantas vezes os textos falam de crédito, conte só as ocorrências conferidas no contexto. Em um corpus com grafia histórica ou OCR irregular, inspecione também os lemas que o modelo deixou escapar. A decisão sobre que formas reunir volta na próxima seção, quando passarmos de uma palavra às combinações que aparecem perto dela.
 
 ### De vizinhança a colocação {#bigramas-e-pmi}
+
+Na @fig-u04-bigramas-passos, observe que a janela reaproveita uma palavra ao avançar para o par seguinte.
+
+![Formação de bigramas ao avançar uma janela de duas posições.](imagens/07_janelas_bigramas.svg){#fig-u04-bigramas-passos fig-alt="A janela percorre a escola noturna abre e forma a escola, escola noturna e noturna abre. Cada documento recebe sua própria janela."}
+
+O primeiro par é “a escola”. Ao avançar um token, “escola” passa à esquerda e se junta a “noturna”. A última janela produz “noturna abre”. Quando termina o documento, começamos uma janela nova. Assim o último token de um texto fica separado do primeiro token do texto seguinte.
 
 As concordâncias deixam ver uma companhia recorrente. Um **n-grama** é uma sequência de $n$ tokens consecutivos. Com dois, temos um bigrama. Podemos procurar **colocações**, ou combinações com associação acima da esperada por uma referência de independência, comparando a frequência conjunta com as frequências marginais das duas posições.
 

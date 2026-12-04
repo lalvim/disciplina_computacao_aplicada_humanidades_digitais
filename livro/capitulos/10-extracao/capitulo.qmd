@@ -45,6 +45,12 @@ Na @fig-u10-metodos, compare três abordagens que podem ser aplicadas separadame
 
 ![Três abordagens para reconhecer menções no mesmo texto e comparar as propostas de cada uma.](imagens/01_metodos_ner.svg){#fig-u10-metodos fig-alt="Do mesmo texto partem três ramos paralelos: regras, dicionários e modelos treinados. As propostas de cada ramo passam pela mesma conferência de posição e tipo."}
 
+Na @fig-u10-regex-passos, acompanhe a data de [D001](#registro-d001) antes de ler a expressão regular.
+
+![Reconhecimento das partes de uma data por expressão regular.](imagens/06_regex_data_passos.svg){#fig-u10-regex-passos fig-alt="O padrão encontra um ou dois algarismos para o dia, a palavra de, o mês escrito por extenso, a palavra de e quatro algarismos para o ano."}
+
+Os primeiros algarismos dão o dia, “março” ocupa a posição do mês e quatro algarismos formam o ano. As duas ocorrências de “de” mantêm o encadeamento previsto pela regra. A busca devolve o intervalo de caracteres que corresponde ao padrão. A interpretação da data continua dependendo da frase.
+
 No @lst-u10-mencoes, usamos a grafia do catálogo para localizar nomes inteiros e uma expressão regular para três datas por extenso. Um padrão pode localizar até “31 de fevereiro”, uma forma com aparência de data. Conferir se ela é válida, convertê-la e decidir a que ocorrência ela se refere são passos adicionais. A posição inicial conta a partir de zero, e a final fica logo depois do último caractere. Com isso, `texto[inicio:fim]` reconstrói a menção na versão do texto usada para extração.
 
 Execute os quatro blocos em sequência com Python e pandas. Coloque os [documentos](dados/documentos.csv), o [catálogo](dados/autoridades.csv) e a [anotação de referência](dados/anotacao_ouro.csv) na subpasta `dados` da pasta de trabalho.
@@ -98,7 +104,9 @@ Na @tbl-u10-mencoes, [D001](#registro-d001) tem uma data, uma pessoa, uma organi
 
 Depois de localizar *Ana F.* em [D007](#registro-d007), podemos perguntar a quem a abreviatura se refere. A **normalização** cria uma chave de busca, retirando acentos, diferenças de caixa e pontuação. A grafia original permanece com o endereço da menção. A **vinculação** atribui um identificador de um catálogo ao referente. A **desambiguação** usa a evidência em torno da menção para escolher entre candidatos, recusar um vínculo ou adiar a decisão. Na @fig-u10-vinculacao, formas diferentes podem apontar para uma entidade, e uma forma igual pode exigir decisões distintas.
 
-![Normalização, candidatos e contexto na vinculação de entidades. Esquema do segundo laboratório.](imagens/02_vinculacao.svg){#fig-u10-vinculacao fig-alt="A chave de busca ajuda a encontrar candidatos e o trecho preserva o contexto. Candidatos e contexto são examinados juntos para decidir o vínculo."}
+![O mesmo candidato do catálogo avaliado em dois contextos.](imagens/07_vinculo_em_contexto.svg){#fig-u10-vinculacao fig-alt="Em D005 e D008, Santa Rita gera o candidato L002. Em D005 o texto situa a ocorrência na localidade. Em D008, a palavra vapor indica uma embarcação e o vínculo é rejeitado."}
+
+Em [D005](#registro-d005), a frase situa o Teatro União em Santa Rita, o que apoia a vinculação à localidade L002. Em [D008](#registro-d008), a mesma grafia aparece depois de “vapor”. A forma normalizada e o candidato continuam iguais. O contexto muda a decisão: preservamos a menção e deixamos o identificador em aberto.
 
 O @lst-u10-vinculos guarda todos os candidatos da chave e compara duas decisões. A primeira aplica o candidato único. A segunda reconhece a menção *Santa Rita* após *vapor*, preserva o intervalo da menção, muda seu tipo para *outro* no esquema da anotação e deixa o identificador vazio. A regra contextual lê o prefixo adjacente nesta simulação. Em acervos maiores, expressões descritivas podem vir separadas da menção, e catálogos podem deixar de registrar referentes. Nesses casos, a abstenção conserva o que se sabe até reunir evidência.
 

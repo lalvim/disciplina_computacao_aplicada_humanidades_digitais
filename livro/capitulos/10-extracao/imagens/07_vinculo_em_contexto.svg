@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="306" viewBox="0 0 1120 306" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">O nome coincide. A frase decide o vínculo</title>
+<desc id="descricao">O nome Santa Rita gera o mesmo candidato L002 em duas frases. Em D005 a expressão indica lugar; em D008 a palavra vapor indica uma embarcação e o candidato é rejeitado.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="306" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="528.0" height="274" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="284.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">D005 · “em Santa Rita”</text>
+<rect x="38.0" y="83" width="492.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="284.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Chave de busca: santa rita</text>
+<rect x="38.0" y="118" width="492.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="284.0" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Candidato L002 · lugar</text>
+<rect x="38.0" y="153" width="492.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="284.0" y="174" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">Vínculo aceito neste trecho</text>
+<text x="284.0" y="250" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">A palavra “em” situa o teatro</text>
+<text x="284.0" y="273" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">na localidade.</text>
+<rect x="572.0" y="16" width="528.0" height="274" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="836.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">D008 · “o vapor Santa Rita”</text>
+<rect x="590.0" y="83" width="492.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="836.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Chave de busca: santa rita</text>
+<rect x="590.0" y="118" width="492.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="836.0" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Candidato L002 · lugar</text>
+<rect x="590.0" y="153" width="492.0" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="836.0" y="174" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">Vínculo rejeitado neste trecho</text>
+<text x="836.0" y="250" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">A palavra “vapor” indica</text>
+<text x="836.0" y="273" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">o nome de uma embarcação.</text>
+</g>
+</svg>

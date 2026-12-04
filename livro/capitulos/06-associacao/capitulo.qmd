@@ -154,6 +154,12 @@ $$
 r=\frac{s_{xy}}{s_xs_y}.
 $$
 
+Para comparar a ordem dos casos, imagine três documentos sem empates. Na @fig-u06-spearman-postos, siga B nas duas listas.
+
+![Ordenação de três documentos por extensão e por referências institucionais.](imagens/05_postos_spearman.svg){#fig-u06-spearman-postos fig-alt="Por extensão, A, B e C recebem postos 1, 2 e 3. Por referências, a ordem é A, C e B. Alinhando pelo identificador, obtemos postos 1, 3, 2 na segunda variável."}
+
+B ocupa a segunda posição por extensão e a terceira por referências. Para calcular a correlação, voltamos à ordem A, B, C e associamos dois postos a cada documento. As listas (1, 2, 3) e (1, 3, 2) agora estão alinhadas por documento. Elas dão uma correlação de 0,50 neste exemplo curto.
+
 A **correlação de Spearman** calcula Pearson nos postos, com posto médio em caso de empate. Responde à tendência **monotônica** de ordenar os casos juntos ou em sentido inverso. Os dois coeficientes vão de −1 a 1, quando definidos. Exigem pares observados e variação em ambas as medidas. Um Pearson próximo de zero é compatível com uma forma em U. Nela, um ramo crescente e um decrescente podem se compensar na tendência linear.
 
 O @lst-u06-correlacao calcula os coeficientes sobre pares completos e repete a conta por local. Na @tbl-u06-correlacao, a relação tem sentido positivo no conjunto e nos dois estratos. A intensidade varia. Capital e Interior têm a mesma quantidade de fichas, mas as nuvens e a forma da relação ainda precisam ser lidas separadamente.

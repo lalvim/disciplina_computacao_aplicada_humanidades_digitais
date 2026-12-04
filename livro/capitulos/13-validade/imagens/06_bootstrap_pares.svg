@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Reamostrar a avaliação preserva o par de rótulos</title>
+<desc id="descricao">A, B, C e D incluem três acertos e um erro. Em uma reamostra A A B C todos os quatro itens são acertos. Em outra, A B D D, dois dos quatro são acertos.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="344.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="192.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Casos observados</text>
+<rect x="38.0" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="73.875" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">A ✓</text>
+<rect x="116.75" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="152.625" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">B ✓</text>
+<rect x="195.5" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="231.375" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">C ✓</text>
+<rect x="274.25" y="83" width="71.75" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="310.125" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">D ×</text>
+<text x="192.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Três acertos em quatro casos.</text>
+<rect x="388.0" y="16" width="344.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Reamostra 1</text>
+<rect x="406.0" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="441.875" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">A ✓</text>
+<rect x="484.75" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="520.625" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">A ✓</text>
+<rect x="563.5" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="599.375" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">B ✓</text>
+<rect x="642.25" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="678.125" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">C ✓</text>
+<text x="560.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Acurácia de 4/4 = 100%.</text>
+<rect x="756.0" y="16" width="344.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="928.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Reamostra 2</text>
+<rect x="774.0" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="809.875" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">A ✓</text>
+<rect x="852.75" y="83" width="71.75" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="888.625" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">B ✓</text>
+<rect x="931.5" y="83" width="71.75" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="967.375" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">D ×</text>
+<rect x="1010.25" y="83" width="71.75" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="1046.125" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">D ×</text>
+<text x="928.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Acurácia de 2/4 = 50%.</text>
+<text x="560.0" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">Cada reamostra tem quatro casos, com reposição. O classificador permanece fixo.</text>
+</g>
+</svg>

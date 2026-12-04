@@ -90,6 +90,12 @@ Introduza a figura na passagem em que ela ajuda a responder uma pergunta ou a ob
 
 Ao apresentar uma figura ou tabela, indique seu número na frase que orienta a leitura. Escreva, por exemplo, “Na Figura 1.2, compare a primeira linha com a coluna da direita”. A legenda numerada fica abaixo do elemento e fora dele. Confira a referência e a posição da legenda na edição renderizada.
 
+### Intuição visual antes do algoritmo
+
+Antes de descrever os passos de um algoritmo em prosa, fórmula, pseudocódigo ou código, apresente uma ilustração com um exemplo pequeno. Introduza a figura com a pergunta que motiva a operação. Mostre a entrada, o que muda e a saída. Quando uma repetição ajudar a compreender o método, mostre duas iterações ou estados consecutivos. Para um algoritmo com decisões, acompanhe casos pelas alternativas relevantes.
+
+Logo após a legenda, explique o exemplo em prosa. Retome os mesmos casos, rótulos, valores e unidades, acompanhe as operações na ordem do desenho e diga por que o resultado muda. A partir dessa leitura, introduza o procedimento geral e o código. Identifique os exemplos construídos para ensinar a operação e confira se as figuras reaproveitadas dos slides correspondem aos dados e às regras do livro. Preserve também uma figura de resultado quando ela responder a uma pergunta diferente da ilustração do procedimento.
+
 ## Referências e revisão
 
 Use fontes primárias para dados, definições normativas e resultados de pesquisa. Relacione a literatura à decisão que ela fundamenta. Confira autoria, título, ano, veículo e identificador. Em citações diretas, indique a página ou localização. Use um estilo bibliográfico único na edição e documente a escolha antes de diagramar. O [levantamento por unidade](referencias.qmd) serve de ponto de partida.

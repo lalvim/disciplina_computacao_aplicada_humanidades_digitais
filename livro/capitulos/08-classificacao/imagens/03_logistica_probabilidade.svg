@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Como a logística transforma sinais em probabilidade</title>
+<desc id="descricao">Dos preditores sai um escore sem limite fixo. A função logística transforma o escore zero em probabilidade 0,50. Com um corte hipotético de 0,70, a classe atribuída seria não.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="334.6666666666667" height="238" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="187.33333333333334" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">1 · Combine os sinais</text>
+<rect x="38.0" y="83" width="298.6666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="187.33333333333334" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Preditores ponderados</text>
+<rect x="38.0" y="118" width="298.6666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="187.33333333333334" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">Escore = 0</text>
+<text x="187.33333333333334" y="214" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">O escore pode ser negativo</text>
+<text x="187.33333333333334" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">ou positivo.</text>
+<path d="M359.6666666666667 135.0 L384.6666666666667 135.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="392.6666666666667" y="16" width="334.6666666666667" height="238" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">2 · Converta pela curva</text>
+<rect x="410.6666666666667" y="83" width="298.6666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="560.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Função logística</text>
+<rect x="410.6666666666667" y="118" width="298.6666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="560.0" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">Probabilidade = 0,50</text>
+<text x="560.0" y="214" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">A saída fica entre 0 e 1.</text>
+<path d="M732.3333333333334 135.0 L757.3333333333334 135.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="765.3333333333334" y="16" width="334.6666666666667" height="238" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="932.6666666666667" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">3 · Aplique o corte</text>
+<rect x="783.3333333333334" y="83" width="298.6666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="932.6666666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Limiar de exemplo: 0,70</text>
+<rect x="783.3333333333334" y="118" width="298.6666666666667" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="932.6666666666667" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">0,50 &lt; 0,70</text>
+<text x="932.6666666666667" y="214" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Neste exemplo, a classe</text>
+<text x="932.6666666666667" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">é não.</text>
+</g>
+</svg>

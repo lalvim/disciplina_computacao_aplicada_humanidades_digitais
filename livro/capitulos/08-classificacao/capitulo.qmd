@@ -20,9 +20,11 @@ Comecemos pela taxa de equipamentos. Se municípios com rendas mais altas tendem
 
 Para transformar a tendência que vimos em uma estimativa, escrevemos $\widehat y = b_0 + b_1x$. Aqui, $x$ é a renda mensal per capita e $\widehat y$ é a taxa estimada. A reta aproxima a taxa média esperada para cada renda. Um município com aquela renda pode ficar acima ou abaixo dela. O intercepto $b_0$ é o valor calculado na origem, em $x=0$. Como a base contém apenas rendas entre 1.158,11 e 2.932,65 unidades, uma leitura substantiva do intercepto nessa origem exigiria extrapolar. A inclinação $b_1$ diz quanto a taxa estimada varia por unidade monetária de renda.
 
-Para encontrar a reta, calculamos a diferença vertical entre cada observação e a estimativa para aquela renda. Chamamos essa diferença de **resíduo**, $e=y-\widehat y$. Um resíduo positivo indica que a reta ficou abaixo do ponto. Por **mínimos quadrados**, escolhemos os coeficientes que minimizam a soma dos resíduos ao quadrado. A @fig-u07-reta-esquema organiza esse percurso. Procure na @fig-u07-reta-renda um ponto acima e outro abaixo da reta e imagine a distância vertical em cada caso.
+Para escolher uma reta, precisamos comparar o que cada candidata prevê para os mesmos pontos. Na @fig-u07-reta-esquema, acompanhe os segmentos verticais antes de voltar aos municípios da @fig-u07-reta-renda.
 
-![Dos valores observados aos resíduos que examinamos depois do ajuste. Esquema do primeiro laboratório.](imagens/01_reta_residuos.svg){#fig-u07-reta-esquema fig-alt="Ajusta-se uma reta aos casos observados e inspecionam-se os resíduos."}
+![Comparação de resíduos e de seus quadrados para duas retas candidatas.](imagens/02_minimos_quadrados_passos.svg){#fig-u07-reta-esquema fig-alt="Para três observações, a reta A soma 1 nos resíduos ao quadrado e a reta B soma 5. Os segmentos tracejados mostram os resíduos."}
+
+A reta A prevê 1, 2 e 3 para observações de 1, 2 e 4. A diferença entre observado e previsto é o **resíduo**, $e=y-\widehat y$. Os resíduos são 0, 0 e +1. Quadrados e somados, dão 1. A reta B prevê 2 para os três casos. Seus resíduos são −1, 0 e +2 e os quadrados somam 5. Elevar ao quadrado evita que desvios de sinais opostos se anulem e dá mais peso aos maiores. Entre essas candidatas, a reta A fica à frente. Por **mínimos quadrados**, escolhemos os coeficientes que produzem a menor soma de quadrados entre todas as retas permitidas pelo modelo.
 
 ![Reta de mínimos quadrados ajustada aos 150 municípios simulados. Os pontos são observações e a reta representa a taxa estimada para cada renda. Gráfico do primeiro laboratório.](imagens/renda-reta.png){#fig-u07-reta-renda fig-alt="Reta crescente atravessa a nuvem de pontos. O ponto com cerca de 8,4 equipamentos por 100 mil fica acima da reta."}
 
@@ -305,6 +307,12 @@ Para voltar da @tbl-u07-classes a uma pergunta legível, imagine dois perfis igu
 
 ### Do limiar aos erros e à calibração {#da-probabilidade-a-classificacao}
 
+Na @fig-u08-logistica-escore, siga um escore didático até a decisão sobre a presença de biblioteca.
+
+![Da combinação dos preditores à atribuição de classe em um caso didático.](imagens/03_logistica_probabilidade.svg){#fig-u08-logistica-escore fig-alt="O escore zero é convertido em probabilidade 0,50. Com um limiar ilustrativo de 0,70, a regra atribui a classe não."}
+
+Quando a soma ponderada é zero, a função logística devolve 0,50. Uma regra que exige 0,70 para atribuir “sim” prevê “não” nesse caso. O valor 0,70 é um corte ilustrativo; modificar o corte muda a regra de classificação e preserva a probabilidade estimada.
+
 Os perfis da @fig-u07-curva ainda são probabilidades. Se a tarefa exigir uma classe, podemos atribuir *sim* aos casos com $p$ igual ou superior a um **limiar**. Em [M007](../07-regressao/capitulo.qmd#registro-m007), a probabilidade estimada é 67,2%, embora a resposta observada seja *não*. A 0,50, o classificador prevê *sim* e comete um falso positivo. A 0,70, prevê *não* para esse mesmo perfil. O modelo e a probabilidade ficaram iguais. Só mudou a regra que converteu a estimativa em decisão.
 
 Na @tbl-u07-limiares, veja o que ocorreu com os demais casos ao elevar o limiar. Há menos falsos positivos e mais falsos negativos. Se o uso fosse triar municípios para verificar a ausência de biblioteca, seria preciso definir quais erros custam mais nesse atendimento, considerando que o caso de interesse pode ser justamente aquele com rótulo *não*. O procedimento seria testado em casos separados do ajuste e da escolha do limiar. Na seção de avaliação deste capítulo, vamos reservar os casos antes de ajustar os dois modelos.
@@ -505,6 +513,12 @@ Na [amostra de anotação](dados/amostra_anotacao.csv), dois rótulos simulam de
 O @lst-u08-textos mede o acordo bruto e o **kappa de Cohen**, que desconta o acordo esperado pelas proporções marginais de rótulos. No piloto de 32 excertos, o acordo em 27 casos dá 84,4%, e o kappa é 0,690. Para revisar o guia, volte às divergências, diga que regra deveria resolver cada caso e teste a redação com novos exemplos. Confira também os acordos que parecem contrariar o guia, como um anúncio em que a saúde aparece apenas de passagem. Preserve as decisões independentes e a adjudicação para que o leitor saiba como a classe foi produzida.
 
 ### Linha de base, modelos e custo dos erros {#metricas-e-modelos-textuais}
+
+Antes de olhar os modelos ajustados, acompanhe duas passagens pela árvore ilustrativa da @fig-u08-arvore-passos.
+
+![Leitura dos ramos de uma árvore de decisão ilustrativa.](imagens/04_arvore_decisao.svg){#fig-u08-arvore-passos fig-alt="Um trecho com uma ação de saúde segue pelo ramo sim até relevante. Uma menção ao hospital apenas como endereço segue pelo ramo não até não relevante."}
+
+Um trecho sobre vacinação segue o ramo “sim”, e a menção ao hospital apenas como endereço segue o ramo “não”. Cada caso percorre um ramo por pergunta até alcançar uma folha. No experimento a seguir, a árvore efetivamente ajustada recebe período e origem. Suas perguntas são aprendidas dessas variáveis, e não da leitura do trecho usada no desenho.
 
 Com os rótulos definidos, podemos comparar a regra da maioria e três modelos fixados antes de consultar o teste. A regressão logística e a **árvore de decisão** com metadados recebem período e origem. Uma árvore divide os casos por perguntas sucessivas sobre as entradas. Nas folhas, a classe depende dos exemplos de treino que chegaram a cada grupo. O terceiro modelo recebe o texto, representado por TF-IDF. A @fig-u08-representacoes mostra que outra possibilidade seria representar trechos por **embeddings**, vetores densos que podem aproximar paráfrases com palavras diferentes. Essa comparação exigiria documentar o corpus de treinamento do modelo, sua versão, licença e condições de acesso aos textos. O [Capítulo 9](../09-agrupamentos/capitulo.qmd#lda-e-embeddings) aplica embeddings ao agrupamento e o [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#atencao-e-transformers) explica o que muda com o contexto. Aqui o ajuste textual usa TF-IDF, calculado no treino, para que possamos examinar quais termos o modelo utilizou.
 

@@ -61,6 +61,12 @@ Na @tbl-u11-serie, compare [1989](#ano-1989) e [1990](#ano-1990). A contagem cre
 
 ## Médias móveis, tendência e ruptura de comparabilidade {#tendencia-e-ruptura}
 
+Na @fig-u11-media-movel-passos, siga a janela por duas posições. Em cada uma, repare no ano que recebe a média.
+
+![Duas posições consecutivas de uma janela centrada de três anos.](imagens/05_media_movel_passos.svg){#fig-u11-media-movel-passos fig-alt="De 1988 a 1990, as três taxas produzem média de 50,06 para 1989. Deslocar a janela para 1989 a 1991 produz 57,52 para 1990."}
+
+A primeira janela soma as taxas de 1988, 1989 e 1990, divide por três e atribui 50,06 a 1989. Na segunda, 1988 sai, 1991 entra e o resultado de 57,52 fica em 1990. As duas janelas atravessam a mudança do critério de registro. Assim, uma média pode reunir valores medidos por regras diferentes, mesmo quando a curva parece contínua.
+
 O gráfico anual coloca lado a lado oscilações breves e mudanças que duram muitos anos. Uma **média móvel** resume os valores de uma janela que avança no tempo. Para uma média centrada de três anos, fazemos a média do ano anterior, do ano atual e do seguinte. Uma janela de nove anos incorpora quatro anos de cada lado e tende a suavizar mais as oscilações. Nas bordas não há observações suficientes para preencher a janela. Além disso, uma média centrada usa valores posteriores ao ano de referência. Ela ajuda a ler retrospectivamente a tendência e exige outra regra quando só podemos usar o passado. [Hyndman e Athanasopoulos, médias móveis](https://otexts.com/fpp3/decomposition.html#sec-moving-averages)
 
 A @fig-u11-janelas mostra por que a escolha da janela faz parte do argumento. O @lst-u11-janelas calcula três janelas e separa quatro períodos. Para examinar a ruptura, também repete a janela de três anos dentro de cada definição. Assim, uma média calculada perto de 1990 fica ausente se a janela exigir valores do outro regime.
@@ -181,9 +187,15 @@ A @fig-u11-mapa liga o indicador ao desenho das áreas. Para construir um **mapa
 
 ### Compare taxas brutas e padronizadas {#padronizacao-direta}
 
+Na @fig-u11-padronizacao-pesos, compare primeiro as participações etárias de T01 e T10. Em seguida, veja como ficam os dois territórios quando aplicamos a mesma composição de referência.
+
+![Composições etárias observadas e pesos comuns de referência em T01 e T10.](imagens/06_composicao_etaria_passos.svg){#fig-u11-padronizacao-pesos fig-alt="T01 tem cerca de 92% de pessoas com menos de 60 anos e T10 cerca de 85%. Na comparação padronizada, os dois usam pesos de 70% e 30%."}
+
+À esquerda, vemos as proporções observadas que influenciam a taxa bruta de cada território. À direita, os pesos são os mesmos para os dois. Para cada território, guardamos as suas próprias taxas por idade e multiplicamos cada uma pelo peso correspondente. Depois somamos as contribuições. Assim a diferença entre as taxas padronizadas passa a depender das taxas de cada faixa e da referência escolhida.
+
 Para comparar territórios, podemos começar pela **taxa bruta**. Some todas as ocorrências e divida pela população total de cada código. A taxa pode mudar porque as taxas por faixa são diferentes ou porque as proporções de pessoas em cada faixa variam. Na **padronização direta**, calculamos uma taxa para cada faixa e usamos os mesmos pesos em todos os territórios. O exercício usa 70% para *menos de 60* e 30% para *60 ou mais*. Esses pesos formam uma referência didática comum. Trocar a referência pode mudar os valores e, em alguns casos, a ordenação. [Método de padronização direta do NCHS](https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm)
 
-Veja na @tbl-u11-faixas que [T01](#territorio-t01) tem seis ocorrências entre 663 pessoas de 60 anos ou mais. A taxa desse grupo é $100,000$ vezes 6 dividido por 663, ou cerca de 905,0 por 100 mil. Ponderar as duas taxas com os pesos comuns dá cerca de 418,5. A taxa bruta de T01 usa 22 ocorrências e 8.283 habitantes e vale cerca de 265,6. A padronizada resume como ficaria a comparação se as taxas por faixa recebessem a composição de referência. A interpretação permanece na escala territorial.
+Veja na @tbl-u11-faixas que [T01](#territorio-t01) tem seis ocorrências entre 663 pessoas de 60 anos ou mais, cerca de 905,0 por 100 mil. Na faixa de menos de 60 anos, há 16 ocorrências entre 7.620 pessoas, cerca de 210,0 por 100 mil. Aplicando os pesos de referência, multiplicamos 210,0 por 0,70 e 905,0 por 0,30 e somamos as contribuições. A taxa padronizada fica perto de 418,5. Já a taxa bruta usa 22 ocorrências e 8.283 habitantes e vale cerca de 265,6 por 100 mil. As duas taxas descrevem o território sob composições diferentes.
 
 | Território | Faixa | População | Ocorrências | Taxa por 100 mil |
 |---|---|---:|---:|---:|

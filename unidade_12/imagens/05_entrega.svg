@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" role="img" aria-labelledby="title desc"><title id="title">Experimento controlado</title><desc id="desc">Não adoção é resultado válido.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold">Experimento controlado</text><rect x="40" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="135" y="140" text-anchor="middle" font-size="17">Baseline</text><path d="M235 140 H275" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="283" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="378" y="140" text-anchor="middle" font-size="17">Protocolo</text><path d="M478 140 H519" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="527" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="622" y="140" text-anchor="middle" font-size="17">Casos</text><path d="M722 140 H762" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="770" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="865" y="140" text-anchor="middle" font-size="17">Decisão</text><text x="500" y="245" text-anchor="middle" font-size="16">Não adoção é resultado válido.</text></svg>
+<!-- Diagrama revisado editorialmente. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img" aria-labelledby="title desc">
+  <title id="title">Mesmas perguntas, corpus e critérios de avaliação</title>
+  <desc id="desc">A linha de base e o procedimento em teste respondem às mesmas perguntas sob os mesmos critérios. A comparação das saídas e dos casos sustenta a decisão de uso.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="312" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="105" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M280 192 V222" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="105" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M720 192 V222" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="229" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Mesmas perguntas, corpus e critérios de avaliação</text>
+  <text x="280" y="136.5" font-size="19" font-weight="bold">Linha de base</text>
+  <text x="280" y="156.5" font-size="17">Use uma regra simples de referência.</text>
+  <text x="720" y="136.5" font-size="19" font-weight="bold">Procedimento em teste</text>
+  <text x="720" y="156.5" font-size="17">Fixe o modelo, a versão e o protocolo.</text>
+  <text x="500" y="258" font-size="21" font-weight="bold">Compare os resultados e abra casos divergentes.</text>
+  <text x="500" y="279" font-size="17">Documente a decisão de usar, revisar ou adiar o procedimento.</text>
+  </g>
+</svg>

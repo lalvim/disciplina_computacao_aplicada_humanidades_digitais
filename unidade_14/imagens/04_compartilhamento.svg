@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" role="img" aria-labelledby="title desc"><title id="title">Acesso responsável</title><desc id="desc">Aberto quando possível; protegido quando necessário.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold">Acesso responsável</text><rect x="40" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="135" y="140" text-anchor="middle" font-size="17">Risco</text><path d="M235 140 H275" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="283" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="378" y="140" text-anchor="middle" font-size="17">Direitos</text><path d="M478 140 H519" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="527" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="622" y="140" text-anchor="middle" font-size="17">Transformação</text><path d="M722 140 H762" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="770" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="865" y="140" text-anchor="middle" font-size="17">Acesso</text><text x="500" y="245" text-anchor="middle" font-size="16">Aberto quando possível; protegido quando necessário.</text></svg>
+<!-- Diagrama revisado editorialmente. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="288" viewBox="0 0 1000 288" role="img" aria-labelledby="title desc">
+  <title id="title">Examine cada artefato do projeto</title>
+  <desc id="desc">Direitos e permissões e risco de exposição são examinados para cada artefato. A decisão pode incluir transformação, acesso sob condições ou acesso público.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="288" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="81" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 168 V198" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="81" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 168 V198" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="205" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Examine cada artefato do projeto</text>
+  <text x="280" y="112.5" font-size="19" font-weight="bold">Direitos e permissões</text>
+  <text x="280" y="132.5" font-size="17">Qual uso foi autorizado e por quem?</text>
+  <text x="720" y="112.5" font-size="19" font-weight="bold">Risco de exposição</text>
+  <text x="720" y="132.5" font-size="17">Quem ou o que pode ser identificado?</text>
+  <text x="500" y="234" font-size="21" font-weight="bold">Escolha e documente a modalidade de acesso.</text>
+  <text x="500" y="255" font-size="17">Quando necessário, transforme o artefato e reavalie as condições de divulgação.</text>
+  </g>
+</svg>

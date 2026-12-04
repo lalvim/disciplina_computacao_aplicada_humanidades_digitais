@@ -9,6 +9,8 @@ from itertools import combinations
 from pathlib import Path
 from textwrap import dedent
 
+from apoio_ilustracoes import diagrama_revisado
+
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
 from apoio_leitura import inserir_leitura
 
@@ -171,6 +173,8 @@ def criar_dados() -> None:
 
 
 def criar_svg(nome: str, titulo: str, descricao: str, etapas: list[str]) -> None:
+    if diagrama_revisado(UNIDADE / "imagens" / nome):
+        return
     largura = 980
     n = len(etapas)
     w = 250 if n <= 3 else 190
@@ -255,7 +259,7 @@ def categoricas() -> list[dict]:
     precisamos comparar proporções condicionais e explicitar qual variável define o
     denominador. Contagens maiores podem resultar apenas de grupos maiores.
 
-    ![Contagens observadas passam a proporções condicionais, valores esperados e uma medida de associação.](imagens/01_tabela_condicional.svg)
+    ![A mesma tabela de contagens permite calcular proporções por período e, em outro ramo, contagens esperadas sob independência.](imagens/01_tabela_condicional.svg)
     '''), code('''
     import numpy as np
     import pandas as pd
@@ -365,7 +369,7 @@ def correlacao() -> list[dict]:
     })
     display(por_local.round(3)); display(sensibilidade.round(3).to_frame("coeficiente"))
     ''') , md('''
-    ![Associação observada pode refletir direção causal, causa reversa, fator comum, seleção ou coincidência.](imagens/02_correlacao_causalidade.svg)
+    ![Influência direta, causa reversa, fator comum, seleção e acaso são explicações possíveis para a associação. O desenho e as fontes ajudam a avaliá-las.](imagens/02_correlacao_causalidade.svg)
 
     Correlação não estabelece temporalidade, mecanismo, ausência de confundimento ou
     efeito de intervenção. A expressão “X causa Y” exige desenho e evidências além do
@@ -493,7 +497,7 @@ def grafos() -> list[dict]:
     conta vizinhos, força soma pesos e intermediação resume participação em caminhos
     mínimos. Cada medida responde a uma pergunta estrutural distinta.
 
-    ![Grau, força e intermediação destacam propriedades diferentes do mesmo grafo.](imagens/04_centralidades.svg)
+    ![Grau, força e intermediação são medidas distintas calculadas sobre o mesmo grafo. Cada uma responde a uma pergunta sobre a posição de um nó.](imagens/04_centralidades.svg)
     ''') , code('''
     import networkx as nx
     import pandas as pd

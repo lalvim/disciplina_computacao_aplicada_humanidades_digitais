@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv,json,re
 from pathlib import Path
 from textwrap import dedent
+
+from apoio_ilustracoes import diagrama_revisado
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
 from questoes_unidades_finais import publicar_questoes
@@ -68,6 +70,8 @@ def dados():
     with (D/"anotacao_ouro.csv").open("w",encoding="utf-8",newline="") as f: w=csv.writer(f);w.writerow(["id_documento","mencao","id_entidade","tipo"]);w.writerows(ouro)
     (D/"proveniencia.json").write_text(json.dumps({"natureza":"dados inteiramente fictícios","finalidade":"NER, vinculação, relações e eventos","ambiguidade":"Santa Rita é cidade em D004/D005 e nome de embarcação em D008","limite":"não sustenta afirmações históricas reais"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(nome,titulo,etapas,rodape):
+    if diagrama_revisado(U / "imagens" / nome):
+        return
     n=len(etapas);w=190;gap=(920-n*w)/max(1,n-1);a=[]
     for i,e in enumerate(etapas):
         x=40+i*(w+gap);a.append(f'<rect x="{x:.0f}" y="82" width="{w}" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="{x+w/2:.0f}" y="140" text-anchor="middle" font-size="17">{e}</text>')
@@ -141,7 +145,7 @@ def vinculo():
 
 Quando dois documentos usam nomes diferentes, em que condições podemos reuni-los como evidência sobre a mesma pessoa? Vamos comparar uma abreviatura que o catálogo ajuda a resolver com um nome que exige voltar ao trecho.
 
-![Menções variantes convergem para um identificador, enquanto homônimos exigem contexto.](imagens/02_vinculacao.svg)'''),
+![A chave de busca ajuda a encontrar candidatos e o trecho preserva o contexto. Candidatos e contexto são examinados juntos para decidir o vínculo.](imagens/02_vinculacao.svg)'''),
     md('''## 1. Da forma escrita ao candidato de identidade
 
 No capítulo anterior, localizamos menções e guardamos a posição delas no texto. Isso permite encontrar de novo a expressão “Ana F.” em D007. Para estudar a participação de Ana Ferreira em instituições, precisamos decidir se essa expressão e o nome por extenso apontam para a mesma pessoa.
@@ -237,7 +241,7 @@ def avaliacao():
 
 Uma regra pode produzir uma tabela legível e ainda atribuir a ação ao referente errado. Vamos definir o que conta como acerto, localizar um erro concreto e ver como ele poderia chegar a uma rede.
 
-![Predições são comparadas ao ouro e os erros retornam ao texto.](imagens/04_avaliacao.svg)'''),
+![As saídas do procedimento e a anotação de referência são comparadas no mesmo conjunto. Em seguida, as métricas resumem os acertos e a leitura dos trechos ajuda a entender os erros.](imagens/04_avaliacao.svg)'''),
     md('''## 1. Definir o que conta como acerto
 
 No capítulo anterior, voltamos a D001 para conferir uma linha de fundação. Para saber com que frequência um procedimento acerta ou erra, precisamos repetir essa conferência de maneira sistemática. Começamos com as menções, porque um erro de identidade pode afetar qualquer relação que use a entidade vinculada.

@@ -9,6 +9,8 @@ from pathlib import Path
 from textwrap import dedent
 from uuid import NAMESPACE_URL, uuid5
 
+from apoio_ilustracoes import diagrama_revisado
+
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
 from apoio_leitura import inserir_leitura
 
@@ -164,6 +166,8 @@ def criar_dados() -> None:
 
 
 def svg(nome: str, titulo: str, desc: str, etapas: list[str], rodape: str) -> None:
+    if diagrama_revisado(UNIDADE / "imagens" / nome):
+        return
     n = len(etapas); largura = 1000; w = 190 if n >= 4 else 245; gap = (largura - 80 - n*w) / max(1, n-1); itens = []
     for i, etapa in enumerate(etapas):
         x = 40 + i*(w+gap); linhas = etapa.split("|")
@@ -472,7 +476,7 @@ def anotacao() -> list[dict]:
     definição, inclusões, exclusões, casos limítrofes, unidade de contexto e processo de
     adjudicação. Concordância mede consistência; não prova validade do construto.
 
-    ![Do conceito ao guia, a duas anotações independentes e à adjudicação.](imagens/01_anotacao.svg)
+    ![Duas pessoas aplicam de forma independente o mesmo guia aos mesmos documentos. A comparação localiza desacordos que orientam a adjudicação.](imagens/01_anotacao.svg)
     '''), md('''
     ## 1. Guia mínimo do exemplo
 
@@ -518,7 +522,7 @@ def treino_teste() -> list[dict]:
     não usados no ajuste. A divisão deve ocorrer antes de decisões guiadas pelo
     resultado. Estratificar preserva aproximadamente a proporção da classe-alvo.
 
-    ![Os dados anotados se dividem em treino e teste, e o teste permanece reservado.](imagens/02_treino_teste.svg)
+    ![Os documentos anotados são separados em treino, com 75%, e teste reservado, com 25%. A validação das escolhas usa apenas o treino.](imagens/02_treino_teste.svg)
     '''), code('''
     import pandas as pd
     from sklearn.model_selection import train_test_split
@@ -579,7 +583,7 @@ def modelos_erros() -> list[dict]:
     primeira combina evidências numa fronteira linear; a segunda cria decisões
     sucessivas. Aqui usamos apenas metadados para tornar essas escolhas visíveis.
 
-    ![A matriz separa verdadeiros e falsos positivos e negativos.](imagens/03_matriz_confusao.svg)
+    ![Os rótulos observados e previstos são cruzados. A matriz separa verdadeiros e falsos positivos e negativos, que podem ter custos diferentes.](imagens/03_matriz_confusao.svg)
     '''), code('''
     import pandas as pd
     import matplotlib.pyplot as plt
@@ -674,7 +678,7 @@ def textos() -> list[dict]:
     frequência no documento e raridade na coleção. Embeddings representam proximidades
     aprendidas em espaços densos. Ambos são representações parciais, não o texto em si.
 
-    ![TF-IDF privilegia termos discriminativos; embeddings aproximam usos semanticamente semelhantes.](imagens/04_representacoes.svg)
+    ![Do mesmo texto partem dois caminhos de representação, TF-IDF e embeddings. A comparação de classificadores usa as mesmas partições.](imagens/04_representacoes.svg)
     '''), md('''
     ## 1. Um modelo textual reproduzível e offline
 
@@ -791,7 +795,7 @@ def oficina() -> list[dict]:
 
     **Produto.** Uma nova seção no mesmo relatório-notebook cumulativo, a partir da ficha da Unidade 7. Escolha regressão para uma resposta numérica ou classificação para uma resposta categórica. Se a base ainda for insuficiente, registre a não adoção e diga qual evidência ajudaria a retomar a tarefa.
 
-    ![A entrega conecta regra, teste, comparação, erros e decisão.](imagens/05_cadeia_entrega.svg)
+    ![A linha de base e o modelo candidato são preparados antes da comparação no mesmo conjunto de teste. A inspeção de erros informa a decisão de uso.](imagens/05_cadeia_entrega.svg)
     '''), md('''
     ## Roteiro de 75 minutos
 

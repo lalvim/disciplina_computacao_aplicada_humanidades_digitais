@@ -805,7 +805,7 @@ def limpeza() -> list[dict]:
         completas, anos isolados e valores desconhecidos; guardar o original, a
         precisão e a razão evita transformar incerteza em falsa exatidão.
 
-        ![O valor de data recebido é preservado, passa por uma regra explícita e produz representação derivada, precisão e razão; log e testes permitem retornar à fonte.](imagens/02_transformacao_rastreavel.svg)
+        ![A regra aplicada à data recebida produz a representação derivada e preserva a precisão em campo próprio. O log e os testes permitem reconstruir a transformação.](imagens/02_transformacao_rastreavel.svg)
 
         No exemplo, uma data completa pode ocupar `data_normalizada`; um ano isolado
         ocupa `ano_documento`, mas não recebe dia e mês arbitrários. A coluna
@@ -1331,7 +1331,7 @@ def oficina() -> list[dict]:
         própria ou notebook técnico; registre aqui decisões, evidências e resultados.
         Não altere os arquivos brutos.
 
-        ![Dados brutos, código, dados derivados e documentação formam um pacote submetido a testes e parecer de qualidade, com retorno rastreável para correções.](imagens/04_pacote_processavel.svg)
+        ![Dados brutos, código, dados derivados e documentação são componentes do mesmo pacote. Testes e revisão por pares ajudam a localizar falhas nas entradas, nas regras e nas saídas.](imagens/04_pacote_processavel.svg)
 
         A figura funciona também como checklist: um CSV isolado não demonstra como a
         base foi produzida, testada ou delimitada. A entrega precisa combinar os

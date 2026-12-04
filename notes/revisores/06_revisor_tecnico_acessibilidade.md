@@ -38,6 +38,7 @@ condições reais da disciplina?
 - links têm rótulos informativos;
 - saídas extensas são evitadas;
 - gráficos futuros devem ter título, eixos, legenda e alternativa textual.
+- diagramas com setas ou etapas numeradas correspondem à ordem ou à dependência descrita no texto e executada no notebook. Confira alternativas, entradas de uma mesma operação e campos de um mesmo registro também nas imagens geradas como saída.
 
 ### Exercícios textuais
 

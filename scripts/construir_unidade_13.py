@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv,json,random
 from pathlib import Path
 from textwrap import dedent
+
+from apoio_ilustracoes import diagrama_revisado
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
 from questoes_unidades_finais import publicar_questoes
@@ -96,6 +98,8 @@ def dados():
  with (D/"casos_qualitativos.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f);w.writerow(["id_caso","descricao","erro","hipotese"]);w.writerows(casos)
  (D/"proveniencia.json").write_text(json.dumps({"natureza":"dados inteiramente fictícios","finalidade":"auditoria de validade, incerteza, robustez e viés","desenho":"desempenho menor no período antigo e no Interior foi inserido deliberadamente","limite":"não descreve grupos ou sistemas reais"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
+ if diagrama_revisado(U / "imagens" / n):
+  return
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
  for i,e in enumerate(es):
   x=40+i*(w+gap);a.append(f'<rect x="{x:.0f}" y="82" width="{w}" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="{x+w/2:.0f}" y="140" text-anchor="middle" font-size="17">{e}</text>')
@@ -142,7 +146,7 @@ Uma medida pode ser reproduzível e ainda representar mal o conceito. Uma associ
 pode ser correta na base e ainda admitir seleção, confundimento ou mudança documental.
 Uma conclusão pode valer no corpus e falhar em outro período.
 
-![Três perguntas de validade cercam a mesma conclusão.](imagens/01_tipos_validade.svg)'''),md('''## Matriz de auditoria preenchível
+![Validade de construto, interna e externa examinam aspectos distintos da mesma afirmação: medida, explicações alternativas e alcance.](imagens/01_tipos_validade.svg)'''),md('''## Matriz de auditoria preenchível
 
 | Alegação | Construto | Interna | Externa | Evidência necessária |
 |---|---|---|---|---|
@@ -164,7 +168,7 @@ def avaliacao():return [md('''# Avaliação quantitativa e qualitativa
 Uma linha de base dá escala ao desempenho. Métricas agregam; casos explicam mecanismos
 de erro. A amostra manual deve incluir acertos, erros, confiança alta/baixa e grupos.
 
-![Métrica, baseline, amostra e interpretação se complementam.](imagens/02_avaliacao_mista.svg)'''),code('''import pandas as pd
+![A comparação quantitativa com uma linha de base e a leitura dos casos dão evidências complementares para a interpretação.](imagens/02_avaliacao_mista.svg)'''),code('''import pandas as pd
 from sklearn.metrics import accuracy_score,precision_score,recall_score,f1_score,confusion_matrix
 d=pd.read_csv("dados/predicoes_auditoria.csv");base=[d.classe_ouro.mode()[0]]*len(d)
 def medir(y,p):return {"acurácia":accuracy_score(y,p),"precisão":precision_score(y,p,zero_division=0),"revocação":recall_score(y,p,zero_division=0),"F1":f1_score(y,p,zero_division=0)}
@@ -186,7 +190,7 @@ Análise de sensibilidade varia decisões plausíveis uma por vez ou em combina�
 justificadas. Robustez não significa resultado idêntico: pergunta se a conclusão muda
 em direção, magnitude ou decisão.
 
-![Especificações alternativas produzem uma faixa de resultados.](imagens/03_robustez.svg)'''),code('''import numpy as np,pandas as pd,matplotlib.pyplot as plt
+![Resultados da especificação de referência e de alternativas são comparados na análise de sensibilidade. A incerteza amostral responde a uma pergunta separada.](imagens/03_robustez.svg)'''),code('''import numpy as np,pandas as pd,matplotlib.pyplot as plt
 # Valores hipotéticos para praticar a leitura da tabela; não há reajuste nesta célula.
 s=pd.read_csv("dados/analises_sensibilidade.csv")
 display(s.sort_values("f1"));s.plot.barh(x="analise",y="f1",legend=False,xlim=(0,1));plt.xlabel("F1 hipotético");plt.title("Como ler uma tabela de sensibilidade");plt.tight_layout();plt.show()

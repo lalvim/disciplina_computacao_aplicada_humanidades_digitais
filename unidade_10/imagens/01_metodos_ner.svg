@@ -1,3 +1,4 @@
+<!-- Diagrama revisado editorialmente. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-labelledby="title desc">
   <title id="title">Três abordagens para reconhecer menções</title>
   <desc id="desc">Regras, dicionários e modelos treinados podem ser aplicados separadamente ao mesmo texto. As propostas de cada abordagem são conferidas por posição e tipo.</desc>

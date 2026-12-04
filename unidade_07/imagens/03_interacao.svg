@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">Associação que varia</title><desc id="desc">Duas condições produzem inclinações distintas.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Associação que varia</text><rect x="40" y="84" width="250" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="165" y="130" text-anchor="middle" font-size="17" fill="#172b35">Contexto A</text><text x="165" y="155" text-anchor="middle" font-size="17" fill="#172b35">inclinação 1</text><path d="M297 142 H366" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="375" y="84" width="250" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="500" y="130" text-anchor="middle" font-size="17" fill="#172b35">Interação</text><path d="M632 142 H701" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="710" y="84" width="250" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="835" y="130" text-anchor="middle" font-size="17" fill="#172b35">Contexto B</text><text x="835" y="155" text-anchor="middle" font-size="17" fill="#172b35">inclinação 2</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">Interprete previsões condicionais, não um coeficiente isolado.</text></svg>
+<!-- Diagrama revisado editorialmente. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="289" viewBox="0 0 1000 289" role="img" aria-labelledby="title desc">
+  <title id="title">Um modelo com interação entre urbanização e escolaridade</title>
+  <desc id="desc">O mesmo modelo com interação produz previsões para escolaridade de 8, 10 e 12 anos. As inclinações da urbanização podem variar entre os perfis.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="289" fill="#fffdf8"/>
+  <rect x="48" y="18" width="904" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="48" y="105" width="288" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M192 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="356" y="105" width="288" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M500 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="664" y="105" width="288" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M808 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="48" y="227" width="904" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Um modelo com interação entre urbanização e escolaridade</text>
+  <text x="192" y="136.5" font-size="19" font-weight="bold">Escolaridade de 8 anos</text>
+  <text x="192" y="156.5" font-size="17">Inclinação da urbanização</text>
+  <text x="192" y="176.5" font-size="17">para esse perfil</text>
+  <text x="500" y="136.5" font-size="19" font-weight="bold">Escolaridade de 10 anos</text>
+  <text x="500" y="156.5" font-size="17">Inclinação da urbanização</text>
+  <text x="500" y="176.5" font-size="17">para esse perfil</text>
+  <text x="808" y="136.5" font-size="19" font-weight="bold">Escolaridade de 12 anos</text>
+  <text x="808" y="156.5" font-size="17">Inclinação da urbanização</text>
+  <text x="808" y="176.5" font-size="17">para esse perfil</text>
+  <text x="500" y="256" font-size="21" font-weight="bold">Compare as inclinações nas três curvas previstas.</text>
+  </g>
+</svg>

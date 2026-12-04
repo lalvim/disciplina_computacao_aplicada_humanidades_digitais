@@ -10,6 +10,8 @@ from pathlib import Path
 from textwrap import dedent
 from uuid import NAMESPACE_URL, uuid5
 
+from apoio_ilustracoes import diagrama_revisado
+
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
 from apoio_leitura import inserir_leitura
 
@@ -203,6 +205,8 @@ def criar_dados() -> None:
 
 
 def criar_svg(nome: str, titulo: str, descricao: str, etapas: list[str], rodape: str) -> None:
+    if diagrama_revisado(UNIDADE / "imagens" / nome):
+        return
     largura = 1000
     n = len(etapas)
     w = 200 if n >= 4 else 250
@@ -524,7 +528,7 @@ def multipla_categorias() -> list[dict]:
     regressão simples, mas não corrige automaticamente seleção, mensuração ruim ou
     variáveis omitidas.
 
-    ![Uma resposta recebe setas de fatores observados; uma categoria de referência ancora as comparações regionais.](imagens/02_controle_referencia.svg)
+    ![Variáveis numéricas e indicadores de categoria entram juntos no modelo que estima a taxa. Os indicadores são interpretados em relação à categoria de referência.](imagens/02_controle_referencia.svg)
     '''), md('''
     ## 1. De uma associação bruta a associações condicionadas
 
@@ -615,7 +619,7 @@ def interacoes_diagnostico() -> list[dict]:
     O diagnóstico, por sua vez, pergunta onde o modelo falha. Ambos impedem que uma
     única média seja tomada como retrato uniforme do corpus.
 
-    ![Duas retas com inclinações distintas representam uma interação.](imagens/03_interacao.svg)
+    ![O mesmo modelo com interação produz previsões para escolaridade de 8, 10 e 12 anos. As inclinações da urbanização podem variar entre os perfis.](imagens/03_interacao.svg)
     '''), md('''
     ## 1. Interação: quando a inclinação depende do contexto
 
@@ -744,7 +748,7 @@ def logistica() -> list[dict]:
     probabilidade do evento. O exemplo pergunta: **quais características estão
     associadas à presença de biblioteca pública no conjunto fictício?**
 
-    ![Probabilidade transforma-se em chance e logaritmo da chance antes da combinação linear.](imagens/04_probabilidade_chance.svg)
+    ![A probabilidade 0,75 equivale à chance 3 e ao logito de cerca de 1,10. A logística combina os preditores na escala do logito e converte o resultado em probabilidade.](imagens/04_probabilidade_chance.svg)
     '''), md('''
     ## 1. Probabilidade, chance e logito
 
@@ -857,7 +861,7 @@ def oficina() -> list[dict]:
     **Produto:** uma nova seção no mesmo relatório-notebook cumulativo. Não entregue
     um arquivo separado. Use seu problema, corpus e decisões das unidades anteriores.
 
-    ![A pergunta leva à especificação, diagnóstico, casos e afirmação limitada.](imagens/05_cadeia_argumento.svg)
+    ![A oficina admite duas opções: ajustar e diagnosticar um modelo quando pertinente ou justificar a decisão de adiar ou dispensar o ajuste. Ambas exigem uma interpretação limitada.](imagens/05_cadeia_argumento.svg)
     '''), md('''
     ## 1. Antes de modelar: decisão de pertinência
 

@@ -1302,7 +1302,7 @@ def oficina() -> list[dict]:
             seções não são formulários independentes: precisam sustentar umas às
             outras e retornar à revisão por pares.
 
-            ![Pergunta, fontes, seleção, cobertura, documentação, responsabilidade e viabilidade convergem para um protocolo defensável, com retorno da revisão por pares.](imagens/05_protocolo_integrado.svg)
+            ![A pergunta e as fontes orientam quatro partes do protocolo: seleção e cobertura, documentação, ética e acesso, e viabilidade. As partes se reúnem para revisão por pares.](imagens/05_protocolo_integrado.svg)
 
             Use as conexões para conferir coerência. Se a pergunta mudar, revise a
             unidade de análise, as fontes, os critérios, a cobertura e os riscos.

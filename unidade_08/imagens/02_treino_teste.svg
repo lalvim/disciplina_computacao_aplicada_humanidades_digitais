@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">O teste permanece reservado</title><desc id="desc">Dados anotados dividem-se entre treino e teste.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">O teste permanece reservado</text><rect x="40" y="82" width="245" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="162" y="130" text-anchor="middle" font-size="17" fill="#172b35">Dados</text><text x="162" y="154" text-anchor="middle" font-size="17" fill="#172b35">anotados</text><path d="M291 141 H370" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="378" y="82" width="245" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="500" y="130" text-anchor="middle" font-size="17" fill="#172b35">Treino</text><text x="500" y="154" text-anchor="middle" font-size="17" fill="#172b35">ajusta</text><path d="M628 141 H707" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="715" y="82" width="245" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="838" y="130" text-anchor="middle" font-size="17" fill="#172b35">Teste</text><text x="838" y="154" text-anchor="middle" font-size="17" fill="#172b35">avalia</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">Consultar repetidamente o teste contamina a avaliação.</text></svg>
+<!-- Diagrama revisado editorialmente. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+  <title id="title">Documentos com rótulos · Divisão estratificada</title>
+  <desc id="desc">Os documentos anotados são separados em treino, com 75%, e teste reservado, com 25%. A validação das escolhas usa apenas o treino.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="310" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="126" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="126" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="248" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Documentos com rótulos · Divisão estratificada</text>
+  <text x="500" y="68" font-size="18">Separe conjuntos de modo a conservar as proporções de classe.</text>
+  <text x="280" y="157.5" font-size="19" font-weight="bold">Treino · 75%</text>
+  <text x="280" y="177.5" font-size="17">Ajuste a linha de base e o modelo.</text>
+  <text x="280" y="197.5" font-size="17">Valide escolhas dentro do treino.</text>
+  <text x="720" y="157.5" font-size="19" font-weight="bold">Teste reservado · 25%</text>
+  <text x="720" y="177.5" font-size="17">Avalie os casos separados</text>
+  <text x="720" y="197.5" font-size="17">com o procedimento já fixado.</text>
+  <text x="500" y="277" font-size="21" font-weight="bold">A mesma partição de teste serve à linha de base e ao modelo.</text>
+  </g>
+</svg>

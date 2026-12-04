@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="280" viewBox="0 0 980 280" role="img" aria-labelledby="title desc"><title id="title">Associação categórica</title><desc id="desc">Contagens passam a proporções e medida.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="490" y="42" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Associação categórica</text><rect x="40" y="90" width="250" height="105" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="165" y="135" text-anchor="middle" font-size="18" fill="#172b35">contagens</text><path d="M298 142 H355" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="365" y="90" width="250" height="105" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="490" y="135" text-anchor="middle" font-size="18" fill="#172b35">proporções</text><path d="M623 142 H680" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="690" y="90" width="250" height="105" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="815" y="135" text-anchor="middle" font-size="18" fill="#172b35">associação</text><text x="490" y="242" text-anchor="middle" font-size="16" fill="#46565e">Toda relação depende da regra que produziu os dados.</text></svg>
+<!-- Diagrama revisado editorialmente. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img" aria-labelledby="title desc">
+  <title id="title">Contagens conjuntas · Período × tema</title>
+  <desc id="desc">A mesma tabela de contagens permite calcular proporções por período e, em outro ramo, contagens esperadas sob independência.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="312" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="105" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M280 192 V222" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="105" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M720 192 V222" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="229" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Contagens conjuntas · Período × tema</text>
+  <text x="280" y="136.5" font-size="19" font-weight="bold">Proporções por período</text>
+  <text x="280" y="156.5" font-size="17">O denominador é o total de fichas do período.</text>
+  <text x="720" y="136.5" font-size="19" font-weight="bold">Contagens esperadas</text>
+  <text x="720" y="156.5" font-size="17">Use as margens da tabela sob independência.</text>
+  <text x="500" y="258" font-size="21" font-weight="bold">Duas leituras da mesma associação</text>
+  <text x="500" y="279" font-size="17">Descreva os perfis e compare as contagens observadas com as esperadas.</text>
+  </g>
+</svg>

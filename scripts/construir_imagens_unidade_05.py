@@ -3,6 +3,8 @@
 from html import escape
 from pathlib import Path
 
+from apoio_ilustracoes import diagrama_revisado
+
 RAIZ = Path(__file__).resolve().parents[1]
 IMAGENS = RAIZ / "unidade_05" / "imagens"
 C = {
@@ -185,6 +187,8 @@ def main():
         "05_cadeia_argumento.svg": argumento(),
     }
     for nome, conteudo in arquivos.items():
+        if diagrama_revisado(IMAGENS / nome):
+            continue
         (IMAGENS / nome).write_text(conteudo, encoding="utf-8")
     print(f"{len(arquivos)} SVGs construídos em {IMAGENS}")
 

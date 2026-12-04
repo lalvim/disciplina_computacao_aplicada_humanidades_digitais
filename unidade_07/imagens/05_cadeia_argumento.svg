@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">Cadeia de evidências</title><desc id="desc">A entrega conecta modelo, diagnóstico e limite.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Cadeia de evidências</text><rect x="40" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="140" y="130" text-anchor="middle" font-size="17" fill="#172b35">Pergunta</text><path d="M247 142 H271" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="280" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="380" y="130" text-anchor="middle" font-size="17" fill="#172b35">Modelo</text><path d="M487 142 H511" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="520" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="620" y="130" text-anchor="middle" font-size="17" fill="#172b35">Casos</text><path d="M727 142 H751" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="760" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="860" y="130" text-anchor="middle" font-size="17" fill="#172b35">Limite</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">O mesmo relatório-notebook acumula as decisões do projeto.</text></svg>
+<!-- Diagrama revisado editorialmente. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="332" viewBox="0 0 1000 332" role="img" aria-labelledby="title desc">
+  <title id="title">Pergunta e dados do projeto</title>
+  <desc id="desc">A oficina admite duas opções: ajustar e diagnosticar um modelo quando pertinente ou justificar a decisão de adiar ou dispensar o ajuste. Ambas exigem uma interpretação limitada.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="332" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="126" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M280 233 V263" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="126" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M720 233 V263" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="270" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Pergunta e dados do projeto</text>
+  <text x="500" y="68" font-size="18">Declare a resposta, os preditores e o contraste de interesse.</text>
+  <text x="280" y="157.5" font-size="19" font-weight="bold">Usar um modelo associativo</text>
+  <text x="280" y="177.5" font-size="17">Mostre previsões ou contrastes.</text>
+  <text x="280" y="197.5" font-size="17">Confira resíduos e casos influentes.</text>
+  <text x="720" y="157.5" font-size="19" font-weight="bold">Adiar ou dispensar o ajuste</text>
+  <text x="720" y="177.5" font-size="17">Explique o problema de pertinência.</text>
+  <text x="720" y="197.5" font-size="17">Registre que dados ou evidências faltam.</text>
+  <text x="500" y="299" font-size="21" font-weight="bold">Justifique a decisão e delimite o alcance da interpretação.</text>
+  </g>
+</svg>

@@ -7,6 +7,8 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from apoio_ilustracoes import diagrama_revisado
+
 
 RAIZ = Path(__file__).resolve().parents[1]
 UNIDADE = RAIZ / "unidade_02"
@@ -372,6 +374,8 @@ def main() -> None:
         "05_protocolo_integrado.svg": protocolo_integrado(),
     }
     for nome, conteudo in imagens.items():
+        if diagrama_revisado(IMAGENS / nome):
+            continue
         (IMAGENS / nome).write_text(conteudo, encoding="utf-8")
     print(f"{len(imagens)} SVGs construídos em {IMAGENS}")
 

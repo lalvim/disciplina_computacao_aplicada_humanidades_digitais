@@ -192,7 +192,7 @@ def guia() -> list[dict]:
 
         ## Objetivos e percurso
 
-        ![Seis etapas ligam pergunta, estimativa, incerteza, representação textual, comparação e interpretação; uma seta retorna às decisões anteriores.](imagens/00_percurso_comparacao.svg)
+        ![A pergunta abre dois percursos. Um compara diferenças entre grupos e sua incerteza. O outro compara documentos a partir de representações e medidas. Ambos voltam aos casos.](imagens/00_percurso_comparacao.svg)
 
         | Notebook | Pergunta central | Produto |
         |---|---|---|
@@ -291,7 +291,7 @@ def estimativas() -> list[dict]:
         simulada. A média responde sobre a extensão média; a mediana, sobre a posição
         central resistente a extremos; a proporção, sobre a frequência de uma condição.
 
-        ![Diferença observada, incerteza do procedimento e relevância substantiva aparecem como três perguntas distintas ligadas em sequência.](imagens/01_diferenca_incerteza_relevancia.svg)
+        ![Diferença, incerteza e relevância aparecem lado a lado como perguntas distintas sobre a mesma comparação.](imagens/01_diferenca_incerteza_relevancia.svg)
 
         Defina a quantidade antes de calcular. Se $\hat{\theta}_A$ e
         $\hat{\theta}_B$ são estimativas nos grupos, a diferença absoluta é:
@@ -706,7 +706,7 @@ def representacao_textual() -> list[dict]:
         A suavização, a base do logaritmo e a normalização variam entre implementações;
         documentá-las é parte do método.
 
-        ![TF mede frequência no documento, IDF mede raridade entre documentos e seu produto gera um peso; a figura alerta que peso não é importância histórica.](imagens/03_anatomia_tfidf.svg)
+        ![A frequência no documento e a raridade no corpus entram juntas no produto que dá o peso TF-IDF.](imagens/03_anatomia_tfidf.svg)
         '''),
         codigo('''
         N = len(matriz_contagens)

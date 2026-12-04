@@ -528,7 +528,7 @@ juntas de maneira recorrente dentro dos documentos?
 
 ## N-gramas e colocações
 
-![A frequência do bigrama é comparada às frequências marginais; o resultado deve ser examinado com frequência mínima e concordâncias.](imagens/02_anatomia_pmi.svg)
+![Da mesma coleção vêm a contagem do par a b, as contagens marginais por posição e o total de bigramas. As quatro quantidades entram no cálculo da PMI.](imagens/02_anatomia_pmi.svg)
 
 Um bigrama é o par adjacente $(t_i,t_{i+1})$ dentro de um mesmo documento.
 Para comparar a frequência conjunta com as frequências marginais das posições

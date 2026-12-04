@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv,hashlib,json
 from pathlib import Path
 from textwrap import dedent
+
+from apoio_ilustracoes import diagrama_revisado
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
 from questoes_unidades_finais import publicar_questoes
@@ -98,6 +100,8 @@ def dados():
  resultado.with_suffix(".sha256").write_text(assinatura + "\n", encoding="ascii")
  (D/"proveniencia.json").write_text(json.dumps({"natureza":"dados inteiramente fictícios","finalidade":"auditoria de documentação, compartilhamento e comunicação","risco_didatico":"tema raro e combinação de atributos simulam risco de reidentificação","limite":"não contém pessoas ou projetos reais"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
+ if diagrama_revisado(U / "imagens" / n):
+  return
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
  for i,e in enumerate(es):
   x=40+i*(w+gap);a.append(f'<rect x="{x:.0f}" y="82" width="{w}" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="{x+w/2:.0f}" y="140" text-anchor="middle" font-size="17">{e}</text>')
@@ -110,7 +114,7 @@ Um projeto reprodutível permite compreender o que foi feito, verificar resultad
 reexecutar o que pode ser compartilhado. Reprodutibilidade não exige abrir materiais
 sensíveis: exige explicar acesso, restrições e procedimentos.
 
-![Pergunta, dados, código, ambiente, resultados e limites formam o projeto.](imagens/00_projeto_reprodutivel.svg)'''),md('''## Percurso e fechamento comum
+![Da pergunta aos resultados e limites, passando por dados, código e ambiente. Parta do resultado para localizar a análise e as fontes.](imagens/00_projeto_reprodutivel.svg)'''),md('''## Percurso e fechamento comum
 
 | Notebook | Pergunta | Produto |
 |---|---|---|
@@ -139,7 +143,7 @@ Um notebook deve explicar antes de executar, interpretar depois e registrar limi
 README orienta entrada; dicionário define campos; proveniência registra origem e
 transformações; histórico de versões explica mudanças, não apenas armazena arquivos.
 
-![Documentação distribui funções entre README, notebook, dados e ambiente.](imagens/01_documentacao.svg)'''),code('''import pandas as pd
+![README, notebook, dicionário de dados e arquivo de dependências aparecem lado a lado. Cada artefato responde a uma pergunta diferente.](imagens/01_documentacao.svg)'''),code('''import pandas as pd
 m=pd.read_csv("dados/manifesto_projeto.csv")
 checks=pd.DataFrame({"verificacao":["README presente","dicionário presente","proveniência presente","ambiente presente","acesso justificado"],"resultado":[m.caminho.eq("README.md").any(),m.caminho.str.contains("dicionario").any(),m.caminho.str.contains("proveniencia").any(),m.caminho.eq("requirements.txt").any(),m.justificativa.notna().all()]})
 display(checks);display(pd.crosstab(m.papel,m.acesso))'''),md('''## Registro mínimo de decisão
@@ -171,7 +175,7 @@ Registre versões, ordem, sementes, caminhos relativos e entradas. Uma execuçã
 deve produzir saídas esperadas; checks detectam mudanças silenciosas em esquema,
 quantidade, ausências e arquivos.
 
-![Entradas e ambiente passam por código até resultados verificáveis.](imagens/02_reproducao.svg)'''),code('''import hashlib
+![As versões de dados e código e as dependências do ambiente permitem reexecutar o projeto. Depois, as saídas são comparadas com a referência.](imagens/02_reproducao.svg)'''),code('''import hashlib
 import platform
 from pathlib import Path
 
@@ -227,7 +231,7 @@ Uma figura deve declarar dados, unidade, denominador, escala e incerteza. Eixos
 truncados e cores inacessíveis podem produzir ênfase indevida. Título não deve
 antecipar causalidade que o desenho não sustenta.
 
-![Resultado, incerteza, casos e linguagem calibrada.](imagens/03_comunicacao.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
+![Resultado, incerteza e casos dão evidências complementares para formular uma afirmação adequada ao desenho de pesquisa.](imagens/03_comunicacao.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
 d=pd.read_csv("dados/resultados_comunicacao.csv")
 erro=[d.estimativa-d.limite_inferior,d.limite_superior-d.estimativa]
 fig,ax=plt.subplots(figsize=(8,4));ax.errorbar(d.estimativa,d.analise,xerr=erro,fmt="o",capsize=5,color="#294c60");ax.axvline(.5,color="#777",linestyle="--",label="baseline");ax.set(xlim=(0,1),xlabel="Estimativa e intervalo",title="Resultados e incerteza — dados fictícios");ax.legend();plt.tight_layout();plt.show()
@@ -256,7 +260,7 @@ Remover nomes não garante anonimização: combinações raras podem reidentific
 necessidade, base ética/jurídica, consentimento, licença, direitos autorais, risco de
 ligação, acesso e retenção.
 
-![Classificar risco antecede transformar e definir acesso.](imagens/04_compartilhamento.svg)'''),code('''import pandas as pd
+![Direitos e permissões e risco de exposição são examinados para cada artefato. A decisão pode incluir transformação, acesso sob condições ou acesso público.](imagens/04_compartilhamento.svg)'''),code('''import pandas as pd
 d=pd.read_csv("dados/registros_compartilhamento.csv")
 combinacoes=d.groupby(["faixa_etaria","local","tema"]).size().rename("k").reset_index()
 avaliacao=d.merge(combinacoes,on=["faixa_etaria","local","tema"])

@@ -8,6 +8,8 @@ import random
 from pathlib import Path
 from textwrap import dedent
 
+from apoio_ilustracoes import diagrama_revisado
+
 from apoio_colab import adicionar_link_na_abertura, preparacao_colab, tabela_links_colab
 from apoio_leitura import inserir_leitura
 
@@ -138,6 +140,8 @@ def criar_dados() -> None:
 
 
 def svg(nome: str, titulo: str, desc: str, etapas: list[str], rodape: str) -> None:
+    if diagrama_revisado(UNIDADE / "imagens" / nome):
+        return
     n=len(etapas); w=190 if n>=4 else 245; gap=(1000-80-n*w)/max(1,n-1); itens=[]
     for i,e in enumerate(etapas):
         x=40+i*(w+gap); partes=e.split("|"); itens.append(f'<rect x="{x:.0f}" y="82" width="{w}" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>')
@@ -390,7 +394,7 @@ def topicos() -> list[dict]:
     “Tópico” é um componente probabilístico, não sinônimo automático de tema teórico.
     O número de tópicos e o pré-processamento condicionam o resultado.
 
-    ![Documentos misturam tópicos, e tópicos distribuem probabilidades sobre palavras.](imagens/04_lda.svg)
+    ![O mesmo LDA estima uma mistura de tópicos para cada documento e uma distribuição de palavras para cada tópico. As duas distribuições ajudam a interpretar o resultado.](imagens/04_lda.svg)
     '''), code('''
     import numpy as np, pandas as pd, matplotlib.pyplot as plt
     from sklearn.feature_extraction.text import CountVectorizer

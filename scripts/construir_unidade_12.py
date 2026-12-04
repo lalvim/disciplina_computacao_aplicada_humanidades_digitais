@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv,json
 from pathlib import Path
 from textwrap import dedent
+
+from apoio_ilustracoes import diagrama_revisado
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
 from questoes_unidades_finais import publicar_questoes
@@ -88,6 +90,8 @@ def dados():
  with (D/"saidas_modelo_hipotetico.csv").open("w",encoding="utf-8",newline="") as f:w=csv.writer(f,lineterminator="\n");w.writerow(["id_teste","prompt","resposta","rotulo_ouro","fontes_declaradas","justificativa"]);w.writerows(saidas)
  (D/"proveniencia.json").write_text(json.dumps({"natureza":"corpus e saídas inteiramente fictícios","modelo":"hipotético; nenhuma saída foi produzida por serviço real","finalidade":"avaliação controlada, prompting, recuperação e rastreabilidade","privacidade":"nenhum dado pessoal real","limite":"não permite comparar fornecedores ou modelos reais"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
+ if diagrama_revisado(U / "imagens" / n):
+  return
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
  for i,e in enumerate(es):
   x=40+i*(w+gap);a.append(f'<rect x="{x:.0f}" y="82" width="{w}" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="{x+w/2:.0f}" y="140" text-anchor="middle" font-size="17">{e}</text>')
@@ -131,7 +135,7 @@ TF-IDF representa ocorrências lexicais; embeddings densos aproximam usos aprend
 Transformers contextualizam tokens por atenção, mas contexto computacional não é
 compreensão histórica garantida. Representação, corpus de treino e versão importam.
 
-![TF-IDF e embeddings preservam sinais diferentes.](imagens/01_representacoes.svg)'''),code('''import pandas as pd
+![TF-IDF e uma projeção densa local são duas formas de comparar os trechos. A projeção do exercício parte dos pesos TF-IDF; a comparação mostra os vizinhos de cada representação.](imagens/01_representacoes.svg)'''),code('''import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.decomposition import TruncatedSVD
@@ -158,7 +162,7 @@ Um protocolo de prompt declara tarefa, corpus permitido, formato, evidência, tr
 da ausência e critérios. Pequenas mudanças podem alterar a resposta; registre prompt,
 configuração, versão, data e saída, sem escolher apenas a melhor tentativa.
 
-![Componentes de um prompt auditável.](imagens/02_prompt.svg)'''),code('''import pandas as pd
+![Tarefa, contexto, formato e regras de abstenção são campos de um mesmo prompt e aparecem lado a lado.](imagens/02_prompt.svg)'''),code('''import pandas as pd
 s=pd.read_csv("dados/saidas_modelo_hipotetico.csv").fillna("")
 display(pd.crosstab(s.rotulo_ouro,s.fontes_declaradas.ne(""),rownames=["tipo de saída"],colnames=["declara fonte"]))
 display(s[["id_teste","prompt","resposta","rotulo_ouro","justificativa"]])'''),md('''## Comparação justa
@@ -182,7 +186,7 @@ RAG combina recuperação e geração. Aqui implementamos recuperação local e 
 extrativa como referência verificável. Um gerador deveria limitar-se aos trechos e
 citar identificadores.
 
-![Consulta, trechos, resposta e verificação.](imagens/03_rag.svg)'''),code('''import pandas as pd
+![A consulta recupera trechos usados na resposta. A verificação confere as afirmações e as citações na fonte.](imagens/03_rag.svg)'''),code('''import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 d=pd.read_csv("dados/corpus_local.csv");v=TfidfVectorizer();X=v.fit_transform(d.texto)
@@ -209,7 +213,7 @@ def avaliacao():return [md('''# Avaliação, alucinação, privacidade e compara
 Alucinação é conteúdo sem sustentação; contradição conflita com a fonte; extrapolação
 vai além dela; abstinência adequada reconhece ausência. Avalie tarefas reais e casos.
 
-![Afirmação, fonte, rótulo, risco e decisão.](imagens/04_auditoria.svg)'''),code('''import pandas as pd
+![A afirmação e a passagem da fonte são examinadas lado a lado. O confronto sustenta o rótulo do erro, a avaliação do risco e a decisão.](imagens/04_auditoria.svg)'''),code('''import pandas as pd
 s=pd.read_csv("dados/saidas_modelo_hipotetico.csv").fillna("")
 s["decisao_aceitavel"] = s.rotulo_ouro.isin(["adequada", "abstencao_adequada"])
 resumo=s.groupby("rotulo_ouro").agg(n=("id_teste","size"),proporcao_com_fonte=("fontes_declaradas",lambda x:(x!="").mean()))
@@ -244,7 +248,7 @@ def oficina():return [md('''# Oficina — experimento controlado com modelo de l
 uma referência simples, ou justifique não enviar/usar o corpus. Serviço externo não é
 obrigatório.
 
-![Tarefa, referência, protocolo, avaliação e decisão.](imagens/05_entrega.svg)'''),md('''## Roteiro de 75 minutos
+![A linha de base e o procedimento em teste respondem às mesmas perguntas sob os mesmos critérios. A comparação das saídas e dos casos sustenta a decisão de uso.](imagens/05_entrega.svg)'''),md('''## Roteiro de 75 minutos
 
 | Tempo | Ação | Evidência |
 |---:|---|---|

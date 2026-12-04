@@ -339,6 +339,8 @@ inserir imagens somente para ocupar espaço ou decorar todas as seções.
   ser confundidos com evidência;
 - não transformar tabelas legíveis em capturas rasterizadas.
 
+Em um diagrama, use setas em série quando a operação seguinte depender da anterior ou quando a ordem fizer parte da atividade. Mostre alternativas em ramos, insumos simultâneos convergindo para a mesma operação e campos de um registro lado a lado. Em grafos dirigidos, descreva o sentido da aresta na legenda. Confira se o desenho corresponde aos dados e ao procedimento realmente executado no notebook.
+
 ### Inserção e acessibilidade
 
 Toda imagem deve:

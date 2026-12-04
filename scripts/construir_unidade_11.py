@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv,json,math,random
 from pathlib import Path
 from textwrap import dedent
+
+from apoio_ilustracoes import diagrama_revisado
 from apoio_colab import adicionar_link_na_abertura,preparacao_colab,tabela_links_colab
 from apoio_leitura import inserir_leitura
 from questoes_unidades_finais import publicar_questoes
@@ -114,6 +116,8 @@ def criar_dados():
  prov={"natureza":"dados inteiramente fictícios","semente":20261025,"ruptura":"em 1990 a definição de evento foi ampliada deliberadamente","geografia":"grade abstrata 4 x 4, sem correspondência territorial real","faixas_etarias":"População e ocorrências fictícias repartidas em duas faixas exaustivas. A alocação simula uma taxa aproximadamente quatro vezes maior na faixa de 60 anos ou mais e preserva os totais territoriais.","limite":"não sustenta afirmações históricas, demográficas ou espaciais reais"}
  (D/"proveniencia.json").write_text(json.dumps(prov,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def svg(n,t,es,r):
+ if diagrama_revisado(U / "imagens" / n):
+  return
  w=190;gap=(920-len(es)*w)/max(1,len(es)-1);a=[]
  for i,e in enumerate(es):
   x=40+i*(w+gap);a.append(f'<rect x="{x:.0f}" y="82" width="{w}" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="{x+w/2:.0f}" y="140" text-anchor="middle" font-size="17">{e}</text>')
@@ -152,7 +156,7 @@ def series():return [md('''# Datas, taxas de crescimento e séries
 Contagens respondem “quantos”; taxas ajustam por população exposta; crescimento
 compara valores no tempo. Nenhuma medida corrige automaticamente mudança documental.
 
-![Contagem, denominador e taxa.](imagens/01_taxas.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
+![A contagem de eventos e a população ou exposição do mesmo recorte entram juntas no cálculo da taxa.](imagens/01_taxas.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
 d=pd.read_csv("dados/serie_cultural.csv");d["crescimento_pct"]=d.eventos.pct_change()*100
 display(d.loc[d.ano.isin([1960,1989,1990,2020])])
 fig,ax=plt.subplots(2,1,figsize=(10,6),sharex=True);ax[0].plot(d.ano,d.eventos);ax[0].set_ylabel("Eventos");ax[1].plot(d.ano,d.taxa_100mil);ax[1].set_ylabel("Taxa por 100 mil");ax[1].set_xlabel("Ano");plt.tight_layout();plt.show()'''),md('''A taxa é $r_t=(y_t/N_t)\\times100000$. O crescimento anual é
@@ -174,7 +178,7 @@ def tendencia():return [md('''# Tendência, médias móveis e rupturas
 Média móvel é resumo local: janela curta preserva ruído; longa suaviza mudanças. Ela
 não explica causas. Uma mudança de definição deve aparecer no gráfico e na conclusão.
 
-![Janelas diferentes produzem curvas diferentes.](imagens/02_janelas.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
+![A mesma série recebe duas médias móveis centradas, com janelas de 3 e de 9 anos. As janelas suavizam de formas diferentes e deixam um ou quatro anos sem média em cada borda, respectivamente.](imagens/02_janelas.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
 d=pd.read_csv("dados/serie_cultural.csv")
 for j in [3,5,9]:d[f"media_{j}"]=d.taxa_100mil.rolling(j,center=True).mean()
 ax=d.plot(x="ano",y=["taxa_100mil","media_3","media_9"],figsize=(10,4));ax.axvline(1990,color="black",linestyle="--",label="mudança de definição");ax.set_ylabel("Taxa por 100 mil");plt.tight_layout();plt.show()
@@ -200,7 +204,7 @@ def textual():return [md('''# Temas e palavras ao longo do tempo
 Contagem lexical depende do volume do corpus. Usaremos menções por 100 documentos e
 uma média móvel, preservando a diferença entre palavra, tema e conceito.
 
-![Corpus, contagem, normalização e releitura.](imagens/03_tempo_textual.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
+![Em cada período, a contagem do termo e o volume de palavras do corpus entram juntos no cálculo da taxa lexical. A curva orienta a seleção de trechos para releitura.](imagens/03_tempo_textual.svg)'''),code('''import pandas as pd,matplotlib.pyplot as plt
 d=pd.read_csv("dados/termos_por_ano.csv")
 for termo in ["patrimonio","digital"]:
  d[f"taxa_{termo}"]=100*d[f"mencoes_{termo}"]/d.documentos
@@ -225,7 +229,7 @@ Um mapa coroplético colore áreas por valores comparáveis. Contagens brutas co
 tamanho populacional; taxas instáveis em populações pequenas exigem cautela. A grade é
 abstrata e não representa lugar real.
 
-![Do código territorial ao mapa e à crítica das unidades.](imagens/04_mapa_critico.svg)'''),code('''import matplotlib.pyplot as plt
+![A tabela de indicadores e a malha territorial são ligadas pelo código da área. Após conferir a junção, a escala e o denominador, a equipe interpreta o mapa.](imagens/04_mapa_critico.svg)'''),code('''import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize

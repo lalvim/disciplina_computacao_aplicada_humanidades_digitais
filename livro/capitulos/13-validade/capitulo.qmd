@@ -20,7 +20,7 @@ A **validade interna** pergunta o que o desenho permite atribuir ao mecanismo es
 
 A **validade externa** pergunta para quais outros casos, fontes ou contextos a conclusão pode se estender. Um teste aleatório do mesmo corpus informa algo diferente de reservar jornais ou um período inteiro. Se o uso envolve jornais com outra ortografia, circulação ou política de seleção, o teste precisa representar essa novidade. A @fig-u13-validade reúne as três perguntas, e a @tbl-u13-ameacas mostra como traduzi-las em verificações. [Grimmer e Stewart, validação de métodos de análise textual](https://doi.org/10.1093/pan/mps028)
 
-![Construto, validade interna e validade externa ao redor de uma afirmação. Esquema do primeiro laboratório.](imagens/01_tipos_validade.svg){#fig-u13-validade fig-alt="Três verificações examinam o significado da medida, explicações alternativas e o alcance em outros contextos."}
+![Construto, validade interna e validade externa ao redor de uma afirmação. Esquema do primeiro laboratório.](imagens/01_tipos_validade.svg){#fig-u13-validade fig-alt="Validade de construto, interna e externa examinam aspectos distintos da mesma afirmação: medida, explicações alternativas e alcance."}
 
 | Verificação | Pergunta para a triagem | Evidência e consequência |
 |---|---|---|
@@ -73,7 +73,7 @@ O arquivo de [notas qualitativas](dados/casos_qualitativos.csv) contém quatro d
 
 Agora podemos voltar à afirmação inicial. Na @fig-u13-avaliacao, a linha de base dá uma referência, as métricas resumem e os casos mostram que tipo de falha exige revisão. O @lst-u13-metricas compara as predições com uma regra fixa que sempre atribui 0 aos mesmos 240 casos. A comparação ilustra o que a triagem acrescenta sobre uma regra que deixa todo caso de interesse fora. Em um teste real, escolha a linha de base antes de olhar o teste e use um procedimento que faça sentido para o projeto, como uma busca lexical ou uma avaliação humana amostrada.
 
-![Como combinar linha de base, métricas e inspeção dos casos. Esquema do segundo laboratório.](imagens/02_avaliacao_mista.svg){#fig-u13-avaliacao fig-alt="A linha de base dá referência às métricas, e a inspeção dos casos orienta a interpretação."}
+![Como combinar linha de base, métricas e inspeção dos casos. Esquema do segundo laboratório.](imagens/02_avaliacao_mista.svg){#fig-u13-avaliacao fig-alt="A comparação quantitativa com uma linha de base e a leitura dos casos dão evidências complementares para a interpretação."}
 
 Execute os quatro blocos em ordem com Python, pandas, NumPy e scikit-learn. Os três CSVs devem estar na subpasta `dados` da pasta de trabalho. [Predições](dados/predicoes_auditoria.csv) · [Notas qualitativas](dados/casos_qualitativos.csv) · [Análises de sensibilidade](dados/analises_sensibilidade.csv).
 
@@ -159,7 +159,7 @@ Para estudar mecanismos em um corpus real, monte uma amostra de leitura que incl
 
 Depois de conferir os casos, podemos perguntar se a conclusão mudaria diante de outra amostra ou de outra maneira de analisar os dados. A @fig-u13-robustez localiza as escolhas de especificação. Uma **análise de sensibilidade** varia escolhas plausíveis, como o recorte, a representação e os parâmetros. **Robustez** descreve o quanto a afirmação resiste a essas mudanças. Já a incerteza amostral trata da variação que esperaríamos ao examinar outros casos sob um procedimento. Uma estimativa estável entre duas sementes pode continuar incerta. Uma estimativa precisa pode mudar quando redefinimos o que queremos medir.
 
-![Comparação de resultados sob decisões analíticas alternativas. Esquema do terceiro laboratório.](imagens/03_robustez.svg){#fig-u13-robustez fig-alt="Uma especificação de referência é comparada a alternativas para discutir a dependência da conclusão."}
+![Comparação de resultados sob decisões analíticas alternativas. Esquema do terceiro laboratório.](imagens/03_robustez.svg){#fig-u13-robustez fig-alt="Resultados da especificação de referência e de alternativas são comparados na análise de sensibilidade. A incerteza amostral responde a uma pergunta separada."}
 
 O @lst-u13-robustez lê os cinco cenários hipotéticos da @tbl-u13-sensibilidade. Em seguida, usa os 240 pares de referência e previsão do outro arquivo para fazer um **bootstrap**. A cada repetição, sorteia 240 linhas com reposição e recalcula a acurácia. Como a unidade é a linha, a referência e a previsão continuam juntas. Ao fim, usamos os percentis de 2,5% e 97,5% das 1.000 repetições. O intervalo descreve a variação sob esse procedimento e com o classificador fixo. Para dados dependentes, por exemplo várias notícias da mesma edição, a unidade de reamostragem deve acompanhar a dependência e o desenho. [Efron, artigo original sobre bootstrap](https://doi.org/10.1214/aos/1176344552)
 

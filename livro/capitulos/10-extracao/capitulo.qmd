@@ -98,7 +98,7 @@ Na @tbl-u10-mencoes, [D001](#registro-d001) tem uma data, uma pessoa, uma organi
 
 Depois de localizar *Ana F.* em [D007](#registro-d007), podemos perguntar a quem a abreviatura se refere. A **normalização** cria uma chave de busca, retirando acentos, diferenças de caixa e pontuação. A grafia original permanece com o endereço da menção. A **vinculação** atribui um identificador de um catálogo ao referente. A **desambiguação** usa a evidência em torno da menção para escolher entre candidatos, recusar um vínculo ou adiar a decisão. Na @fig-u10-vinculacao, formas diferentes podem apontar para uma entidade, e uma forma igual pode exigir decisões distintas.
 
-![Normalização, candidatos e contexto na vinculação de entidades. Esquema do segundo laboratório.](imagens/02_vinculacao.svg){#fig-u10-vinculacao fig-alt="Formas diferentes podem levar ao mesmo identificador. Nomes ambíguos exigem contexto antes de vincular."}
+![Normalização, candidatos e contexto na vinculação de entidades. Esquema do segundo laboratório.](imagens/02_vinculacao.svg){#fig-u10-vinculacao fig-alt="A chave de busca ajuda a encontrar candidatos e o trecho preserva o contexto. Candidatos e contexto são examinados juntos para decidir o vínculo."}
 
 O @lst-u10-vinculos guarda todos os candidatos da chave e compara duas decisões. A primeira aplica o candidato único. A segunda reconhece a menção *Santa Rita* após *vapor*, preserva o intervalo da menção, muda seu tipo para *outro* no esquema da anotação e deixa o identificador vazio. A regra contextual lê o prefixo adjacente nesta simulação. Em acervos maiores, expressões descritivas podem vir separadas da menção, e catálogos podem deixar de registrar referentes. Nesses casos, a abstenção conserva o que se sabe até reunir evidência.
 
@@ -222,7 +222,7 @@ O mesmo padrão de fundação também casa com a frase hipotética *O jornal neg
 
 A leitura de uma proposta explica um acerto ou um erro em particular. Para avaliar as saídas sistematicamente, definimos o que conta como acerto e comparamos a extração a um conjunto anotado. A @fig-u10-avaliacao orienta o processo. Em um projeto, escreva o guia, separe uma amostra que cubra gêneros e períodos, recolha anotações independentes quando possível e documente como os desacordos foram adjudicados. Preserve exemplos difíceis. São eles que esclarecem a diferença entre uma regra precisa e uma regra apenas adequada aos casos fáceis.
 
-![Comparação com uma anotação de referência e retorno aos erros. Esquema do quarto laboratório.](imagens/04_avaliacao.svg){#fig-u10-avaliacao fig-alt="Compare as saídas com o conjunto anotado, calcule as métricas e volte aos documentos que explicam os erros."}
+![Comparação com uma anotação de referência e retorno aos erros. Esquema do quarto laboratório.](imagens/04_avaliacao.svg){#fig-u10-avaliacao fig-alt="As saídas do procedimento e a anotação de referência são comparadas no mesmo conjunto. Em seguida, as métricas resumem os acertos e a leitura dos trechos ajuda a entender os erros."}
 
 ### Conte acertos de acordo com a pergunta
 
@@ -332,7 +332,7 @@ Só depois de conferir os papéis faz sentido agregar as arestas. Como no [Capí
 
 : Arestas dirigidas da simulação agregadas com o @lst-u10-auditoria. {#tbl-u10-arestas}
 
-![Rede dirigida das quatro ocorrências conferidas. As etiquetas indicam o tipo de evento e o documento associado. Ilustração calculada a partir da tabela de arestas.](imagens/rede-verificada.png){#fig-u10-rede fig-alt="Ana Ferreira e Dora Silva têm setas para Liga Aurora. Liga Aurora aponta para Escola Livre, que aponta para Eva Lima. Cada seta indica um tipo de evento."}
+![Grafo dirigido das relações extraídas de quatro ocorrências conferidas. Cada seta vai do agente ou participante à entidade de destino. As etiquetas indicam o evento e o documento associado.](imagens/rede-verificada.png){#fig-u10-rede fig-alt="Ana Ferreira e Dora Silva têm setas para Liga Aurora. Liga Aurora aponta para Escola Livre, que aponta para Eva Lima. As setas indicam a direção de cada relação, e as etiquetas identificam os eventos."}
 
 Na @fig-u10-rede, a Liga Aurora recebe setas de uma fundadora e de uma ingressante. Somar esses vínculos pode ser útil para contar ocorrências envolvendo a organização. Se a pergunta for sobre ingresso, filtre o tipo antes de agregar. Em [D008](#registro-d008), uma vinculação indevida criaria uma aresta hipotética de uma cidade para outra, como se a cidade tivesse chegado a Porto Claro. Ela ficou fora da rede verificada. Se a pergunta exigir documentar a chegada, preserve o vapor pelo trecho mesmo sem um identificador de autoridade e explicite como vai tratar referentes sem vínculo.
 

@@ -32,7 +32,7 @@ Para ensaiar o percurso, separamos cinco arquivos fictícios. A @tbl-u14-arquivo
 
 O manifesto da @tbl-u14-arquivos é um mapa. Para alguém conseguir usá-lo, cada item precisa responder a uma pergunta diferente. A @fig-u14-documentacao reúne quatro pontos de entrada. O **README** explica por onde começar e em que ordem executar. O **notebook computacional** intercala texto, código e saída. O **dicionário de dados** explica o significado das colunas. O arquivo de **dependências** registra o software necessário. Um leitor que queira interpretar `documentos` consulta o dicionário. Um leitor que queira recriar o ambiente começa pelas instruções de execução.
 
-![Papéis do README, do notebook, dos dados e do ambiente na documentação. Esquema da Unidade 14.](imagens/01_documentacao.svg){#fig-u14-documentacao fig-alt="O esquema distribui a documentação entre README, notebook, dados e ambiente."}
+![Papéis do README, do notebook, dos dados e do ambiente na documentação. Esquema da Unidade 14.](imagens/01_documentacao.svg){#fig-u14-documentacao fig-alt="README, notebook, dicionário de dados e arquivo de dependências aparecem lado a lado. Cada artefato responde a uma pergunta diferente."}
 
 Na @tbl-u14-dicionario, observe a diferença entre definir uma categoria e registrar como ela foi produzida. O dicionário explica como ler uma coluna. A proveniência liga a coluna à entrada, à transformação e à revisão que a geraram. A nota distribuída neste capítulo declara a natureza e a finalidade da simulação. Em um estudo real, acrescente as fontes, datas de acesso, critérios de seleção, identificadores das entradas e transformações, inclusive as feitas à mão.
 
@@ -88,7 +88,7 @@ No Git, mantenha alterações pequenas e ligadas a uma decisão, com mensagens c
 
 A versão identifica o que a leitora deve recuperar. Falta descobrir se ela consegue obter a saída a partir dessa versão. Na @fig-u14-execucao, siga as entradas e o ambiente até o resultado. Faça o ensaio em uma cópia limpa, sem arquivos intermediários deixados pela sua sessão. Use o diretório de execução informado no README, instale as dependências registradas, reinicie o núcleo do notebook e execute as células em ordem. Uma variável definida fora dessa ordem ou um caminho absoluto para sua máquina pode passar despercebido quando você testa na sessão habitual.
 
-![Caminho das entradas e do ambiente até um resultado verificável. Esquema da Unidade 14.](imagens/02_reproducao.svg){#fig-u14-execucao fig-alt="O fluxo acompanha dados e ambiente, execução do código, resultados e verificações."}
+![Caminho das entradas e do ambiente até um resultado verificável. Esquema da Unidade 14.](imagens/02_reproducao.svg){#fig-u14-execucao fig-alt="As versões de dados e código e as dependências do ambiente permitem reexecutar o projeto. Depois, as saídas são comparadas com a referência."}
 
 Registre o sistema, a versão do interpretador, as dependências, a revisão do código e a ordem das etapas. Se houver sorteio, registre a semente e o procedimento que a usa. A semente ajuda a repetir uma sequência sob condições compatíveis. Versões diferentes de bibliotecas, operações paralelas ou outras fontes de aleatoriedade podem mudar a saída. Neste exemplo a checagem é determinística. Fixar versões favorece a repetição da edição entregue. Se o projeto mantiver faixas de versões, registre quais combinações foram testadas.
 
@@ -149,7 +149,7 @@ Se uma checagem falhar, anote a etapa, o ambiente, o esperado, o obtido, a hipó
 
 As verificações mostram que podemos recuperar os valores e examiná-los. Falta entender o que eles significam. A @fig-u14-comunicacao aproxima resultado, incerteza, casos e linguagem. Em uma pesquisa real, a leitora deveria poder voltar a um caso ou a um recorte que ajude a entender a medida. Aqui temos três linhas já resumidas. Veja na @tbl-u14-resultados quais valores existem e observe que ela traz uma coluna de alcance, mas carece de definição operacional da métrica, denominador, período, casos individuais e método dos intervalos. Essas ausências fazem parte da leitura do exemplo.
 
-![Componentes da comunicação responsável de uma análise. Esquema da Unidade 14.](imagens/03_comunicacao.svg){#fig-u14-comunicacao fig-alt="Resultado, incerteza e casos orientam a escolha da linguagem da afirmação."}
+![Componentes da comunicação responsável de uma análise. Esquema da Unidade 14.](imagens/03_comunicacao.svg){#fig-u14-comunicacao fig-alt="Resultado, incerteza e casos dão evidências complementares para formular uma afirmação adequada ao desenho de pesquisa."}
 
 | Análise | Estimativa | Limite inferior | Limite superior | Alcance indicado no arquivo |
 |---|---:|---:|---:|---|
@@ -218,7 +218,7 @@ Com a figura e seus limites à vista, escreva a frase que ela deve acompanhar. A
 
 Se a frase ganha força ao apontar para um caso, vale perguntar o que pode circular com ela. Em história oral, por exemplo, uma transcrição sem nome ainda pode expor a pessoa por uma combinação de lugar, idade, episódio ou forma de falar. A @fig-u14-acesso começa pela avaliação do material e chega a uma modalidade de acesso. Classifique cada artefato separadamente. Os dados de origem, a tabela derivada, a imagem de um acervo e o código podem ter condições distintas.
 
-![Da avaliação de direitos e riscos à decisão de acesso. Esquema da Unidade 14.](imagens/04_compartilhamento.svg){#fig-u14-acesso fig-alt="A avaliação do artefato e de seu risco orienta a transformação, a modalidade de acesso e a documentação."}
+![Da avaliação de direitos e riscos à decisão de acesso. Esquema da Unidade 14.](imagens/04_compartilhamento.svg){#fig-u14-acesso fig-alt="Direitos e permissões e risco de exposição são examinados para cada artefato. A decisão pode incluir transformação, acesso sob condições ou acesso público."}
 
 ### Examine combinações, além de nomes {#combinacoes-raras}
 

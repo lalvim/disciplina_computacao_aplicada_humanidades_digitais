@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">Condicionar e comparar</title><desc id="desc">Explicativas numéricas e indicadores alimentam uma resposta.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Condicionar e comparar</text><rect x="40" y="84" width="250" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="165" y="130" text-anchor="middle" font-size="17" fill="#172b35">Variáveis</text><text x="165" y="155" text-anchor="middle" font-size="17" fill="#172b35">numéricas</text><path d="M297 142 H366" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="375" y="84" width="250" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="500" y="130" text-anchor="middle" font-size="17" fill="#172b35">Categoria</text><text x="500" y="155" text-anchor="middle" font-size="17" fill="#172b35">de referência</text><path d="M632 142 H701" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="710" y="84" width="250" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="835" y="130" text-anchor="middle" font-size="17" fill="#172b35">Resposta</text><text x="835" y="155" text-anchor="middle" font-size="17" fill="#172b35">prevista</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">Controle estatístico não equivale a controle experimental.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="308" viewBox="0 0 1000 308" role="img" aria-labelledby="title desc">
+  <title id="title">O que entra no modelo de regressão múltipla?</title>
+  <desc id="desc">Variáveis numéricas e indicadores de categoria entram juntos no modelo que estima a taxa. Os indicadores são interpretados em relação à categoria de referência.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="308" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="81" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="81" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="225" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">O que entra no modelo de regressão múltipla?</text>
+  <text x="280" y="112.5" font-size="19" font-weight="bold">Variáveis numéricas</text>
+  <text x="280" y="132.5" font-size="17">Renda, urbanização, escolaridade</text>
+  <text x="280" y="152.5" font-size="17">e distância à capital</text>
+  <text x="720" y="112.5" font-size="19" font-weight="bold">Indicadores de categoria</text>
+  <text x="720" y="132.5" font-size="17">As diferenças são estimadas</text>
+  <text x="720" y="152.5" font-size="17">em relação à categoria de referência.</text>
+  <text x="500" y="254" font-size="21" font-weight="bold">Modelo ajustado · Taxa prevista para cada perfil</text>
+  <text x="500" y="275" font-size="17">Para interpretar um coeficiente, mantenha os demais termos fixos.</text>
+  </g>
+</svg>

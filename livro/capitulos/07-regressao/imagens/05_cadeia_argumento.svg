@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">Cadeia de evidências</title><desc id="desc">A entrega conecta modelo, diagnóstico e limite.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Cadeia de evidências</text><rect x="40" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="140" y="130" text-anchor="middle" font-size="17" fill="#172b35">Pergunta</text><path d="M247 142 H271" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="280" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="380" y="130" text-anchor="middle" font-size="17" fill="#172b35">Modelo</text><path d="M487 142 H511" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="520" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="620" y="130" text-anchor="middle" font-size="17" fill="#172b35">Casos</text><path d="M727 142 H751" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="760" y="84" width="200" height="116" rx="15" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="860" y="130" text-anchor="middle" font-size="17" fill="#172b35">Limite</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">O mesmo relatório-notebook acumula as decisões do projeto.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="265" viewBox="0 0 1000 265" role="img" aria-labelledby="title desc">
+  <title id="title">Ficha da tarefa de previsão</title>
+  <desc id="desc">A ficha reúne decisão e unidade, resposta e horizonte, preditores disponíveis e um erro relevante. Esses campos orientam o ajuste e a avaliação no capítulo seguinte.</desc>
+  <rect width="1000" height="265" fill="#fffdf8"/>
+  <rect x="40" y="18" width="920" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="40" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="274" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="508" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="742" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="40" y="203" width="920" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Ficha da tarefa de previsão</text>
+  <text x="149" y="112.5" font-size="19" font-weight="bold">Decisão e unidade</text>
+  <text x="149" y="132.5" font-size="17">Quem decide?</text>
+  <text x="149" y="152.5" font-size="17">Qual é a unidade?</text>
+  <text x="383" y="112.5" font-size="19" font-weight="bold">Resposta e prazo</text>
+  <text x="383" y="132.5" font-size="17">O que observar?</text>
+  <text x="383" y="152.5" font-size="17">Quando?</text>
+  <text x="617" y="112.5" font-size="19" font-weight="bold">Preditores</text>
+  <text x="617" y="132.5" font-size="17">Que dados existem</text>
+  <text x="617" y="152.5" font-size="17">na hora da decisão?</text>
+  <text x="851" y="122.5" font-size="19" font-weight="bold">Erro relevante</text>
+  <text x="851" y="142.5" font-size="17">Qual erro importa?</text>
+  <text x="500" y="232" font-size="21" font-weight="bold">Use a ficha para planejar o ajuste e a avaliação no Capítulo 8.</text>
+  </g>
+</svg>

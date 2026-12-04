@@ -22,7 +22,7 @@ A [série cultural](dados/serie_cultural.csv) tem 61 linhas, uma por ano de 1960
 
 Na @fig-u11-taxas, acompanhe três perguntas. A **contagem** responde quantos eventos foram registrados. A **taxa** compara essa contagem com a população exposta à medida. A **taxa de crescimento** compara o valor observado com o anterior, em termos relativos. A taxa por 100 mil do ano é a contagem dividida pela população do mesmo ano e multiplicada por 100 mil. Já o crescimento em porcentagem é 100 multiplicado pela diferença entre o valor atual e o anterior, dividida pelo anterior. Uma contagem que passa de 35 para 41 aumenta em seis eventos, ou 17,14%. Um ano inicial, um intervalo com lacuna ou um valor anterior igual a zero precisa de tratamento próprio.
 
-![Contagem, denominador e taxa na construção de uma série. Esquema do primeiro laboratório.](imagens/01_taxas.svg){#fig-u11-taxas fig-alt="A contagem de ocorrências e o denominador da população dão origem à taxa comparável."}
+![Contagem, denominador e taxa na construção de uma série. Esquema do primeiro laboratório.](imagens/01_taxas.svg){#fig-u11-taxas fig-alt="A contagem de eventos e a população ou exposição do mesmo recorte entram juntas no cálculo da taxa."}
 
 O @lst-u11-serie ordena a série, explicita eventuais anos faltantes e calcula taxas e crescimentos. Um ano sem observação aparece como ausente. Se o cadastro realmente registrou zero eventos com população conhecida, a taxa vale zero. Se o denominador falta ou é zero, a taxa fica indefinida. Execute os quatro blocos em ordem com Python e pandas. Coloque na subpasta `dados` os arquivos usados nos exemplos. [Série cultural](dados/serie_cultural.csv) · [Termos por ano](dados/termos_por_ano.csv) · [Territórios](dados/territorios.csv) · [Faixas etárias](dados/territorios_faixas.csv).
 
@@ -65,7 +65,7 @@ O gráfico anual coloca lado a lado oscilações breves e mudanças que duram mu
 
 A @fig-u11-janelas mostra por que a escolha da janela faz parte do argumento. O @lst-u11-janelas calcula três janelas e separa quatro períodos. Para examinar a ruptura, também repete a janela de três anos dentro de cada definição. Assim, uma média calculada perto de 1990 fica ausente se a janela exigir valores do outro regime.
 
-![Como a duração da janela muda a suavização e os valores nas bordas. Esquema do segundo laboratório.](imagens/02_janelas.svg){#fig-u11-janelas fig-alt="Janelas de diferentes tamanhos reúnem quantidades diferentes de observações para suavizar a série."}
+![Como a duração da janela muda a suavização e os valores nas bordas. Esquema do segundo laboratório.](imagens/02_janelas.svg){#fig-u11-janelas fig-alt="A mesma série recebe duas médias móveis centradas, com janelas de 3 e de 9 anos. As janelas suavizam de formas diferentes e deixam um ou quatro anos sem média em cada borda, respectivamente."}
 
 ~~~{#lst-u11-janelas .python lst-cap="Médias móveis de três, cinco e nove anos e comparação entre períodos."}
 for janela in (3, 5, 9):
@@ -138,7 +138,7 @@ A pergunta sobre cobertura volta quando a série vem de textos. Uma palavra pode
 
 Na @fig-u11-lexico, o denominador representa a oportunidade de ocorrência. Dividir menções pelo número de documentos e multiplicar por 100 produz **menções por 100 documentos**. A medida pode ultrapassar 100 se houver repetições suficientes em cada documento. Em um corpus real, escolha o denominador a partir da pergunta. Número de documentos com menção, total de palavras e extensão das edições respondem a questões diferentes. Para comparar temas como no [Capítulo 9](../09-agrupamentos/capitulo.qmd#topicos-ao-longo-do-tempo), mantenha também uma representação comparável entre períodos.
 
-![Do volume do corpus às taxas lexicais e à releitura dos trechos. Esquema do terceiro laboratório.](imagens/03_tempo_textual.svg){#fig-u11-lexico fig-alt="O corpus dá o denominador, a contagem é normalizada e os resultados orientam a volta aos textos."}
+![Do volume do corpus às taxas lexicais e à releitura dos trechos. Esquema do terceiro laboratório.](imagens/03_tempo_textual.svg){#fig-u11-lexico fig-alt="Em cada período, a contagem do termo e o volume de palavras do corpus entram juntos no cálculo da taxa lexical. A curva orienta a seleção de trechos para releitura."}
 
 O @lst-u11-termos calcula as taxas anuais e aplica uma média centrada de cinco anos. Na @tbl-u11-termos, [2000](#lexico-2000) tem zero menções de *digital*, mas média móvel de 0,94. Ela incorpora duas menções em 2001 e duas em 2002. Na @fig-u11-termos, a curva começa a subir antes de alguns valores anuais que a compõem. Para datar a primeira ocorrência, volte à contagem anual e ao documento que sustenta a data.
 
@@ -177,7 +177,7 @@ Usaremos [16 territórios fictícios](dados/territorios.csv) em uma grade abstra
 
 A @fig-u11-mapa liga o indicador ao desenho das áreas. Para construir um **mapa coroplético**, associe cada valor a uma área e use uma escala de cor para codificá-lo. Neste exercício, as áreas são quadrados de mesmo tamanho e a ligação usa o campo `codigo`. Em um mapa real, o código precisa corresponder à versão dos polígonos. Verifique duplicidades, divergências após a junção e áreas sem dados. Coloque uma legenda distinta para informação ausente. Preencher uma ausência como zero faria o mapa sugerir que houve observação.
 
-![Da junção por código à interpretação de um mapa. Esquema do quarto laboratório.](imagens/04_mapa_critico.svg){#fig-u11-mapa fig-alt="Uma tabela é ligada por código a áreas no mapa, e as escolhas de escala e unidade são examinadas."}
+![Da junção por código à interpretação de um mapa. Esquema do quarto laboratório.](imagens/04_mapa_critico.svg){#fig-u11-mapa fig-alt="A tabela de indicadores e a malha territorial são ligadas pelo código da área. Após conferir a junção, a escala e o denominador, a equipe interpreta o mapa."}
 
 ### Compare taxas brutas e padronizadas {#padronizacao-direta}
 

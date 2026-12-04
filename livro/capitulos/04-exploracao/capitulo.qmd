@@ -301,7 +301,7 @@ $$
 \operatorname{PMI}(a,b)=\log_2\left(\frac{c(a,b)N_b}{c_L(a)c_R(b)}\right).
 $$
 
-![Frequência conjunta, marginais por posição e interpretação da PMI.](imagens/02_anatomia_pmi.svg){#fig-u04-pmi fig-alt="Um bigrama fornece a frequência conjunta. As contagens por posição e o total de bigramas permitem calcular PMI. A interpretação volta à frequência mínima e às concordâncias."}
+![Frequência conjunta, marginais por posição e interpretação da PMI.](imagens/02_anatomia_pmi.svg){#fig-u04-pmi fig-alt="Da mesma coleção vêm a contagem do par a b, as contagens marginais por posição e o total de bigramas. As quatro quantidades entram no cálculo da PMI."}
 
 O @lst-u04-pmi calcula bigramas por documento, mantendo as palavras funcionais. Retirá-las antes de formar pares criaria adjacências artificiais. Neste exercício, a pontuação descartada pode deixar um par cruzar uma fronteira de frase dentro de um trecho. Se isso for relevante, segmente as frases antes de contar. Usamos frequência mínima três para reduzir a influência de pares raros. A @tbl-u04-pmi mostra três pares escolhidos entre os empates no topo. Para “escola noturna”, o cálculo é $\log_2[(24\times912)/(24\times24)]$, cerca de 5,25 bits.
 

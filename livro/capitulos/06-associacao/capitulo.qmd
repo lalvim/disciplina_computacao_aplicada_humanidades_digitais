@@ -66,7 +66,7 @@ Em dupla, escolha uma afirmação. “Textos mais longos citam mais instituiçõ
 
 Na primeira base, vamos perguntar qual parcela das fichas recebeu a classificação “sim” para educação em cada período. A **tabela de contingência** conta as combinações de categorias. Na @fig-u06-condicional, observe a passagem das contagens para as proporções e para as frequências esperadas. O denominador da proporção é o total da linha, pois a pergunta compara o tema **dentro de cada período**.
 
-![Contagens conjuntas, proporções condicionais e referência de independência.](imagens/01_tabela_condicional.svg){#fig-u06-condicional fig-alt="As contagens observadas passam a proporções dentro dos grupos, frequências esperadas sob independência e uma medida de associação."}
+![Contagens conjuntas, proporções condicionais e referência de independência.](imagens/01_tabela_condicional.svg){#fig-u06-condicional fig-alt="A mesma tabela de contagens permite calcular proporções por período e, em outro ramo, contagens esperadas sob independência."}
 
 [No exemplo de participação comunitária]{#exemplo-ciencias-sociais-composicao}, compare a proporção de moradores que foram a uma reunião entre membros e pessoas sem vínculo com associações de bairro. Se os membros se concentram justamente onde as reuniões atraem mais gente, a comparação total combina grupos com composições diferentes. O [estudo de Ciências Sociais](../15-aplicacoes/capitulo.qmd#aplicacao-ciencias-sociais) refaz a contagem dentro de cada bairro para localizar de onde vem a diferença.
 
@@ -215,7 +215,7 @@ As duas verificações sugerem perguntas diferentes. A nuvem global pode reunir 
 
 Na @fig-u06-causas, considere alternativas à primeira explicação. Uma variável pode influenciar a outra, a direção pode ser inversa, um fator comum pode produzir as duas, ou a seleção pode induzir o padrão. Uma **correlação espúria** pode surgir, por exemplo, se a proporção de páginas digitalizadas e o número absoluto de menções recuperadas sobem com o ano. A segunda série pode acompanhar a primeira por cobertura do acervo. Para testar essa possibilidade, precisaríamos de denominadores e dados de cobertura por período. As correlações do exercício são descritivas. Para uma afirmação causal, especifique ordem temporal, mecanismo e desenho que permitam confrontar explicações rivais.
 
-![Possíveis explicações para uma associação observada.](imagens/02_correlacao_causalidade.svg){#fig-u06-causas fig-alt="Uma associação é compatível com influência direta, causa reversa, fator comum, seleção ou coincidência."}
+![Possíveis explicações para uma associação observada.](imagens/02_correlacao_causalidade.svg){#fig-u06-causas fig-alt="Quatro explicações são examinadas em paralelo: influência direta, causa reversa, fator comum ou seleção. O desenho do estudo e as fontes ajudam a avaliá-las."}
 
 Reaplique a auditoria ao seu corpus. Comece pelo gráfico, calcule os coeficientes com os mesmos pares, estratifique por uma variável pertinente e teste a influência de um caso sem descartá-lo da base principal. Descreva que evidência distinguiria uma explicação rival. Esse cuidado com a unidade volta a ser decisivo quando a observação deixa de ser um par de medidas e passa a ser a presença de dois nomes numa fonte.
 
@@ -361,7 +361,7 @@ As tabelas identificam quais entidades se ligam. Um **grafo** organiza essas rel
 
 Na @fig-u06-centralidades, pergunte o que mudaria se um nó conservasse os mesmos vizinhos, mas um vínculo passasse de um para quatro documentos. O **grau** conta vizinhos distintos num grafo simples sem laços. Podemos normalizá-lo dividindo por $N-1$, o número de outros nós possíveis. A **força** soma os pesos incidentes e aumenta no exemplo. A **intermediação** mede que fração dos caminhos mínimos entre os outros nós passa pela entidade. Neste cálculo, cada aresta tem o mesmo custo de travessia. Se o algoritmo usar um peso para caminho mínimo, ele o tratará como distância. Uma frequência maior de coocorrência costuma significar intensidade, razão para justificar a transformação antes de usá-la como custo. [Documentação do NetworkX sobre intermediação](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.betweenness_centrality.html)
 
-![Grau, força e intermediação como leituras diferentes da posição no grafo.](imagens/04_centralidades.svg){#fig-u06-centralidades fig-alt="O grau observa vizinhos, a força soma pesos e a intermediação destaca nós que aparecem em caminhos mínimos."}
+![Grau, força e intermediação como leituras diferentes da posição no grafo.](imagens/04_centralidades.svg){#fig-u06-centralidades fig-alt="Grau, força e intermediação são medidas distintas calculadas sobre o mesmo grafo. Cada uma responde a uma pergunta sobre a posição de um nó."}
 
 Uma **comunidade algorítmica** é um conjunto de nós reunido por uma regra que privilegia ligações internas. Aqui usamos uma heurística que tenta aumentar a modularidade ponderada. O resultado depende da regra de projeção, dos pesos, do recorte e do algoritmo. Para caracterizar socialmente um grupo, volte aos documentos e teste se a partição é razoavelmente estável sob decisões plausíveis.
 

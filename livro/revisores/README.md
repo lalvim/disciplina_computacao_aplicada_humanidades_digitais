@@ -54,3 +54,4 @@ A decisão pode ser **revisão obrigatória**, **aprovado para leitura-piloto co
 - [Ampliação de métodos · Revisão da primeira etapa](pareceres/ampliacao-metodos-primeira-etapa.md)
 - [Ampliação de métodos · Revisão da segunda etapa](pareceres/ampliacao-metodos-segunda-etapa.md)
 - [Ampliação de métodos · Revisão da terceira etapa](pareceres/ampliacao-metodos-terceira-etapa.md)
+- [Livro completo · Encadeamento das ilustrações](pareceres/encadeamento-das-ilustracoes.md)

@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" role="img" aria-labelledby="title desc"><title id="title">Métricas e casos</title><desc id="desc">Agregados e leitura se complementam.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold">Métricas e casos</text><rect x="40" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="135" y="140" text-anchor="middle" font-size="17">Baseline</text><path d="M235 140 H275" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="283" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="378" y="140" text-anchor="middle" font-size="17">Métricas</text><path d="M478 140 H519" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="527" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="622" y="140" text-anchor="middle" font-size="17">Erros</text><path d="M722 140 H762" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="770" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="865" y="140" text-anchor="middle" font-size="17">Mecanismos</text><text x="500" y="245" text-anchor="middle" font-size="16">Agregados e leitura se complementam.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="287" viewBox="0 0 1000 287" role="img" aria-labelledby="title desc">
+  <title id="title">Avalie o procedimento no conjunto reservado</title>
+  <desc id="desc">A comparação quantitativa com uma linha de base e a leitura dos casos dão evidências complementares para a interpretação.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="287" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="81" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="81" width="408" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="225" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Avalie o procedimento no conjunto reservado</text>
+  <text x="280" y="112.5" font-size="19" font-weight="bold">Comparação quantitativa</text>
+  <text x="280" y="132.5" font-size="17">Use a linha de base e as métricas.</text>
+  <text x="280" y="152.5" font-size="17">Mostre quantos casos cada medida resume.</text>
+  <text x="720" y="112.5" font-size="19" font-weight="bold">Leitura dos casos</text>
+  <text x="720" y="132.5" font-size="17">Confira erros, acertos e casos ambíguos.</text>
+  <text x="720" y="152.5" font-size="17">Procure evidências de possíveis mecanismos.</text>
+  <text x="500" y="254" font-size="21" font-weight="bold">Interprete as duas evidências em conjunto.</text>
+  </g>
+</svg>

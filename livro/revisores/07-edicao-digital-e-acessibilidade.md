@@ -8,6 +8,8 @@ Gere a edição e percorra sumário, índice, próximas páginas e seções de l
 
 Verifique se cada figura do inventário editorial abre na edição renderizada. Confira a referência cruzada, a legenda, o texto alternativo e os créditos pertinentes. Em diagramas e gráficos, verifique se os rótulos permanecem legíveis no formato avaliado.
 
+Leia cada diagrama com setas ou etapas numeradas ao lado da passagem que o explica. Para cada ligação, identifique a ordem, a dependência, a alternativa, a entrada comum ou a relação que ela representa. Se a figura converter campos, insumos ou caminhos paralelos numa sequência, peça a correção e confira a legenda e o texto alternativo na nova prova.
+
 Para cada figura e tabela, localize a legenda numerada imediatamente abaixo do elemento e confira a menção pelo mesmo número no corpo do capítulo. Teste os destinos das referências cruzadas no HTML e procure chamadas de autoria como `@fig-...` ou `@tbl-...` que ainda apareçam na prosa.
 
 Clique nos links de arquivos e identificadores na edição de leitura. Confira se o arquivo abre, se a âncora alcança a linha certa e se o acesso funciona nas condições previstas para o leitor. Registre links restritos, ausentes ou cuja versão não corresponda à apresentada no capítulo.

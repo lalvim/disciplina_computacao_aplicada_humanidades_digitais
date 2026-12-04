@@ -81,7 +81,7 @@ Na @tbl-u07-linear, a inclinação pequena corresponde a uma diferença de cerca
 
 A inclinação da reta resume a associação bruta entre renda e taxa. Podemos perguntar se essa associação muda ao comparar perfis com a mesma urbanização, escolaridade e distância à capital. A **regressão múltipla** inclui um termo para cada uma dessas características. Em um modelo aditivo, para ler o coeficiente da renda, alteramos a renda e mantemos as demais variáveis do modelo nos mesmos valores. Esse é o sentido de **controle estatístico** na @fig-u07-controle. Vale conferir se há municípios com perfis comparáveis na faixa de renda escolhida. A equação aceita combinações de valores mesmo quando há pouco apoio para elas na base.
 
-![Ajuste com preditores numéricos e categoria de referência. Esquema do segundo laboratório.](imagens/02_controle_referencia.svg){#fig-u07-controle fig-alt="As variáveis numéricas e os indicadores regionais determinam a previsão. A categoria de referência ancora as comparações entre regiões."}
+![Ajuste com preditores numéricos e categoria de referência. Esquema do segundo laboratório.](imagens/02_controle_referencia.svg){#fig-u07-controle fig-alt="Variáveis numéricas e indicadores de categoria entram juntos no modelo que estima a taxa. Os indicadores são interpretados em relação à categoria de referência."}
 
 Se incluirmos a região, podemos representá-la por quatro indicadores binários e escolher Centro-Oeste como **categoria de referência**. Os indicadores permitem comparar regiões sem impor uma ordem como a que surgiria se atribuíssemos os números de 1 a 5 a elas. Todos os indicadores valem zero para o Centro-Oeste. Para uma observação do Sul, o indicador *Sul* vale um e os demais valem zero. O coeficiente *Sul* é a diferença prevista entre Sul e Centro-Oeste para os mesmos valores dos preditores numéricos. Usar outra região como referência muda a forma de apresentar os coeficientes. O valor previsto para um mesmo perfil permanece igual.
 
@@ -146,7 +146,7 @@ O código também estima 3,23 e 4,45 equipamentos por 100 mil para dois perfis h
 
 Os modelos anteriores atribuem à renda a mesma inclinação para todos os perfis. E se quisermos admitir, por exemplo, que a associação da urbanização com a taxa dependa da escolaridade? Podemos acrescentar ao modelo uma **interação**, o produto entre as duas variáveis. A @fig-u07-interacao-esquema indica o que muda. No lugar de uma única inclinação para urbanização, passamos a ter uma inclinação que depende da escolaridade.
 
-![A interação permite que a inclinação varie entre contextos. Esquema do terceiro laboratório.](imagens/03_interacao.svg){#fig-u07-interacao-esquema fig-alt="Dois contextos se ligam a uma interação e têm inclinações diferentes."}
+![A interação permite que a inclinação varie entre contextos. Esquema do terceiro laboratório.](imagens/03_interacao.svg){#fig-u07-interacao-esquema fig-alt="O mesmo modelo com interação produz previsões para escolaridade de 8, 10 e 12 anos. As inclinações da urbanização podem variar entre os perfis."}
 
 Nesse ajuste, usamos apenas urbanização e escolaridade para examinar a interação. Subtraímos de cada variável sua média na base. Se $u$ é a urbanização centrada e $s$ a escolaridade centrada, o modelo usa os termos $u$, $s$ e $us$. A inclinação de urbanização é $b_u+b_{us}s$. Assim, $b_u$ é a inclinação para a escolaridade média. No @lst-u07-multiplo, aumentar a urbanização em 10 pontos percentuais corresponde a aproximadamente 0,13 equipamento adicional por 100 mil para 8 anos de escolaridade e 0,26 para 12 anos. A @fig-u07-interacao mostra a inclinação mudando entre os cenários. As linhas representam estimativas do modelo. Trechos que combinam valores raros de urbanização e escolaridade merecem cautela, mesmo quando cada atributo isolado está dentro da faixa observada.
 
@@ -233,7 +233,7 @@ Contagens, taxas e durações são respostas numéricas. Para investigar se há 
 
 Para entender a estimativa, acompanhe o percurso da @fig-u07-chance. Com probabilidade $p=0{,}20$, temos 20 ocorrências para 100 casos em média, ou 20 ocorrências para 80 não ocorrências. Esta segunda razão, $p/(1-p)=0{,}25$, é a **chance** (*odds*). O **logito** é o logaritmo natural da chance. O modelo escreve o logito como uma soma ponderada das características. Aplicando a função logística à soma, recuperamos a probabilidade estimada.
 
-![Probabilidade, chance e logito na regressão logística. Esquema do quarto laboratório.](imagens/04_probabilidade_chance.svg){#fig-u07-chance fig-alt="A probabilidade é transformada em chance e logito. O modelo usa o logito e pode ser convertido de volta para uma probabilidade."}
+![Probabilidade, chance e logito na regressão logística. Esquema do quarto laboratório.](imagens/04_probabilidade_chance.svg){#fig-u07-chance fig-alt="A probabilidade 0,75 equivale à chance 3 e ao logito de cerca de 1,10. A logística combina os preditores na escala do logito e converte o resultado em probabilidade."}
 
 O modelo escreve o logito $\eta=\log(p/(1-p))$ como
 
@@ -363,7 +363,7 @@ Imagine que um cadastro real inclua renda e escolaridade, mas deixe de fora a hi
 
 As estimativas anteriores ajudam a ler os modelos nos dados em que foram ajustados. Agora vamos fazer a pergunta que ficou em aberto. Qual erro esperar em municípios que ficaram fora do ajuste? A @fig-u08-particao mostra a decisão fundamental. Reserve o teste antes de ajustar. Se houver escolhas a fazer, como comparar modelos ou escolher um limiar, reserve também uma validação dentro do conjunto de desenvolvimento.
 
-![O teste permanece reservado enquanto a equipe ajusta e compara procedimentos. Esquema da Unidade 8.](imagens/02_treino_teste.svg){#fig-u08-particao fig-alt="Os dados rotulados se dividem em treino para ajuste e teste reservado para avaliar o procedimento fixado."}
+![Treino, validação e teste em três conjuntos separados no exemplo municipal.](imagens/02_treino_teste.svg){#fig-u08-particao fig-alt="Os 150 municípios ficam em três partes separadas: 90 para ajustar, 30 para validar e fixar escolhas e 30 para testar depois que as escolhas já foram fixadas."}
 
 - **Treino.** Aprenda os coeficientes e quaisquer parâmetros de preparação, como médias, desvios, vocabulário e pesos TF-IDF.
 - **Validação.** Use casos fora do treino para escolher uma configuração, representar o texto de outra forma ou escolher um limiar. Quando a base é pequena, a validação cruzada pode repetir essa comparação em partições internas do conjunto de desenvolvimento. Mantenha o teste reservado durante essas escolhas.
@@ -486,7 +486,7 @@ No exemplo municipal, a classe veio de um campo simulado do cadastro. Em um acer
 
 ![Da definição da categoria à auditoria dos erros do classificador textual. Esquema do guia da Unidade 8.](imagens/00_percurso_classificacao.svg){#fig-u08-percurso fig-alt="A categoria orienta a anotação. Depois vêm a divisão dos dados, o modelo e a auditoria."}
 
-![Do guia de anotação à decisão após o desacordo. Esquema da Unidade 8.](imagens/01_anotacao.svg){#fig-u08-anotacao fig-alt="Duas pessoas aplicam o guia de forma independente. Os desacordos são examinados antes de registrar a decisão adjudicada."}
+![Do guia de anotação à decisão após o desacordo. Esquema da Unidade 8.](imagens/01_anotacao.svg){#fig-u08-anotacao fig-alt="Duas pessoas aplicam de forma independente o mesmo guia aos mesmos documentos. A comparação localiza desacordos que orientam a adjudicação."}
 
 ### Apresentação do corpus e dos rótulos {#corpus-e-rotulos}
 
@@ -508,11 +508,11 @@ O @lst-u08-textos mede o acordo bruto e o **kappa de Cohen**, que desconta o aco
 
 Com os rótulos definidos, podemos comparar a regra da maioria e três modelos fixados antes de consultar o teste. A regressão logística e a **árvore de decisão** com metadados recebem período e origem. Uma árvore divide os casos por perguntas sucessivas sobre as entradas. Nas folhas, a classe depende dos exemplos de treino que chegaram a cada grupo. O terceiro modelo recebe o texto, representado por TF-IDF. A @fig-u08-representacoes mostra que outra possibilidade seria representar trechos por **embeddings**, vetores densos que podem aproximar paráfrases com palavras diferentes. Essa comparação exigiria documentar o corpus de treinamento do modelo, sua versão, licença e condições de acesso aos textos. O [Capítulo 9](../09-agrupamentos/capitulo.qmd#lda-e-embeddings) aplica embeddings ao agrupamento e o [Capítulo 12](../12-modelos-linguagem/capitulo.qmd#atencao-e-transformers) explica o que muda com o contexto. Aqui o ajuste textual usa TF-IDF, calculado no treino, para que possamos examinar quais termos o modelo utilizou.
 
-![Representações textuais por TF-IDF e embeddings. Esquema da Unidade 8.](imagens/04_representacoes.svg){#fig-u08-representacoes fig-alt="TF-IDF pondera termos do vocabulário. Embeddings representam o texto por coordenadas densas que ajudam a comparar usos."}
+![Representações textuais por TF-IDF e embeddings. Esquema da Unidade 8.](imagens/04_representacoes.svg){#fig-u08-representacoes fig-alt="Do mesmo texto partem dois caminhos de representação, TF-IDF e embeddings. A comparação de classificadores usa as mesmas partições."}
 
 A @fig-u08-matriz-esquema separa os quatro tipos de resultado. Na triagem, a **acurácia** é a fração total de rótulos corretos. A **precisão** pergunta quantos dos textos encaminhados eram relevantes. A **revocação** pergunta quantos dos textos relevantes foram encontrados. O **F1** é a média harmônica de precisão e revocação. Com classes desbalanceadas, a acurácia pode ficar alta mesmo se a regra ignorar a classe rara. Se nenhuma previsão for positiva, a precisão fica indefinida. Na convenção usada no código, registramos zero nessa situação e informamos que nenhum texto foi encaminhado.
 
-![Os quatro resultados possíveis da classificação binária. Esquema da Unidade 8.](imagens/03_matriz_confusao.svg){#fig-u08-matriz-esquema fig-alt="A matriz separa verdadeiros e falsos positivos e negativos pela classe observada e pela classe atribuída."}
+![Os quatro resultados possíveis da classificação binária. Esquema da Unidade 8.](imagens/03_matriz_confusao.svg){#fig-u08-matriz-esquema fig-alt="Os rótulos observados e previstos são cruzados. A matriz separa verdadeiros e falsos positivos e negativos, que podem ter custos diferentes."}
 
 Para usar período e origem no ajuste, precisamos dar a cada categoria uma entrada numérica. No @lst-u08-textos, o `OneHotEncoder` cria uma coluna por categoria aprendida no treino, separadamente para cada campo. Se as colunas de origem estiverem na ordem *Capital*, *Interior*, o [registro D001](dados/documentos_classificacao.csv) ativa só a posição de *Interior*, com o vetor `[0, 1]`. O período ativa outra coluna, no seu próprio conjunto. A regra evita interpretar a origem como uma quantidade ou uma ordem. É a mesma ideia de identificar um token por uma única posição, vista no [Capítulo 5](../05-comparacao/capitulo.qmd#comparar-representacoes-textuais). [Scikit-learn, codificação one-hot](https://scikit-learn.org/1.7/modules/generated/sklearn.preprocessing.OneHotEncoder.html)
 
@@ -665,7 +665,7 @@ No painel direito, o gráfico de [calibração](https://scikit-learn.org/1.7/mod
 
 A @fig-u08-oficina liga a escolha da tarefa, a partição, a comparação e a análise dos erros. No relatório do projeto, registre o identificador da unidade de análise, a resposta, a versão das fontes, quais casos integrarão cada partição, o critério de agrupamento ou de ordem temporal, o modelo e a linha de base. Defina o que contará como melhora antes de medir o teste.
 
-![Da especificação da triagem à decisão documentada de uso. Esquema da oficina da Unidade 8.](imagens/05_cadeia_entrega.svg){#fig-u08-oficina fig-alt="A regra de anotação leva ao teste, à comparação de desempenho, à análise de erros e à decisão."}
+![Da especificação da triagem à decisão documentada de uso. Esquema da oficina da Unidade 8.](imagens/05_cadeia_entrega.svg){#fig-u08-oficina fig-alt="A linha de base e o modelo candidato são preparados antes da comparação no mesmo conjunto de teste. A inspeção de erros informa a decisão de uso."}
 
 1. **Investigue um erro numérico.** Um modelo prevê 3,60 equipamentos por 100 mil para um município que registra 4,73. Como relatar o erro?
 

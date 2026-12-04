@@ -322,7 +322,7 @@ Para comparar as grafias deste catálogo, vamos gerar chaves de busca em minúsc
 
 A mesma exigência vale para datas. A @fig-u03-rastreio mostra como manter o valor recebido ao lado da regra, do resultado e da precisão. Se a ficha traz `1892`, sabemos o ano. Para uma análise mensal, convém registrar o mês como desconhecido. Já `06/02/1891` tem dia, mês e ano na convenção documentada para este corpus. Em uma base recebida de outra instituição, a mesma grafia pode exigir confirmação da ordem de dia e mês. Uma sequência como `31/02/1891` tem o formato esperado, mas é impossível no calendário.
 
-![Como conservar uma data recebida junto da regra, do resultado e da precisão que a fonte permite.](imagens/02_transformacao_rastreavel.svg){#fig-u03-rastreio fig-alt="A data bruta permanece preservada. Uma regra produz um valor derivado e registra precisão e razão de ausência. O log e os testes permitem reconstruir a transformação."}
+![Como conservar uma data recebida junto da regra, do resultado e da precisão que a fonte permite.](imagens/02_transformacao_rastreavel.svg){#fig-u03-rastreio fig-alt="A regra aplicada à data recebida produz a representação derivada e preserva a precisão em campo próprio. O log e os testes permitem reconstruir a transformação."}
 
 Agora podemos separar três situações em que a tela parece mostrar a mesma lacuna. Zero é uma quantidade observada, como nas contagens simuladas do [arquivo de indicadores](dados/brutos/indicadores_largos.csv). Uma contagem vazia em [D003](#u03-ficha-d003) informa que o catálogo não forneceu o número. Em uma ficha de fotografia, por exemplo, a extensão em palavras seria inaplicável se o campo só se destinasse a documentos escritos. Guarde a razão em coluna própria e explicite quais casos compõem o denominador quando resumir os dados.
 
@@ -586,7 +586,7 @@ Na @tbl-u03-temas, [D003](#u03-ficha-d003) aparece com um tema atribuído apesar
 
 Temos agora uma tabela que conserva as fichas e outras em que cada linha representa uma relação. Uma entrega precisa mostrar como foram produzidas e onde começa cada análise. Na @fig-u03-pacote, veja como os testes e a revisão por pares podem levar de volta aos registros brutos ou às regras. Se o número de fichas crescer depois de uma junção, por exemplo, a saída sozinha pode não revelar em que operação a expansão começou.
 
-![Componentes da entrega e caminho de volta para corrigir uma transformação.](imagens/04_pacote_processavel.svg){#fig-u03-pacote fig-alt="Dados brutos, código, dados derivados e documentação formam um pacote. Os testes e a revisão por pares podem apontar correções nas entradas ou nas regras de transformação."}
+![Componentes da entrega e caminho de volta para corrigir uma transformação.](imagens/04_pacote_processavel.svg){#fig-u03-pacote fig-alt="Dados brutos, código, dados derivados e documentação são componentes do mesmo pacote. Testes e revisão por pares ajudam a localizar falhas nas entradas, nas regras e nas saídas."}
 
 ### Conferir, exportar e reconstruir {#exportacao-reprodutivel}
 

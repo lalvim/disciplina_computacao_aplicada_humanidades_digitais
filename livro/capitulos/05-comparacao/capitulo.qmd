@@ -28,7 +28,7 @@ A leitura dos casos depende de saber qual arquivo representa cada unidade. O [re
 
 Repare que o corpus quantitativo tem duas fichas por ano, enquanto o conjunto lexical tem uma. A contagem de palavras no primeiro foi atribuída ao documento e difere da contagem de tokens feita no trecho de comparação. Os pares de versões são exemplos controlados para observar o que muda num alinhamento. A @fig-u05-percurso mostra quando voltaremos a essas distinções ao justificar uma medida.
 
-![Percurso da pergunta à estimativa, à representação e à interpretação.](imagens/00_percurso_comparacao.svg){#fig-u05-percurso fig-alt="Seis etapas ligam pergunta, estimativa, incerteza, representação textual, comparação e interpretação, com uma seta de retorno."}
+![Dois percursos de comparação, da pergunta à interpretação dos casos.](imagens/00_percurso_comparacao.svg){#fig-u05-percurso fig-alt="A pergunta abre dois percursos. Um compara diferenças entre grupos e sua incerteza. O outro compara documentos a partir de representações e medidas. Ambos voltam aos casos."}
 
 Antes de calcular, tente responder a quatro perguntas. Qual diferença entre os grupos seria importante para sua pesquisa? Que procedimentos poderiam produzir diferenças em novas amostras? Em que sentido dois textos com o mesmo vocabulário seriam próximos? Que escolha poderia inverter sua conclusão? Vamos usar o corpus para experimentar cada uma.
 
@@ -42,7 +42,7 @@ Comecemos pela extensão. Cada ficha contribui com uma contagem de palavras. For
 
 Na @fig-u05-quantidades, separe três perguntas. A magnitude da diferença descreve quanto os grupos se afastam na medida escolhida. A incerteza depende de como os dados poderiam ser obtidos novamente. A relevância exige dizer por que essa diferença importa para o problema. Podemos começar pela primeira e voltar às outras com a estimativa em mãos.
 
-![Diferença, incerteza e relevância como perguntas distintas.](imagens/01_diferenca_incerteza_relevancia.svg){#fig-u05-quantidades fig-alt="Três caixas separam diferença observada, incerteza do procedimento e relevância substantiva."}
+![Diferença, incerteza e relevância como perguntas distintas.](imagens/01_diferenca_incerteza_relevancia.svg){#fig-u05-quantidades fig-alt="Diferença, incerteza e relevância aparecem lado a lado como perguntas distintas sobre a mesma comparação."}
 
 O @lst-u05-estimativas lê a [base de documentos](dados/documentos.csv) e o [registro de proveniência](dados/proveniencia.json). A média responde pela extensão total repartida igualmente entre as fichas. A mediana localiza o meio da distribuição. Para o tema educação, a proporção usa as fichas do grupo cujo tema foi observado. A @tbl-u05-estimativas guarda os resultados, e a @fig-u05-grupos permite conferir onde estão os casos que produzem as duas médias. Para repetir o exemplo, execute os blocos em ordem com os arquivos de entrada em `dados/` e o [módulo de gráficos](graficos.py) na mesma pasta de execução.
 
@@ -382,7 +382,7 @@ O resultado completo reúne 12 documentos e 52 termos. Na @tbl-u05-matriz, veja 
 
 A matriz já compara repetições. Mas “marca” aparece em todos os trechos por construção e tem pouca capacidade de distinguir um documento do outro. Na @fig-u05-tfidf, compare **TF**, a frequência de um termo dentro da ficha, com **DF**, a quantidade de fichas em que ele aparece. A **frequência inversa de documentos**, ou IDF, aumenta o peso relativo dos termos menos espalhados no corpus de referência.
 
-![Frequência de termo, raridade documental e peso TF-IDF.](imagens/03_anatomia_tfidf.svg){#fig-u05-tfidf fig-alt="TF mede frequência dentro da ficha. IDF aumenta à medida que o termo aparece em menos fichas. O produto forma um peso dependente do corpus."}
+![Frequência de termo, raridade documental e peso TF-IDF.](imagens/03_anatomia_tfidf.svg){#fig-u05-tfidf fig-alt="A frequência no documento e a raridade no corpus entram juntas no produto que dá o peso TF-IDF."}
 
 Neste exemplo, TF é a contagem bruta $X_{d,t}$. Para $N$ documentos, usamos logaritmo natural e uma convenção suavizada.
 

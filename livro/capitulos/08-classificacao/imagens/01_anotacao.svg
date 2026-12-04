@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">Da definição à adjudicação</title><desc id="desc">Fluxo de anotação independente e revisão do guia.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Da definição à adjudicação</text><rect x="40" y="82" width="190" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="135" y="130" text-anchor="middle" font-size="17" fill="#172b35">Conceito</text><text x="135" y="154" text-anchor="middle" font-size="17" fill="#172b35">e guia</text><path d="M236 141 H275" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="283" y="82" width="190" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="378" y="130" text-anchor="middle" font-size="17" fill="#172b35">Anotação</text><text x="378" y="154" text-anchor="middle" font-size="17" fill="#172b35">independente</text><path d="M479 141 H519" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="527" y="82" width="190" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="622" y="130" text-anchor="middle" font-size="17" fill="#172b35">Desacordos</text><path d="M723 141 H762" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="770" y="82" width="190" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="865" y="130" text-anchor="middle" font-size="17" fill="#172b35">Adjudicação</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">Discordâncias são evidência para revisar a regra.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img" aria-labelledby="title desc">
+  <title id="title">Mesmo guia e mesmos documentos</title>
+  <desc id="desc">Duas pessoas aplicam de forma independente o mesmo guia aos mesmos documentos. A comparação localiza desacordos que orientam a adjudicação.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="312" fill="#fffdf8"/>
+  <rect x="76" y="18" width="848" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="76" y="105" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M280 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M280 192 V222" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="516" y="105" width="408" height="81" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M720 68 V98" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <path d="M720 192 V222" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="76" y="229" width="848" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Mesmo guia e mesmos documentos</text>
+  <text x="280" y="136.5" font-size="19" font-weight="bold">Anotação A</text>
+  <text x="280" y="156.5" font-size="17">Aplica o guia de forma independente.</text>
+  <text x="720" y="136.5" font-size="19" font-weight="bold">Anotação B</text>
+  <text x="720" y="156.5" font-size="17">Aplica o guia de forma independente.</text>
+  <text x="500" y="258" font-size="21" font-weight="bold">Compare as duas anotações</text>
+  <text x="500" y="279" font-size="17">Registre os desacordos, revise a regra e documente a adjudicação.</text>
+  </g>
+</svg>

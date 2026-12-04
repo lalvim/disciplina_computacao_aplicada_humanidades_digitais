@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">O teste permanece reservado</title><desc id="desc">Dados anotados dividem-se entre treino e teste.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">O teste permanece reservado</text><rect x="40" y="82" width="245" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="162" y="130" text-anchor="middle" font-size="17" fill="#172b35">Dados</text><text x="162" y="154" text-anchor="middle" font-size="17" fill="#172b35">anotados</text><path d="M291 141 H370" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="378" y="82" width="245" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="500" y="130" text-anchor="middle" font-size="17" fill="#172b35">Treino</text><text x="500" y="154" text-anchor="middle" font-size="17" fill="#172b35">ajusta</text><path d="M628 141 H707" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="715" y="82" width="245" height="118" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="838" y="130" text-anchor="middle" font-size="17" fill="#172b35">Teste</text><text x="838" y="154" text-anchor="middle" font-size="17" fill="#172b35">avalia</text><text x="500" y="250" text-anchor="middle" font-size="16" fill="#46565e">Consultar repetidamente o teste contamina a avaliação.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Dados rotulados · Defina partições antes do ajuste</title>
+  <desc id="desc">Os 150 municípios ficam em três partes separadas: 90 para ajustar, 30 para validar e fixar escolhas e 30 para testar depois que as escolhas já foram fixadas.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="330" fill="#fffdf8"/>
+  <rect x="48" y="18" width="904" height="65" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="48" y="126" width="288" height="121" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M192 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="356" y="126" width="288" height="121" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M500 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="664" y="126" width="288" height="121" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M808 89 V119" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="48" y="268" width="904" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Dados rotulados · Defina partições antes do ajuste</text>
+  <text x="500" y="68" font-size="18">Cada registro da divisão municipal fica em apenas um conjunto.</text>
+  <text x="192" y="157.5" font-size="19" font-weight="bold">Treino</text>
+  <text x="192" y="177.5" font-size="17">Ajustar o modelo e o</text>
+  <text x="192" y="197.5" font-size="17">pré-processamento.</text>
+  <text x="192" y="217.5" font-size="17">90 municípios</text>
+  <text x="500" y="157.5" font-size="19" font-weight="bold">Validação</text>
+  <text x="500" y="177.5" font-size="17">Escolher o procedimento</text>
+  <text x="500" y="197.5" font-size="17">e fixar seu limiar.</text>
+  <text x="500" y="217.5" font-size="17">30 municípios</text>
+  <text x="808" y="167.5" font-size="19" font-weight="bold">Teste reservado</text>
+  <text x="808" y="187.5" font-size="17">Avaliar a regra já fixada.</text>
+  <text x="808" y="207.5" font-size="17">30 municípios</text>
+  <text x="500" y="297" font-size="21" font-weight="bold">Treino e validação orientam as escolhas. O teste avalia o resultado final.</text>
+  </g>
+</svg>

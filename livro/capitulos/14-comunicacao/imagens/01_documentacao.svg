@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" role="img" aria-labelledby="title desc"><title id="title">Papéis documentais</title><desc id="desc">Cada artefato responde a uma pergunta.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="500" y="40" text-anchor="middle" font-size="25" font-weight="bold">Papéis documentais</text><rect x="40" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="135" y="140" text-anchor="middle" font-size="17">README</text><path d="M235 140 H275" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="283" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="378" y="140" text-anchor="middle" font-size="17">Notebook</text><path d="M478 140 H519" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="527" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="622" y="140" text-anchor="middle" font-size="17">Dados</text><path d="M722 140 H762" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="770" y="82" width="190" height="112" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="865" y="140" text-anchor="middle" font-size="17">Ambiente</text><text x="500" y="245" text-anchor="middle" font-size="16">Cada artefato responde a uma pergunta.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-labelledby="title desc">
+  <title id="title">Quatro pontos de entrada para conferir o mesmo projeto</title>
+  <desc id="desc">README, notebook, dicionário de dados e arquivo de dependências aparecem lado a lado. Cada artefato responde a uma pergunta diferente.</desc>
+  <rect width="1000" height="200" fill="#fffdf8"/>
+  <rect x="40" y="18" width="920" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="40" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="274" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="508" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <rect x="742" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Quatro pontos de entrada para conferir o mesmo projeto</text>
+  <text x="149" y="122.5" font-size="19" font-weight="bold">README</text>
+  <text x="149" y="142.5" font-size="17">Por onde começar?</text>
+  <text x="383" y="122.5" font-size="19" font-weight="bold">Notebook</text>
+  <text x="383" y="142.5" font-size="17">O que foi executado?</text>
+  <text x="617" y="112.5" font-size="19" font-weight="bold">Dicionário</text>
+  <text x="617" y="132.5" font-size="17">Significado</text>
+  <text x="617" y="152.5" font-size="17">dos campos</text>
+  <text x="851" y="122.5" font-size="19" font-weight="bold">Dependências</text>
+  <text x="851" y="142.5" font-size="17">Software e versões</text>
+  </g>
+</svg>

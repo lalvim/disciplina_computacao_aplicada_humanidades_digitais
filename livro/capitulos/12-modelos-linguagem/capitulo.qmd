@@ -37,7 +37,7 @@ Um segundo arquivo contém [seis saídas hipotéticas](dados/saidas_modelo_hipot
 
 Pegue a expressão *matrículas na escola noturna*. Para buscar documentos, podemos transformar a consulta e os textos em vetores comparáveis. Como vimos no [Capítulo 5](../05-comparacao/capitulo.qmd#similaridade-documental), o TF-IDF dá pesos a termos. Em um vetor esparso, muitas posições valem zero porque aquele termo não apareceu no texto. **Embeddings** de palavras ou documentos são vetores densos aprendidos para representar padrões de uso. Dois textos podem ficar próximos mesmo quando escrevem a mesma ideia com palavras diferentes. Essa proximidade depende de como o modelo foi treinado e de como o texto foi convertido em vetor. A @fig-u12-vetores coloca as duas representações lado a lado.
 
-![Duas representações e as pistas que elas preservam. Esquema do primeiro laboratório.](imagens/01_representacoes.svg){#fig-u12-vetores fig-alt="TF-IDF destaca a ocorrência e a raridade de palavras. Vetores densos aproximam textos segundo padrões aprendidos ou projetados."}
+![Duas representações e as pistas que elas preservam. Esquema do primeiro laboratório.](imagens/01_representacoes.svg){#fig-u12-vetores fig-alt="TF-IDF e uma projeção densa local são duas formas de comparar os trechos. A projeção do exercício parte dos pesos TF-IDF; a comparação mostra os vizinhos de cada representação."}
 
 O @lst-u12-vetores compara TF-IDF com uma projeção densa local por decomposição em valores singulares, ou SVD. A projeção resume o espaço de termos em quatro coordenadas. Ela ilustra como uma mudança de representação altera a ordenação. Os cálculos de cosseno comparam a direção dos vetores, e uma pontuação alta ajuda a ordenar candidatos. A pontuação não é uma probabilidade de que o documento responda à pergunta. Para executar os quatro blocos em sequência, use Python, pandas e scikit-learn, com a [coleção local](dados/corpus_local.csv) e as [saídas simuladas](dados/saidas_modelo_hipotetico.csv) na subpasta `dados`.
 
@@ -85,7 +85,7 @@ Uma representação contextualizada pode alimentar tarefas diferentes. Para **cl
 
 Com o texto disponível, podemos pedir uma classe, um campo, um resumo ou uma resposta. Uma **extração** pede um valor, unidade e trecho. Um **resumo** precisa preservar o que foi afirmado, por quem e em que condições. Uma **pergunta sobre documentos** pode exigir reunir mais de um trecho. Quando juntamos essas tarefas num pedido vago, fica difícil dizer o que o erro revela. A @fig-u12-prompt mostra os componentes que convém registrar.
 
-![Componentes de uma instrução que outra pessoa pode auditar. Esquema do segundo laboratório.](imagens/02_prompt.svg){#fig-u12-prompt fig-alt="A instrução registra tarefa, corpus, formato, evidência e o que fazer quando a informação estiver ausente."}
+![Componentes de uma instrução que outra pessoa pode auditar. Esquema do segundo laboratório.](imagens/02_prompt.svg){#fig-u12-prompt fig-alt="Tarefa, contexto, formato e regras de abstenção são campos de um mesmo prompt e aparecem lado a lado."}
 
 Compare o pedido curto de [P02](#saida-p02) com a instrução da @tbl-u12-instrucao. Dizer *use apenas o trecho indicado* especifica o corpus. Dizer *registre não consta* separa ausência de evidência de um número igual a zero. A frase sobre concluintes da @tbl-u12-saidas mostra o tipo de erro que essa segunda regra permite avaliar.
 
@@ -253,7 +253,7 @@ Na sua pesquisa, prepare outras perguntas antes de mudar a configuração e mant
 
 Depois de verificar a busca, leia as afirmações uma por uma. A @fig-u12-auditoria liga cada afirmação à fonte, à decisão e ao risco. Neste exercício, **alucinação** designa a introdução de informação sem apoio, como o número de concluintes em [P02](#saida-p02). **Contradição** indica que a fonte afirma o contrário, como em [P03](#saida-p03). A **extrapolação indevida** amplia a afirmação além da evidência, como a narrativa de [P06](#saida-p06). Os rótulos podem se sobrepor fora deste exercício. Um guia deve dizer como registrar mais de um erro ou qual tem prioridade. Uma resposta adequada pode ser parcial se explicitar o que conseguiu verificar.
 
-![Da afirmação e de sua fonte ao rótulo e à decisão de uso. Esquema do quarto laboratório.](imagens/04_auditoria.svg){#fig-u12-auditoria fig-alt="A avaliação confronta afirmação e fonte, anota o tipo de erro, identifica o risco e fundamenta a decisão."}
+![Da afirmação e de sua fonte ao rótulo e à decisão de uso. Esquema do quarto laboratório.](imagens/04_auditoria.svg){#fig-u12-auditoria fig-alt="A afirmação e a passagem da fonte são examinadas lado a lado. O confronto sustenta o rótulo do erro, a avaliação do risco e a decisão."}
 
 [Ao responder sobre os fundamentos de uma decisão]{#exemplo-direito-fonte}, a busca pode encontrar um trecho que menciona *risco de despejo*. A avaliação precisa conferir quem fez essa afirmação e que papel ela teve. Uma passagem que registra só a alegação da parte serve a uma pergunta diferente da que pede o fundamento usado pelo juízo. No [estudo integrador de Direito](../15-aplicacoes/capitulo.qmd#direito-comparar-respostas), essa diferença volta na comparação de respostas extrativas e geradas para quatro perguntas.
 
@@ -324,9 +324,9 @@ Para trabalhar com um corpus real, confira condições de acesso, autorização 
 
 ## Prática e oficina {#oficina-modelos}
 
-A @fig-u12-oficina reúne tarefa, referência, protocolo, avaliação e decisão. Use essa sequência para desenhar um teste que possa mudar o que você pretende fazer com a ferramenta.
+Na @fig-u12-oficina, a linha de base e o procedimento em teste recebem as mesmas perguntas e são avaliados pelos mesmos critérios. Fixe essas condições antes de comparar as saídas e decidir se a ferramenta é útil para o seu projeto.
 
-![Roteiro da oficina para comparar um modelo com uma referência simples. Esquema do último laboratório.](imagens/05_entrega.svg){#fig-u12-oficina fig-alt="A tarefa e a referência orientam o teste controlado, que produz resultados, revisão de casos e uma decisão de uso."}
+![Roteiro da oficina para comparar um modelo com uma referência simples. Esquema do último laboratório.](imagens/05_entrega.svg){#fig-u12-oficina fig-alt="A linha de base e o procedimento em teste respondem às mesmas perguntas sob os mesmos critérios. A comparação das saídas e dos casos sustenta a decisão de uso."}
 
 1. **Delimite o campo.** Como reescreveria [P02](#saida-p02) para que outra pessoa possa avaliar a resposta?
 

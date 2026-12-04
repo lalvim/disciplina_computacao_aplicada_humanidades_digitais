@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="280" viewBox="0 0 980 280" role="img" aria-labelledby="title desc"><title id="title">Da correlação à cautela</title><desc id="desc">Correlação exige forma, grupos e alternativas causais.</desc><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a44a3f"/></marker></defs><rect width="100%" height="100%" fill="#fffdf8"/><text x="490" y="42" text-anchor="middle" font-size="25" font-weight="bold" fill="#172b35">Da correlação à cautela</text><rect x="40" y="90" width="250" height="105" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="165" y="135" text-anchor="middle" font-size="18" fill="#172b35">gráfico</text><path d="M298 142 H355" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="365" y="90" width="250" height="105" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="490" y="135" text-anchor="middle" font-size="18" fill="#172b35">coeficientes</text><path d="M623 142 H680" stroke="#a44a3f" stroke-width="3" marker-end="url(#a)"/><rect x="690" y="90" width="250" height="105" rx="14" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/><text x="815" y="135" text-anchor="middle" font-size="18" fill="#172b35">alternativas</text><text x="490" y="242" text-anchor="middle" font-size="16" fill="#46565e">Toda relação depende da regra que produziu os dados.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="287" viewBox="0 0 1000 287" role="img" aria-labelledby="title desc">
+  <title id="title">Que mecanismos são compatíveis com a associação entre X e Y?</title>
+  <desc id="desc">Quatro explicações são examinadas em paralelo: influência direta, causa reversa, fator comum ou seleção. O desenho do estudo e as fontes ajudam a avaliá-las.</desc>
+  <defs>
+    <marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a44a3f"/></marker>
+  </defs>
+  <rect width="1000" height="287" fill="#fffdf8"/>
+  <rect x="40" y="18" width="920" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <rect x="40" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M149 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="274" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M383 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="508" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M617 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="742" y="81" width="218" height="101" rx="12" fill="#f4f0e6" stroke="#294c60" stroke-width="2"/>
+  <path d="M851 188 V218" stroke="#a44a3f" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="40" y="225" width="920" height="44" rx="12" fill="#e9f1ee" stroke="#294c60" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#17324d" text-anchor="middle">
+  <text x="500" y="47" font-size="22" font-weight="bold">Que mecanismos são compatíveis com a associação entre X e Y?</text>
+  <text x="149" y="122.5" font-size="19" font-weight="bold">Influência direta</text>
+  <text x="149" y="142.5" font-size="17">X pode influenciar Y.</text>
+  <text x="383" y="122.5" font-size="19" font-weight="bold">Causa reversa</text>
+  <text x="383" y="142.5" font-size="17">Y pode influenciar X.</text>
+  <text x="617" y="122.5" font-size="19" font-weight="bold">Fator comum</text>
+  <text x="617" y="142.5" font-size="17">Z pode influenciar X e Y.</text>
+  <text x="851" y="112.5" font-size="19" font-weight="bold">Seleção</text>
+  <text x="851" y="132.5" font-size="17">A inclusão dos casos</text>
+  <text x="851" y="152.5" font-size="17">pode alterar o padrão.</text>
+  <text x="500" y="254" font-size="21" font-weight="bold">O desenho e as fontes ajudam a distinguir as hipóteses.</text>
+  </g>
+</svg>

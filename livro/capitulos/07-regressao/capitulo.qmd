@@ -50,9 +50,9 @@ A escolha do uso também orienta a coleta. Antes de treinar um modelo, confira s
 
 ## Da sua pergunta à especificação {#especificacao-da-tarefa}
 
-A @fig-u07-oficina liga a escolha do modelo ao retorno aos casos e aos limites da análise. Nesta etapa, use o esquema para preparar o estudo. Registre no relatório do projeto qual é a decisão, o que cada linha da base representa, o que será previsto, quais informações poderão ser usadas e como reconhecer um erro relevante. Se ainda faltam rótulos confiáveis ou medidas comparáveis, diga quais registros precisam ser revistos antes do ajuste.
+A @fig-u07-oficina reúne os campos da ficha que prepara o estudo. Preencha a ficha para que outra pessoa consiga avaliar se a tarefa representa o uso pretendido. Registre no relatório do projeto qual é a decisão, o que cada linha da base representa, o que será previsto, quais informações poderão ser usadas e como reconhecer um erro relevante. Se ainda faltam rótulos confiáveis ou medidas comparáveis, diga quais registros precisam ser revistos antes do ajuste.
 
-![Da pergunta ao limite da afirmação no relatório de pesquisa. Esquema da Unidade 7.](imagens/05_cadeia_argumento.svg){#fig-u07-oficina fig-alt="A pergunta leva à escolha do modelo, à inspeção dos casos e à declaração dos limites."}
+![Campos da ficha de especificação da tarefa de previsão.](imagens/05_cadeia_argumento.svg){#fig-u07-oficina fig-alt="A ficha reúne decisão e unidade, resposta e horizonte, preditores disponíveis e um erro relevante. Esses campos orientam o ajuste e a avaliação no capítulo seguinte."}
 
 Experimente formular duas tarefas para um acervo de entrevistas. Para **prever minutos de revisão** de uma transcrição, registre o tempo com o mesmo protocolo e avalie a diferença em minutos. Para **encaminhar transcrições que precisam de revisão especializada**, defina o que conta como revisão especializada, anote exemplos e examine tanto os casos indevidamente encaminhados quanto os que ficaram de fora. Se a única informação sobre a necessidade de revisão surge depois de sua execução, ela pode servir de resposta observada, mas estará indisponível como preditor no momento da triagem.
 

@@ -512,12 +512,28 @@ Use o notebook [Notebook da atividade](../unidade_11/03_temas_e_palavras_no_temp
 
 ---
 
-# Contagem e taxa produzem hierarquias diferentes
+# O que cada quadrado do mapa representa?
+
+**T significa território.** Cada quadrado representa uma das 16 áreas fictícias. T01 é o Território 01, no canto inferior esquerdo, e T16 é o Território 16, no canto superior direito.
+
+| Linha da grade | Coluna 1 | Coluna 2 | Coluna 3 | Coluna 4 |
+|---|:---:|:---:|:---:|:---:|
+| Superior | T13 | T14 | T15 | T16 |
+| | T09 | T10 | T11 | T12 |
+| | T05 | T06 | T07 | T08 |
+| Inferior | T01 | T02 | T03 | T04 |
+
+Imagine que as ocorrências simuladas sejam registros de participação em atividades culturais. Em qual território há mais registros? E em qual eles são mais frequentes em relação à população?
+
+[Veja o cadastro dos 16 territórios](../unidade_11/dados/territorios.csv)
+
+---
+
+# Contagem e taxa destacam territórios diferentes
 
 ![w:1040 centralizada Duas grades mostram que T16 lidera em contagem enquanto T13 lidera em taxa por cem mil.](imagens/unidade_11/04_contagem_e_taxa_espacial.svg)
 
-T16 registra 86 ocorrências. T13 registra apenas 55, mas sua população menor eleva
-a taxa para 344 por 100 mil.
+Abaixo de cada código, leia o **número de ocorrências** à esquerda e a **taxa por 100 mil habitantes** à direita. T16 lidera em contagem (86) e T13 lidera em taxa (344).
 
 ---
 
@@ -547,18 +563,18 @@ denominador junto da taxa.
 
 ---
 
-# Padronização direta compara composições
+# Padronização direta · A mesma composição etária
 
-![bg right:43% contain A grade territorial ilustra taxas comparáveis e diferenças de composição entre áreas fictícias.](imagens/unidade_11/04_contagem_e_taxa_espacial.svg)
+Territórios têm proporções diferentes de pessoas por idade. Para comparar suas taxas, usamos a mesma composição de referência para todos: **70% com menos de 60 anos e 30% com 60 anos ou mais**.
 
-$$
-r_{pad}=\sum_a w_a r_a
-$$
+| Faixa em T01 | Ocorrências ÷ habitantes | Taxa por 100 mil | Peso de referência |
+|---|---:|---:|---:|
+| Menos de 60 anos | 16 ÷ 7.620 | ≈ 210,0 | 70% (0,7) |
+| 60 anos ou mais | 6 ÷ 663 | ≈ 905,0 | 30% (0,3) |
 
-**Em linguagem comum:** aplique a mesma composição de referência às taxas de cada
-faixa $a$.
+**Taxa padronizada de T01:** 0,7 × 210,0 + 0,3 × 905,0 ≈ **418,5 por 100 mil**.
 
-**Exemplo T01:** $0{,}7\times120+0{,}3\times650=279$ por 100 mil.
+O resultado responde à pergunta: qual seria a taxa de T01 se ele tivesse essa composição etária, mantendo a taxa observada em cada faixa?
 
 ---
 

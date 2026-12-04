@@ -60,7 +60,7 @@ Comparabilidade vem antes de interpretação.
 # Séries fictícias usadas na unidade
 
 - [`serie_cultural.csv`](../unidade_11/dados/serie_cultural.csv): 61 anos, de 1960 a 2020, com população, eventos e taxa.
-- Em 1990, a definição de evento é ampliada deliberadamente.
+- Em 1990, muda a regra do que entra na contagem de eventos. O cadastro fictício passa do critério A para o B.
 - [`termos_por_ano.csv`](../unidade_11/dados/termos_por_ano.csv): documentos e menções de “patrimônio” e “digital”.
 - **Finalidade:** estudar crescimento, janelas, rupturas e normalização textual.
 
@@ -140,13 +140,13 @@ grade abstrata; não são longitude e latitude.
 
 # Antes da teoria: houve uma transformação em 1990?
 
-| Ano | Eventos | População | Taxa por 100 mil |
-|---:|---:|---:|---:|
-| 1989 | 35 | 70.459 | 49,67 |
-| 1990 | 41 | 71.727 | 57,16 |
-| 1991 | 48 | 73.018 | 65,74 |
+| Ano | Critério do cadastro | Eventos registrados | População | Taxa por 100 mil |
+|---:|---|---:|---:|---:|
+| 1989 | A | 35 | 70.459 | 49,67 |
+| 1990 | B | 41 | 71.727 | 57,16 |
+| 1991 | B | 48 | 73.018 | 65,74 |
 
-Em 1990, a definição administrativa de “evento” foi ampliada.
+O critério B passou a contar atividades que ficavam fora pelo critério A. **Imagine** que oficinas já realizadas passassem a entrar no cadastro. A contagem subiria mesmo com a mesma programação.
 
 <p class="pergunta">A curva mostra mudança cultural, mudança de registro ou ambas?</p>
 
@@ -299,7 +299,7 @@ Use o notebook [Notebook da atividade](../unidade_11/01_datas_taxas_e_series.ipy
 | Taxa por 100 mil habitantes | 49,67 | 57,16 | +7,49 |
 | Crescimento da contagem em relação a 1989 | Base | +17,1% | (41 − 35) ÷ 35 |
 
-Em 1990 passou-se a registrar mais tipos de evento. Para interpretar uma mudança substantiva, compare os anos com a mesma definição.
+A simulação acrescenta **12 registros por ano** a partir de 1990 para representar a regra B. Com a regra A, a comparação seria de **35 para 29**. Com a troca de regra, o gráfico mostra **35 para 41**.
 
 ---
 

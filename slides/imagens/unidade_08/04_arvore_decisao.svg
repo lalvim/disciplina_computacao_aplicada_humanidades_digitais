@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="305" viewBox="0 0 1120 305" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Uma árvore leva o caso por um ramo de cada vez</title>
+<desc id="descricao">Uma pergunta divide os trechos em dois ramos. Se o texto relata uma ação de saúde, segue para o rótulo relevante. Se menciona o hospital só no endereço, segue para o rótulo não relevante. A regra é ilustrativa.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="305" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="300" y="18" width="520" height="56" rx="12" fill="#e8f0f7" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#17324d">O trecho traz uma ação de saúde?</text>
+<rect x="75" y="147" width="396" height="62" rx="12" fill="#e6f3ed" stroke="#d8cdbb" stroke-width="2"/>
+<text x="273.0" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#17324d">Proposta: relevante</text>
+<rect x="650" y="147" width="396" height="62" rx="12" fill="#fbede3" stroke="#d8cdbb" stroke-width="2"/>
+<text x="848.0" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#17324d">Proposta: não relevante</text>
+<path d="M525 77 L277 138" fill="none" stroke="#176b68" stroke-width="3" marker-end="url(#seta)"/>
+<path d="M595 77 L844 138" fill="none" stroke="#a84f2a" stroke-width="3" marker-end="url(#seta)"/>
+<text x="375" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">Sim</text>
+<text x="745" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#a84f2a">Não</text>
+<text x="280" y="242" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Exemplo: o hospital organizou vacinação.</text>
+<text x="848" y="242" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Exemplo: o hospital aparece só no endereço.</text>
+<text x="560" y="281" text-anchor="middle" font-size="18" font-weight="400" fill="#4b5563">Árvores maiores repetem esse tipo de divisão antes de chegar à folha.</text>
+</g>
+</svg>

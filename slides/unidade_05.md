@@ -354,11 +354,21 @@ Intervalo não corrige erro de medição, cobertura desigual ou categorias ruins
 
 ---
 
+<!-- _class: exemplo -->
+
+# No bootstrap, um caso sorteado pode voltar
+
+Treine a operação com um grupo de três documentos. Cada sorteio devolve o documento à lista de candidatos.
+
+![centralizada w:1100 Uma amostra de três documentos gera duas reamostras de três posições. A primeira repete A e a segunda repete C. As médias são diferentes.](imagens/unidade_05/07_bootstrap_com_reposicao.svg)
+
+---
+
 # Bootstrap: reamostrar o observado
 
 ![centralizada w:780 Uma amostra produz reamostras com reposição e uma distribuição bootstrap](../unidade_05/imagens/02_fluxo_bootstrap.svg)
 
-Em cada repetição, sorteamos **com reposição** dentro dos grupos e recalculamos a diferença. Uma reamostra com médias de 620 e 780 palavras produz $620-780=-160$.
+Em cada repetição, sorteamos **com reposição** dentro dos grupos. Se a reamostra da Capital tem média de 533 palavras e a do Interior, de 780, a diferença é de aproximadamente −247 palavras.
 
 ---
 
@@ -387,6 +397,16 @@ $$
 
 Valores negativos e positivos são compatíveis com o procedimento. O intervalo é
 amplo em relação à estimativa.
+
+---
+
+<!-- _class: exemplo -->
+
+# Na permutação, mudam os rótulos
+
+Considere quatro textos. Na simulação de referência, mantenha seus tamanhos e permita trocar os rótulos de local.
+
+![centralizada w:1100 Os mesmos quatro tamanhos de 400, 600, 800 e mil palavras são redistribuídos entre os dois locais. A diferença de médias muda de menos 400 para menos 200 palavras.](imagens/unidade_05/08_permutar_rotulos.svg)
 
 ---
 
@@ -580,6 +600,18 @@ Repetir `escola` dez vezes não muda Jaccard nesta definição.
 
 <!-- _class: exemplo -->
 
+# Cada célula compara um par de documentos
+
+Cruze uma linha e uma coluna. O par D001–D009 tem dissimilaridade 0,250, o mesmo valor que D009–D001.
+
+![centralizada w:1100 A matriz compara os mesmos quatro documentos em linhas e colunas. A diagonal é zero e cada par aparece duas vezes.](../livro/capitulos/05-comparacao/imagens/dissimilaridade-documentos.png)
+
+Para preencher uma célula, calcule 1 menos a similaridade do par. Na diagonal, cada documento é comparado consigo mesmo.
+
+---
+
+<!-- _class: exemplo -->
+
 # Da semelhança à matriz de dissimilaridade
 
 O **cosseno** mede o alinhamento entre dois vetores. Vetores não nulos na mesma direção têm cosseno 1.
@@ -614,6 +646,16 @@ semelhantes.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Uma edição transforma uma versão em outra
+
+Compare a passagem “a escola abre” com “a escola reabre hoje”. Veja o que mudou na ordem dos tokens.
+
+![centralizada w:1100 A frase a escola abre vira a escola reabre após uma substituição e a escola reabre hoje após uma inserção. A distância mínima é dois.](imagens/unidade_05/09_distancia_edicao_passos.svg)
+
+---
+
 # Para versões, ordem importa
 
 ![bg right:40% contain Uma sequência de inserções, exclusões e substituições transforma uma versão textual em outra.](../unidade_05/imagens/04_distancia_edicao.svg)
@@ -631,7 +673,7 @@ $$
 A unidade pode ser caractere ou token. Declare também qualquer normalização por
 comprimento.
 
-**Exemplo:** `casa` → `caso` custa uma substituição; distância igual a 1.
+**Exemplo:** `a escola abre` → `a escola reabre hoje` custa uma substituição e uma inserção. A distância em tokens é 2.
 
 ---
 

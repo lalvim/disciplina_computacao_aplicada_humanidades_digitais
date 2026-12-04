@@ -289,6 +289,16 @@ ela precisa de justificativa.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Quais fichas passam pelos quatro critérios?
+
+Leia duas fichas do catálogo. A regra exige que as quatro condições estejam satisfeitas.
+
+![centralizada w:1100 A001 atende ao período, localização, digitalização e acesso. A003 fica fora porque não foi digitalizada e tem acesso restrito.](imagens/unidade_02/06_selecao_fichas.svg)
+
+---
+
 # A lógica da seleção
 
 ```python

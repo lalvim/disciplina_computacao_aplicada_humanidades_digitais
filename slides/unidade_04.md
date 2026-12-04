@@ -414,6 +414,16 @@ Para cada resultado, separe: **descrição, interpretação, hipótese e limite*
 
 ---
 
+<!-- _class: exemplo -->
+
+# De uma frase a três tokens de conteúdo
+
+A regra deste exercício põe as letras em minúsculas, separa palavras e permite retirar palavras funcionais antes de contar.
+
+![centralizada w:1100 A frase A escola noturna abre é segmentada nos tokens a, escola, noturna e abre. Retirar a palavra funcional a deixa três tokens de conteúdo.](imagens/unidade_04/08_tokenizacao_exemplo.svg)
+
+---
+
 # Texto preservado → unidades contáveis
 
 ![w:1110 centralizada O texto preservado passa por normalização, tokenização, filtro e contagem, com possíveis perdas em cada etapa.](../unidade_04/imagens/02_fluxo_tokenizacao.svg)
@@ -457,6 +467,16 @@ A busca pelo lema **banco** também devolve quatro ocorrências. A concordância
 | Mobiliário | Praça, sentar ou descansar | L04 e L06 |
 
 Classifique pela frase inteira e separe os casos ambíguos para revisão.
+
+---
+
+<!-- _class: exemplo -->
+
+# Uma janela de duas palavras caminha pelo texto
+
+Leia “a escola noturna abre” como quatro tokens. A cada movimento, forme um par com as duas palavras que a janela cobre.
+
+![centralizada w:1100 Três janelas sucessivas destacam a escola, escola noturna e noturna abre. A janela reinicia no próximo documento.](imagens/unidade_04/07_janelas_bigramas.svg)
 
 ---
 

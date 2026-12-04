@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">No bootstrap, um caso sorteado pode voltar</title>
+<desc id="descricao">Uma amostra de três documentos gera duas reamostras de três posições. A primeira repete A e a segunda repete C. As médias são diferentes.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="344.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="192.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Grupo observado</text>
+<rect x="38.0" y="83" width="98.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="87.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">A · 400</text>
+<rect x="143.0" y="83" width="98.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="192.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">B · 600</text>
+<rect x="248.0" y="83" width="98.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="297.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">C · 800</text>
+<text x="192.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Extensão em palavras.</text>
+<rect x="388.0" y="16" width="344.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Reamostra 1</text>
+<rect x="406.0" y="83" width="98.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="455.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">A · 400</text>
+<rect x="511.0" y="83" width="98.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="560.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">A · 400</text>
+<rect x="616.0" y="83" width="98.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="665.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">C · 800</text>
+<text x="560.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Média ≈ 533 palavras.</text>
+<rect x="756.0" y="16" width="344.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="928.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Reamostra 2</text>
+<rect x="774.0" y="83" width="98.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="823.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">B · 600</text>
+<rect x="879.0" y="83" width="98.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="928.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">C · 800</text>
+<rect x="984.0" y="83" width="98.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="1033.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">C · 800</text>
+<text x="928.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Média ≈ 733 palavras.</text>
+<text x="560.0" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">Cada nova reamostra parte do grupo observado. Para uma diferença, faça isso dentro de cada grupo.</text>
+</g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="328" viewBox="0 0 1120 328" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Veja os centros se moverem no K-means</title>
+<desc id="descricao">Quatro casos estão nas posições 1, 2, 4 e 10. Com centros 1 e 4, os grupos são 1 e 2, e 4 e 10. As médias mudam os centros para 1,5 e 7. O caso 4 fica mais próximo de 1,5 e muda para o primeiro grupo.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="328" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20" y="15" width="350" height="261" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="195" y="56" text-anchor="middle" font-size="23" font-weight="700" fill="#17324d">1 · Atribua pelos centros</text>
+<path d="M58 180 L328 180" fill="none" stroke="#d8cdbb" stroke-width="3"/>
+<circle cx="85" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="85" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">1</text>
+<circle cx="112" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="112" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">2</text>
+<rect x="158" y="172" width="16" height="16" rx="1" fill="#fbede3" stroke="#a84f2a" stroke-width="2"/>
+<text x="166" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">4</text>
+<rect x="320" y="172" width="16" height="16" rx="1" fill="#fbede3" stroke="#a84f2a" stroke-width="2"/>
+<text x="328" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">10</text>
+<text x="92" y="91" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">1</text>
+<path d="M85 97 L85 163" fill="none" stroke="#176b68" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M80 164 L90 164" fill="none" stroke="#176b68" stroke-width="3"/>
+<text x="173" y="119" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">4</text>
+<path d="M166 125 L166 163" fill="none" stroke="#a84f2a" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M161 164 L171 164" fill="none" stroke="#a84f2a" stroke-width="3"/>
+<text x="195" y="249" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Centros iniciais em 1 e 4.</text>
+<rect x="385" y="15" width="350" height="261" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560" y="56" text-anchor="middle" font-size="23" font-weight="700" fill="#17324d">2 · Recalcule as médias</text>
+<path d="M423 180 L693 180" fill="none" stroke="#d8cdbb" stroke-width="3"/>
+<circle cx="450" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="450" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">1</text>
+<circle cx="477" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="477" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">2</text>
+<rect x="523" y="172" width="16" height="16" rx="1" fill="#fbede3" stroke="#a84f2a" stroke-width="2"/>
+<text x="531" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">4</text>
+<rect x="685" y="172" width="16" height="16" rx="1" fill="#fbede3" stroke="#a84f2a" stroke-width="2"/>
+<text x="693" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">10</text>
+<text x="470.5" y="91" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">1,5</text>
+<path d="M463.5 97 L463.5 163" fill="none" stroke="#176b68" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M458.5 164 L468.5 164" fill="none" stroke="#176b68" stroke-width="3"/>
+<text x="619" y="119" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">7</text>
+<path d="M612 125 L612 163" fill="none" stroke="#a84f2a" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M607 164 L617 164" fill="none" stroke="#a84f2a" stroke-width="3"/>
+<text x="560" y="249" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Médias de {1, 2} e {4, 10}.</text>
+<rect x="750" y="15" width="350" height="261" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="925" y="56" text-anchor="middle" font-size="23" font-weight="700" fill="#17324d">3 · Atribua novamente</text>
+<path d="M788 180 L1058 180" fill="none" stroke="#d8cdbb" stroke-width="3"/>
+<circle cx="815" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="815" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">1</text>
+<circle cx="842" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="842" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">2</text>
+<circle cx="896" cy="180" r="9" fill="#176b68" stroke="#fffdf8" stroke-width="2"/>
+<text x="896" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">4</text>
+<rect x="1050" y="172" width="16" height="16" rx="1" fill="#fbede3" stroke="#a84f2a" stroke-width="2"/>
+<text x="1058" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">10</text>
+<text x="835.5" y="91" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">1,5</text>
+<path d="M828.5 97 L828.5 163" fill="none" stroke="#176b68" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M823.5 164 L833.5 164" fill="none" stroke="#176b68" stroke-width="3"/>
+<text x="984" y="119" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">7</text>
+<path d="M977 125 L977 163" fill="none" stroke="#a84f2a" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M972 164 L982 164" fill="none" stroke="#a84f2a" stroke-width="3"/>
+<text x="925" y="249" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">O caso 4 muda de grupo.</text>
+<text x="560" y="309" text-anchor="middle" font-size="19" font-weight="700" fill="#17324d">● Grupo A     ▪ Grupo B     ┊ Centro     ·     Depois, recalcule as médias outra vez.</text>
+</g>
+</svg>

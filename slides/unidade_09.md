@@ -187,6 +187,16 @@ Cada dimensão contribui pela diferença ao quadrado.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Veja os centros se moverem no K-means
+
+Escolha dois centros e compare a distância entre cada ponto e os centros atuais. Repare no caso 4 quando as médias mudarem.
+
+![centralizada w:1100 Quatro casos estão nas posições 1, 2, 4 e 10. Com centros 1 e 4, os grupos são 1 e 2, e 4 e 10. As médias mudam os centros para 1,5 e 7. O caso 4 fica mais próximo de 1,5 e muda para o primeiro grupo.](imagens/unidade_09/07_kmeans_passos.svg)
+
+---
+
 # Como o K-means organiza os casos
 
 1. escolhe $k$ centros iniciais;
@@ -195,7 +205,7 @@ Cada dimensão contribui pela diferença ao quadrado.
 4. repete atribuição e atualização;
 5. para quando a solução deixa de mudar suficientemente.
 
-O resultado favorece grupos compactos em torno de médias.
+No exemplo anterior, o caso na posição 4 muda de grupo quando os centros passam para 1,5 e 7. Depois dessa troca, recalcule as médias mais uma vez.
 
 ---
 
@@ -273,6 +283,16 @@ A inércia tende a cair com mais grupos. A silhueta examina coesão e separaçã
 
 ---
 
+<!-- _class: exemplo -->
+
+# Cada fusão da hierarquia junta dois grupos
+
+Quatro casos ocupam posições diferentes numa reta. Leia as ligações de baixo para cima e veja quem se junta primeiro.
+
+![centralizada w:1100 Os casos A e B formam o primeiro grupo. Na etapa seguinte, C e D formam o segundo. O corte nesse ponto deixa dois grupos. No dendrograma completo, esses grupos também se unem.](imagens/unidade_09/08_ward_passos.svg)
+
+---
+
 # A hierarquia começa com casos separados
 
 O agrupamento aglomerativo:
@@ -283,7 +303,7 @@ O agrupamento aglomerativo:
 4. recalcula as distâncias;
 5. repete até formar uma única árvore.
 
-O método de Ward busca limitar o aumento da variação interna a cada fusão.
+Pelo critério de Ward, A e B se fundem primeiro no exemplo. Na rodada seguinte, comparamos A–B, C e D para escolher a fusão que menos aumenta a variação interna.
 
 ---
 
@@ -385,6 +405,16 @@ A concordância descreve a estabilidade do agrupamento na simulação. Os nomes 
 ![w:1050 centralizada Textos tornam-se vetores, recebem grupos e retornam à leitura de termos e documentos.](../unidade_09/imagens/03_textos_clusters.svg)
 
 Uma projeção colorida pode ajudar, mas termos e documentos sustentam a interpretação.
+
+---
+
+<!-- _class: exemplo -->
+
+# Dos vetores aos trechos que ajudam a nomear o grupo
+
+No exemplo do livro, queremos agrupar documentos e depois verificar o que o perfil escolhido deixa de fora.
+
+![centralizada w:1100 Primeiro cada trecho recebe um vetor. A hierarquia reúne vetores em ramos. No grupo Educação, T005 é típico e T022 é um caso de fronteira com teatro e música.](imagens/unidade_09/09_hierarquia_textos_perfil.svg)
 
 ---
 

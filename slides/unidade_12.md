@@ -204,9 +204,19 @@ Não implica, por si só:
 
 ---
 
-# Atenção como combinação ponderada
+<!-- _class: exemplo -->
 
-![bg right:45% contain Três tokens recebem pesos 0,60, 0,30 e 0,10 e contribuem para uma representação contextual.](imagens/unidade_12/02_atencao_didatica.svg)
+# Algumas palavras pesam mais no contexto
+
+No desenho, veja que tokens contribuem para a leitura do trecho sobre escola noturna. A espessura das ligações ajuda a comparar os pesos.
+
+![centralizada w:1100 Os tokens matrículas, escola e noturna têm pesos didáticos de 0,60, 0,30 e 0,10 na combinação.](imagens/unidade_12/02_atencao_didatica.svg)
+
+Os pesos do desenho foram escolhidos para explicar a conta. Em um transformer, os pesos dependem dos tokens e de seus contextos.
+
+---
+
+# Atenção como combinação ponderada
 
 $$
 \mathbf{c}=\sum_i \alpha_i\mathbf{v}_i,\qquad \sum_i\alpha_i=1
@@ -358,6 +368,16 @@ Use o notebook [Notebook da atividade](../unidade_12/02_tarefas_prompting_e_sens
 # 3 · Recuperar, responder e verificar
 
 ## RAG local simplificado
+
+---
+
+<!-- _class: exemplo -->
+
+# Siga uma pergunta até o trecho citado
+
+Neste exemplo, queremos responder a uma pergunta com apoio em um acervo fictício.
+
+![centralizada w:1100 A consulta pergunta quantas matrículas F002 registrou. A busca localiza o trecho com 84 matrículas e a resposta cita F002. Por fim, o leitor confere número, indicador e fonte.](imagens/unidade_12/06_busca_resposta_passos.svg)
 
 ---
 

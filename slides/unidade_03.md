@@ -464,6 +464,16 @@ precisa estar ligada à imagem, ferramenta, parâmetros e avaliação.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Veja onde a transcrição se afastou da referência
+
+Imagine que o OCR tenha lido “ESC0LA”. Alinhe primeiro as duas versões para localizar a diferença.
+
+![centralizada w:1100 Os seis caracteres de ESCOLA e ESC0LA são alinhados e só O foi substituído pelo dígito zero. A taxa de erro por caractere é um sexto.](imagens/unidade_03/05_alinhar_ocr.svg)
+
+---
+
 # Como quantificar o erro de OCR?
 
 ![bg right:40% contain A imagem de uma página passa por OCR e produz texto que deve ser comparado à transcrição de referência.](../unidade_03/imagens/01_pdf_texto_imagem_ocr.svg)
@@ -478,7 +488,7 @@ $$
 - $N$: caracteres ou palavras na transcrição de referência;
 - zero significa coincidência com a referência avaliada.
 
-No exemplo degradado há três palavras afetadas em seis: $\mathrm{WER}=3/6=0{,}5$.
+Em “ESC0LA”, o CER é 1/6. Na página degradada, o WER é $3/6=0{,}5$.
 
 ---
 
@@ -699,6 +709,16 @@ Título ou nome raramente é uma boa chave: pode variar, repetir ou mudar.
 
 <!-- _class: exemplo -->
 
+# Uma chave liga duas tabelas
+
+Escolha um documento da tabela da esquerda. Use o código municipal para procurar sua linha na tabela de referência.
+
+![centralizada w:1100 D001 com código 3550308 encontra São Paulo. D003 com código sem par permanece com nome municipal ausente.](imagens/unidade_03/06_juncao_por_chave.svg)
+
+---
+
+<!-- _class: exemplo -->
+
 # Junção: procurar a chave e acrescentar colunas
 
 Uma junção à esquerda parte de cada documento, procura o mesmo código na tabela de
@@ -790,6 +810,16 @@ inválido, cobertura incompleta ou mudança histórica.
 
 Antes de juntar, o registro informa qual texto procurar e quantas relações
 temáticas produzir. `id_documento` preserva o vínculo comum.
+
+---
+
+<!-- _class: exemplo -->
+
+# Cada tema da lista vira uma linha
+
+Na lista de metadados, um documento pode ter vários temas. A tabela de relações guarda um par documento–tema em cada linha.
+
+![centralizada w:1100 D001 tem os temas educação e progresso e gera duas linhas. D002 tem trabalho e gera uma linha. A tabela central continua com um registro por documento.](imagens/unidade_03/07_lista_de_temas.svg)
 
 ---
 

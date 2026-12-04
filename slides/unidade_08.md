@@ -47,6 +47,18 @@ Estimamos uma quantidade e depois conferimos a distância entre o número previs
 
 ---
 
+<!-- _class: exemplo -->
+
+# Qual reta deixa os pontos mais perto?
+
+As duas retas tentam prever os mesmos três valores. Compare as diferenças verticais e some seus quadrados.
+
+![centralizada w:1100 Os mesmos pontos observados, com valores 1, 2 e 4, são comparados a duas retas. A primeira prevê 1, 2, 3 e soma 1 nos resíduos ao quadrado. A segunda prevê 2, 2, 2 e soma 5.](imagens/unidade_08/02_minimos_quadrados_passos.svg)
+
+Entre estas duas retas, a A deixa o menor erro quadrático. O ajuste procura o menor erro entre todas as retas do modelo.
+
+---
+
 # Mínimos quadrados ajusta o modelo
 
 Para cada município, o modelo simples prevê $\hat y=\beta_0+\beta_1 x$. O ajuste escolhe a reta que minimiza a soma dos resíduos ao quadrado no treino.
@@ -128,6 +140,16 @@ Começamos por uma probabilidade estimada e aplicamos uma regra de decisão.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Como a logística transforma sinais em probabilidade
+
+A regressão logística começa combinando os preditores. A curva em S converte esse resultado em probabilidade.
+
+![centralizada w:1100 Dos preditores sai um escore sem limite fixo. A função logística transforma o escore zero em probabilidade 0,50. Com um corte hipotético de 0,70, a classe atribuída seria não encaminhar.](imagens/unidade_08/03_logistica_probabilidade.svg)
+
+---
+
 # Probabilidade, chance e logito
 
 Se $p=0{,}75$, a **chance** $p/(1-p)$ é 3, ou três ocorrências para uma não ocorrência. O **logito** é o logaritmo dessa chance.
@@ -153,6 +175,16 @@ Para transformar a probabilidade de presença de biblioteca em classe, declaramo
 # 3 · Como reservar casos para avaliação?
 
 A ordem das etapas protege a avaliação do uso repetido do gabarito.
+
+---
+
+<!-- _class: exemplo -->
+
+# Separe os casos antes de ajustar
+
+No exemplo municipal, cada município entra em uma única partição. Repare em qual momento o teste pode ser consultado.
+
+![centralizada w:1100 90 municípios ajustam o modelo, 30 orientam as escolhas na validação e outros 30 ficam reservados para o teste final.](../livro/capitulos/08-classificacao/imagens/02_treino_teste.svg)
 
 ---
 
@@ -396,6 +428,16 @@ Calcule o acordo bruto e use **kappa** para ajustar o acordo observado pelo espe
 Na **adjudicação**, documente o parecer final e a evidência usada para resolver cada caso difícil.
 
 [Laboratório com guia e concordância](../unidade_08/01_categorias_anotacao_e_concordancia.ipynb)
+
+---
+
+<!-- _class: exemplo -->
+
+# Uma árvore leva o caso por um ramo de cada vez
+
+Acompanhe dois trechos por uma árvore ilustrativa. Em cada nó, o caso segue pelo ramo que corresponde à resposta.
+
+![centralizada w:1100 Uma pergunta divide os trechos em dois ramos. Se o texto relata uma ação de saúde, segue para o rótulo relevante. Se menciona o hospital só no endereço, segue para o rótulo não relevante. A regra é ilustrativa.](imagens/unidade_08/04_arvore_decisao.svg)
 
 ---
 

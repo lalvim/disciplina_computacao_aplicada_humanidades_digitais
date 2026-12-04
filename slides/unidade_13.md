@@ -403,12 +403,21 @@ O teste temporal é mais difícil e mais informativo sobre generalização.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Reamostrar a avaliação preserva o par de rótulos
+
+A unidade do sorteio é o caso inteiro. O rótulo da referência e a previsão do modelo viajam juntos.
+
+![centralizada w:1100 A, B, C e D incluem três acertos e um erro. Em uma reamostra A A B C todos os quatro itens são acertos. Em outra, A B D D, dois dos quatro são acertos.](imagens/unidade_13/06_bootstrap_pares.svg)
+
+---
+
 # Bootstrap reamostra os casos observados
 
 ![w:1040 centralizada Histograma de mil reamostragens mostra mediana 0,696 e intervalo percentil de 0,633 a 0,750.](imagens/unidade_13/04_bootstrap_acuracia.svg)
 
-O intervalo descreve variação amostral sob reamostragem destes 240 casos. Ele não
-inclui automaticamente erro de anotação, seleção ou mudança de contexto.
+Aqui repetimos o sorteio 1.000 vezes com os 240 casos. O intervalo descreve essa variação amostral. Erro de anotação e seleção exigem verificações próprias.
 
 ---
 

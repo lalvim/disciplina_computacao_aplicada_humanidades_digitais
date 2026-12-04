@@ -442,6 +442,16 @@ Ele não mede tamanho de efeito em unidades originais nem prova causalidade.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Compare os postos de cada documento
+
+Ordene os mesmos três documentos por cada variável. A posição de cada documento na lista vira seu posto.
+
+![centralizada w:1100 Por extensão, A B C recebem postos 1 2 3. Por circulação, A C B recebem postos 1 2 3. Alinhados por documento, os postos da segunda variável são 1 3 2.](imagens/unidade_06/05_postos_spearman.svg)
+
+---
+
 # Spearman observa a ordem
 
 ![bg right:43% contain A nuvem de pontos permite observar a ordem crescente usada pela correlação de Spearman.](imagens/unidade_06/02_dispersao_estratificada.svg)

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Uma janela de duas palavras caminha pelo texto</title>
+<desc id="descricao">Três janelas sucessivas destacam a escola, escola noturna e noturna abre. A janela reinicia no próximo documento.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="334.6666666666667" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="187.33333333333334" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">1 · Primeira posição</text>
+<rect x="38.0" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="72.70833333333334" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">a</text>
+<rect x="114.41666666666667" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="149.125" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">escola</text>
+<rect x="190.83333333333334" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="225.54166666666669" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#17324d">noturna</text>
+<rect x="267.25" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="301.9583333333333" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">abre</text>
+<text x="187.33333333333334" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Par: a escola</text>
+<path d="M359.6666666666667 122.0 L384.6666666666667 122.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="392.6666666666667" y="16" width="334.6666666666667" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">2 · Ande um token</text>
+<rect x="410.6666666666667" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="445.375" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">a</text>
+<rect x="487.08333333333337" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="521.7916666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">escola</text>
+<rect x="563.5" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="598.2083333333334" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#176b68">noturna</text>
+<rect x="639.9166666666667" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="674.6250000000001" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">abre</text>
+<text x="560.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Par: escola noturna</text>
+<path d="M732.3333333333334 122.0 L757.3333333333334 122.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="765.3333333333334" y="16" width="334.6666666666667" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="932.6666666666667" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">3 · Ande outro token</text>
+<rect x="783.3333333333334" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="818.0416666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">a</text>
+<rect x="859.75" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="894.4583333333334" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">escola</text>
+<rect x="936.1666666666667" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="970.8750000000001" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#176b68">noturna</text>
+<rect x="1012.5833333333334" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="1047.2916666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">abre</text>
+<text x="932.6666666666667" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Par: noturna abre</text>
+<text x="560.0" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">Ao mudar de documento, comece uma nova janela.</text>
+</g>
+</svg>

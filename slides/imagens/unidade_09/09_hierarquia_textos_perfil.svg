@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Dos vetores aos trechos que ajudam a nomear o grupo</title>
+<desc id="descricao">Primeiro cada trecho recebe um vetor. A hierarquia reúne vetores em ramos. No grupo Educação, T005 é típico e T022 é um caso de fronteira com teatro e música.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="334.6666666666667" height="238" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="187.33333333333334" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Vetor por trecho</text>
+<rect x="38.0" y="83" width="145.83333333333334" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="110.91666666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">T005</text>
+<rect x="190.83333333333334" y="83" width="145.83333333333334" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="263.75" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">vetor</text>
+<rect x="38.0" y="118" width="145.83333333333334" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="110.91666666666667" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">T022</text>
+<rect x="190.83333333333334" y="118" width="145.83333333333334" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="263.75" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">vetor</text>
+<text x="187.33333333333334" y="214" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">A representação define</text>
+<text x="187.33333333333334" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">o que pode ficar próximo.</text>
+<path d="M359.6666666666667 135.0 L384.6666666666667 135.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="392.6666666666667" y="16" width="334.6666666666667" height="238" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Corte da hierarquia</text>
+<rect x="410.6666666666667" y="83" width="298.6666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="560.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">Educação</text>
+<rect x="410.6666666666667" y="118" width="145.83333333333334" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="483.58333333333337" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Saúde</text>
+<rect x="563.5" y="118" width="145.83333333333334" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="636.4166666666666" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">Cultura</text>
+<text x="560.0" y="214" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">O corte produz grupos</text>
+<text x="560.0" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">de excertos para comparar.</text>
+<path d="M732.3333333333334 135.0 L757.3333333333334 135.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="765.3333333333334" y="16" width="334.6666666666667" height="238" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="932.6666666666667" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Volta aos documentos</text>
+<rect x="783.3333333333334" y="83" width="298.6666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="932.6666666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">T005 · típico</text>
+<rect x="783.3333333333334" y="118" width="298.6666666666667" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="932.6666666666667" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">T022 · fronteira</text>
+<text x="932.6666666666667" y="214" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Os termos sugerem um nome.</text>
+<text x="932.6666666666667" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">T022 também traz teatro e música.</text>
+</g>
+</svg>

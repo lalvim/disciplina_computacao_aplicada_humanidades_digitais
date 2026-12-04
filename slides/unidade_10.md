@@ -195,6 +195,16 @@ não implica qualidade maior.
 
 ---
 
+<!-- _class: exemplo -->
+
+# Uma data tem partes que se repetem
+
+Antes de ler a expressão regular, separe as partes da data que a regra vai procurar.
+
+![centralizada w:1100 A frase é examinada em busca de cinco partes em sequência: dia, de, nome do mês, de e ano com quatro dígitos. O trecho 12 de março de 1901 atende ao padrão.](imagens/unidade_10/06_regex_data_passos.svg)
+
+---
+
 # Regex reconhece forma, não significado
 
 ```python
@@ -231,6 +241,16 @@ Por isso, uma amostra anotada no próprio corpus é indispensável.
 # 2 · De uma forma a um referente
 
 ## Normalização, desambiguação e vinculação
+
+---
+
+<!-- _class: exemplo -->
+
+# O nome coincide. A frase decide o vínculo
+
+O catálogo sugere L002 para o nome Santa Rita. Compare onde esse nome aparece em duas frases.
+
+![centralizada w:1100 O nome Santa Rita gera o mesmo candidato L002 em duas frases. Em D005 a expressão indica lugar; em D008 a palavra vapor indica uma embarcação e o candidato é rejeitado.](imagens/unidade_10/07_vinculo_em_contexto.svg)
 
 ---
 

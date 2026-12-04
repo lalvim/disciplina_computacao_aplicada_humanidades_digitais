@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Uma edição transforma uma versão em outra</title>
+<desc id="descricao">A frase a escola abre vira a escola reabre após uma substituição e a escola reabre hoje após uma inserção. A distância mínima é dois.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="334.6666666666667" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="187.33333333333334" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">1 · Versão inicial</text>
+<rect x="38.0" y="83" width="94.8888888888889" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="85.44444444444446" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">a</text>
+<rect x="139.8888888888889" y="83" width="94.8888888888889" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="187.33333333333337" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">escola</text>
+<rect x="241.7777777777778" y="83" width="94.8888888888889" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="289.22222222222223" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">abre</text>
+<text x="187.33333333333334" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Localize o trecho que difere.</text>
+<path d="M359.6666666666667 122.0 L384.6666666666667 122.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="392.6666666666667" y="16" width="334.6666666666667" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="560.0" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">2 · Substitua um token</text>
+<rect x="410.6666666666667" y="83" width="94.8888888888889" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="458.11111111111114" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">a</text>
+<rect x="512.5555555555555" y="83" width="94.8888888888889" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="560.0" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">escola</text>
+<rect x="614.4444444444445" y="83" width="94.8888888888889" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="661.8888888888889" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">reabre</text>
+<text x="560.0" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">“abre” → “reabre”</text>
+<path d="M732.3333333333334 122.0 L757.3333333333334 122.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="765.3333333333334" y="16" width="334.6666666666667" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="932.6666666666667" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">3 · Insira um token</text>
+<rect x="783.3333333333334" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="818.0416666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">a</text>
+<rect x="859.75" y="83" width="69.41666666666667" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="894.4583333333334" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">escola</text>
+<rect x="936.1666666666667" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="970.8750000000001" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">reabre</text>
+<rect x="1012.5833333333334" y="83" width="69.41666666666667" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="1047.2916666666667" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">hoje</text>
+<text x="932.6666666666667" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Acrescente “hoje”.</text>
+<text x="560.0" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">São necessárias duas operações em tokens para este par de versões.</text>
+</g>
+</svg>

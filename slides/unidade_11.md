@@ -311,6 +311,16 @@ A simulação acrescenta **12 registros por ano** a partir de 1990 para represen
 
 ---
 
+<!-- _class: exemplo -->
+
+# Deslize a janela sem trocar os dados
+
+Marque três anos vizinhos de cada vez. O valor da média vai para o ano do meio.
+
+![centralizada w:1100 A primeira janela cobre 1988, 1989 e 1990 e produz 50,06 em 1989. A janela seguinte cobre 1989, 1990 e 1991 e produz 57,52 em 1990.](imagens/unidade_11/05_media_movel_passos.svg)
+
+---
+
 # Média móvel centrada de três anos
 
 ![bg right:43% contain Curvas com janelas de três e nove anos mostram níveis diferentes de suavização.](imagens/unidade_11/02_medias_moveis.svg)
@@ -560,6 +570,16 @@ Se uma área com 1.000 habitantes passa de 1 para 2 ocorrências:
 
 A instabilidade não torna a observação falsa, mas exige mostrar contagem e
 denominador junto da taxa.
+
+---
+
+<!-- _class: exemplo -->
+
+# Compare os territórios com os mesmos pesos
+
+T01 e T10 têm proporções etárias diferentes. Na comparação padronizada, cada território mantém suas taxas por faixa, e os dois usam os pesos da direita.
+
+![centralizada w:1100 Nas barras da esquerda, T01 tem cerca de 92% de pessoas com menos de 60 anos e T10 cerca de 85%. Nas barras da direita, os dois territórios são comparados com pesos de 70% e 30%.](imagens/unidade_11/06_composicao_etaria_passos.svg)
 
 ---
 

@@ -275,6 +275,20 @@ Quando uma figura for apresentada, o slide ou a fala deverá responder:
 2. o que a figura permite afirmar?
 3. o que ela não permite afirmar?
 
+### Intuição visual antes dos passos de um algoritmo
+
+Antes de apresentar os passos em texto, código ou pseudocódigo, use um
+diagrama com um exemplo pequeno. Mostre a entrada, o que muda em cada passo e a
+saída. Se houver repetição, mostre duas iterações ou dois estados consecutivos
+quando isso ajudar a entender a atualização. Se houver uma decisão, acompanhe
+um caso por cada ramo relevante.
+
+Retome os mesmos casos, valores, rótulos e unidades na explicação seguinte.
+Use setas para operações que dependem uma da outra. Mostre alternativas,
+entradas de uma mesma operação e campos de um mesmo registro em paralelo.
+Na revisão, confira se o exemplo pode ser seguido sem ler o código e se ele
+prepara a conta ou a decisão apresentada no slide seguinte.
+
 ## 7. Fórmulas matemáticas
 
 As fórmulas serão escritas em LaTeX. Toda fórmula deverá ser precedida por uma

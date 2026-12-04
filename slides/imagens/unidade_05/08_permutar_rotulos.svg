@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="306" viewBox="0 0 1120 306" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Na permutação, mudam os rótulos</title>
+<desc id="descricao">Os mesmos quatro tamanhos de 400, 600, 800 e mil palavras são redistribuídos entre os dois locais. A diferença de médias muda de menos 400 para menos 200 palavras.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="306" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="521.0" height="245" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="280.5" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Grupos observados</text>
+<rect x="38.0" y="83" width="157.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="116.5" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">Capital</text>
+<rect x="202.0" y="83" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="280.5" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">400</text>
+<rect x="366.0" y="83" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="444.5" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">600</text>
+<rect x="38.0" y="118" width="157.0" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="116.5" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">Interior</text>
+<rect x="202.0" y="118" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="280.5" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">800</text>
+<rect x="366.0" y="118" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="444.5" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">1.000</text>
+<text x="280.5" y="221" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Capital − Interior: −400 palavras.</text>
+<path d="M546.0 140.0 L571.0 140.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="579.0" y="16" width="521.0" height="245" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="839.5" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">Uma permutação</text>
+<rect x="597.0" y="83" width="157.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="675.5" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#176b68">Capital</text>
+<rect x="761.0" y="83" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="839.5" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">400</text>
+<rect x="925.0" y="83" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="1003.5" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">800</text>
+<rect x="597.0" y="118" width="157.0" height="29" rx="5" fill="#fbede3" stroke="#fbede3" stroke-width="2"/>
+<text x="675.5" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#a84f2a">Interior</text>
+<rect x="761.0" y="118" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="839.5" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">600</text>
+<rect x="925.0" y="118" width="157.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="1003.5" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#17324d">1.000</text>
+<text x="839.5" y="221" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">Capital − Interior: −200 palavras.</text>
+<text x="560.0" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">Cada grupo segue com dois documentos. Repita a troca para obter a distribuição de referência.</text>
+</g>
+</svg>

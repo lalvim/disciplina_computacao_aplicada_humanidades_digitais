@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Deslize a janela sem trocar os dados</title>
+<desc id="descricao">A primeira janela cobre 1988, 1989 e 1990 e produz 50,06 em 1989. A janela seguinte cobre 1989, 1990 e 1991 e produz 57,52 em 1990.</desc>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17324d"/></marker></defs>
+<rect width="1120" height="270" fill="#fffdf8"/>
+<g font-family="sans-serif">
+<rect x="20.0" y="16" width="521.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="280.5" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">1 · Janela centrada em 1989</text>
+<rect x="38.0" y="83" width="116.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="96.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">1988 · 43,34</text>
+<rect x="161.0" y="83" width="116.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="219.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">1989 · 49,67</text>
+<rect x="284.0" y="83" width="116.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="342.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">1990 · 57,16</text>
+<rect x="407.0" y="83" width="116.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="465.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#17324d">1991 · 65,74</text>
+<text x="280.5" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">(43,34 + 49,67 + 57,16) ÷ 3 ≈ 50,06</text>
+<path d="M546.0 122.0 L571.0 122.0" fill="none" stroke="#17324d" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="579.0" y="16" width="521.0" height="209" rx="12" fill="#fffdf8" stroke="#d8cdbb" stroke-width="2"/>
+<text x="839.5" y="56" text-anchor="middle" font-size="24" font-weight="700" fill="#17324d">2 · Deslize um ano</text>
+<rect x="597.0" y="83" width="116.0" height="29" rx="5" fill="#e8f0f7" stroke="#e8f0f7" stroke-width="2"/>
+<text x="655.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#17324d">1988 · 43,34</text>
+<rect x="720.0" y="83" width="116.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="778.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">1989 · 49,67</text>
+<rect x="843.0" y="83" width="116.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="901.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">1990 · 57,16</text>
+<rect x="966.0" y="83" width="116.0" height="29" rx="5" fill="#e6f3ed" stroke="#e6f3ed" stroke-width="2"/>
+<text x="1024.0" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#176b68">1991 · 65,74</text>
+<text x="839.5" y="185" text-anchor="middle" font-size="18" font-weight="400" fill="#17324d">(49,67 + 57,16 + 65,74) ÷ 3 ≈ 57,52</text>
+<text x="560.0" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="#176b68">Os destaques marcam os anos que entram na conta. As taxas são por 100 mil habitantes.</text>
+</g>
+</svg>

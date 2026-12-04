@@ -180,6 +180,16 @@ Para “eventos aumentaram após 1990”, identifiquem:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U11-A01
+
+**Formulação-modelo:** “Na série fictícia anual de 1960 a 2020, o número de eventos registrados por 100 mil habitantes aumenta em torno de 1990.”
+
+Confira a cobertura ano a ano e a ampliação da definição em 1990. Compare períodos antes e depois da mudança e, se houver registros suficientes, recalcule toda a série sob um critério comum.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Que mudança está sendo medida?
@@ -279,6 +289,16 @@ Use o notebook [Notebook da atividade](../unidade_11/01_datas_taxas_e_series.ipy
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U11-A02
+
+**1989 → 1990:** 35 → 41 eventos registrados. A taxa sobe de **49,67** para **57,16** por 100 mil. A contagem cresceu cerca de **17,1%** em relação ao ano anterior.
+
+A proveniência informa que o cadastro passou a considerar mais tipos de evento. Uma conclusão sobre aumento substantivo depende de comparar os anos sob uma definição comum.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · O que a suavização revela — e apaga?
@@ -348,6 +368,16 @@ Comparem janelas 3 e 9. Descrevam o que cada uma apaga. Proponham duas formas de
 tratar a ruptura, defendam opções diferentes e registrem a divergência.
 
 Use o notebook [Notebook da atividade](../unidade_11/02_tendencias_medias_moveis_e_rupturas.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U11-A03
+
+**Janela 3:** conserva mais oscilações locais e deixa um ano por borda. **Janela 9:** suaviza picos e deixa quatro anos por borda.
+
+**Duas soluções:** calcular médias separadas dos dois lados de 1990 ou reconstruir a série com a mesma definição. Se a segunda for impossível, mantenha a ruptura visível e descreva os dois regimes.
 
 ---
 
@@ -424,6 +454,16 @@ No caso fictício, comparamos as médias mensais de 2024 nos meses com registro 
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+Use a série do **Museu** para a escala de funcionários do Museu. Em 2024, ele teve médias de 44 em fevereiro e dezembro e de 50 nos demais meses comparáveis, enquanto o total regional sobe.
+
+Examine a cobertura antes de usar a média. Janeiro fica fora da comparação porque falta o registro do Museu.
+
+---
+
 <!-- _class: atividade -->
 
 # U11-A04 · Curva e corpus
@@ -435,6 +475,16 @@ Escolham uma curva, identifiquem denominador e bordas sem média, leiam anos
 extremos e formulem duas explicações que exigem evidências diferentes.
 
 Use o notebook [Notebook da atividade](../unidade_11/03_temas_e_palavras_no_tempo.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U11-A04
+
+**Exemplo:** leia patrimônio como menções por 100 documentos, com média móvel de cinco anos. Os dois anos de cada borda ficam sem média quando faltam observações para completar a janela.
+
+**Hipóteses:** mudança no uso do termo ou alteração de gênero, cobertura ou OCR. Releia concordâncias em anos contrastantes e compare volumes e gêneros.
 
 ---
 
@@ -535,6 +585,16 @@ Use o notebook [Notebook da atividade](../unidade_11/04_distribuicao_espacial_e_
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U11-A05
+
+**T16:** 86 ocorrências e primeiro lugar em contagem. **T13:** 55 e população menor, o que produz cerca de 344 ocorrências por 100 mil habitantes.
+
+Ao agrupar territórios, some ocorrências e populações antes de recalcular as taxas. A classificação pode mudar com o agrupamento. A conclusão se refere aos territórios agregados.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · Oficina
@@ -568,6 +628,20 @@ Atualize o mesmo relatório-notebook. Inclua decisões, figura, sensibilidade,
 casos e limites; mantenha a ligação com problema e corpus das unidades anteriores.
 
 [Guia e notebooks da unidade](../unidade_11/README.md)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U11-A06
+
+**Exemplo de entrega.**
+
+**Entrega-modelo:** acompanhar menções a moradia por 100 edições disponíveis, mantendo clara a cobertura de cada período. Mostrar a série bruta e uma janela de cinco anos.
+
+**Sensibilidade:** variar janela e composição dos jornais e abrir anos de pico e de queda.
+
+**Limite:** a série descreve o acervo. Uma mudança de catalogação pede recálculo ou interpretação separada dos segmentos.
 
 ---
 
@@ -605,6 +679,14 @@ Escreva:
 2. o denominador usado;
 3. a decisão de recorte que mais altera a leitura;
 4. o limite que deve acompanhar a afirmação.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Os 41 eventos de 1990 equivalem a 57,16 por 100 mil habitantes. O recorte mais importante é a definição administrativa de evento, alterada naquele ano. Sob definições diferentes, a comparação descreve o registro, com alcance limitado.”
 
 ---
 

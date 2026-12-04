@@ -124,6 +124,16 @@ possa ser confrontada com casos e fontes.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U09-A01
+
+**Resposta-modelo:** “Com quatro indicadores padronizados, distância euclidiana e K-means com k = 3, apareceram três perfis nesta coleção.”
+
+Confira variáveis, escala, métrica, algoritmo, k e semente. Investigue os perfis em documentos e compare especificações antes de propor uma tipologia histórica.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · O que significa estar perto?
@@ -241,6 +251,18 @@ grupos; não demonstra que existem três tipos naturais.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U09-A02
+
+Sem padronização, orçamento pode dominar a distância. Compare a tabela de rótulos obtida antes e depois de igualar as escalas.
+
+**k = 2** resume perfis mais amplos. **k = 3** permite distinguir um perfil com mais eventos. Inércia tende a cair com mais grupos. Silhueta examina coesão e separação.
+
+Use casos institucionais e cobertura para decidir qual recorte é interpretável.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Uma partição é estável e interpretável?
@@ -334,6 +356,18 @@ nítidos; não valida os nomes, as variáveis ou a generalização externa.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U09-A03
+
+**Perfis possíveis:** menores valores médios, mais eventos ou maior acervo e público. Abra dois casos de cada grupo para conferir se o nome descreve os registros.
+
+Compare Ward e K-means. Use o mínimo do ARI para localizar a pior repetição, a mediana para a repetição típica e o máximo para a melhor.
+
+A semelhança entre soluções descreve a simulação e precisa de leitura documental para dar sentido aos grupos.
+
+---
+
 <!-- _class: divisor -->
 
 # 3 · Como aproximar documentos?
@@ -419,6 +453,18 @@ Para cada grupo:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U09-A04
+
+**Perfil provisório:** Educação escolar. Os termos “educação” e “ensino” ajudam a nomeá-lo. Compare T005, típico, com T022, que também menciona teatro e música.
+
+**Teste contra o nome:** procure casos de fronteira e confira contexto, período e cobertura. Uma proporção diferente por período pode vir da composição dos textos.
+
+Use a mesma conferência para saúde e cultura, como em T057 e T176.
+
+---
+
 <!-- _class: divisor -->
 
 # 4 · Um documento pode misturar temas
@@ -499,6 +545,16 @@ No livro, ajustamos um LDA para toda a coleção e comparamos os pesos dos mesmo
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+Saúde e Cultura têm peso alto no tópico 0, mas os termos e casos centrais diferem. Compare T010 (atendimento) e T009 (cultura).
+
+Casos como T176, com vocabulário de arte e saúde, mostram por que o tópico pode atravessar grupos. Use os trechos para interpretar os limites dos rótulos.
+
+---
+
 # A média temporal descreve a composição
 
 ![w:1030 centralizada Linhas mostram proporções médias de três tópicos em três períodos da base fictícia.](imagens/unidade_09/06_evolucao_topicos.svg)
@@ -522,6 +578,18 @@ explica sozinha mudança histórica.
 5. Preservem divergências entre os nomes propostos.
 
 [Guia e notebooks da unidade](../unidade_09/README.md)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U09-A05
+
+**Nome provisório:** use palavras de maior peso e três excertos representativos por tópico. Compare rótulos como “saúde e atendimento” e “prevenção sanitária”.
+
+**Caso misto:** T176 traz poesia e palco junto de hospital e vacina. Preserve os pesos de mais de um componente.
+
+Para uma curva crescente, compare uma hipótese de mudança substantiva com a de entrada de mais fontes de determinado gênero ou vocabulário.
 
 ---
 
@@ -549,6 +617,20 @@ Incluam:
 5. casos típicos, exceções, nomes provisórios e limites.
 
 [Guia e notebooks da unidade](../unidade_09/README.md)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U09-A06
+
+**Exemplo de entrega.**
+
+**Pergunta-modelo:** quais perfis aparecem em uma coleção de instituições culturais? Use uma instituição por linha, indicadores padronizados e distância euclidiana.
+
+Compare K-means com k = 2 e k = 3, e confira se Ward ou amostras repetidas preservam os principais casos. Descreva os grupos antes de nomeá-los.
+
+Abra um caso típico e uma exceção. Delimite a conclusão às variáveis, ao recorte e às escolhas usadas.
 
 ---
 
@@ -590,6 +672,14 @@ Complete:
 > “Sob a representação ______, a distância ______ e a especificação ______,
 > apareceu o padrão ______. Ele deve ser testado por ______ e não permite afirmar
 > ______.”
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Com indicadores institucionais padronizados, distância euclidiana e K-means com k = 3, um grupo concentra instituições com mais eventos. Vou testar a leitura com documentos de casos centrais e de fronteira. O resultado descreve perfis desta coleção.”
 
 ---
 

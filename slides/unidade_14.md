@@ -196,6 +196,16 @@ Indiquem o que precisa ser compartilhado e o que pode permanecer restrito.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U14-A01
+
+**Reproduzir:** reexecutar com os mesmos dados, código e ambiente. **Replicar:** testar a pergunta em novos dados com protocolo comparável. **Reutilizar:** adaptar um componente com documentação e licença.
+
+Para dados restritos, documente como solicitar acesso e entregue um exemplo sintético quando for possível. Registre que resultados podem ser conferidos com cada pacote.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Como outra pessoa entra no projeto?
@@ -298,6 +308,18 @@ Use o notebook [Notebook da atividade](../unidade_14/01_documentacao_e_versionam
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U14-A02
+
+**Manifesto-modelo:** `dados/resultados_comunicacao.csv` guarda estimativas e intervalos. O notebook calcula as saídas e o README indica o ambiente e a ordem de execução.
+
+**Três decisões:** a versão do corpus, a regra de exclusão de duplicatas e o nível de acesso. Para cada uma, guarde motivo, alternativa, impacto e versão.
+
+**Teste:** peça ao colega para localizar três itens e recontar a trajetória de um resultado só pelos arquivos.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · O que significa conseguir reexecutar?
@@ -386,6 +408,16 @@ No livro, o CSV original confere com o **SHA-256** publicado. Ao acrescentar um 
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+Um SHA-256 diferente identifica uma alteração nos bytes. Abra as duas tabelas e compare colunas, contagens, valores e resultados após a leitura.
+
+Se a análise se repetir com os mesmos resultados, registre a reexportação e atualize a referência junto da versão publicada.
+
+---
+
 # Checks transformam expectativas em verificações
 
 Exemplos:
@@ -421,6 +453,18 @@ Reinicie e execute tudo sem instrução oral. Registre tempo, ambiente, falha e
 correção. Converta três suposições importantes em verificações automáticas.
 
 Use o notebook [Notebook da atividade](../unidade_14/02_execucao_e_verificacoes.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U14-A03
+
+**Execução-modelo:** em uma cópia limpa, anote versão, comando e tempo. Se a primeira falha for um caminho absoluto, substitua pelo caminho relativo documentado e repita.
+
+**Três checks:** arquivo e colunas requeridas, quantidade esperada de registros e ordem limite inferior ≤ estimativa ≤ limite superior.
+
+Registre esperado, observado, correção e resultado da segunda execução.
 
 ---
 
@@ -506,6 +550,18 @@ Use o notebook [Notebook da atividade](../unidade_14/03_visualizacao_incerteza_e
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U14-A04
+
+**Legenda-modelo:** “Estimativas fictícias e intervalos fornecidos para três análises. Eixo de 0 a 1. A linha marca a referência simples de 0,50.”
+
+O modelo principal mostra 0,71 com faixa 0,64–0,77. Declare na versão final a unidade, o denominador e o método do intervalo. Peça ao leitor para localizar cada informação.
+
+A frase deve informar o alcance simulado do exercício e as condições em que uma comparação substantiva seria válida.
+
+---
+
 <!-- _class: divisor -->
 
 # 4 · O que pode ser compartilhado?
@@ -582,6 +638,18 @@ Use o notebook [Notebook da atividade](../unidade_14/04_protecao_direitos_e_comp
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U14-A05
+
+**Aberto:** código e dicionário sem dados pessoais, com licença. **Restrito:** transcrições que permitem identificar pessoas pela combinação de ocupação, idade e local.
+
+**Sem redistribuição:** gravações quando a autorização não cobre esse uso. Ofereça dados sintéticos ou agregados autorizados para executar o fluxo.
+
+Registre direitos, risco residual, transformação e perda analítica em cada decisão.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · Oficina final
@@ -630,6 +698,20 @@ proveniência, requisitos, README, licença e identificador de versão.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U14-A06
+
+**Exemplo de entrega.**
+
+**Pacote-modelo:** notebook identificado por versão, README com passo a passo, dependências, dicionário, proveniência, licença e dados permitidos ou sintéticos.
+
+**Conferência:** reexecute em cópia limpa. A pessoa que verifica consegue ligar um resultado à entrada e à operação que o gerou.
+
+**Entrega:** guarde a conclusão, a ressalva de validade e a condição de acesso no mesmo relatório-notebook.
+
+---
+
 # Uma apresentação de 7 minutos exige escolha
 
 Sugestão de sequência:
@@ -656,6 +738,18 @@ Apresente problema, dados, método, resultado, caso, validade, limite e contribu
 Os pares fazem duas perguntas; o autor registra resposta e mudança implementada.
 
 [Guia e notebooks da unidade](../unidade_14/README.md)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U14-A07
+
+**Pergunta da banca:** “Esse padrão se mantém se o recorte mudar?” Mostre um teste e revise o alcance da conclusão.
+
+**Outra pergunta:** “Como conferir sem acesso ao corpus?” Mostre o procedimento de acesso ou o substituto sintético e indique que verificação ele permite.
+
+**Mudança registrada:** acrescente ao README a versão dos dados e a localização do caso que sustenta a conclusão.
 
 ---
 
@@ -689,6 +783,14 @@ Complete:
 2. “A evidência principal é…”
 3. “A conclusão vale sob…”
 4. “Outra pessoa pode verificar por meio de…”
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Este projeto mostra como a composição do acervo afeta a frequência de um tema. A evidência é a comparação dos mesmos jornais entre períodos. A conclusão vale para o recorte descrito. Outra pessoa pode conferir o notebook, a tabela e os critérios publicados.”
 
 ---
 

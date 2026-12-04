@@ -205,6 +205,18 @@ Antes de escolher, precisamos saber:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U02-A01
+
+A coleção digitalizada reflete escolhas de preservação, acesso e digitalização. A representatividade depende de como os registros chegaram à base.
+
+Uma fonte não localizada e um campo vazio são lacunas em pontos diferentes. Registre cada uma com seu motivo.
+
+Para reutilizar, confira as regras de coleta, campos, versões e licença. Mesmo em acesso público, examine direitos, riscos e finalidade.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · De onde vêm os registros?
@@ -327,6 +339,18 @@ processo que o produziu.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U02-A04
+
+**Família proprietária:** 2 → 0 no gráfico. Investigue se os documentos do grupo estão fora do período ou entre os indisponíveis.
+
+**Trabalhadores:** 2 → 1. Compare a ficha excluída com a mantida para testar se a exigência de digitalização ou acesso explica a queda.
+
+**Público leitor:** 5 → 4. Continua sendo o grupo mais numeroso. A lista de exclusões permite testar as hipóteses, caso a caso.
+
+---
+
 # Cobertura não é representatividade
 
 - **Cobertura:** quais períodos, lugares, instituições, tipos ou grupos aparecem
@@ -420,6 +444,18 @@ Um cadastro fictício tem **40 escolas urbanas e 20 rurais**. Sorteamos 12 de ca
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+**Sorteio:** 12 de 40 urbanas e 12 de 20 rurais receberam convite. A fração de convite é diferente, então pesos iguais no sorteio não recompõem o cadastro.
+
+**Questionário:** duas urbanas e três rurais não responderam. **Item:** duas respostas urbanas e duas rurais deixaram o campo vazio.
+
+A cobertura fora do cadastro exigiria uma lista de referência ou investigação adicional.
+
+---
+
 <!-- _class: atividade -->
 
 # U02-A05 · Matriz de cobertura
@@ -438,6 +474,18 @@ Um cadastro fictício tem **40 escolas urbanas e 20 rurais**. Sorteamos 12 de ca
 Inclua silêncios que uma coleta maior talvez não resolva.
 
 [Atividade completa no notebook](../unidade_02/02_cobertura_vieses_e_silencios.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U02-A05
+
+**Temporal e geográfica:** compare os anos e as localidades desejados aos disponíveis. Indique quais comparações ficariam inviáveis e busque fontes do recorte ausente.
+
+**Social e documental:** compare os grupos pretendidos aos representados e os gêneros desejados aos consultáveis. Crie uma lista de grupos e gêneros ausentes por instituição.
+
+**Silêncio:** mais digitalização pode recuperar material existente. Relatos que nunca foram registrados exigem outras fontes e uma conclusão mais restrita.
 
 ---
 
@@ -569,6 +617,18 @@ custodiante, versão, data de acesso, transformações e ligação com a fonte.
 trajetória de um registro?
 
 [Atividade completa no notebook](../unidade_02/03_metadados_identificadores_e_proveniencia.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U02-A06
+
+**Exemplo:** o ID A001 identifica uma ata. O dicionário define `ano` como ano atribuído, inteiro ou ausente, e `situacao_acesso` com valores explícitos.
+
+A proveniência registra custódia, versão, data da consulta, entrada usada, regra de recorte e responsável. A tabela conserva o ID da ficha.
+
+**Teste:** entregue a linha a outra pessoa e peça que reabra a ficha, explique os campos e refaça a transformação.
 
 ---
 
@@ -745,6 +805,20 @@ O protocolo reúne:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U02-A10
+
+**Exemplo de entrega.**
+
+**Protocolo-modelo:** comparar atas e cartas disponíveis de 1890–1900, uma ficha por documento. Incluir apenas fontes autorizadas e guardar uma lista de exclusões com motivos.
+
+**Cobertura e documentação:** comparar candidatos e corpus por gênero e grupo. Registrar ID, custódia, acesso, versão e trajetória da ficha.
+
+**Contingência:** cartas com autorização pendente ficam em recorte separado. Comece com dois itens públicos e ajuste a promessa da análise ao que se puder consultar.
+
+---
+
 # Teste de coerência
 
 | Se você afirma… | então mostre… |
@@ -773,6 +847,20 @@ Localize:
 5. uma afirmação que excede a cobertura.
 
 [Atividade completa no notebook](../unidade_02/05_oficina_protocolo_da_base.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U02-A11
+
+**Força:** o protocolo explica por que cada ficha entra.
+
+**Exclusão:** cartas ainda pendentes podem concentrar certas localidades. Compare a cobertura antes e depois do filtro.
+
+**Campo ambíguo:** separar ano atribuído e ano confirmado. **Risco:** confirmar com o custodiante as condições de divulgação.
+
+**Revisão da conclusão:** limitar o contraste a atas e cartas consultáveis sob os critérios definidos.
 
 ---
 
@@ -817,6 +905,14 @@ Complete individualmente:
 > Antes de coletar, ainda preciso consultar ou verificar…
 
 **Produto:** três frases para orientar a revisão do protocolo.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Minha base será adequada se cobrir o período e os gêneros que vou comparar. Excluir cartas pendentes pode reduzir a cobertura de localidades. Antes de coletar, preciso consultar o custodiante e testar o protocolo com duas fichas.”
 
 ---
 

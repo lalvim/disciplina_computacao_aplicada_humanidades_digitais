@@ -119,6 +119,18 @@ inadequada:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U12-A01
+
+**Busca:** assistência útil para localizar trechos, com verificação de cobertura. **Resumo:** condicionado à conferência de cada afirmação na fonte.
+
+**Interpretação histórica:** use a ferramenta para levantar pistas e preserve a leitura e a decisão analítica da equipe.
+
+**Decisão ética:** mantenha a responsabilidade com pessoas e instâncias autorizadas. Registre os critérios e a decisão.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Como o texto se torna representação?
@@ -219,6 +231,16 @@ Use o notebook [Notebook da atividade](../unidade_12/01_representacoes_e_transfo
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U12-A02
+
+Para “matrículas na escola noturna”, F005 lidera por TF-IDF por compartilhar a expressão, mas trata de orçamento. F002, que sobe com a projeção, traz 84 matrículas.
+
+Experimente trocar “escola noturna” por “matrículas registradas”. Compare os rankings e abra os trechos. Conte como acerto apenas a fonte que sustenta o indicador perguntado.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Como tornar uma instrução auditável?
@@ -308,6 +330,16 @@ Use o notebook [Notebook da atividade](../unidade_12/02_tarefas_prompting_e_sens
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U12-A03
+
+**Prompt-modelo:** “Use apenas F002. Informe quantos estudantes concluíram o curso. Cite o trecho e o ID. Se o número não estiver documentado, escreva ‘não consta em F002’.”
+
+**Rubrica:** fidelidade dos dados, cobertura da pergunta, citação verificável e abstenção quando não há suporte. A resposta esperada para F002 é “não consta”.
+
+---
+
 <!-- _class: divisor -->
 
 # 3 · Recuperar, responder e verificar
@@ -367,6 +399,16 @@ ausência universal do fato.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+**Falha na geração e na verificação da evidência.** D01 foi recuperado e trata de risco de despejo, mas registra a alegação da parte e deixa o pedido pendente.
+
+A pergunta pede o fundamento do deferimento. D03 sustenta a resposta. A rubrica deve reprovar a atribuição ao juízo com base em D01.
+
+---
+
 # Uma citação deve sustentar uma afirmação específica
 
 “A escola fechou por falta de luz (F006)” tem citação, mas contradiz a fonte.
@@ -403,6 +445,18 @@ Teste uma pergunta respondível, uma ambígua e uma ausente. Escreva resposta
 extrativa ou abstinência e confira cada afirmação contra os trechos.
 
 Use o notebook [Notebook da atividade](../unidade_12/03_recuperacao_aumentada_por_documentos.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U12-A04
+
+**Respondível:** F002 registra 84 matrículas. Cite a passagem.
+
+**Ambígua:** “Quantas pessoas frequentaram a escola?” Peça o ano e diferencie matrícula e presença antes de somar registros.
+
+**Ausente:** para “Quantos concluíram o curso em F002?”, registre “não consta”. Confira a afirmação na fonte, inclusive quando a busca traz um trecho relacionado.
 
 ---
 
@@ -521,6 +575,18 @@ Use o notebook [Notebook da atividade](../unidade_12/04_avaliacao_alucinacao_e_p
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U12-A05
+
+**P01 e P04:** adequadas. **P05:** abstenção adequada. **P02:** número inventado. **P03:** contradiz F006. **P06:** extrapola.
+
+**Taxa apoiada:** (2 adequadas + 1 abstenção adequada) ÷ 6 = **50%**.
+
+**Risco-modelo:** P03 inverte a atribuição a Bento. Exija leitura da passagem antes de publicar. Para arquivos restritos, mantenha a avaliação no ambiente autorizado.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · Oficina
@@ -555,6 +621,20 @@ Registre modelo e versão quando houver, prompts, dados enviados, baseline, amos
 erros, custos e decisão. Atualize o mesmo relatório-notebook.
 
 [Guia e notebooks da unidade](../unidade_12/README.md)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U12-A06
+
+**Exemplo de entrega.**
+
+**Experimento-modelo:** fixe 20 perguntas, as fontes permitidas e a rubrica. Compare busca lexical e procedimento em teste, com versão, prompt e entradas registrados.
+
+**Avaliação:** inclua perguntas ausentes, anote erros, tempo e custo. Confira que passagem sustenta cada resposta.
+
+**Decisão:** empregue o procedimento na triagem com revisão humana se os critérios definidos forem atingidos. Registre as condições de interrupção.
 
 ---
 
@@ -602,6 +682,14 @@ Para uma tarefa do seu projeto, registre:
 2. o baseline de comparação;
 3. o erro inaceitável;
 4. a condição que faria você interromper o uso.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Quero localizar passagens sobre matrícula com menos leitura inicial. Compararei com a busca lexical. Uma citação que inverte o sentido da fonte é inaceitável. Interromperei o uso se o erro persistir quando a fonte estiver disponível.”
 
 ---
 

@@ -240,6 +240,16 @@ Escolham uma expressão: **circulação correlacionada à extensão** ou **entid
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U06-A01
+
+**Unidade:** documento. Para investigar circulação e extensão, reúna a circulação estimada e o número de palavras das mesmas fichas e compare os valores em um gráfico.
+
+**Conclusão compatível:** as medidas variam juntas neste conjunto. Para atribuir a circulação à extensão, precisaríamos investigar tipo de periódico, público e outros fatores com novas evidências.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Categorias aparecem juntas?
@@ -381,6 +391,18 @@ Um cálculo correto não repara categorias instáveis ou corpus enviesado.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U06-A02
+
+**Tema educação por período:** no primeiro, 13 de 40 (32,5%). No segundo, 25 de 40 (62,5%). A diferença na coleção é de 30 pontos percentuais.
+
+Sob independência, esperamos 19 fichas de educação em cada período. Obtemos χ² ≈ 7,22 e V de Cramér ≈ 0,30.
+
+Confira a composição por gênero e a regra de codificação antes de interpretar o contraste.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Duas medidas variam juntas?
@@ -481,6 +503,18 @@ variação?”.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U06-A03
+
+**Exemplo:** a dispersão de circulação estimada × extensão tem Pearson 0,530 e Spearman 0,513. Por local, Pearson é 0,366 na Capital e 0,606 no Interior.
+
+**Interpretação:** associação positiva neste corpus, com intensidade variável por local.
+
+**Alternativas a testar:** composição por gênero e influência de observações extremas. Refaça a análise com o mesmo recorte e registre as escolhas.
+
+---
+
 <!-- _class: divisor -->
 
 # 3 · Como documentos viram relações?
@@ -560,6 +594,18 @@ Somente depois de definir essa ontologia faz sentido calcular a estrutura do gra
 5. Expliquem o que a aresta significa — e o que não significa.
 
 [Atividade completa no notebook](../unidade_06/03_coocorrencia_e_matrizes_relacionais.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U06-A04
+
+**Janela:** uma ficha inteira do acervo. Na matriz binária, marque 1 para cada entidade presente em D001, D003 e D011.
+
+**Projeção:** Ana F. e Liga Aurora aparecem juntas em D001 e D011. A aresta tem peso 2. Retire a diagonal ao montar a lista de pares.
+
+A aresta documenta menção conjunta. Para investigar contato entre as pessoas, procure correspondência ou outra evidência direta.
 
 ---
 
@@ -702,6 +748,20 @@ Não entreguem um notebook separado.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U06-A06
+
+**Exemplo de entrega.**
+
+**A · Associação:** compare circulação e extensão usando dispersão, Pearson e Spearman. Abra casos atípicos e compare por local.
+
+**B · Grafo:** construa a rede de coocorrência por documento, guarde os IDs das fontes por aresta e teste um limiar de peso maior.
+
+**C · Adiamento:** se as fontes trazem somente listas de nomes, registre o que falta para investigar a relação pretendida. Incorpore a decisão ao mesmo relatório.
+
+---
+
 <!-- _class: atividade -->
 
 # U06-A07 · Revisão por pares
@@ -718,6 +778,18 @@ Verifiquem:
 - o limite modifica concretamente a conclusão?
 
 [Atividade completa no notebook](../unidade_06/05_oficina_associacao_ou_rede.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U06-A07
+
+**Força:** a aresta Ana–Liga pode ser conferida em D001 e D011.
+
+**Revisão 1:** declarar que cada documento é uma janela e que o peso conta documentos distintos.
+
+**Revisão 2:** refazer a projeção com peso mínimo 2 e explicar como as arestas restantes afetam a conclusão sobre o acervo.
 
 ---
 
@@ -761,6 +833,14 @@ Não permitem, sem leitura adicional, afirmar:
 3. “Minha conclusão não pode ultrapassar…”
 
 Use as respostas para abrir a seção da Unidade 6 no relatório-notebook.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Minha unidade de coocorrência é o documento. Trocar a janela para parágrafo pode eliminar arestas. Minha conclusão vale para menções conjuntas nas fichas examinadas.”
 
 ---
 

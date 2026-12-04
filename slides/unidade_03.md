@@ -284,6 +284,18 @@ Para uma fonte do seu projeto, responda:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U03-A01
+
+**Resposta-modelo:** tenho uma página digitalizada em PDF, que representa uma página de jornal e pode conter várias matérias.
+
+Mantenho o original em `dados/brutos/`. Extraio o texto existente ou aplico OCR conforme o diagnóstico da página.
+
+Confiro uma amostra à vista da imagem, com atenção a nomes, datas, ordem de leitura e ligação entre o trecho e a página.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Formatos não são recipientes neutros
@@ -621,6 +633,18 @@ decisão.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U03-A03
+
+**Campo:** data. **Problema:** alguns registros trazem dia completo, outros apenas ano.
+
+**Regra:** grave data completa quando válida e use um campo separado para precisão. Preserve o valor bruto. Conte os registros afetados pelo log.
+
+**Teste:** “1892” preserva o ano e deixa o mês desconhecido. Uma data impossível gera pendência. Registre quem aprova a regra e se ela pode ser refeita.
+
+---
+
 <!-- _class: divisor -->
 
 # 3 · Integrar sem fabricar casos
@@ -842,6 +866,20 @@ Nunca altere os arquivos brutos.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U03-A05
+
+**Exemplo de entrega.**
+
+**Entrega-modelo:** catálogo e textos brutos preservados, ambiente documentado e código que gera fichas e uma tabela de documentos–temas.
+
+**Validação:** testar unicidade das chaves, mesma quantidade de fichas em uma junção muitos-para-um e recuperação de um texto pelo ID original.
+
+**Pendências:** datas ambíguas ficam sinalizadas. O log identifica o arquivo, a regra e os casos afetados. O README indica como reconstruir a base.
+
+---
+
 # Retorno ao exemplo inicial
 
 CSV, JSON e PDF não são três recipientes equivalentes.
@@ -868,6 +906,14 @@ Complete individualmente:
 > Para retornar do derivado à fonte, preciso preservar…
 
 **Produto:** três frases para acompanhar a base processável.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“A junção do catálogo com a tabela territorial é minha transformação mais arriscada. Testarei a unicidade do código de referência e compararei as contagens antes e depois. Para auditar o derivado, guardarei as chaves originais, a regra da junção e a lista dos casos sem correspondência.”
 
 ---
 

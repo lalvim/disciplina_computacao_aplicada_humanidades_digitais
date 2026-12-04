@@ -121,6 +121,11 @@ section.atividade {
   border-left: 14px solid var(--teal);
 }
 
+section.gabarito {
+  background: #edf2f7;
+  border-left: 14px solid var(--navy);
+}
+
 section.alerta {
   background: #fbf0eb;
   border-left: 14px solid var(--ferrugem);

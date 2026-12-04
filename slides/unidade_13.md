@@ -125,6 +125,18 @@ Para “o classificador mostra que o discurso cresceu”, identifiquem ameaças 
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U13-A01
+
+**Construto:** um termo isolado pode captar só parte do discurso. Confira concordâncias e compare com anotações humanas.
+
+**Dentro do estudo:** a composição dos jornais ou a qualidade do OCR pode mudar. Audite a cobertura e compare títulos em comum.
+
+**Alcance:** o resultado vale para o acervo estudado. Para testar outros jornais, use novas fontes com cobertura explícita.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · O que exatamente está sendo validado?
@@ -229,6 +241,16 @@ Use o notebook [Notebook da atividade](../unidade_13/01_validade_de_construto_in
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U13-A02
+
+**Cadeia-modelo:** presença de um tema → proporção de jornais classificados → limpeza e anotação → contraste entre períodos → inferência sobre o recorte.
+
+**Ameaças:** priorize mudança de significado, cobertura irregular e OCR desigual. Para cada uma, peça concordâncias, metadados de cobertura ou comparação de transcrições com fac-símiles.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Como avaliar sem esconder os casos?
@@ -327,6 +349,18 @@ Comparem modelo e baseline; estratifiquem a amostra; agrupem erros por hipótese
 digam qual correção mudaria a interpretação do estudo.
 
 Use o notebook [Notebook da atividade](../unidade_13/02_avaliacao_quantitativa_e_qualitativa.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U13-A03
+
+**Referência:** acurácia **50,0%** para a regra fixa e **69,6%** para o modelo nos 240 casos.
+
+**Amostra de 12:** leia quatro acertos, quatro falsos positivos e quatro falsos negativos, distribuídos por época, origem e confiança quando possível. Registre o critério de seleção.
+
+**Hipótese e ação:** se textos com grafia antiga concentram erros, verifique as imagens e teste a revisão da normalização em dados separados.
 
 ---
 
@@ -437,6 +471,18 @@ Use o notebook [Notebook da atividade](../unidade_13/03_robustez_incerteza_e_sen
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U13-A04
+
+**Faixa de F1:** 0,648 no teste temporal < 0,713 com outra semente < 0,721 sem bigramas < 0,742 na principal < 0,781 sem casos ambíguos.
+
+Com limiar didático de 0,75, só o recorte sem casos ambíguos passa. O bootstrap de acurácia (0,633–0,750) descreve reamostragem dos casos observados.
+
+**Conclusão:** o desempenho depende do recorte. Uma promessa de generalização temporal exige outra avaliação.
+
+---
+
 <!-- _class: divisor -->
 
 # 4 · Onde o viés entra?
@@ -509,6 +555,16 @@ Valores por mil palavras. **Tarefa:** escreva uma conclusão que explique a inve
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+A taxa de “moradia” sobe de 37,7 para 56,2 por mil palavras na coleção toda e cai de 37,7 para 17,5 nos jornais presentes nos dois períodos.
+
+A direção depende da composição. Abra J09 e J10 para ver as ocorrências do período posterior e J05 para comparar o sentido em contexto.
+
+---
+
 <!-- _class: atividade -->
 
 # U13-A05 · Diferença, mecanismo e mitigação
@@ -520,6 +576,18 @@ Escolham período ou origem, leiam casos e preservem ao menos duas explicações
 rivais. Para cada uma, proponham evidência e ação coerente.
 
 Use o notebook [Notebook da atividade](../unidade_13/04_vieses_e_mudanca_de_contexto.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U13-A05
+
+**Origem:** F1 de 0,713 na Capital e 0,659 no Interior, diferença de **0,054**.
+
+**Três hipóteses:** cobertura desigual → compare gêneros e períodos. OCR desigual → confira páginas e transcrições. Guia ambíguo → faça dupla anotação em casos difíceis.
+
+Escolha a intervenção conforme a evidência de cada teste. Relate os tamanhos dos grupos e a incerteza.
 
 ---
 
@@ -554,6 +622,20 @@ conclusão. Atualize o mesmo relatório-notebook.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U13-A06
+
+**Exemplo de entrega.**
+
+**Ameaça prioritária:** o modelo perde desempenho no teste temporal. O impacto é alto se a aplicação usar jornais futuros.
+
+**Evidência e ação:** compare F1 por período, leia erros e repita o teste com documentos e vocabulários reservados. Registre a probabilidade e o impacto de cada ameaça.
+
+**Conclusão revisada:** os resultados descrevem o recorte avaliado. Restrinja o uso a condições verificadas antes de propor expansão.
+
+---
+
 # Retorno ao exemplo inicial
 
 ![w:1010 centralizada A especificação principal tem F1 0,742, mas o teste temporal cai para 0,648.](imagens/unidade_13/03_sensibilidade.svg)
@@ -576,6 +658,14 @@ Escreva:
 2. a ameaça mais importante;
 3. a evidência que falta;
 4. a nova formulação com alcance proporcional.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Eu afirmava que o classificador funcionaria em jornais de qualquer época. A queda do F1 no teste temporal limita essa leitura. Preciso de outros jornais e gêneros fora do treino. Agora descrevo o desempenho nas coleções e períodos avaliados.”
 
 ---
 

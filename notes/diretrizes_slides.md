@@ -386,7 +386,7 @@ apresentação.
 ## 12. Quantidade e ritmo
 
 Como cada encontro pode ter quatro horas, cada unidade terá aproximadamente **38 a 52
-slides**, incluindo:
+slides principais**, incluindo:
 
 - 4–6 slides de abertura, exemplo e agenda;
 - 22–30 slides de desenvolvimento com exemplos intercalados;
@@ -396,6 +396,13 @@ slides**, incluindo:
 
 O número é uma faixa, não uma meta mecânica. Atividades, discussão e demonstrações
 devem ocupar parte substantiva da aula.
+
+Acrescente um slide de gabarito imediatamente após o enunciado de cada atividade,
+oficina e exercício de saída. Para propostas abertas, use uma resposta-modelo,
+um exemplo de entrega ou critérios comentados. Em atividades com dados, mostre
+os resultados necessários para a conferência e indique a base ou o caso usado.
+Conte os gabaritos à parte da faixa de slides principais e reserve tempo para
+discuti-los depois das respostas da turma.
 
 Quando a versão completa das atividades ultrapassar o encontro de quatro horas, a
 apresentação e o roteiro deverão distinguir explicitamente:

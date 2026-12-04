@@ -60,6 +60,16 @@ Em dupla, proponha uma resposta que ajude a distribuir o tempo de revisão e out
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U07-A01
+
+**Reserva de tempo:** estime minutos de revisão por lote recebido. Confira depois o tempo lançado no registro de trabalho.
+
+**Distribuição de documentos:** atribua “revisão especializada” ou “revisão habitual” a cada documento. Compare depois com a triagem humana registrada segundo um guia.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Para quem e para quando prever?
@@ -129,6 +139,18 @@ Para uma previsão do seu acervo, marque chegada, decisão e observação da res
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U07-A02
+
+**Na chegada:** número de páginas e proporção de caracteres suspeitos no OCR. Ambos podem entrar na previsão.
+
+**Na triagem:** estime os minutos de revisão e distribua a equipe.
+
+**Depois da revisão:** minutos efetivamente registrados. Esse terceiro campo é a resposta usada para conferir o erro.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Quando a resposta é numérica?
@@ -176,6 +198,18 @@ Declare o ano, o que conta como equipamento e de onde vem o denominador.
 Compare uma subestimativa de 3 minutos numa revisão curta e numa revisão longa. Discuta quando o erro absoluto basta e quando importa sua proporção.
 
 [Notebook da atividade](../unidade_07/01_resposta_numerica.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U07-A03
+
+**Documento curto:** 5 minutos observados e 2 previstos. A subestimativa de 3 equivale a **60%** do tempo observado.
+
+**Documento longo:** 60 minutos observados e 57 previstos. Os mesmos 3 minutos equivalem a **5%**.
+
+Use minutos para avaliar horas de equipe e proporções para comparar o impacto relativo em documentos de durações distintas.
 
 ---
 
@@ -243,6 +277,18 @@ A categoria pode orientar um encaminhamento. Guarde a medida de origem se a magn
 Defina o positivo para um caso do seu projeto. Inclua um exemplo que entra, um que fica de fora e um que pede adjudicação.
 
 [Notebook da atividade](../unidade_07/02_resposta_categorica.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U07-A04
+
+**Positivo:** revisão especializada quando a imagem e o OCR deixam uma passagem central ilegível segundo o guia.
+
+**Entra:** uma coluna cortada contém parte de um nome decisivo. **Fica de fora:** um espaço duplicado em trecho legível.
+
+**Adjudicação:** grafia histórica parcialmente legível. Uma segunda pessoa consulta a imagem e documenta o consenso ou a dúvida.
 
 ---
 
@@ -329,6 +375,18 @@ Para uma equipe que precisa organizar visitas de conferência, escreva duas tare
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U07-A05
+
+**Regressão:** estimar equipamentos culturais por 100 mil habitantes em cada município. Ajuda a estimar diferenças de oferta.
+
+**Classificação:** prever a presença de biblioteca. Para conferir bibliotecas, encaminhe à equipe casos incertos ou casos previstos como positivos, conforme a finalidade da visita.
+
+A escolha depende da decisão: verificar a existência de uma biblioteca exige um rótulo específico e confirmação em campo.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · Oficina de especificação
@@ -358,6 +416,20 @@ Escolha uma tarefa do seu projeto ou adote o caso municipal. Preencha a ficha e 
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U07-A06
+
+**Exemplo de entrega.**
+
+**Ficha-modelo:** planejar horas na chegada de cada lote, com previsão dos minutos do lote até o fim da revisão.
+
+**Entradas:** número de páginas, idioma registrado e indicadores de OCR disponíveis na chegada. A resposta será o tempo registrado pela equipe.
+
+**Conferência:** 12 minutos previstos e 15 observados. A previsão deixa a equipe com 3 minutos a menos do que o necessário.
+
+---
+
 <!-- _class: exemplo -->
 
 # Um exemplo de ficha para o acervo
@@ -384,11 +456,29 @@ Troque a ficha e aponte um preditor que pode chegar tarde ou um rótulo com defi
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U07-A07
+
+**Parecer-modelo:** o campo “número de correções” é preenchido ao término da revisão. Na chegada, ele ainda está indisponível.
+
+**Mudança pedida:** substitua por um indicador registrado pelo OCR antes da triagem e anote quando é calculado. Mantenha o total de correções como informação para a auditoria posterior.
+
+---
+
 # Saída · O que vamos levar para a Unidade 8?
 
 Complete: **“Para decidir ___, quero prever ___, observado em ___; um erro relevante seria ___.”**
 
 Na próxima unidade, essa ficha orientará a linha de base, a divisão dos dados, os modelos e a análise dos erros.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Para organizar a escala, quero prever os minutos de revisão de um lote, observados no registro da equipe após a revisão. Um erro relevante seria subestimar o tempo a ponto de perder o prazo.”
 
 ---
 

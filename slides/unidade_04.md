@@ -139,6 +139,18 @@ Escolha uma variável da sua base e responda:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U04-A01
+
+**Previsão-modelo:** espero que notícias tenham menos palavras do que editoriais, porque os gêneros usam espaços editoriais diferentes.
+
+**Como testar:** veja as distribuições por gênero e compare as medianas. Notícias com mediana igual ou maior contrariam a previsão.
+
+**Qualidade:** zero em um documento com texto ou uma unidade de contagem diferente exige conferir o original e a regra.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · O que cada variável permite dizer?
@@ -382,6 +394,18 @@ Para cada resultado, separe: **descrição, interpretação, hipótese e limite*
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U04-A02
+
+**Resultado:** extensão em palavras é numérica. Gênero e tema são categóricos. Nos 24 documentos, média ≈ 701,6 e mediana ≈ 621,5 palavras.
+
+**Dispersão:** o IQR é cerca de 389,8 palavras e D023 tem 2.100. Confira o caso antes de interpretar a média.
+
+**Contingência:** para a composição temática de cada gênero, divida cada célula pelo total daquele gênero. A concentração observada sugere uma hipótese sobre a coleção.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · O que as contagens textuais deixam de fora?
@@ -420,6 +444,16 @@ A busca pelo lema **banco** também devolve quatro ocorrências. A concordância
 **Experimente:** escreva uma regra para contar somente o sentido financeiro. Que palavras vizinhas ajudariam?
 
 [Exemplo e código no livro](../livro/capitulos/04-exploracao/capitulo.qmd#lematizacao) · [Oito excertos](../livro/capitulos/04-exploracao/dados/trechos-lemas.csv)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+**Regra-modelo:** classifique “banco” como financeiro quando o trecho mencionar empréstimo, crédito ou uma operação bancária. “Banco da praça” junto a “sentar” indica mobiliário.
+
+Confira L04 e L06 para mobiliário e L05 e L07 para crédito. Separe os casos ambíguos para revisão.
 
 ---
 
@@ -491,6 +525,18 @@ PMI com frequência mínima e TTR controlada por tamanho.
 Selecione apenas resultados que mereçam seguir para visualização e interpretação.
 
 [Atividade completa no notebook](../unidade_04/02_exploracao_textual.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U04-A03
+
+**Procedimento:** preserve o texto, declare normalização, fronteiras e lista de palavras funcionais. Após o filtro, “escola” ocorre 24 vezes em 600 tokens de conteúdo.
+
+**Contexto:** leia a concordância e confira `escola noturna` como bigrama. Informe o mínimo de ocorrências e as marginais por posição ao usar PMI.
+
+**Tamanho:** a TTR bruta de D001 e D003 se aproxima ao usar segmentos de 19 tokens. Compare a repetição e os trechos antes de interpretar.
 
 ---
 
@@ -595,6 +641,18 @@ Selecione quatro figuras complementares — não quatro versões da mesma inform
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U04-A04
+
+**Quatro figuras:** barras para temas, histograma ou boxplot para extensões, dispersão para páginas × palavras e média anual com pontos individuais.
+
+**Leitura:** tema tem seis fichas por categoria. D023 tem 2.100 palavras e eleva a média de 1900, ano com apenas dois registros.
+
+**Conferência:** acompanhe cada figura com tabela, unidade, escala e texto alternativo. A dispersão permite investigar se o número de páginas explica a extensão.
+
+---
+
 <!-- _class: divisor -->
 
 # 4 · Oficina: relatório exploratório
@@ -625,6 +683,20 @@ Não inclua testes de significância: eles pertencem à Unidade 5.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U04-A05
+
+**Exemplo de entrega.**
+
+**Relatório-modelo:** descreva as 24 fichas e a origem simulada. Mostre temas, extensões, páginas × palavras e variação anual em quatro figuras reproduzíveis.
+
+**Volta aos casos:** D023 influencia 1900. D001 e D003 ajudam a avaliar diversidade sob tamanho comparável.
+
+**Hipóteses e limites:** separe efeito do caso extremo, erro de contagem e composição dos gêneros. Guarde os dados, as escolhas gráficas e o modo de gerar as tabelas.
+
+---
+
 # Retorne deliberadamente aos casos
 
 ![w:1080 centralizada Agregados orientam a seleção de casos; leitura próxima retorna para revisar categorias, contagens, hipóteses e limites.](../unidade_04/imagens/04_ciclo_agregados_casos.svg)
@@ -650,6 +722,18 @@ O colega deve responder:
 5. a hipótese está formulada como provisória?
 
 [Atividade completa no notebook](../unidade_04/04_oficina_relatorio_exploratorio.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U04-A06
+
+**Parecer-modelo:** cada linha é um documento e a média anual usa os dois registros de cada ano. O caso D023 explica parte do salto.
+
+**Revisão pedida:** incluir os pontos individuais, a tabela subjacente e a descrição da figura. Mostrar o valor de 1900 com e sem D023.
+
+**Formulação revisada:** “A média sobe neste recorte de 1900. A hipótese de mudança do acervo exige outras fontes.”
 
 ---
 
@@ -693,6 +777,14 @@ Complete individualmente:
 > Antes de comparar grupos, ainda preciso verificar…
 
 **Produto:** três frases para orientar a próxima etapa do projeto.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Em 1900, a média chega a 1.445 palavras. D023, com 2.100, muda a leitura desse agregado. Antes de comparar anos, preciso conferir a contagem e se a composição por gênero é equivalente.”
 
 ---
 

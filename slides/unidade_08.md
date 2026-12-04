@@ -105,6 +105,18 @@ Use o laboratório para identificar o caso M150. Compare os ajustes com e sem es
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U08-A01
+
+No ajuste com interação, M150 tem **8,40** observados, **4,357** previstos e resíduo **+4,043**.
+
+Nos mesmos 149 casos, o RMSE muda de **0,549** para **0,548** ao refazer o ajuste sem M150. O efeito sobre as previsões desse conjunto é pequeno.
+
+Uma exclusão poderia ser justificada por erro de registro confirmado ou por regra de inclusão já definida. Preserve o caso e mostre a sensibilidade enquanto a evidência estiver em aberto.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Como a logística chega à classe?
@@ -182,6 +194,16 @@ Para avaliar novos moldes, ajuste vocabulário, pesos TF-IDF e modelo somente na
 Você quer classificar páginas de jornais inéditos. Que unidade deve ficar inteiramente em uma partição? Justifique quando também reservaria um período posterior.
 
 [Notebook da atividade](../unidade_08/02_treinamento_teste_e_linha_de_base.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U08-A02
+
+Agrupe as páginas pelo **jornal** se a meta é generalizar a periódicos inéditos. Todas as páginas de um mesmo jornal ficam na mesma partição.
+
+Se o uso é em anos posteriores e pode haver mudança no vocabulário, reserve também uma época futura. Documente como conciliou as restrições de jornal e tempo antes do ajuste.
 
 ---
 
@@ -302,6 +324,18 @@ Calcule o custo de cada regra no teste com falso positivo de custo 2 e falso neg
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U08-A03
+
+**Maioria:** 10 falsos positivos e zero falsos negativos. Custo = **20**.
+
+**Logística a 0,35:** 9 falsos positivos e 1 falso negativo. Custo = **19**.
+
+A troca de custos muda a preferência neste teste. Para escolher um novo limiar, use uma validação e preserve outra avaliação independente.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · O que muda quando a entrada é texto?
@@ -402,9 +436,21 @@ Talvez contexto adicional seja necessário. A leitura qualitativa distingue hip�
 
 **Em aula:** 12 min
 
-Abra um falso positivo e um falso negativo. Compare o rótulo anotado, o texto e a justificativa disponível. Que ajuste no guia ou na representação você avaliaria na validação?
+Confira a matriz e abra exemplos dos tipos de erro encontrados. Se um tipo de erro tiver contagem zero, registre isso e procure um caso de contraste em outra regra ou na validação. Que ajuste no guia ou na representação você avaliaria?
 
 [Notebook da atividade](../unidade_08/04_classificacao_textual_tfidf_e_embeddings.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U08-A04
+
+**Falsos negativos:** D001 e D133 foram anotados como relevantes, mas o modelo excluiu os anúncios de remédio perto da programação. Abra um dos dois.
+
+**Falsos positivos:** a logística com TF-IDF não teve nenhum neste teste. Registre o zero e use outra regra ou a validação para obter um caso de contraste.
+
+Teste uma regra que explicite a pertinência de anúncios conforme o objetivo. Reavalie casos mistos em dados de validação.
 
 ---
 
@@ -448,9 +494,31 @@ Declare as partições, compare linha de base e um modelo, calcule os erros no t
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U08-A05
+
+**Exemplo de entrega.**
+
+**Exemplo municipal:** escolha treino, validação e teste com 90, 30 e 30 municípios. Compare a média do treino com a regressão múltipla nos mesmos 30 casos.
+
+**Resultado:** MAE **0,599 → 0,382**. A regressão subestima M055 em 1,133 e superestima M131 em 0,948.
+
+**Decisão:** há ganho numérico na simulação. Antes de usar para distribuir recursos, revise os casos e verifique o desempenho em municípios novos e por região.
+
+---
+
 # Saída · Que decisão os erros sustentam?
 
 Registre **uma métrica**, **um caso que exige conferência** e **uma condição de uso**. Se a linha de base teve desempenho melhor para o objetivo, mostre qual evidência mudaria a escolha.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“No teste municipal, a classificação pela maioria teve custo 10 e a logística, 11, sob os custos escolhidos na aula. Revisaria o falso negativo M093. Reconsideraria o uso quando um teste independente mostrasse menor custo no contexto pretendido.”
 
 ---
 

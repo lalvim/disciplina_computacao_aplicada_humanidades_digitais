@@ -68,6 +68,10 @@ O tempo marcado como **Em aula** corresponde ao recorte projetado. Os links na
 capa levam ao capítulo e ao guia da unidade. Use os notebooks para executar as
 versões completas das atividades e o livro para aprofundar as aplicações.
 
+Cada atividade, oficina e exercício de saída tem um slide de gabarito logo em
+seguida. Nas propostas abertas, o gabarito apresenta uma resposta-modelo ou uma
+entrega de referência para discutir com a turma depois da atividade.
+
 Os roteiros de fala e as orientações de uso ficam em
 [`roteiros_professor/`](roteiros_professor/). Eles registram as pontes entre slides,
 mas não substituem a necessidade de uma sequência visual compreensível.

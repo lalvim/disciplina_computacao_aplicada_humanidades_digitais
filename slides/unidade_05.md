@@ -185,6 +185,18 @@ Precisamos saber:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U05-A01
+
+A magnitude ganha sentido na escala e no contexto histórico. Examine a distribuição e o efeito de casos influentes.
+
+O intervalo de confiança trata da incerteza da estimativa. O valor de *p* mede quão extremo foi o resultado sob a referência nula adotada.
+
+Textos com o mesmo vocabulário podem empregar palavras em ordens e sentidos distintos. Uma hipótese testável é comparar a extensão dos documentos de dois locais.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · Quanto os grupos diferem?
@@ -303,6 +315,18 @@ casos; escreva significado, relevância e limite.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U05-A02
+
+**Comparação:** Interior e Capital, uma ficha por documento. Médias de 803,17 e 600 palavras. Diferença Interior − Capital = **203,17 palavras**, cerca de **33,9%** da média da Capital.
+
+Examine as medianas e releia D023 junto de um caso próximo da mediana de seu grupo. Recalcule sem D023 para investigar a sensibilidade.
+
+O contraste descreve esta coleção. O efeito exige contexto antes de receber interpretação histórica.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Que incerteza acompanha a estimativa?
@@ -407,6 +431,18 @@ formule $H_0$; interprete *p* sem decisão binária; indique duas incertezas nã
 representadas; escreva quando não aplicaria inferência amostral.
 
 [Atividade completa no notebook](../unidade_05/02_incerteza_e_testes_de_hipotese.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U05-A03
+
+**Capital − Interior:** −203,17 palavras por documento. No exercício, o intervalo percentil de 95% vai de −505,13 a 49,00 palavras por documento.
+
+**Referência nula:** os rótulos de local são permutáveis para a comparação. Com *p* ≈ 0,198 no exercício, diferenças tão extremas aparecem com frequência apreciável nessa referência.
+
+**Limite:** seleção do corpus e comparabilidade dos gêneros ficam fora dessa incerteza. Num acervo de conveniência, trate a inferência sobre uma população maior como dependente de um desenho adicional.
 
 ---
 
@@ -624,6 +660,18 @@ compare versões por edição; justifique a métrica principal.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U05-A05
+
+**Consulta D001:** D009 lidera nos três rankings. D004 supera D005 por Jaccard e TF-IDF, mas D005 fica à frente no cosseno de contagens.
+
+**Leitura:** confirme se a proximidade vem de termos frequentes do acervo ou de vocabulário distintivo no trecho e nos metadados.
+
+**Versões:** V005 e V006 (D003) têm distância de três edições na tokenização do notebook. Para cotejar passagens, preserve a ordem dos tokens e confira as operações no texto.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · Oficina: análise comparativa
@@ -645,6 +693,20 @@ alternativa de sensibilidade, três casos, relevância, limites e reprodução.
 O percurso pode ser quantitativo, textual ou combinado.
 
 [Atividade completa no notebook](../unidade_05/05_oficina_analise_comparativa.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U05-A06
+
+**Exemplo de entrega.**
+
+**Análise-modelo:** compare a extensão de Capital e Interior na coleção. Declare a unidade documental e apresente médias, medianas e distribuições.
+
+**Sensibilidade:** contraste a diferença com e sem D023. Releia esse caso e um documento central de cada grupo.
+
+**Conclusão:** informe magnitude e dependência da especificação. Explique o que seria necessário para extrapolar a outros jornais. Indique dados, filtros e código usados.
 
 ---
 
@@ -689,6 +751,14 @@ Complete individualmente:
 > O caso que preciso reler antes de concluir é…
 
 **Produto:** três frases para orientar a revisão da análise comparativa.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Minha comparação examina a extensão de documentos da Capital e do Interior. O contraste de médias é sensível à presença de D023. Antes de concluir, vou reler esse caso e verificar a contagem e o gênero atribuídos.”
 
 ---
 

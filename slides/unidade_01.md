@@ -271,6 +271,16 @@ recorte ou da representação.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U01-A01
+
+**Resposta-modelo.** Quero estudar propostas de educação noturna em associações de trabalhadores. Começaria pelas atas, que registram propostas e participantes reconhecidos pela instituição.
+
+Minha experiência com Python é inicial e minha dúvida é como identificar quem propôs cada ação sem confundir a pessoa com a associação.
+
+---
+
 <!-- _class: divisor -->
 
 # 2 · Que tipo de pergunta estamos fazendo?
@@ -356,6 +366,22 @@ Para cada pergunta do Notebook 01:
 > Não basta nomear a classe: indique o que a pergunta solicita.
 
 [Atividade completa no notebook](../unidade_01/01_perguntas_e_problemas_computacionais.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U01-A03
+
+**1. Falas em romances:** descritiva, sem relação inicial. A contagem ordena personagens.
+
+**2. Personagens femininas em dois períodos:** descritiva e comparativa. O denominador e a regra de presença precisam ser definidos.
+
+**3. Posição social e falas:** descritiva e associativa. Compara duas características.
+
+**4. Convenções literárias:** explicativa, com comparação inicial entre períodos. A interpretação pede teoria e leitura.
+
+**5. Vocabulário e período do romance:** preditiva e associativa. Avalie em romances reservados.
 
 ---
 
@@ -493,6 +519,16 @@ No jornal, um anúncio de emprego informa um salário e o editorial da mesma pá
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+**Regra-modelo:** inclua só parágrafos da seção editorial ao codificar o argumento. Registre a posição na página e exclua anúncios do conjunto de trechos editoriais.
+
+Se a pergunta for sobre remuneração de empregos anunciados, a unidade muda para anúncio. Registre o salário apenas quando o anúncio o informar.
+
+---
+
 <!-- _class: atividade -->
 
 # U01-A08 · Mapa de operacionalização
@@ -508,6 +544,18 @@ Depois, proponha uma segunda dimensão e explique qual se ajusta melhor à sua
 pergunta.
 
 [Atividade completa no notebook](../unidade_01/02_representacao_e_operacionalizacao.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U01-A08
+
+**Extensão:** proporção de parágrafos sobre educação. Unidade: documento. Marque os parágrafos pela mesma regra e divida pelo total.
+
+**Posição:** presença do tema no título ou na abertura. Unidade: documento. Registre a localização da primeira menção.
+
+Para estudar destaque editorial, a posição é a medida direta. Para estudar espaço ocupado, use extensão. Leia um caso em que elas divergem.
 
 ---
 
@@ -605,6 +653,18 @@ O revisor procura:
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U01-A11
+
+**Corpus-modelo:** textos disponíveis de 1890 a 1895 da coleção didática. Cada linha é um documento. Entre fichas datadas, D001 a D006 atendem ao recorte.
+
+Guarde CSV, metadados e texto, com ID, data, gênero e situação de acesso. Registre as datas incertas e as fichas excluídas, com motivo.
+
+A conclusão vale para esse recorte. Consulte o custodiante antes de redistribuir materiais de acesso restrito.
+
+---
+
 <!-- _class: divisor -->
 
 # 5 · Quando um resultado vira evidência?
@@ -659,6 +719,18 @@ afirmação histórica ampla.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U01-A10
+
+**Saída esperada:** seis registros de Capital e seis de Interior na coleção didática.
+
+**Afirmação sustentada:** as categorias de local têm o mesmo número de registros na coleção.
+
+**Extrapolação a reconhecer:** “A produção jornalística histórica teve o mesmo volume nos dois locais.” Para investigar isso, precisaríamos conhecer a produção e a cobertura das fontes.
+
+---
+
 # Resultado ≠ evidência ≠ interpretação
 
 | Nível | Pergunta de controle |
@@ -701,6 +773,20 @@ A proposta integra:
 Não há código: o trabalho central é **formular e justificar**.
 
 [Atividade completa no notebook](../unidade_01/04_oficina_projeto_de_pesquisa.ipynb)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U01-A12
+
+**Exemplo de entrega.**
+
+**Pergunta-modelo:** como a educação noturna foi apresentada em editoriais do acervo entre 1890 e 1905?
+
+**Unidade e regra:** um editorial por linha. Marque parágrafos dedicados ao tema e registre a posição da primeira ocorrência. Documente gênero, jornal, data e ID.
+
+**Evidência e limite:** compare a extensão, releia editoriais que discordam e cite as passagens. Delimite a conclusão à coleção e registre direitos de acesso. Use referências sobre o contexto da imprensa.
 
 ---
 
@@ -755,6 +841,14 @@ Complete individualmente:
 > Ainda preciso definir ou descobrir…
 
 **Produto:** três frases registradas para orientar a próxima unidade.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“Quero investigar como editoriais do acervo apresentam a educação noturna. A decisão que mais pode alterar o resultado é a regra que define um parágrafo como pertinente. Ainda preciso verificar quais jornais estão disponíveis e quais edições faltam.”
 
 ---
 

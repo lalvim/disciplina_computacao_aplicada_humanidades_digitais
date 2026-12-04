@@ -111,6 +111,16 @@ Expliquem o que cada registro afirma e o que ainda precisa ser verificado.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U10-A01
+
+**Ana F.** é a menção escrita em D007. **P001** é o identificador do referente proposto, Ana Ferreira. A atribuição precisa de catálogo e contexto.
+
+“Ana fundou a Liga” é uma alegação sobre um evento, registrada em D001. A passagem sustenta a extração. Uma afirmação histórica independente exigiria crítica da fonte.
+
+---
+
 <!-- _class: divisor -->
 
 # 1 · O que o sistema localiza?
@@ -295,6 +305,16 @@ Use o notebook [Notebook da atividade](../unidade_10/02_desambiguacao_e_vinculac
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito · U10-A03
+
+**Exemplos de ficha:** D001 → P001 pelo nome completo. D007 → P001 com a variante “Ana F.” e o contexto da Liga Aurora. D002 → O002 para “Escola Livre”, identificada como instituição.
+
+**D008:** “o vapor Santa Rita” indica embarcação. Registre a menção e a decisão **não vincular a L002**. A identidade da embarcação continua em aberto.
+
+---
+
 <!-- _class: divisor -->
 
 # 3 · Do trecho a uma alegação estruturada
@@ -370,6 +390,18 @@ Modelem D003, D009 e D010. Para cada passagem, registrem papéis, tempo,
 evidência e incerteza; depois comparem com a regra automática.
 
 Use o notebook [Notebook da atividade](../unidade_10/03_relacoes_eventos_e_tabelas.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U10-A04
+
+**D003:** Bento Reis escreve a Ana Ferreira sobre a Escola Livre em 4/5/1903. A escola é o assunto.
+
+**D009:** Dora Silva sai da Biblioteca Popular e ingressa na Liga Aurora. Abra dois registros. 1909 é o ano do documento.
+
+**D010:** Liga Aurora e Hospital Central aparecem em uma campanha em Porto Claro. A divisão das responsabilidades permanece incerta. A regra centrada em “ingressou” recupera só parte de D009.
 
 ---
 
@@ -466,16 +498,32 @@ Leitura: nesta amostra, as duas dimensões têm o mesmo desempenho.
 
 <!-- _class: exemplo -->
 
-# Catálogo ou spaCy? Leia o erro antes de escolher
+# Reconhecimento por dicionário e por spaCy
 
-Em **12 excertos fictícios**, exigindo posições e tipo corretos, o catálogo obteve **F1 = 0,986** e o spaCy **0,708**.
+Na **busca por dicionário**, a regra procura nomes e variantes em uma tabela de consulta. Ao encontrar *Ana F.*, por exemplo, atribui o tipo **pessoa** registrado na tabela.
 
-- Em **D004**, o spaCy marcou todo *Hospital Central de Santa Rita* como lugar. O guia separa a organização do lugar.
-- Em **D008**, ambos trataram o nome de um vapor como lugar.
+Nos mesmos 12 excertos fictícios, avaliamos se cada método acertou o **trecho e o tipo** da menção.
 
-**Decida:** qual intervenção ajuda em cada erro? Que textos você acrescentaria para testar a escolha?
+| Método avaliado | F1 |
+|---|---:|
+| **Busca por dicionário** | **0,986** |
+| Modelo treinado do spaCy | 0,708 |
 
-[Experimento completo](../livro/capitulos/10-extracao/capitulo.qmd#ner-modelo-treinado) · [Excertos D004 e D008](../livro/capitulos/10-extracao/dados/documentos.csv)
+**D004:** o spaCy marcou todo *Hospital Central de Santa Rita* como lugar. **D008:** ambos marcaram o nome do vapor *Santa Rita* como lugar.
+
+**Decida:** como testaria uma correção para cada erro?
+
+[Dicionário de nomes usado na busca (CSV)](../livro/capitulos/10-extracao/dados/autoridades.csv) · [Experimento completo](../livro/capitulos/10-extracao/capitulo.qmd#ner-modelo-treinado)
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Leitura do caso
+
+**D004:** teste a delimitação das entidades em nomes que trazem lugar, como “Hospital Central de Santa Rita”. Compare as duas menções esperadas com a saída.
+
+**D008:** teste pistas de tipo como “vapor”, com trechos de outras embarcações e de lugares homônimos. Amplie a avaliação com casos de ambos os tipos.
 
 ---
 
@@ -505,6 +553,18 @@ Sem o documento e o trecho, a aresta fica difícil de contestar ou corrigir.
 4. Reavaliem exatamente a mesma amostra.
 
 Use o notebook [Notebook da atividade](../unidade_10/04_avaliacao_validacao_e_rede.ipynb).
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · U10-A05
+
+**Falso positivo:** vincular o vapor Santa Rita à cidade em D008 atribui a chegada ao nó errado.
+
+**Falso negativo:** uma regra que só reconhece “ingressou” deixa de registrar a saída de Dora Silva da Biblioteca Popular em D009.
+
+Corrija a tipagem por contexto e inclua uma regra para saída. Reconfira D008 e D009 no mesmo conjunto de referência e compare as arestas afetadas.
 
 ---
 
@@ -541,6 +601,20 @@ Se não adotar o método, apresente diagnóstico e alternativa.
 
 ---
 
+<!-- _class: gabarito -->
+
+# Gabarito da oficina · U10-A06
+
+**Exemplo de entrega.**
+
+**Entrega-modelo:** extraia eventos de ingresso das atas. Guarde documento, trecho, posição, organização, participante, método e confiança.
+
+**Validação:** anote uma amostra à mão. Compare falsos positivos e negativos, registre revisões e recupere a evidência de duas linhas extraídas.
+
+Se os papéis estiverem implícitos demais para uma regra, faça codificação manual de uma amostra e justifique o recorte.
+
+---
+
 # Checklist antes de concluir
 
 - [ ] menção e entidade estão separadas;
@@ -574,6 +648,14 @@ Escolha uma linha extraída e registre:
 1. qual trecho a sustenta;
 2. qual decisão transformou texto em campos;
 3. qual incerteza deve acompanhar seu uso analítico.
+
+---
+
+<!-- _class: gabarito -->
+
+# Gabarito · Resposta de saída
+
+“D002 sustenta um evento de inauguração com Liga Aurora como agente. A regra extrai a construção ‘Liga Aurora inaugurou a Escola Livre’ e preserva o trecho. A data do evento fica em aberto, embora o documento seja de 1902.”
 
 ---
 

@@ -445,16 +445,19 @@ A curva escolhe casos para leitura; não a substitui.
 
 <!-- _class: exemplo -->
 
-# Turismo · O calendário regional serve ao Museu?
+# Turismo · Quando o Museu precisa de mais pessoal?
 
-No caso fictício, comparamos as médias mensais de 2024 nos meses com registro comum. Janeiro sai porque falta o registro do Museu.
+Dois atrativos fictícios, **Mirante** e **Museu**, registram visitas em 2024. O total regional é a soma das visitas aos dois. Janeiro fica fora das três séries porque falta o registro do Museu.
 
-| Unidade | Fevereiro e dezembro | Março a novembro |
+| Visitas médias por mês | Fev. e dez. (2 meses) | Mar. a nov. (9 meses) |
 |---|---:|---:|
-| Total regional | 215,0 | 136,8 |
+| Mirante | 171,0 | 86,8 |
 | Museu | 44,0 | 50,0 |
+| **Total regional** | **215,0** | **136,8** |
 
-**Decida:** que série orienta a escala de funcionários do Museu?
+O Museu recebeu 42 visitas em fevereiro e 46 em dezembro. A média é **(42 + 46) ÷ 2 = 44 visitas por mês**.
+
+**Decida:** em qual conjunto de meses o Museu recebeu mais visitas por mês? O total regional aponta para a mesma escolha?
 
 [Caso completo](../livro/capitulos/15-aplicacoes/capitulo.qmd#aplicacao-turismo) · [Registros de visitação](../livro/capitulos/15-aplicacoes/dados/turismo.csv)
 
@@ -464,14 +467,13 @@ No caso fictício, comparamos as médias mensais de 2024 nos meses com registro 
 
 # Gabarito · Leitura do caso
 
-**Médias mensais de 2024**
+| Série | Fev. e dez. (visitas/mês) | Mar. a nov. (visitas/mês) | Quando a média é maior? |
+|---|---:|---:|---|
+| Mirante | 171,0 | 86,8 | Fevereiro e dezembro |
+| Museu | 44,0 | 50,0 | Março a novembro |
+| Total regional | 215,0 | 136,8 | Fevereiro e dezembro |
 
-| Série | Fevereiro e dezembro | Março a novembro |
-|---|---:|---:|
-| Total regional | 215,0 | 136,8 |
-| Museu | 44,0 | 50,0 |
-
-Use a série do Museu para estimar a escala da própria equipe. Janeiro fica fora porque falta o registro do Museu.
+O aumento das visitas ao **Mirante** em fevereiro e dezembro compensa a queda no Museu e eleva o total regional. Para planejar a equipe do **Museu**, use a série do próprio Museu e confira a distribuição das visitas por dia antes de definir a escala.
 
 ---
 

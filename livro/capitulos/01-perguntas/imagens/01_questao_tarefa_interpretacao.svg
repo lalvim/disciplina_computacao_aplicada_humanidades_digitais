@@ -12,7 +12,7 @@
   </defs>
   <rect width="1200" height="480" rx="24" fill="#F7F3EA"/>
   <text x="600" y="52" text-anchor="middle" class="titulo">Da questão à interpretação</text>
-  <path class="seta" d="M280 215 H315"/><path class="seta" d="M570 215 H605"/><path class="seta" d="M860 215 H895"/>
+  <path class="seta" d="M280 215 H307"/><path class="seta" d="M570 215 H597"/><path class="seta" d="M860 215 H887"/>
 
   <g transform="translate(25 115)">
     <rect width="255" height="205" rx="18" fill="#D9EAF7" stroke="#2B6CB0" stroke-width="2"/>

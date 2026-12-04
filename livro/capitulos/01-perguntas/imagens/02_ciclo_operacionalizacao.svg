@@ -14,9 +14,9 @@
   <rect width="1200" height="650" rx="24" fill="#F7F3EA"/>
   <text x="600" y="50" text-anchor="middle" class="titulo">Operacionalização como ciclo de decisões</text>
 
-  <path class="seta" d="M280 170 H325"/><path class="seta" d="M565 170 H610"/><path class="seta" d="M850 170 H895"/>
-  <path class="seta" d="M1015 245 V365"/>
-  <path class="seta" d="M895 440 H850"/><path class="seta" d="M610 440 H565"/><path class="seta" d="M325 440 H280"/>
+  <path class="seta" d="M280 170 H317"/><path class="seta" d="M565 170 H602"/><path class="seta" d="M850 170 H887"/>
+  <path class="seta" d="M1015 245 V357"/>
+  <path class="seta" d="M895 440 H858"/><path class="seta" d="M610 440 H573"/><path class="seta" d="M325 440 H288"/>
 
   <g transform="translate(40 95)">
     <rect width="240" height="150" rx="18" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="2"/>
@@ -59,6 +59,6 @@
     <circle cx="35" cy="35" r="24" fill="#2B6CB0"/><text x="35" y="43" text-anchor="middle" class="numero">5</text>
     <text x="133" y="75" text-anchor="middle" class="rotulo"><tspan x="133">Categorias históricas</tspan><tspan x="133" dy="22">e analíticas</tspan></text>
   </g>
-  <path d="M160 515 V548 Q160 574 134 574 H44 Q18 574 18 548 V232 Q18 210 40 210" class="seta" stroke-dasharray="8 7"/>
+  <path d="M160 515 V548 Q160 574 134 574 H44 Q18 574 18 548 V232 Q18 210 32 210" class="seta" stroke-dasharray="8 7"/>
   <text x="255" y="592" class="nota">Revisar decisões anteriores quando surgirem perdas ou incompatibilidades</text>
 </svg>

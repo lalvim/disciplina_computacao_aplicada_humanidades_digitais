@@ -14,9 +14,9 @@
   <rect width="1200" height="650" rx="24" fill="#F7F3EA"/>
   <text x="600" y="50" text-anchor="middle" class="titulo">A evidência depende de toda a cadeia</text>
 
-  <path class="seta" d="M275 175 H325"/><path class="seta" d="M550 175 H600"/><path class="seta" d="M825 175 H875"/>
-  <path class="seta" d="M1000 245 V375"/>
-  <path class="seta" d="M875 445 H825"/><path class="seta" d="M600 445 H550"/><path class="seta" d="M325 445 H275"/>
+  <path class="seta" d="M275 175 H317"/><path class="seta" d="M550 175 H592"/><path class="seta" d="M825 175 H867"/>
+  <path class="seta" d="M1000 245 V367"/>
+  <path class="seta" d="M875 445 H833"/><path class="seta" d="M600 445 H558"/><path class="seta" d="M325 445 H283"/>
 
   <g transform="translate(25 105)"><rect width="250" height="140" rx="18" fill="#D9EAF7" stroke="#2B6CB0" stroke-width="2"/><text x="125" y="46" text-anchor="middle" class="rotulo">Fonte</text><text x="125" y="82" text-anchor="middle" class="pergunta"><tspan x="125">Quem produziu?</tspan><tspan x="125" dy="20">Em que contexto?</tspan></text></g>
   <g transform="translate(325 105)"><rect width="225" height="140" rx="18" fill="#E6F4F1" stroke="#287271" stroke-width="2"/><text x="112" y="46" text-anchor="middle" class="rotulo">Seleção</text><text x="112" y="82" text-anchor="middle" class="pergunta"><tspan x="112">O que entrou?</tspan><tspan x="112" dy="20">O que ficou fora?</tspan></text></g>
@@ -28,6 +28,6 @@
   <g transform="translate(600 375)"><rect width="225" height="140" rx="18" fill="#F6E8DF" stroke="#8C3D18" stroke-width="2"/><text x="112" y="46" text-anchor="middle" class="rotulo">Operação</text><text x="112" y="82" text-anchor="middle" class="pergunta"><tspan x="112">O que exatamente</tspan><tspan x="112" dy="20">foi calculado?</tspan></text></g>
   <g transform="translate(875 375)"><rect width="300" height="140" rx="18" fill="#D9EAF7" stroke="#2B6CB0" stroke-width="2"/><text x="150" y="46" text-anchor="middle" class="rotulo">Transformação</text><text x="150" y="82" text-anchor="middle" class="pergunta"><tspan x="150">Valores foram agrupados,</tspan><tspan x="150" dy="20">limpos ou alterados?</tspan></text></g>
 
-  <path d="M150 375 C65 345 65 275 150 245" class="seta" stroke-dasharray="8 7"/>
+  <path d="M145 367 C65 345 65 275 145 253" class="seta" stroke-dasharray="8 7"/>
   <text x="600" y="575" text-anchor="middle" class="nota">O resultado pode exigir retorno às fontes, às categorias e ao corpus.</text>
 </svg>

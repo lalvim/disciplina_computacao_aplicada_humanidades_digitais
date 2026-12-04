@@ -29,22 +29,22 @@
     <text x="125" y="78" text-anchor="middle" class="texto">Ficha do corpus</text>
   </g>
 
-  <path class="seta" d="M285 162 C360 162 370 265 450 265"/>
-  <path class="seta" d="M285 302 H450"/>
-  <path class="seta" d="M285 442 C360 442 370 335 450 335"/>
+  <path class="seta" d="M285 162 C360 162 370 265 441 265"/>
+  <path class="seta" d="M285 302 H441"/>
+  <path class="seta" d="M285 442 C360 442 370 335 441 335"/>
 
   <g transform="translate(450 205)">
     <rect width="275" height="190" rx="22" fill="#FFFFFF" stroke="#287271" stroke-width="3"/>
     <text x="137" y="52" text-anchor="middle" class="rotulo">Proposta inicial</text>
     <text x="137" y="90" text-anchor="middle" class="texto"><tspan x="137">Pergunta + fontes +</tspan><tspan x="137" dy="22">representação + evidência</tspan><tspan x="137" dy="22">+ limites e ética</tspan></text>
   </g>
-  <path class="seta" d="M725 300 H790"/>
+  <path class="seta" d="M725 300 H782"/>
   <g transform="translate(790 220)">
     <rect width="175" height="160" rx="80" fill="#F6E8DF" stroke="#8C3D18" stroke-width="2"/>
     <text x="87" y="66" text-anchor="middle" class="rotulo"><tspan x="87">Revisão</tspan><tspan x="87" dy="23">entre pares</tspan></text>
     <text x="87" y="122" text-anchor="middle" class="texto">Parecer prioritário</text>
   </g>
-  <path class="seta" d="M965 300 H1010"/>
+  <path class="seta" d="M965 300 H1001"/>
   <g transform="translate(1010 205)">
     <rect width="160" height="190" rx="22" fill="#E6F4F1" stroke="#287271" stroke-width="3"/>
     <text x="80" y="72" text-anchor="middle" class="rotulo"><tspan x="80">Proposta</tspan><tspan x="80" dy="23">revisada</tspan></text>

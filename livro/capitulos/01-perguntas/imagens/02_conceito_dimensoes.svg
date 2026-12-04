@@ -22,9 +22,9 @@
   <text x="150" y="360" text-anchor="middle" class="texto">Problema teórico</text>
 
   <g>
-    <path class="linha" d="M265 320 C330 320 330 145 405 145"/><path class="linha" d="M265 320 C330 320 330 245 405 245"/>
-    <path class="linha" d="M265 320 H405"/><path class="linha" d="M265 320 C330 320 330 445 405 445"/><path class="linha" d="M265 320 C330 320 330 545 405 545"/>
-    <path class="linha" d="M635 145 H735"/><path class="linha" d="M635 245 H735"/><path class="linha" d="M635 345 H735"/><path class="linha" d="M635 445 H735"/><path class="linha" d="M635 545 H735"/>
+    <path class="linha" d="M265 320 C330 320 330 145 397 145"/><path class="linha" d="M265 320 C330 320 330 245 397 245"/>
+    <path class="linha" d="M265 320 C330 320 330 345 397 345"/><path class="linha" d="M265 320 C330 320 330 445 397 445"/><path class="linha" d="M265 320 C330 320 330 545 397 545"/>
+    <path class="linha" d="M635 145 H727"/><path class="linha" d="M635 245 H727"/><path class="linha" d="M635 345 H727"/><path class="linha" d="M635 445 H727"/><path class="linha" d="M635 545 H727"/>
   </g>
 
   <g class="rotulo">

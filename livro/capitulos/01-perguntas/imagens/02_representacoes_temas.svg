@@ -26,7 +26,7 @@
     <rect x="350" y="245" width="180" height="55" rx="12" fill="#F6E8DF" stroke="#8C3D18"/><text x="440" y="280" text-anchor="middle">trabalho</text>
     <rect x="350" y="345" width="180" height="55" rx="12" fill="#D9EAF7" stroke="#2B6CB0"/><text x="440" y="380" text-anchor="middle">educação</text>
   </g>
-  <path class="linha" d="M130 172 H350"/><path class="linha" d="M130 272 H350"/><path class="linha" d="M130 372 H350"/>
+  <path class="linha" d="M130 172 H342"/><path class="linha" d="M130 272 H342"/><path class="linha" d="M130 372 H342"/>
 
   <g class="rotulo">
     <rect x="635" y="145" width="95" height="55" rx="12" fill="#FFFFFF" stroke="#486581"/><text x="682" y="180" text-anchor="middle">D001</text>
@@ -38,8 +38,8 @@
     <rect x="910" y="365" width="180" height="50" rx="12" fill="#D9EAF7" stroke="#2B6CB0"/><text x="1000" y="397" text-anchor="middle">educação</text>
     <rect x="910" y="425" width="180" height="50" rx="12" fill="#F6E8DF" stroke="#8C3D18"/><text x="1000" y="457" text-anchor="middle">trabalho</text>
   </g>
-  <path class="linha" d="M730 172 C810 172 835 150 910 150"/><path class="linha" d="M730 172 C810 172 835 210 910 210"/>
-  <path class="linha" d="M730 292 H910"/><path class="linha" d="M730 412 C810 412 835 390 910 390"/><path class="linha" d="M730 412 C810 412 835 450 910 450"/>
+  <path class="linha" d="M730 172 C810 172 835 150 902 150"/><path class="linha" d="M730 172 C810 172 835 210 902 210"/>
+  <path class="linha" d="M730 292 H902"/><path class="linha" d="M730 412 C810 412 835 390 902 390"/><path class="linha" d="M730 412 C810 412 835 450 902 450"/>
 
   <rect x="65" y="485" width="470" height="105" rx="16" fill="#FFFFFF" stroke="#486581"/>
   <text x="300" y="522" text-anchor="middle" class="rotulo">3 documentos → 3 atribuições</text>

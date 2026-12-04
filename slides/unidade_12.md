@@ -516,6 +516,21 @@ Não agrupe tudo sob “resposta ruim”.
 
 ---
 
+# Como vamos auditar as seis respostas?
+
+As respostas P01 a P06 foram preparadas para o exercício com base em um
+acervo fictício. Nenhum modelo foi executado para produzi-las.
+
+1. Leia o pedido e a resposta simulada.
+2. Confira no documento o que ele afirma e quais dados ele traz.
+3. Classifique a resposta pelo que a fonte permite afirmar.
+
+**Veja P02.** A pergunta pede o número de concluintes. F002 informa
+matrículas. A resposta simulada diz “60 concluíram”. Como o número
+de concluintes não consta em F002, classificamos a resposta como alucinação.
+
+---
+
 # Seis saídas, cinco situações
 
 ![w:1040 centralizada Seis cartões mostram duas saídas adequadas, uma abstinência adequada, uma alucinação, uma contradição e uma extrapolação.](imagens/unidade_12/04_auditoria_saidas.svg)

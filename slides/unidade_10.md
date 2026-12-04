@@ -316,7 +316,7 @@ A fronteira depende do modelo de pesquisa. Ambos são alegações apoiadas por f
 
 # Uma frase distribui papéis
 
-![w:1030 centralizada Uma frase é decomposta em participante, ação, objeto, tempo, documento e evidência.](../unidade_10/imagens/03_evento.svg)
+![w:1030 centralizada O trecho de D002 sustenta um registro de inauguração com campos para tipo, agente, instituição inaugurada e data.](../unidade_10/imagens/03_evento.svg)
 
 O esquema explicita o que o texto permite representar e quais detalhes ficam de fora.
 

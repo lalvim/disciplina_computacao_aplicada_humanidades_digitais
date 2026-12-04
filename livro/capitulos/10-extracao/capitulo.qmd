@@ -147,9 +147,9 @@ A @tbl-u10-vinculos mostra os candidatos nos casos que exigem interpretação. O
 
 ## Extrair relações, eventos e papéis {#relacoes-eventos}
 
-Agora que podemos voltar de um identificador à menção, precisamos dizer o que o documento atribui a cada participante. Em [D002](#registro-d002), Bento Reis está no trecho que descreve a direção da Escola Livre. A Liga Aurora é o agente da inauguração. Uma relação de direção e um evento de inauguração respondem a perguntas diferentes, ainda que venham da mesma frase. A @fig-u10-evento mostra o que uma linha de evento pode preservar.
+Agora que podemos voltar de um identificador à menção, precisamos dizer o que o documento atribui a cada participante. Em [D002](#registro-d002), Bento Reis está no trecho que descreve a direção da Escola Livre. A Liga Aurora é o agente da inauguração. Uma relação de direção e um evento de inauguração respondem a perguntas diferentes, ainda que venham da mesma frase. Na @fig-u10-evento, o trecho sustenta um único registro, em que o tipo de evento, os papéis e a data ocupam campos distintos. O ano de 1902 fica associado ao documento, pois a passagem não informa a data da inauguração.
 
-![Participantes, ação, tempo e evidência na estrutura de um evento. Esquema do terceiro laboratório.](imagens/03_evento.svg){#fig-u10-evento fig-alt="Uma frase fornece uma ação, participantes com papéis, referência temporal e trecho de evidência."}
+![Trecho de D002 e campos do registro de inauguração.](imagens/03_evento.svg){#fig-u10-evento fig-alt="Uma seta liga o trecho de D002 ao registro de inauguração. Os campos lado a lado indicam o tipo do evento, a Liga Aurora como agente, a Escola Livre como instituição inaugurada e a ausência de data explícita."}
 
 Uma **relação** pode descrever um vínculo que persiste, como dirigir uma escola. Um **evento** registra uma ocorrência, como ingressar numa associação. Em [D009](#registro-d009), Dora Silva sai de uma instituição e entra em outra. Uma regra que procura apenas *ingressou* gera uma proposta útil e deixa a saída em aberto. Se a pesquisa perguntar por trajetórias, convém estruturar as duas ocorrências. Da mesma forma, um ingresso documentado abre uma pista sobre participação, que merece outras fontes se o interesse for saber por quanto tempo o vínculo durou.
 
